@@ -40,7 +40,7 @@ from typing import Awaitable, Callable
 import discord
 import structlog
 
-from yahir_reusable_bot.discord.panelkit import PanelKit
+from yahir_reusable_bot.discord.panelkit import _require_panelkit
 
 __all__ = [
     "BotThread",
@@ -267,12 +267,7 @@ async def summon_panel(
     programming error and must fail loudly, never degrade into a silent no-op summon. The
     ``PanelFactory`` annotation stays ``Callable[[], View]`` until v0.4.0 narrows it.
     """
-    panel = panel_factory()
-    if not isinstance(panel, PanelKit):
-        raise TypeError(
-            "summon_panel: panel_factory must return a PanelKit (the operator-gated panel "
-            f"view); got {type(panel).__name__}. Nothing was posted."
-        )
+    panel = _require_panelkit(panel_factory(), "summon_panel: panel_factory must return")
     try:
         # Scan owned panels FIRST. Async iterator — NOT ``await channel.pins()`` (deprecated
         # awaitable). Discord caps pins at 50, no pagination needed.

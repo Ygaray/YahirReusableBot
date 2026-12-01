@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 DISCORD_PKG = Path(__file__).resolve().parents[1] / "yahir_reusable_bot" / "discord"
-ALLOWED_VIEW_CALLEES = {"build_render_view", "panel_factory"}
+ALLOWED_VIEW_CALLEES = {"build_render_view", "panel_factory", "_require_panelkit"}
 ALLOWED_VIEW_SUBCLASSES = {"PanelKit", "PanelCloneView"}
 VIEW_BASE_SPELLINGS = {"View", "ui.View", "discord.ui.View"}
 

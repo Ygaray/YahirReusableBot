@@ -114,6 +114,29 @@ class DispatchOutcome:
 DispatchCallable = Callable[[str, "SelectedContext"], Awaitable[DispatchOutcome]]
 
 
+def _refuse_dynamic_items(items: list[discord.ui.Item]) -> None:
+    """Refuse any ``discord.ui.DynamicItem`` (or one nested in a container item).
+
+    discord.py 2.7.1 ``ViewStore.add_view`` files a DynamicItem's ``custom_id`` template in a
+    GLOBAL pattern map, and a matching tap is run by ``schedule_dynamic_item_call`` on a fresh
+    ``View.from_message`` view: only the item's own ``interaction_check`` runs, never the
+    owning ``PanelKit.interaction_check`` / ``on_error``. A DynamicItem child would therefore
+    be usable by anyone who can see the panel. Raised at construction / render time, before
+    any registration or Discord I/O; the message names no id, user or marker.
+    """
+    for item in items:
+        walk = getattr(item, "walk_children", None)
+        nodes = [item, *(walk() if callable(walk) else ())]
+        for node in nodes:
+            if isinstance(node, discord.ui.DynamicItem):
+                raise TypeError(
+                    "PanelKit: a contributor returned a discord.ui.DynamicItem "
+                    f"({type(node).__name__}). Dynamic items are dispatched through "
+                    "discord.py's global pattern map and never pass the panel's operator "
+                    "gate, so contributors must return static-custom_id items only."
+                )
+
+
 class CmdButton(discord.ui.Button):
     """A panel command button — a static-``custom_id`` button delegating to ``on_command``.
 
@@ -296,6 +319,9 @@ class PanelKit(discord.ui.View):
         # (rows 1-2); the stable row sort below interleaves them into the canonical order.
         for contributor in self._contributors:
             items.extend(contributor(self._selection))
+        # Review r1 A1: refuse DynamicItem children BEFORE any add_item (canonical build AND
+        # every clone render, since both come through here) — they would bypass the gate.
+        _refuse_dynamic_items(items)
         items.extend(self._build_command_buttons())
         items.sort(key=lambda c: (c.row if c.row is not None else _MAX_ROWS))
         return items
@@ -566,3 +592,23 @@ def is_owned_panel(
             if cid is not None and cid.startswith(marker):
                 return True
     return False
+
+
+def _require_panelkit(view: object, door: str) -> PanelKit:
+    """The ONE registration-door enforcement point for the operator gate (review r1 A).
+
+    Every hub door that binds a caller-supplied view to Discord calls this first:
+    ``summon_panel`` (the ``panel_factory()`` result it posts) and ``build_client``'s
+    ``setup_hook`` (the view it ``add_view``s). A non-``PanelKit`` view would carry
+    discord.py's default ``interaction_check`` (``True``): every user could drive it. The
+    third route, a ``DynamicItem`` child, is refused at ``PanelKit`` construction
+    (``_refuse_dynamic_items``). Raises ``TypeError`` before any registration or Discord I/O;
+    the message names only the door and the offending type (no ids, users or markers).
+    Returns the checked view, typed ``PanelKit``.
+    """
+    if not isinstance(view, PanelKit):
+        raise TypeError(
+            f"{door} a PanelKit (the operator-gated panel view); got "
+            f"{type(view).__name__}. Nothing was registered or posted."
+        )
+    return view
