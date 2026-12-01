@@ -23,6 +23,8 @@ generic/app seam so the module names no app concept and imports zero app code:
   prior owned), the owned-panel predicate (marker-bound), and the per-write
   ``discord.Forbidden`` backstop. Everything app-specific (the channel resolution, the
   operator-feedback copy, the idle embed, the panel factory) is INJECTED by the caller.
+  The factory's result must be a ``PanelKit`` (the operator gate); anything else raises
+  ``TypeError`` before any Discord write.
 
 The persistent-view ``custom_id`` routing contract is valid only against the exact
 discord.py version the live panel was registered against — the adapter owns the exact
@@ -37,6 +39,8 @@ from typing import Awaitable, Callable
 
 import discord
 import structlog
+
+from yahir_reusable_bot.discord.panelkit import PanelKit
 
 __all__ = [
     "BotThread",
@@ -68,7 +72,9 @@ REQUIRED_PANEL_PERMS: tuple[str, ...] = (
 REASON_LOGIN_FAILURE = "login_failure"
 REASON_CRASHED = "crashed"
 
-# Type aliases for the injected collaborators (kept generic — the module never inspects them).
+# Type aliases for the injected collaborators (kept generic). The one runtime check:
+# ``summon_panel`` refuses a ``panel_factory()`` result that is not a ``PanelKit`` (the alias
+# stays ``Callable[[], View]`` until v0.4.0 narrows it).
 OnMessage = Callable[[discord.Message], Awaitable[None]]
 OwnedPredicate = Callable[[discord.Message], bool]
 PanelFactory = Callable[[], discord.ui.View]
@@ -251,7 +257,22 @@ async def summon_panel(
     — no owned stray to evict — or the retried pin still fails, the fresh panel is left sent
     but unpinned, and a loud CRITICAL is emitted rather than silently swallowing it. This is a
     documented, out-of-authority edge: the hub cannot evict pins it does not own.
+
+    **Gated views only (FR-069 follow-up):** ``panel_factory()`` must return a ``PanelKit``
+    (the operator gate + error backstop). Any other result — a plain ``discord.ui.View``
+    (discord.py's default ``interaction_check`` lets every user in), a ``PanelCloneView``, or
+    a non-view — raises ``TypeError`` BEFORE any Discord I/O: no pin scan, no send, no pin, no
+    delete, no operator callback. The ``TypeError`` propagates to the caller (it is not one
+    of the swallowed ``discord.Forbidden`` cases): a wrong factory is a composition-root
+    programming error and must fail loudly, never degrade into a silent no-op summon. The
+    ``PanelFactory`` annotation stays ``Callable[[], View]`` until v0.4.0 narrows it.
     """
+    panel = panel_factory()
+    if not isinstance(panel, PanelKit):
+        raise TypeError(
+            "summon_panel: panel_factory must return a PanelKit (the operator-gated panel "
+            f"view); got {type(panel).__name__}. Nothing was posted."
+        )
     try:
         # Scan owned panels FIRST. Async iterator — NOT ``await channel.pins()`` (deprecated
         # awaitable). Discord caps pins at 50, no pagination needed.
@@ -260,7 +281,7 @@ async def summon_panel(
         # Create-before-delete (no-orphan ordering): post the fresh panel as the NEWEST
         # channel message (bottom) and pin it FIRST, so there is never a zero-panel window
         # even if a later delete fails.
-        msg = await channel.send(embed=idle_embed, view=panel_factory())
+        msg = await channel.send(embed=idle_embed, view=panel)
         try:
             await msg.pin()
         except discord.Forbidden:
