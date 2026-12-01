@@ -92,12 +92,44 @@ def test_offloop_panelkit_tap_is_scheduled_and_reaches_callback():
     assert hits == [1]
 
 
-def test_offloop_plain_view_is_armed_too():
-    """The hook is view-agnostic: any injected View built off-loop must dispatch."""
+@pytest.mark.parametrize("built", ["off-loop", "on-loop"])
+def test_setup_hook_refuses_a_plain_view_before_add_view(built: str):
+    """Review r1 A2 (flipped from ``test_offloop_plain_view_is_armed_too``): a plain
+    ``discord.ui.View`` carries discord.py's default ``interaction_check`` (``True``). Armed
+    and ``add_view``'d after a restart it would answer every user's taps on the pinned
+    panel's custom ids, ungated. ``setup_hook`` must refuse it with an identity-free
+    ``TypeError`` BEFORE ``add_view``: nothing registered, a tap dispatches nothing."""
     hits: list[int] = []
-    view = discord.ui.View(timeout=None)
-    view.add_item(_Probe(hits))
-    client = build_client(on_message=_noop, view=view)
+
+    def _plain() -> discord.ui.View:
+        view = discord.ui.View(timeout=None)
+        view.add_item(_Probe(hits))
+        return view
+
+    async def _main(view: discord.ui.View | None) -> tuple[str, int]:
+        view = view or _plain()
+        client = build_client(on_message=_noop, view=view)
+        store = client._connection._view_store
+        try:
+            tasks = await _setup_and_tap(client)
+        except TypeError as exc:
+            assert "build_client: view must be a PanelKit" in str(exc)
+            assert str(OPERATOR_ID) not in str(exc) and PROBE_ID not in str(exc)
+            store.dispatch_view(2, PROBE_ID, _Interaction())
+            for _ in range(5):
+                await asyncio.sleep(0)
+            return ("refused", len(store._views))
+        return ("armed", tasks)
+
+    outcome = asyncio.run(_main(_plain() if built == "off-loop" else None))
+    assert outcome == ("refused", 0), f"plain View was registered and dispatched: {outcome}"
+    assert hits == []
+
+
+def test_offloop_panelkit_tap_through_build_client_still_dispatches_after_refusal_rule():
+    """Guard for A2: the refusal never touches a PanelKit (off-loop built, armed, dispatched)."""
+    hits: list[int] = []
+    client = build_client(on_message=_noop, view=_panel(hits))
     assert asyncio.run(_setup_and_tap(client)) == 1
     assert hits == [1]
 
