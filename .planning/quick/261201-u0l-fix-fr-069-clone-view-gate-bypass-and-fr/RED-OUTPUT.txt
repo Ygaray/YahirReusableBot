@@ -127,3 +127,116 @@ PASSED tests/test_summon_panel_factory_type.py::test_panelkit_factory_still_post
 ## - test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing
 ## - test_onloop_view_still_dispatches_after_setup_hook
 ## - test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before (item 2, on e55b35e)
+
+## Section 4 — review r1 fold, behaviour rows + the AST guard's package rows on 4ac96c5 (throwaway worktree, final test
+## files from 39b169c; 3 of the 11 are the strengthened AST guard flagging the 4ac96c5 code).
+## 11 failed / 39 passed (the passes are the existing rows plus guards: PanelKit still armed off-loop/on-loop,
+## build_render_view on-loop dispatchable, the re-render recipe on a clone, and the C3 foreign-loop row, which is
+## green on base by design: C3 is proven by mutation, see Section 6).
+FAILED tests/test_panelkit_dynamic_item_refusal.py::test_dynamic_item_contributor_is_refused_before_it_reaches_the_view_store
+    at:     assert _HITS == [], (
+    reason: AssertionError: non-operator 222 reached the DynamicItem callback through ViewStore.schedule_dynamic_item_call (gate bypassed): hits=[222] | assert [222] == [] | Left contains one more item: 222
+FAILED tests/test_panelkit_dynamic_item_refusal.py::test_panelkit_construction_refuses_a_dynamic_item_child_identity_free
+    at:     with pytest.raises(TypeError, match="DynamicItem") as err:
+    reason: Failed: DID NOT RAISE TypeError
+FAILED tests/test_panelkit_dynamic_item_refusal.py::test_a_render_clone_refuses_a_dynamic_item_added_after_construction
+    at:     with pytest.raises(TypeError, match="DynamicItem"):
+    reason: Failed: DID NOT RAISE TypeError
+--
+FAILED tests/test_gateway_offloop_view.py::test_setup_hook_refuses_a_plain_view_before_add_view[off-loop]
+    at:     assert outcome == ("refused", 0), f"plain View was registered and dispatched: {outcome}"
+    reason: AssertionError: plain View was registered and dispatched: ('armed', 1) | assert ('armed', 1) == ('refused', 0) | At index 0 diff: 'armed' != 'refused'
+FAILED tests/test_gateway_offloop_view.py::test_setup_hook_refuses_a_plain_view_before_add_view[on-loop]
+    at:     assert outcome == ("refused", 0), f"plain View was registered and dispatched: {outcome}"
+    reason: AssertionError: plain View was registered and dispatched: ('armed', 1) | assert ('armed', 1) == ('refused', 0) | At index 0 diff: 'armed' != 'refused'
+--
+FAILED tests/test_gateway_offloop_view.py::test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived
+    at:     assert asyncio.run(_main()) == "refused: View is already finished."
+    reason: AssertionError: assert 'armed (revived)' == 'refused: Vie...ady finished.' | - refused: View is already finished. | + armed (revived)
+--
+FAILED tests/test_panelkit_clone_gate.py::test_build_render_view_off_loop_fails_loudly
+    at:     with pytest.raises(RuntimeError, match="build_render_view must be called on the bot"):
+    reason: Failed: DID NOT RAISE RuntimeError
+--
+FAILED tests/test_panelkit_clone_gate.py::test_documented_rerender_recipe_works_on_the_canonical_panel_and_a_clone[canonical]
+    at:     assert rendered, f"the documented recipe raised on the {bound_to} view: {events}"
+    reason: AssertionError: the documented recipe raised on the canonical view: ['panel view on_error backstop'] | assert []
+--
+FAILED tests/test_panel_view_sites.py::test_every_view_kwarg_is_a_gated_constructor
+    at:     assert view_site_violations(DISCORD_PKG) == []
+    reason: AssertionError: assert ['gateway.py:... view=panel)'] == [] | Left contains 2 more items, first extra item: 'gateway.py:147: client.add_view(view)' | Use -v to get more diff
+--
+FAILED tests/test_panel_view_sites.py::test_the_door_helper_is_the_isinstance_check_and_both_doors_use_it
+    at:     assert helper_violations(DISCORD_PKG) == []
+    reason: AssertionError: assert ['panelkit._r...lkit missing'] == [] | Left contains one more item: 'panelkit._require_panelkit missing' | Use -v to get more diff
+FAILED tests/test_panel_view_sites.py::test_the_whole_guard_is_clean_on_the_package
+    at:     assert guard_violations(DISCORD_PKG) == []
+    reason: AssertionError: assert ['gateway.py:...lkit missing'] == [] | Left contains 3 more items, first extra item: 'gateway.py:147: client.add_view(view)' | Use -v to get more diff
+
+## Section 5 — review r1 item B: the 13 blind-spot mutants vs the 4ac96c5 (name-based) guard.
+## Rogue-file rows: tests from ed8fd30 run on the 4ac96c5 tree (13 rows; 12 red, keyword add_view(view=x) green: the
+## old guard already saw view= keywords). The 2 in-place rows mutate the door-helper calls added in 3f8ace4/7266bc4, so
+## their true red is on ed8fd30 itself (guard = the 4ac96c5 guard, code = after A1/A2): 'guard blind to mutant'.
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[aliased-View-base]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'aliased-View-base' | assert [] != [] | +  where [] = guard_violations(PosixPath('/tmp/pytest-of-root/pytest-17/test_a_rogue_file_makes_the_gu0/discord'))
+PASSED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[keyword-add_view-param]
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[local-build_render_view]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'local-build_render_view' | assert [] != [] | +  where [] = guard_violations(PosixPath('/tmp/pytest-of-root/pytest-17/test_a_rogue_file_makes_the_gu2/discord'))
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[local-panel_factory]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'local-panel_factory' | assert [] != [] | +  where [] = guard_violations(PosixPath('/tmp/pytest-of-root/pytest-17/test_a_rogue_file_makes_the_gu3/discord'))
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[module-alias-View-base]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'module-alias-View-base' | assert [] != [] | +  where [] = guard_violations(PosixPath('/tmp/pytest-of-root/pytest-17/test_a_rogue_file_makes_the_gu4/discord'))
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[positional-add_view-View()]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'positional-add_view-View()' | assert [] != [] | +  where [] = guard_violations(PosixPath('/tmp/pytest-of-root/pytest-17/test_a_rogue_file_makes_the_gu5/discord'))
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[positional-add_view-param]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'positional-add_view-param' | assert [] != [] | +  where [] = guard_violations(PosixPath('/tmp/pytest-of-root/pytest-17/test_a_rogue_file_makes_the_gu6/discord'))
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[relative-subclass-of-PanelCloneView]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'relative-subclass-of-PanelCloneView' | assert [] != [] | +  where [] = guard_violations(PosixPath('/tmp/pytest-of-root/pytest-17/test_a_rogue_file_makes_the_gu7/discord'))
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[self-in-a-non-panelkit-class]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'self-in-a-non-panelkit-class' | assert [] != [] | +  where [] = guard_violations(PosixPath('/tmp/pytest-of-root/pytest-17/test_a_rogue_file_makes_the_gu8/discord'))
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[shadowed-helper]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'shadowed-helper' | assert [] != [] | +  where [] = guard_violations(PosixPath('/tmp/pytest-of-root/pytest-17/test_a_rogue_file_makes_the_gu9/discord'))
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[subclass-of-PanelKit]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'subclass-of-PanelKit' | assert [] != [] | +  where [] = guard_violations(PosixPath('/tmp/pytest-of-root/pytest-17/test_a_rogue_file_makes_the_gu10/discord'))
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[untyped-receiver-build_render_view]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'untyped-receiver-build_render_view' | assert [] != [] | +  where [] = guard_violations(PosixPath('/tmp/pytest-of-root/pytest-17/test_a_rogue_file_makes_the_gu11/discord'))
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[gateway-setup_hook-unchecked]   (on ed8fd30)
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'gateway-setup_hook-unchecked'
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[gateway-summon-unchecked]   (on ed8fd30)
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'gateway-summon-unchecked'
+
+## Section 5b — the same mutants under the strengthened guard (7c26566+), violation reported for each:
+    aliased-View-base: ['view subclass yahir_reusable_bot.discord.rogue.R']
+    keyword-add_view-param: ['rogue.py:2: client.add_view(view=x)']
+    local-build_render_view: ['rogue.py:7: r.edit_message(view=build_render_view())']
+    local-panel_factory: ['rogue.py:7: ch.send(view=panel_factory())']
+    module-alias-View-base: ['view subclass yahir_reusable_bot.discord.rogue.U']
+    positional-add_view-View(): ['rogue.py:4: client.add_view(discord.ui.View())']
+    positional-add_view-param: ['rogue.py:2: client.add_view(x)']
+    relative-subclass-of-PanelCloneView: ['view subclass yahir_reusable_bot.discord.rogue.T']
+    self-in-a-non-panelkit-class: ['rogue.py:8: r.edit_message(view=self.build_render_view())']
+    shadowed-helper: ["rogue.py:7: r.edit_message(view=_require_panelkit(discord.ui.View(), 'd'))"]
+    subclass-of-PanelKit: ['view subclass yahir_reusable_bot.discord.rogue.S']
+    untyped-receiver-build_render_view: ['rogue.py:2: r.edit_message(view=x.build_render_view())']
+    gateway-setup_hook-unchecked: ['gateway.py:163: client.add_view(panel)', 'registration door setup_hook does not call _require_panelkit']
+    gateway-summon-unchecked: ['gateway.py:295: channel.send(embed=idle_embed, view=panel)', 'registration door summon_panel does not call _require_panelkit']
+    helper-isinstance-removed: ['_require_panelkit has no `if not isinstance(view, PanelKit): raise`']
+
+## Section 6 — review r1 item C3 mutation proof (throwaway worktree of 4a5bd50, task.add_done_callback(_consume) removed):
+FAILED tests/test_gateway_offloop_view.py::test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing   (mutant)
+    at:     assert errors == [], [e.get("message") for e in errors]
+    reason: AssertionError: ['Task exception was never retrieved'] | assert [{'message': ...rent loop")>}] == []
+## Restored (no mutant in the tree): the row passes on 4a5bd50 and on 4ac96c5.

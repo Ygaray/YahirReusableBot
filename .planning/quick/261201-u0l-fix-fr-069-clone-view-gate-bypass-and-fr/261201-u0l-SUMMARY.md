@@ -1,7 +1,7 @@
 ---
 quick_id: 261201-u0l
 status: complete
-commits: [2cb5e3a, 1297064, bcb08b3, e95b0c1, d647bc3, 962911e, 71c4eea, 1ab9d3f, 4ac78be, e8e50c4, 421c06f, 1543a6d, 824b1d8]
+commits: [2cb5e3a, 1297064, bcb08b3, e95b0c1, d647bc3, 962911e, 71c4eea, 1ab9d3f, 4ac78be, e8e50c4, 421c06f, 1543a6d, 824b1d8, fcb52dd, 3f8ace4, e14778e, 7266bc4, 8189a3e, 7b07bbb, c442f58, e55ffe3, c51dcb4, e6686e8, 0dd5418, dc93b0b, ed8fd30, 4a5bd50, 7c26566, d0d544a, 39b169c]
 ---
 
 # Quick 261201-u0l summary — FR-069 + FR-070
@@ -38,3 +38,36 @@ commits: [2cb5e3a, 1297064, bcb08b3, e95b0c1, d647bc3, 962911e, 71c4eea, 1ab9d3f
 - Suite 300 passed / 3 failed (e55b35e) → 314 passed / 3 failed (same doc-drift rows).
 
 Deviations: see `.planning/cloud/STEP-REPORT-hubfix.md`.
+
+## Review r1 fold
+
+All eight items are folded red-first on `cloud/hub-fix-fr069-070`. C3 and E are not
+behaviour changes. Every red reason is in `RED-OUTPUT.txt` §4-6, captured on 4ac96c5 in a
+throwaway worktree.
+
+- **A (one enforcement point):** `panelkit._require_panelkit(view, door)` is the single
+  `isinstance(PanelKit)` check. `summon_panel` uses it (the message text is unchanged), and so
+  does `build_client`'s `setup_hook`: a non-PanelKit view raises `TypeError` before arming and
+  before `add_view` (A2: red e14778e, fix 7266bc4). `PanelKit` construction and every clone
+  render refuse `discord.ui.DynamicItem` children (A1: red fcb52dd, where the ViewStore probe
+  recorded `hits=[222]`; fix 3f8ace4 + 39b169c).
+- **B:** the AST guard is now resolution-based (7c26566), covering import aliases, transitive
+  subclassing, positional `add_view`/`store_view`, and the helper allowlisted by its resolved
+  name. All 13 blind-spot mutants were red first against the old guard (ed8fd30) and are red
+  under the new one. One more mutant, `helper-isinstance-removed`, is also red under the new
+  guard.
+- **C1:** `build_render_view` raises `RuntimeError` off the running loop (red 8189a3e, fix
+  7b07bbb).
+- **C2:** `PanelKit.stop()` is final: `is_finished()` returns True even when the panel was
+  stopped off-loop, so `setup_hook` refuses it (red c442f58, fix e55ffe3). The docs now say
+  "finished (`is_finished()`)".
+- **C3:** the foreign-loop row now drops its references and calls `gc.collect()`, and it
+  asserts the debug event (c51dcb4, 4a5bd50). With `_consume` removed in a scratch worktree the
+  row goes red with "Task exception was never retrieved".
+- **D:** `PanelKit.owner` returns the panel, so `self.view.owner.build_render_view()` works on
+  both the canonical panel and a clone (red e6686e8, fix 0dd5418, test import fix dc93b0b).
+- **E:** the PLAN cites `dispatch_view` as view.py:1054-1085, VERIFICATION line numbers are
+  refreshed to 39b169c, and the STATE row is updated. Docs are in d0d544a.
+- Suite: 314 passed / 3 failed (4ac96c5) → 346 passed / 3 failed (the same doc-drift rows).
+  Ruff 7 → 7, hygiene 10/10, pyright 1 NEW (`channels/reporting.py`) → the same 1.
+

@@ -11,6 +11,9 @@ warnings: 0
 advisories: 3
 ---
 
+> Line numbers refreshed in the review r1 fold to the code at 39b169c (they predated 71c4eea);
+> the verdict below is the original verifier's, for commits 2cb5e3a..e95b0c1.
+
 # Verification: 261201-u0l (FR-069 clone gate bypass, FR-070 off-loop view drops taps)
 
 **Verdict: PASSED.** Both goals hold in the source, not only in the tests. There are no
@@ -21,8 +24,8 @@ reopens FR-069 or FR-070 inside the hub.
 
 | # | Truth | Status | Evidence |
 |---|-------|--------|----------|
-| 1 | Every view the hub binds to a panel message is gated by PanelKit's one `interaction_check` | VERIFIED | `grep "view="` over `yahir_reusable_bot/` finds 5 bind sites: 4 x `self.build_render_view(...)` (panelkit.py:423/431/441/529: cue, error_message, success, `_safe_error_edit`) and `summon_panel`'s `panel_factory()` (gateway.py:261, a PanelKit by contract). The hub has no `discord.ui.View(` constructor left (the old `view = discord.ui.View(timeout=None)` is gone). |
-| 2 | No gate logic is copied | VERIFIED | `PanelCloneView.interaction_check` is just `return await self._owner.interaction_check(i)`, and `on_error` is just `await self._owner.on_error(i, e, item)` (panelkit.py:150-179). |
+| 1 | Every view the hub binds to a panel message is gated by PanelKit's one `interaction_check` | VERIFIED | `grep "view="` over `yahir_reusable_bot/` finds 5 bind sites: 4 x `self.build_render_view(...)` (panelkit.py:484/492/502/604 at 39b169c: cue, error_message, success, `_safe_error_edit`) and `summon_panel`'s `panel_factory()` (gateway.py:296 `view=panel` at 39b169c; since the r1 fold it passes `_require_panelkit` first, gateway.py:287). The hub has no `discord.ui.View(` constructor left (the old `view = discord.ui.View(timeout=None)` is gone). |
+| 2 | No gate logic is copied | VERIFIED | `PanelCloneView.interaction_check` is just `return await self._owner.interaction_check(i)`, and `on_error` is just `await self._owner.on_error(i, e, item)` (panelkit.py:176-212 at 39b169c). |
 | 3 | Non-operator, bot and missing-user (None and MISSING) taps on a clone are rejected with the canonical ephemeral and log, and the callback is not reached | VERIFIED | discord.py 2.7.1 `_scheduled_task` (view.py:587-600) runs the gate of the owning view. That view is now the clone, which delegates. Tests cover every clone source: `test_clone_rejects_*` x {cue, success, error_message, safe_error_edit}. |
 | 4 | Callback errors on a clone reach `PanelKit.on_error` (backstop log + generic edit) and never re-raise | VERIFIED | Covered by `test_clone_callback_failure_reaches_panelkit_on_error_backstop[*]` and `test_clone_on_error_chain_never_reraises_when_the_error_edit_fails`. |
 | 5 | The gate does not block the operator; the clone keeps `timeout=None`, the canonical custom_id order and the public helper | VERIFIED | Covered by `test_clone_still_lets_the_operator_through[*]` and `test_public_render_view_helper_is_gated_persistent_and_canonical_order`. `PanelCloneView` is exported from `panelkit.__all__` and `yahir_reusable_bot.discord`. |
