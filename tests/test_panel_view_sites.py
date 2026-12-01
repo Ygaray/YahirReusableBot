@@ -187,3 +187,96 @@ def test_the_row_can_fail_on_a_new_view_subclass(tmp_path: Path) -> None:
         "import discord\nclass Rogue(discord.ui.View):\n    pass\n", encoding="utf-8"
     )
     assert view_subclasses(tmp_path) == {"Rogue"}
+
+
+# --------------------------------------------------------------------------------------- #
+# Review r1 item B — blind-spot mutants. Each copies the real package into tmp_path and
+# applies ONE mutant (a scratch file or an in-place edit); the whole guard must go red.
+
+
+def guard_violations(root: Path) -> list[str]:
+    """Every violation the guard reports for the package rooted at ``root``."""
+    extra = sorted(view_subclasses(root) - ALLOWED_VIEW_SUBCLASSES)
+    return view_kwarg_violations(root) + [f"view subclass {n}" for n in extra]
+
+
+ROGUE_FILES = {
+    "local-build_render_view": (
+        "import discord\n\ndef build_render_view():\n    return discord.ui.View()\n\n"
+        "async def f(r):\n    await r.edit_message(view=build_render_view())\n"
+    ),
+    "local-panel_factory": (
+        "import discord\n\ndef panel_factory():\n    return discord.ui.View()\n\n"
+        "async def f(ch):\n    await ch.send(view=panel_factory())\n"
+    ),
+    "untyped-receiver-build_render_view": (
+        "async def f(r, x):\n    await r.edit_message(view=x.build_render_view())\n"
+    ),
+    "self-in-a-non-panelkit-class": (
+        "import discord\n\nclass Rogue:\n    def build_render_view(self):\n"
+        "        return discord.ui.View()\n\n    async def f(self, r):\n"
+        "        await r.edit_message(view=self.build_render_view())\n"
+    ),
+    "shadowed-helper": (
+        "import discord\n\ndef _require_panelkit(v, door):\n    return v\n\n"
+        "async def f(r):\n    await r.edit_message(view=_require_panelkit(discord.ui.View(), 'd'))\n"
+    ),
+    "positional-add_view-View()": (
+        "import discord\n\ndef f(client):\n    client.add_view(discord.ui.View())\n"
+    ),
+    "positional-add_view-param": "def f(client, x):\n    client.add_view(x)\n",
+    "keyword-add_view-param": "def f(client, x):\n    client.add_view(view=x)\n",
+    "aliased-View-base": "from discord.ui import View as V\n\nclass R(V):\n    pass\n",
+    "module-alias-View-base": "import discord.ui as dui\n\nclass U(dui.View):\n    pass\n",
+    "subclass-of-PanelKit": (
+        "from yahir_reusable_bot.discord.panelkit import PanelKit\n\nclass S(PanelKit):\n"
+        "    async def interaction_check(self, interaction):\n        return True\n"
+    ),
+    "relative-subclass-of-PanelCloneView": (
+        "from .panelkit import PanelCloneView as C\n\nclass T(C):\n    pass\n"
+    ),
+}
+
+IN_PLACE_EDITS = {
+    # setup_hook add_view's the injected view without the door check
+    "gateway-setup_hook-unchecked": (
+        "gateway.py",
+        'panel = _require_panelkit(view, "build_client: view must be")',
+        "panel = view",
+    ),
+    # summon_panel posts the raw factory result without the door check
+    "gateway-summon-unchecked": (
+        "gateway.py",
+        'panel = _require_panelkit(panel_factory(), "summon_panel: panel_factory must return")',
+        "panel = panel_factory()",
+    ),
+}
+
+
+def _scratch_pkg(tmp_path: Path) -> Path:
+    import shutil
+
+    dst = tmp_path / "discord"
+    shutil.copytree(DISCORD_PKG, dst, ignore=shutil.ignore_patterns("__pycache__"))
+    return dst
+
+
+def test_the_scratch_copy_of_the_package_is_clean(tmp_path: Path) -> None:
+    assert guard_violations(_scratch_pkg(tmp_path)) == []
+
+
+@pytest.mark.parametrize("mutant", sorted(ROGUE_FILES))
+def test_a_rogue_file_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+    pkg = _scratch_pkg(tmp_path)
+    (pkg / "rogue.py").write_text(ROGUE_FILES[mutant], encoding="utf-8")
+    assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+
+
+@pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+    pkg = _scratch_pkg(tmp_path)
+    fname, old, new = IN_PLACE_EDITS[mutant]
+    text = (pkg / fname).read_text(encoding="utf-8")
+    assert text.count(old) == 1, f"mutant anchor drifted: {old!r}"
+    (pkg / fname).write_text(text.replace(old, new), encoding="utf-8")
+    assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
