@@ -15,7 +15,8 @@ generic/app seam so the module names no app concept and imports zero app code:
   ``on_message`` handler and the persistent view are INJECTED by the caller (the app
   constructs its :class:`~yahir_reusable_bot.discord.panelkit.PanelKit` with its own
   ``render`` + cosmetics + marker and hands it in), so ``setup_hook`` calls
-  ``client.add_view(view)`` with NO app import. ``setup_hook`` first ARMS the view on the
+  ``client.add_view(view)`` with NO app import; a view that is not a ``PanelKit`` is
+  refused with ``TypeError`` before ``add_view``. ``setup_hook`` then ARMS the view on the
   running loop (public ``View.wait()``), so a view built before any loop runs still
   dispatches (FR-070).
 - :func:`summon_panel` — the generic create-before-delete summon orchestration: the pin
@@ -101,6 +102,12 @@ def build_client(
     a restart, with no boot-time scan. ``view`` is constructed by the caller (the app builds
     its panel with its own cosmetics injected) — so this function imports no app code.
 
+    Gated views only (review r1 A2): ``view`` must be a ``PanelKit``. ``setup_hook`` refuses
+    anything else with ``TypeError`` before arming and before ``add_view`` — a plain
+    ``discord.ui.View`` (default ``interaction_check`` is ``True``) re-bound to the pinned
+    panel's custom ids would answer every user's taps. The annotation stays
+    ``discord.ui.View`` until v0.4.0 narrows it; the refusal is the runtime enforcement.
+
     FR-070: the caller may build ``view`` with NO running event loop (a sync composition
     root). discord.py 2.7.1 then leaves the view's internal stop future unset and silently
     drops every tap routed to it. ``setup_hook`` therefore arms the view on the dispatching
@@ -143,14 +150,20 @@ def build_client(
         # to it would be dropped silently. The public View.wait() creates the missing future
         # on the running loop in its first step; sleep(0) lets that step run before we
         # return, so no tap can arrive unarmed.
-        await _arm_view_on_running_loop(view, _armers)
-        client.add_view(view)  # a stopped view still raises ValueError here — loud
+        #
+        # Review r1 A2: refuse a non-PanelKit view FIRST (the one door check, raised before
+        # arming and add_view). A plain View armed here would answer every user's taps on
+        # the pinned panel's custom ids after a restart — discord.py's default
+        # interaction_check is True. The TypeError propagates like summon_panel's refusal.
+        panel = _require_panelkit(view, "build_client: view must be")
+        await _arm_view_on_running_loop(panel, _armers)
+        client.add_view(panel)  # a finished view still raises ValueError here — loud
         # Startup diagnostic: the exact custom_ids registered for post-restart re-bind. Compared
         # against a live interaction's custom_id, this pins any registration/matching mismatch
         # (the class of bug that only surfaces against the real gateway, never a mocked add_view).
         _log.info(
             "persistent view registered",
-            custom_ids=[getattr(c, "custom_id", None) for c in view.children],
+            custom_ids=[getattr(c, "custom_id", None) for c in panel.children],
         )
 
     @client.event
