@@ -284,3 +284,52 @@ def test_build_render_view_on_loop_returns_a_dispatchable_clone():
 
     asyncio.run(_main())
     assert hits == [1]
+
+
+class _Rerender(discord.ui.Button):
+    """A consumer contributor that re-renders the panel message in place through the
+    documented recipe: ``self.view.owner.build_render_view()``."""
+
+    def __init__(self, rendered: list[Any]) -> None:
+        super().__init__(label="Rerender", custom_id=f"{MARKER}rerender", row=0)
+        self._rendered = rendered
+
+    async def callback(self, interaction: Any) -> None:
+        view = self.view.owner.build_render_view()
+        await interaction.response.edit_message(view=view)
+        self._rendered.append(view)
+
+
+@pytest.mark.parametrize("bound_to", ["canonical", "clone"])
+def test_documented_rerender_recipe_works_on_the_canonical_panel_and_a_clone(bound_to: str):
+    """Review r1 D: after a summon or a restart the tapped item's ``self.view`` is the
+    canonical ``PanelKit`` (the ``add_view``'d / posted view), not a clone. The documented
+    recipe must not raise there (before the fix: AttributeError -> on_error backstop)."""
+    from yahir_reusable_bot.discord.panelkit import PanelCloneView
+
+    rendered: list[Any] = []
+
+    async def _main() -> list[str]:
+        panel = PanelKit(
+            registry=types.SimpleNamespace(by_name={"status": object()}),
+            command_names=("status",),
+            marker=MARKER,
+            operator_id=OPERATOR_ID,
+            selection=SelectedContext(None),
+            contributors=[lambda sel: [_Rerender(rendered)]],
+            render=lambda reply, arg: discord.Embed(),
+            dispatch=lambda name, sel: None,  # not reached
+            labels={"status": "Status"},
+            command_rows={"status": 1},
+        )
+        view = panel if bound_to == "canonical" else panel.build_render_view()
+        tap = _Interaction(_User(OPERATOR_ID), custom_id=f"{MARKER}rerender")
+        with capture_logs() as logs:
+            await view._scheduled_task(_item(view, f"{MARKER}rerender"), tap)
+        events = [e["event"] for e in logs]
+        assert rendered, f"the documented recipe raised on the {bound_to} view: {events}"
+        assert isinstance(rendered[-1], PanelCloneView) and rendered[-1].owner is panel
+        assert tap.response.edits == [{"view": rendered[-1]}]
+        return events
+
+    assert "panel view on_error backstop" not in asyncio.run(_main())
