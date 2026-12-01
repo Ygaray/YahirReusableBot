@@ -1,35 +1,129 @@
+# RED-OUTPUT — quick 261201-u0l (FR-069 + FR-070 + pre-check fold r0)
+# Each FAILED row carries its failure REASON: "at:" = the failing source line, "reason:" = the
+# pytest E-line(s). Memory addresses stripped. Captured 2026-12-01 in throwaway git worktrees
+# (removed after), uv run --frozen pytest --junitxml, parsed by a scratch script.
+
+## Section 1 — original 28 red rows + A2 row + 7 green guards, re-run on cloud/hub-base 781a1a6
+## (code at 781a1a6; tests from 962911e = 2cb5e3a's 35 rows + the A2 row). 29 failed / 7 passed.
+## Note: the A2 row on 781a1a6 fails earlier (no build_render_view at all); its true red
+## parent is 962911e (fix present, .owner missing) — see Section 2.
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:probe-cue]
+    at:     assert hits == [], "callback reached past the operator gate"
+    reason: AssertionError: callback reached past the operator gate | assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:probe-success]
+    at:     assert hits == [], "callback reached past the operator gate"
+    reason: AssertionError: callback reached past the operator gate | assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:probe-error_message]
+    at:     assert hits == [], "callback reached past the operator gate"
+    reason: AssertionError: callback reached past the operator gate | assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:probe-safe_error_edit]
+    at:     assert hits == [], "callback reached past the operator gate"
+    reason: AssertionError: callback reached past the operator gate | assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:cmd:status-cue]
+    at:     assert tap.response.edits == [] and tap.original_edits == []
+    reason: AssertionError: assert ([{'content': ... children=2>}] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:cmd:status-success]
+    at:     assert tap.response.edits == [] and tap.original_edits == []
+    reason: AssertionError: assert ([{'content': ... children=2>}] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:cmd:status-error_message]
+    at:     assert tap.response.edits == [] and tap.original_edits == []
+    reason: AssertionError: assert ([{'content': ... children=2>}] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:cmd:status-safe_error_edit]
+    at:     assert tap.response.edits == [] and tap.original_edits == []
+    reason: AssertionError: assert ([{'content': ... children=2>}] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_bot_user_silently_with_log[cue]
+    at:     assert hits == []
+    reason: assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_bot_user_silently_with_log[success]
+    at:     assert hits == []
+    reason: assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_bot_user_silently_with_log[error_message]
+    at:     assert hits == []
+    reason: assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_bot_user_silently_with_log[safe_error_edit]
+    at:     assert hits == []
+    reason: assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[none-cue]
+    at:     assert hits == []
+    reason: assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[none-success]
+    at:     assert hits == []
+    reason: assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[none-error_message]
+    at:     assert hits == []
+    reason: assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[none-safe_error_edit]
+    at:     assert hits == []
+    reason: assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[missing-cue]
+    at:     assert hits == []
+    reason: assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[missing-success]
+    at:     assert hits == []
+    reason: assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[missing-error_message]
+    at:     assert hits == []
+    reason: assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[missing-safe_error_edit]
+    at:     assert hits == []
+    reason: assert [1] == []
+FAILED tests/test_panelkit_clone_gate.py::test_clone_callback_failure_reaches_panelkit_on_error_backstop[cue]
+    at:     assert [e["event"] for e in logs].count("panel view on_error backstop") == 1
+    reason: AssertionError: assert 0 == 1 | +  where 0 = <built-in method count of list object>('panel view on_error backstop')
+FAILED tests/test_panelkit_clone_gate.py::test_clone_callback_failure_reaches_panelkit_on_error_backstop[success]
+    at:     assert [e["event"] for e in logs].count("panel view on_error backstop") == 1
+    reason: AssertionError: assert 0 == 1 | +  where 0 = <built-in method count of list object>('panel view on_error backstop')
+FAILED tests/test_panelkit_clone_gate.py::test_clone_callback_failure_reaches_panelkit_on_error_backstop[error_message]
+    at:     assert [e["event"] for e in logs].count("panel view on_error backstop") == 1
+    reason: AssertionError: assert 0 == 1 | +  where 0 = <built-in method count of list object>('panel view on_error backstop')
+FAILED tests/test_panelkit_clone_gate.py::test_clone_callback_failure_reaches_panelkit_on_error_backstop[safe_error_edit]
+    at:     assert [e["event"] for e in logs].count("panel view on_error backstop") == 1
+    reason: AssertionError: assert 0 == 1 | +  where 0 = <built-in method count of list object>('panel view on_error backstop')
 PASSED tests/test_panelkit_clone_gate.py::test_clone_still_lets_the_operator_through[cue]
 PASSED tests/test_panelkit_clone_gate.py::test_clone_still_lets_the_operator_through[success]
 PASSED tests/test_panelkit_clone_gate.py::test_clone_still_lets_the_operator_through[error_message]
 PASSED tests/test_panelkit_clone_gate.py::test_clone_still_lets_the_operator_through[safe_error_edit]
+FAILED tests/test_panelkit_clone_gate.py::test_public_render_view_helper_is_gated_persistent_and_canonical_order
+    at:     view = panel.build_render_view()
+    reason: AttributeError: 'PanelKit' object has no attribute 'build_render_view'
+FAILED tests/test_panelkit_clone_gate.py::test_clone_on_error_chain_never_reraises_when_the_error_edit_fails
+    at:     assert events.count("panel view on_error backstop") == 1
+    reason: AssertionError: assert 0 == 1 | +  where 0 = <built-in method count of list object>('panel view on_error backstop')
+FAILED tests/test_panelkit_clone_gate.py::test_clone_exposes_its_owner_so_a_callback_can_re_render_gated
+    at:     clone = panel.build_render_view()
+    reason: AttributeError: 'PanelKit' object has no attribute 'build_render_view'
+FAILED tests/test_gateway_offloop_view.py::test_offloop_panelkit_tap_is_scheduled_and_reaches_callback
+    at:     assert tasks == 1, "ViewStore dropped the tap: the off-loop view was never armed"
+    reason: AssertionError: ViewStore dropped the tap: the off-loop view was never armed | assert 0 == 1
+FAILED tests/test_gateway_offloop_view.py::test_offloop_plain_view_is_armed_too
+    at:     assert asyncio.run(_setup_and_tap(client)) == 1
+    reason: assert 0 == 1 | +  where 0 = <function run>(<coroutine object _setup_and_tap>)
 PASSED tests/test_gateway_offloop_view.py::test_stopped_view_fails_loudly_at_setup_hook
 PASSED tests/test_gateway_offloop_view.py::test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing
 PASSED tests/test_gateway_offloop_view.py::test_onloop_view_still_dispatches_after_setup_hook
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:probe-cue]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:probe-success]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:probe-error_message]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:probe-safe_error_edit]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:cmd:status-cue]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:cmd:status-success]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:cmd:status-error_message]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_non_operator_with_canonical_ephemeral_and_log[mk:cmd:status-safe_error_edit]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_bot_user_silently_with_log[cue]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_bot_user_silently_with_log[success]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_bot_user_silently_with_log[error_message]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_bot_user_silently_with_log[safe_error_edit]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[none-cue]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[none-success]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[none-error_message]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[none-safe_error_edit]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[missing-cue]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[missing-success]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[missing-error_message]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_rejects_missing_user_with_log[missing-safe_error_edit]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_callback_failure_reaches_panelkit_on_error_backstop[cue]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_callback_failure_reaches_panelkit_on_error_backstop[success]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_callback_failure_reaches_panelkit_on_error_backstop[error_message]
-FAILED tests/test_panelkit_clone_gate.py::test_clone_callback_failure_reaches_panelkit_on_error_backstop[safe_error_edit]
-FAILED tests/test_panelkit_clone_gate.py::test_public_render_view_helper_is_gated_persistent_and_canonical_order
-FAILED tests/test_panelkit_clone_gate.py::test_clone_on_error_chain_never_reraises_when_the_error_edit_fails
-FAILED tests/test_gateway_offloop_view.py::test_offloop_panelkit_tap_is_scheduled_and_reaches_callback
-FAILED tests/test_gateway_offloop_view.py::test_offloop_plain_view_is_armed_too
+
+## Section 2 — A2 row (verifier advisory) on its red commit 962911e (FR-069 fix present, no .owner)
+FAILED tests/test_panelkit_clone_gate.py::test_clone_exposes_its_owner_so_a_callback_can_re_render_gated
+    at:     assert clone.owner is panel
+    reason: AttributeError: 'PanelCloneView' object has no attribute 'owner'
+
+## Section 3 — pre-check item 2 rows on e55b35e (tests from 4ac78be). 3 failed / 1 passed.
+## The PASSED row is the guard: a PanelKit factory still posts, pins and replaces as before.
+## The plain-view row's DID NOT RAISE means e55b35e posted and pinned the ungated View.
+FAILED tests/test_summon_panel_factory_type.py::test_non_panelkit_factory_is_refused_before_any_write[plain-view]
+    at:     with pytest.raises(TypeError, match=r"panel_factory must return a PanelKit"):
+    reason: Failed: DID NOT RAISE TypeError
+FAILED tests/test_summon_panel_factory_type.py::test_non_panelkit_factory_is_refused_before_any_write[render-clone]
+    at:     with pytest.raises(TypeError, match=r"panel_factory must return a PanelKit"):
+    reason: Failed: DID NOT RAISE TypeError
+FAILED tests/test_summon_panel_factory_type.py::test_non_panelkit_factory_is_refused_before_any_write[not-a-view]
+    at:     with pytest.raises(TypeError, match=r"panel_factory must return a PanelKit"):
+    reason: Failed: DID NOT RAISE TypeError
+PASSED tests/test_summon_panel_factory_type.py::test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before
+
+## Green guards (passed on base, by design)
+## - test_clone_still_lets_the_operator_through x4 (gate not over-closed)
+## - test_stopped_view_fails_loudly_at_setup_hook (discord.py add_view ValueError('View is already finished.'))
+## - test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing
+## - test_onloop_view_still_dispatches_after_setup_hook
+## - test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before (item 2, on e55b35e)
