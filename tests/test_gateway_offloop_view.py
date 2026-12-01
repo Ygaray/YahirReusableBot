@@ -12,11 +12,13 @@ Driven through the client's own ``ViewStore`` (no login, no network).
 from __future__ import annotations
 
 import asyncio
+import gc
 import types
 from typing import Any
 
 import discord
 import pytest
+from structlog.testing import capture_logs
 
 from yahir_reusable_bot.discord.gateway import build_client
 from yahir_reusable_bot.discord.panelkit import PanelKit
@@ -178,25 +180,37 @@ def test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived():
 
 
 def test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing():
-    """Edge (plan-check finding 3): a view whose stop future belongs to ANOTHER loop is
-    already armed for dispatch; the arming wait() on this loop fails with a foreign-loop
-    error, which must be consumed (no unretrieved-task error) and dispatch must work."""
+    """Edge (plan-check finding 3, strengthened in review r1 C3): a view whose stop future
+    belongs to ANOTHER loop is already armed for dispatch; the arming wait() on this loop
+    fails with a foreign-loop error, which must be consumed by the arming task's done
+    callback (debug event "view arming wait ended") and never surface as an unretrieved-task
+    error. To make that observable, every reference to the client (which holds the arming
+    task), to the panel (its ViewStore cancel callback leads back to the client) and to the
+    coroutine is dropped and ``gc.collect()`` runs BEFORE the assert:
+    without the done callback, the collected task reports "Task exception was never
+    retrieved" through the loop's exception handler and this row goes red."""
     hits: list[int] = []
 
     async def _build() -> PanelKit:
         return _panel(hits)
 
     panel = asyncio.run(_build())  # loop A (now closed)
-    client = build_client(on_message=_noop, view=panel)
+    client: Any = build_client(on_message=_noop, view=panel)
     errors: list[Any] = []
 
     async def _main() -> int:
         asyncio.get_running_loop().set_exception_handler(lambda loop, ctx: errors.append(ctx))
         return await _setup_and_tap(client)  # loop B
 
-    assert asyncio.run(_main()) == 1
+    with capture_logs() as logs:
+        tasks = asyncio.run(_main())
+    del client, _main, panel  # panel -> ViewStore -> client -> arming task
+    gc.collect()
+    assert tasks == 1
     assert hits == [1]
-    assert errors == []
+    assert errors == [], [e.get("message") for e in errors]
+    arming = [e for e in logs if e["event"] == "view arming wait ended"]
+    assert len(arming) == 1 and "different loop" in arming[0]["error"]
 
 
 def test_onloop_view_still_dispatches_after_setup_hook():
