@@ -15,7 +15,9 @@ generic/app seam so the module names no app concept and imports zero app code:
   ``on_message`` handler and the persistent view are INJECTED by the caller (the app
   constructs its :class:`~yahir_reusable_bot.discord.panelkit.PanelKit` with its own
   ``render`` + cosmetics + marker and hands it in), so ``setup_hook`` calls
-  ``client.add_view(view)`` with NO app import.
+  ``client.add_view(view)`` with NO app import. ``setup_hook`` first ARMS the view on the
+  running loop (public ``View.wait()``), so a view built before any loop runs still
+  dispatches (FR-070).
 - :func:`summon_panel` — the generic create-before-delete summon orchestration: the pin
   scan, the no-zero-panel-window ordering (send + pin the fresh panel FIRST, then delete
   prior owned), the owned-panel predicate (marker-bound), and the per-write
@@ -93,6 +95,13 @@ def build_client(
     a restart, with no boot-time scan. ``view`` is constructed by the caller (the app builds
     its panel with its own cosmetics injected) — so this function imports no app code.
 
+    FR-070: the caller may build ``view`` with NO running event loop (a sync composition
+    root). discord.py 2.7.1 then leaves the view's internal stop future unset and silently
+    drops every tap routed to it. ``setup_hook`` therefore arms the view on the dispatching
+    loop (a background ``View.wait()`` task, the public API that creates that future) before
+    ``add_view``. A view that is already stopped is not armed and ``add_view`` raises
+    ``ValueError`` — a loud failure at startup, never a silently dead panel.
+
     ``on_connection`` (optional) hears True on ready/resume and False on disconnect — wire a StatusReporter's ``mark_discord`` here.
     """
     intents = discord.Intents.none()
@@ -110,13 +119,24 @@ def build_client(
         except Exception:
             _log.debug("connection observer failed")
 
+    # Strong reference to the arming task (asyncio keeps only weak refs to tasks).
+    _armers: list[asyncio.Task[bool]] = []
+
     @client.event
     async def setup_hook() -> None:
         # Runs ONCE per process pre-connect (NOT on_ready: on_ready re-fires on every gateway
         # reconnect → duplicate persistent-view registrations). add_view is a purely-local
         # call (no network/await) → safe before connect. The view is injected, so NO app
         # import is needed here (the deferred back-edge that used to live here is gone).
-        client.add_view(view)
+        #
+        # FR-070: arm the view on THIS (the dispatching) loop BEFORE add_view. A View built
+        # with no running loop (a sync composition root) has no internal stop future, and
+        # discord.py 2.7.1's View._dispatch_item then schedules nothing — every tap routed
+        # to it would be dropped silently. The public View.wait() creates the missing future
+        # on the running loop in its first step; sleep(0) lets that step run before we
+        # return, so no tap can arrive unarmed.
+        await _arm_view_on_running_loop(view, _armers)
+        client.add_view(view)  # a stopped view still raises ValueError here — loud
         # Startup diagnostic: the exact custom_ids registered for post-restart re-bind. Compared
         # against a live interaction's custom_id, this pins any registration/matching mismatch
         # (the class of bug that only surfaces against the real gateway, never a mocked add_view).
@@ -156,6 +176,31 @@ def build_client(
         await _dispatch_message(message)
 
     return client
+
+
+async def _arm_view_on_running_loop(
+    view: discord.ui.View, keep: list[asyncio.Task[bool]]
+) -> None:
+    """Ensure ``view`` can dispatch on the running loop (FR-070), using public API only.
+
+    ``View.wait()`` creates the view's stop future on the running loop when it is absent
+    (a view built off-loop) and otherwise just awaits the existing one. The task lives until
+    the view stops; ``keep`` holds the strong reference. If the view already owns a future
+    from ANOTHER loop, awaiting it fails at once ("attached to a different loop") — that
+    view is already dispatchable (``_dispatch_item`` only checks ``done()``), so the failure
+    is consumed and logged at debug rather than surfacing as an unretrieved-task error.
+    """
+    if view.is_finished():
+        return  # add_view raises ValueError('View is already finished.') — loud, not here
+    task = asyncio.create_task(view.wait(), name=f"view-arm-{view.id}")
+    keep.append(task)
+
+    def _consume(t: asyncio.Task[bool]) -> None:
+        if not t.cancelled() and t.exception() is not None:
+            _log.debug("view arming wait ended", error=repr(t.exception()))
+
+    task.add_done_callback(_consume)
+    await asyncio.sleep(0)  # run wait()'s first step: the stop future now exists
 
 
 async def summon_panel(
