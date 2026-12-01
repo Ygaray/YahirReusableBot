@@ -65,3 +65,63 @@ Subagents: plan-checker 45,899; verifier 86,388. The orchestrator's own token co
 
 ## gitleaks
 v8.30.1 `gitleaks detect --source . --log-opts=origin/cloud/hub-base..HEAD`: 8 commits scanned, no leaks found (re-run after this line was added, before push).
+
+## Pre-check fold (r0)
+
+Branch `cloud/hub-fix-fr069-070`, fast-forward from e55b35e. No tag, no version bump.
+
+### Item 1 — AST row pinning the fail-closed claim
+- **1ab9d3f** adds `tests/test_panel_view_sites.py`. It parses every `.py` under `yahir_reusable_bot/discord` with `ast` and asserts:
+  - (a) every `view=` keyword is a call to `build_render_view(...)` (any receiver) or to `panel_factory()`;
+  - (b) the only classes subclassing `View` / `ui.View` / `discord.ui.View` there are `{PanelKit, PanelCloneView}`.
+
+  The lists come from the code (no line numbers). A non-vacuity row checks the scan sees `gateway.py` and `panelkit.py` and ≥2 `view=` sites. `tmp_path` rows prove each rule can go red.
+- **e8e50c4** (with item 2) refines rule (a). A bare local `view=<name>` passes only when every binding of `<name>` in the enclosing function is a plain `name = <allowed call>(...)`. Parameters, loop/with/except targets, imports, walrus and any other reassignment fail it. This was needed because `summon_panel` now posts the checked `panel` (see Deviations).
+- **Mutation proof** (throwaway worktree of HEAD, removed after; `git worktree list` showed only the main tree afterwards):
+  - A: appended `await interaction.response.edit_message(view=discord.ui.View())` to `panelkit.py` → `test_every_view_kwarg_is_a_gated_constructor` FAILED: `Left contains one more item: 'panelkit.py:572: view=discord.ui.View()'` (1 failed, 9 passed).
+  - B: in `gateway.py`, `panel = panel_factory()` → `panel = discord.ui.View()` → FAILED: `Left contains one more item: 'gateway.py:284: view=panel'`.
+  - C: added `class _ScratchView(discord.ui.View)` to `selection.py` → `test_only_the_gated_view_classes_subclass_discord_view` FAILED: `assert {'PanelCloneV..._ScratchView'} == {'PanelCloneView', 'PanelKit'}`.
+  - (Mutation A was also run against the 1ab9d3f version before the refinement, with the same red line.)
+
+### Item 2 — `summon_panel` refuses a non-PanelKit `panel_factory()` result (v0.3.2)
+- **4ac78be (red, tests only)** adds `tests/test_summon_panel_factory_type.py`. Rows: plain `discord.ui.View`, a `PanelCloneView` (`build_render_view()`) and `object()`. Each must raise `TypeError` matching `panel_factory must return a PanelKit`, with no send, no pin, no delete of the owned panel and no operator callback. A guard row checks that a PanelKit factory still sends that exact instance once with the idle embed, pins it, deletes the prior panel and calls `on_resummoned`. The existing `tests/test_gateway.py` summon rows passed `lambda: object()`; they now pass a synthetic PanelKit factory (`make_panel`).
+- **Red on e55b35e** (worktree, tests from 4ac78be): 3 failed / 1 passed. Each failing row stopped at `with pytest.raises(TypeError, match=r"panel_factory must return a PanelKit"):` with `Failed: DID NOT RAISE TypeError` (`[plain-view]`, `[render-clone]`, `[not-a-view]`). So on e55b35e the ungated View was posted and pinned. The guard row passed.
+- **e8e50c4 (fix):** `summon_panel` calls `panel_factory()` once, at the top. If the result is not a `PanelKit` it raises `TypeError("summon_panel: panel_factory must return a PanelKit (the operator-gated panel view); got <TypeName>. Nothing was posted.")`. This happens before the pin scan, so there is no Discord I/O at all. The message carries no ids or identities, only the class name. The checked `panel` is what gets sent. The `PanelFactory = Callable[[], discord.ui.View]` annotation is unchanged (narrowing is v0.4.0, HF-Q4). `gateway.py` now imports `PanelKit` from `panelkit` (one-way: `panelkit` does not import `gateway`, and the import-hygiene gate still passes 10/10).
+- **Error surfacing: RAISE to the caller (not log-and-refuse).** `summon_panel`'s only exception envelope is `except discord.Forbidden` (the TOCTOU backstop), and the check sits before that `try`. So the `TypeError` cannot be swallowed into a silent no-op. A wrong factory is a composition-root programming error, the same class as discord.py's `add_view` `ValueError` that we already rely on, and every summon with it would fail the same way. Raising makes it loud at the first `!panel` and in tests, whereas an ERROR log plus a silent return would look like a summon that did nothing.
+- **421c06f (docs):** EXTENSION-GUIDE §6 now says `panel_factory` must return the PanelKit itself. A PanelCloneView is refused too; the previous text allowed it. It also says the TypeError propagates and the annotation stays until v0.4.0. CHANGELOG "Unreleased (for v0.3.2)" › Security gets a new entry. The `gateway.py` module, `summon_panel` docstring and type-alias comment are updated in e8e50c4.
+
+### Item 3 — RED-OUTPUT with reasons
+- **1543a6d** rewrites `RED-OUTPUT.txt`. Each FAILED row now has `at:` (the failing source line) and `reason:` (the pytest E-lines; memory addresses stripped). It was regenerated from junitxml in throwaway worktrees:
+  - On 781a1a6 (base code + tests from 962911e): the original 28 rows plus A2 gave 29 failed / 7 passed. The 7 green guards are listed as PASSED. The A2 row on base fails earlier, with `AttributeError: 'PanelKit' object has no attribute 'build_render_view'`.
+  - A2 on its true red commit 962911e: `at: assert clone.owner is panel`, `AttributeError: 'PanelCloneView' object has no attribute 'owner'`.
+  - The item-2 rows on e55b35e (3 failed, 1 guard passed).
+  - A footer lists the green guards (including the item-2 PanelKit guard).
+
+### Item 4 — PLAN Task 3 corrected
+- **824b1d8:** the PLAN now states the stopped-view behaviour as the code has it. The threat-model line, the Task 1 stopped-view edge (now marked a green guard) and Task 3 all say that `_arm_view_on_running_loop` returns without arming when `view.is_finished()`, and discord.py's `Client.add_view` raises `ValueError('View is already finished.')` (`gateway.py` lines 201-202). That behaviour is pinned by `test_stopped_view_fails_loudly_at_setup_hook`. An "r0 correction" note records the change. The SUMMARY already said ValueError, so it needed no fix; it gained a "Pre-check fold (r0)" section and the new commits (report commit).
+
+### Gates (before e55b35e → after)
+| Gate | e55b35e | after |
+|---|---|---|
+| `uv run --frozen pytest -q` | 300 passed, 3 failed | 314 passed, 3 failed (+10 view-site rows, +4 item-2 rows) |
+| `uv run ruff check` | 7 errors (E402, tests/test_status.py) | 7 (same) |
+| import-hygiene | 10 passed | 10 passed |
+| `scripts/pyright_baseline.py` | 1 NEW (channels/reporting.py) | 1 (same; none in touched files) |
+
+The 3 failures are the same pre-existing mirror-only `tests/test_doc_drift.py` rows (HF-Q3, left as is).
+
+### Deviations
+1. **Item 1 rule (a) widened by one, conservatively.** Item 2 needs the factory result checked before posting it. Calling the factory again at the send site would build two views, and rebinding `panel_factory` to a lambda would hide the check. So the send site is now `view=panel`. The AST rule accepts a bare local only when every binding of it in the enclosing function is a plain assignment from an allowed call; anything else is red. Mutations A, B and C above prove it.
+2. **PanelCloneView is refused by `summon_panel`.** The task says "not a PanelKit". The old EXTENSION-GUIDE sentence allowed "the PanelKit (or a build_render_view() result)", and it is now corrected. No hub code posted a clone through the factory.
+3. **Factory call moved to the top of `summon_panel`, before the pin scan** (previously at send time). This gives no I/O at all on refusal. If `pins()` then raises `Forbidden`, a PanelKit has been built and discarded, which is harmless.
+4. No verifier re-run (optional per the task); no subagents spawned. GSD agent types are not registered here.
+5. gitleaks: 8.30.3 and 8.30.2 return 404 on the official release-download URLs (as in the previous step). Installed **v8.30.1** linux x64 from the official tarball, sha256 `OK` against `gitleaks_8.30.1_checksums.txt`.
+
+### gitleaks
+`gitleaks detect --source . --log-opts=e55b35ee65267631f9edac7e83d863043be04a49..HEAD`: see the line below (the run includes this report commit; re-run after this line was written, before push).
+
+### Wall time
+Start 2026-12-01T21:51:45Z → report written ~21:57Z; push right after (see the commit time).
+
+### Tokens visible
+No subagents ran in this step. The orchestrator's own token count is not visible to it.
