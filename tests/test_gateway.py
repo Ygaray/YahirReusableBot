@@ -10,11 +10,14 @@ from __future__ import annotations
 import asyncio
 import inspect
 import threading
+import types
 
 import discord
 from structlog.testing import capture_logs
 
 from yahir_reusable_bot.discord.gateway import BotThread, build_client, summon_panel
+from yahir_reusable_bot.discord.panelkit import DispatchOutcome, PanelKit
+from yahir_reusable_bot.discord.selection import SelectedContext
 
 
 def test_on_message_event_dispatches_to_injected_handler_not_itself():
@@ -77,6 +80,26 @@ def test_bot_thread_records_crashed_death_reason_on_generic_exception():
     bot._run()  # must not raise — die alone, never crash the process
 
     assert bot.death_reason() == "crashed"
+
+
+def make_panel() -> PanelKit:
+    """A minimal synthetic PanelKit: ``summon_panel`` refuses any other factory result."""
+
+    async def _dispatch(name: str, selection: object) -> DispatchOutcome:
+        return DispatchOutcome(reply="r")
+
+    return PanelKit(
+        registry=types.SimpleNamespace(by_name={"status": object()}),
+        command_names=("status",),
+        marker="mk:",
+        operator_id=111,
+        selection=SelectedContext(None),
+        contributors=[],
+        render=lambda reply, render_arg: discord.Embed(description="ok"),
+        dispatch=_dispatch,
+        labels={"status": "Status"},
+        command_rows={"status": 1},
+    )
 
 
 class _Resp:
@@ -147,7 +170,7 @@ def test_summon_panel_continues_deleting_after_notfound_mid_delete():
             channel=channel,
             bot_user=object(),
             idle_embed=object(),
-            panel_factory=lambda: object(),
+            panel_factory=make_panel,
             is_owned=lambda m: True,
             on_created=_noop,
             on_resummoned=_noop,
@@ -201,7 +224,7 @@ def test_summon_panel_reserves_pin_headroom_at_cap_so_fresh_panel_ends_up_pinned
             channel=channel,
             bot_user=object(),
             idle_embed=object(),
-            panel_factory=lambda: object(),
+            panel_factory=make_panel,
             is_owned=lambda m: True,
             on_created=_noop,
             on_resummoned=_noop,
@@ -234,7 +257,7 @@ def test_summon_panel_reserves_pin_headroom_at_cap_with_a_single_owned_panel():
             channel=channel,
             bot_user=object(),
             idle_embed=object(),
-            panel_factory=lambda: object(),
+            panel_factory=make_panel,
             is_owned=lambda m: True,
             on_created=_noop,
             on_resummoned=_noop,
@@ -356,7 +379,7 @@ def test_retry_pin_forbidden_logs_a_distinct_event_not_the_cap_message():
                 channel=channel,
                 bot_user=object(),
                 idle_embed=object(),
-                panel_factory=lambda: object(),
+                panel_factory=make_panel,
                 is_owned=lambda m: True,
                 on_created=_noop,
                 on_resummoned=_noop,
@@ -392,7 +415,7 @@ def test_retry_pin_http_exception_still_logs_the_cap_message():
                 channel=channel,
                 bot_user=object(),
                 idle_embed=object(),
-                panel_factory=lambda: object(),
+                panel_factory=make_panel,
                 is_owned=lambda m: True,
                 on_created=_noop,
                 on_resummoned=_noop,
@@ -424,7 +447,7 @@ def test_eviction_delete_failure_keeps_stray_in_cleanup_and_retries_it():
             channel=channel,
             bot_user=object(),
             idle_embed=object(),
-            panel_factory=lambda: object(),
+            panel_factory=make_panel,
             is_owned=lambda m: True,
             on_created=_noop,
             on_resummoned=_noop,
@@ -451,7 +474,7 @@ def test_eviction_delete_success_removes_stray_so_cleanup_does_not_redelete():
             channel=channel,
             bot_user=object(),
             idle_embed=object(),
-            panel_factory=lambda: object(),
+            panel_factory=make_panel,
             is_owned=lambda m: True,
             on_created=_noop,
             on_resummoned=_noop,
@@ -478,7 +501,7 @@ def test_pin_cap_with_zero_owned_strays_still_logs_the_d27_residual():
                 channel=channel,
                 bot_user=object(),
                 idle_embed=object(),
-                panel_factory=lambda: object(),
+                panel_factory=make_panel,
                 is_owned=lambda m: True,
                 on_created=_noop,
                 on_resummoned=_noop,
