@@ -1,0 +1,152 @@
+"""FR-070 — a persistent view built with NO running loop must still dispatch taps.
+
+discord.py 2.7.1 ``View.__init__`` creates its internal stop future only when an event loop
+is running (view.py:243-248); otherwise it stays ``None`` and ``View._dispatch_item``
+returns without scheduling (view.py:622-626) — ``ViewStore.dispatch_view`` then silently
+drops every tap routed to the ``add_view``'d view. A consumer that builds its PanelKit in a
+sync composition root and hands it to ``build_client(view=...)`` hits exactly that.
+``build_client``'s ``setup_hook`` must arm the view on the running loop (or fail loudly).
+
+Driven through the client's own ``ViewStore`` (no login, no network).
+"""
+from __future__ import annotations
+
+import asyncio
+import types
+from typing import Any
+
+import discord
+import pytest
+
+from yahir_reusable_bot.discord.gateway import build_client
+from yahir_reusable_bot.discord.panelkit import PanelKit
+from yahir_reusable_bot.discord.selection import SelectedContext
+
+MARKER = "mk:"
+OPERATOR_ID = 111
+PROBE_ID = f"{MARKER}probe"
+
+
+class _Probe(discord.ui.Button):
+    def __init__(self, hits: list[int]) -> None:
+        super().__init__(label="Probe", custom_id=PROBE_ID, row=0)
+        self._hits = hits
+
+    async def callback(self, interaction: Any) -> None:
+        self._hits.append(1)
+
+
+class _Interaction:
+    def __init__(self) -> None:
+        self.user = types.SimpleNamespace(id=OPERATOR_ID, bot=False)
+        self.data = {"custom_id": PROBE_ID, "component_type": 2}
+        self.message = None  # → ViewStore falls back to the persistent (None) map
+
+
+def _panel(hits: list[int]) -> PanelKit:
+    async def _dispatch(name: str, selection: Any) -> Any:
+        raise AssertionError("not reached")
+
+    return PanelKit(
+        registry=types.SimpleNamespace(by_name={"status": object()}),
+        command_names=("status",),
+        marker=MARKER,
+        operator_id=OPERATOR_ID,
+        selection=SelectedContext(None),
+        contributors=[lambda sel: [_Probe(hits)]],
+        render=lambda reply, arg: discord.Embed(),
+        dispatch=_dispatch,
+        labels={"status": "Status"},
+        command_rows={"status": 1},
+    )
+
+
+async def _noop(message: Any) -> None:
+    return None
+
+
+async def _setup_and_tap(client: discord.Client) -> int:
+    """Run setup_hook on THIS loop, dispatch one tap through the ViewStore, count tasks."""
+    await client.setup_hook()
+    store = client._connection._view_store
+    scheduled: list[Any] = []
+    original_add_task = store.add_task
+
+    def _count(task: Any) -> None:
+        scheduled.append(task)
+        original_add_task(task)
+
+    store.add_task = _count
+    store.dispatch_view(2, PROBE_ID, _Interaction())
+    for _ in range(5):
+        await asyncio.sleep(0)
+    return len(scheduled)
+
+
+def test_offloop_panelkit_tap_is_scheduled_and_reaches_callback():
+    hits: list[int] = []
+    panel = _panel(hits)  # built with NO running loop (sync composition root)
+    client = build_client(on_message=_noop, view=panel)
+    tasks = asyncio.run(_setup_and_tap(client))
+    assert tasks == 1, "ViewStore dropped the tap: the off-loop view was never armed"
+    assert hits == [1]
+
+
+def test_offloop_plain_view_is_armed_too():
+    """The hook is view-agnostic: any injected View built off-loop must dispatch."""
+    hits: list[int] = []
+    view = discord.ui.View(timeout=None)
+    view.add_item(_Probe(hits))
+    client = build_client(on_message=_noop, view=view)
+    assert asyncio.run(_setup_and_tap(client)) == 1
+    assert hits == [1]
+
+
+def test_stopped_view_fails_loudly_at_setup_hook():
+    """Edge (green guard, plan-check finding 1): a view already stopped can never dispatch.
+    discord.py's own ``Client.add_view`` raises ``ValueError('View is already finished.')``;
+    the arming step must not swallow or pre-empt that loud failure."""
+    hits: list[int] = []
+
+    async def _main() -> None:
+        panel = _panel(hits)  # built ON the loop so stop() actually finishes it
+        panel.stop()
+        client = build_client(on_message=_noop, view=panel)
+        await client.setup_hook()
+
+    with pytest.raises(ValueError, match="finished"):
+        asyncio.run(_main())
+
+
+def test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing():
+    """Edge (plan-check finding 3): a view whose stop future belongs to ANOTHER loop is
+    already armed for dispatch; the arming wait() on this loop fails with a foreign-loop
+    error, which must be consumed (no unretrieved-task error) and dispatch must work."""
+    hits: list[int] = []
+
+    async def _build() -> PanelKit:
+        return _panel(hits)
+
+    panel = asyncio.run(_build())  # loop A (now closed)
+    client = build_client(on_message=_noop, view=panel)
+    errors: list[Any] = []
+
+    async def _main() -> int:
+        asyncio.get_running_loop().set_exception_handler(lambda loop, ctx: errors.append(ctx))
+        return await _setup_and_tap(client)  # loop B
+
+    assert asyncio.run(_main()) == 1
+    assert hits == [1]
+    assert errors == []
+
+
+def test_onloop_view_still_dispatches_after_setup_hook():
+    """Green guard: a view built ON the running loop keeps working after arming."""
+    hits: list[int] = []
+
+    async def _main() -> int:
+        client = build_client(on_message=_noop, view=_panel(hits))
+        return await _setup_and_tap(client)
+
+    assert asyncio.run(_main()) == 1
+    assert hits == [1]
