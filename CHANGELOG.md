@@ -14,6 +14,13 @@ here reaches a consumer only after that consumer repins (see `ECOSYSTEM.md` §3)
   backstop. The single clone path is now the public `PanelKit.build_render_view(disabled=False)`,
   returning a `PanelCloneView` whose `interaction_check` and `on_error` delegate to the owning
   panel. `_build_clone_view` remains as a private alias.
+- **`summon_panel` refuses a non-`PanelKit` `panel_factory()` result.** The factory's view is
+  bound to the fresh panel message; a plain `discord.ui.View` there has discord.py's default
+  allow-all `interaction_check`. `summon_panel` now raises `TypeError` ("panel_factory must
+  return a PanelKit ...") before any Discord write (no pin scan, send, pin or delete), and the
+  error reaches the caller. A factory returning the `PanelKit` behaves exactly as before. The
+  `panel_factory` annotation is unchanged (`Callable[[], View]`); narrowing it is planned for
+  v0.4.0.
 
 ### Fixed
 

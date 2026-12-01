@@ -141,8 +141,11 @@ and error backstop delegate to the panel — the ONE operator gate, the ONE back
 that edits the message itself (e.g. a select re-rendering on change) must attach this view, never
 a hand-built `discord.ui.View(...)`, which would leave every control open to any user after that
 edit. Inside a callback, `self.view` may be a clone: re-render with
-`self.view.owner.build_render_view()`. `summon_panel`'s `panel_factory` must return the `PanelKit` (or a `build_render_view()`
-result) for the same reason.
+`self.view.owner.build_render_view()`. `summon_panel`'s `panel_factory` must return the `PanelKit`
+itself, for the same reason: since v0.3.2 any other result (a plain `discord.ui.View`, a
+`PanelCloneView`, a non-view) raises `TypeError` before anything is posted, pinned or deleted, and
+the error propagates to the caller (it is not swallowed like the `discord.Forbidden` backstop). The
+`panel_factory` annotation stays `Callable[[], View]` until v0.4.0 narrows it.
 
 **Building the panel before the loop runs is fine (FR-070).** You may construct the `PanelKit` in
 a sync composition root and pass it to `build_client(view=...)`: `setup_hook` arms the view on
