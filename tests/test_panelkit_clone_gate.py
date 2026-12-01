@@ -236,3 +236,16 @@ def test_clone_on_error_chain_never_reraises_when_the_error_edit_fails():
     events = [e["event"] for e in logs]
     assert events.count("panel view on_error backstop") == 1
     assert tap.response.sent == [((ERROR_TEXT,), {"ephemeral": True})]
+
+
+def test_clone_exposes_its_owner_so_a_callback_can_re_render_gated():
+    """Edge (verifier advisory A2): a consumer callback running on a clone gets
+    ``self.view`` = the clone; it must reach the gated re-render path without a private
+    attribute — ``clone.owner.build_render_view()``."""
+    hits: list[int] = []
+    panel = _panel(hits=hits)
+    clone = panel.build_render_view()
+    assert clone.owner is panel
+    again = clone.owner.build_render_view()
+    tap = _Interaction(_User(NON_OPERATOR_ID), custom_id=f"{MARKER}probe")
+    assert asyncio.run(again.interaction_check(tap)) is False
