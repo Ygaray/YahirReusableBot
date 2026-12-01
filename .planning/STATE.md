@@ -258,6 +258,12 @@ modified by that plan.
   independently proven from git in plan 08-05. This todo stays annotated, not deleted, per the
   established record-what-was-believed-and-when convention.
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Status | Directory |
+|---|-------------|------|--------|--------|-----------|
+| 261201-u0l | fix FR-069 clone-view gate bypass and FR-070 off-loop view dispatch drop | 2026-12-01 | 71c4eea | Verified | [261201-u0l-fix-fr-069-clone-view-gate-bypass-and-fr](./quick/261201-u0l-fix-fr-069-clone-view-gate-bypass-and-fr/) |
+
 ## Blockers
 
 None.

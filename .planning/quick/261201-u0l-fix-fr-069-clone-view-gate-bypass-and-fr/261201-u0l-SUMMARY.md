@@ -1,7 +1,7 @@
 ---
 quick_id: 261201-u0l
 status: complete
-commits: [2cb5e3a, 1297064, bcb08b3, e95b0c1]
+commits: [2cb5e3a, 1297064, bcb08b3, e95b0c1, d647bc3, 962911e, 71c4eea]
 ---
 
 # Quick 261201-u0l summary — FR-069 + FR-070
@@ -17,6 +17,10 @@ commits: [2cb5e3a, 1297064, bcb08b3, e95b0c1]
   Arm chosen over fail-loud: arming is safe with public API, works for any View, and a stopped
   view still fails loudly via discord.py's own `ValueError` in `add_view`.
 - **Docs (e95b0c1):** EXTENSION-GUIDE §6, new `CHANGELOG.md` "Unreleased (for v0.3.2)".
-- Suite 264 passed / 3 failed (base) → 299 passed / 3 failed (the same pre-existing doc-drift rows).
+- **Verifier advisory A2 (962911e red, 71c4eea fix):** `PanelCloneView.owner`, so a callback on a
+  clone re-renders gated via `self.view.owner.build_render_view()`. A1 documented (one view per
+  client run); A3 raised as owner question HF-Q4.
+- Suite 264 passed / 3 failed (base) → 300 passed / 3 failed (the same pre-existing doc-drift rows).
+- Code review: done inline by the verifier pass (no separate gsd-code-reviewer run). <!-- gsd:quick-review -->
 
 Deviations: see `.planning/cloud/STEP-REPORT-hubfix.md`.
