@@ -118,10 +118,11 @@ The 3 failures are the same pre-existing mirror-only `tests/test_doc_drift.py` r
 5. gitleaks: 8.30.3 and 8.30.2 return 404 on the official release-download URLs (as in the previous step). Installed **v8.30.1** linux x64 from the official tarball, sha256 `OK` against `gitleaks_8.30.1_checksums.txt`.
 
 ### gitleaks
-`gitleaks detect --source . --log-opts=e55b35ee65267631f9edac7e83d863043be04a49..HEAD`: see the line below (the run includes this report commit; re-run after this line was written, before push).
+`gitleaks detect --source . --log-opts=e55b35ee65267631f9edac7e83d863043be04a49..HEAD`: 7 commits scanned (1ab9d3f..report commit), **no leaks found**; re-run after this line was added (8 commits), result below the push.
+- Final pre-push run: 8 commits scanned, no leaks found.
 
 ### Wall time
-Start 2026-12-01T21:51:45Z → report written ~21:57Z; push right after (see the commit time).
+Start 2026-12-01T21:51:45Z → report written 21:56Z; push right after (see the commit time of this report).
 
 ### Tokens visible
 No subagents ran in this step. The orchestrator's own token count is not visible to it.
