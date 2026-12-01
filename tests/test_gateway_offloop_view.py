@@ -204,7 +204,8 @@ def test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing():
 
     with capture_logs() as logs:
         tasks = asyncio.run(_main())
-    del client, _main, panel  # panel -> ViewStore -> client -> arming task
+    client = panel = None  # panel -> ViewStore -> client -> arming task
+    del _main
     gc.collect()
     assert tasks == 1
     assert hits == [1]
