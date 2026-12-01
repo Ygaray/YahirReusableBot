@@ -167,6 +167,12 @@ class PanelCloneView(discord.ui.View):
         super().__init__(timeout=None)
         self._owner = owner
 
+    @property
+    def owner(self) -> "PanelKit":
+        """The owning panel — a callback on a clone re-renders via
+        ``self.view.owner.build_render_view()`` (never a hand-built View)."""
+        return self._owner
+
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         return await self._owner.interaction_check(interaction)
 

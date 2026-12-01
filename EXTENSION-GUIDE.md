@@ -140,13 +140,16 @@ and later taps run the `interaction_check` / `on_error` of the view that owns th
 and error backstop delegate to the panel — the ONE operator gate, the ONE backstop. A contributor
 that edits the message itself (e.g. a select re-rendering on change) must attach this view, never
 a hand-built `discord.ui.View(...)`, which would leave every control open to any user after that
-edit. `summon_panel`'s `panel_factory` must return the `PanelKit` (or a `build_render_view()`
+edit. Inside a callback, `self.view` may be a clone: re-render with
+`self.view.owner.build_render_view()`. `summon_panel`'s `panel_factory` must return the `PanelKit` (or a `build_render_view()`
 result) for the same reason.
 
 **Building the panel before the loop runs is fine (FR-070).** You may construct the `PanelKit` in
 a sync composition root and pass it to `build_client(view=...)`: `setup_hook` arms the view on
 the bot's running loop (public `View.wait()`) before `add_view`, so taps dispatch. A view that is
-already stopped makes `add_view` raise `ValueError` at startup.
+already stopped makes `add_view` raise `ValueError` at startup. Build a fresh view for each client run: the arming
+`wait()` task is cancelled when that run's loop shuts down, which finishes the view, so reusing
+it on a later run fails loudly the same way.
 
 ## 7. Secret redaction — insertion seams into a consumer's own logging (SEAM-08, implemented)
 

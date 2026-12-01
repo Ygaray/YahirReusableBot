@@ -101,6 +101,8 @@ def build_client(
     loop (a background ``View.wait()`` task, the public API that creates that future) before
     ``add_view``. A view that is already stopped is not armed and ``add_view`` raises
     ``ValueError`` — a loud failure at startup, never a silently dead panel.
+    Build a fresh view per client run: the arming task is cancelled when that run's loop
+    shuts down, which finishes the view, so reusing it later fails loudly the same way.
 
     ``on_connection`` (optional) hears True on ready/resume and False on disconnect — wire a StatusReporter's ``mark_discord`` here.
     """

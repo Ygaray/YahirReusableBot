@@ -24,5 +24,6 @@ here reaches a consumer only after that consumer repins (see `ECOSYSTEM.md` §3)
 
 ### Added
 
-- `PanelCloneView`, re-exported from `yahir_reusable_bot.discord`; `PanelKit.build_render_view()`.
+- `PanelCloneView` (with a public `owner`), re-exported from `yahir_reusable_bot.discord`;
+  `PanelKit.build_render_view()`.
   Consumers that re-render the panel message themselves should switch to it.
