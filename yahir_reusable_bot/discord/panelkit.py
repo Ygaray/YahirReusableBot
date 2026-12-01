@@ -193,8 +193,9 @@ class PanelCloneView(discord.ui.View):
 
     @property
     def owner(self) -> "PanelKit":
-        """The owning panel — a callback on a clone re-renders via
-        ``self.view.owner.build_render_view()`` (never a hand-built View)."""
+        """The owning panel — a callback re-renders via
+        ``self.view.owner.build_render_view()`` (never a hand-built View). The same recipe
+        works when ``self.view`` is the canonical panel: ``PanelKit.owner`` is the panel."""
         return self._owner
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
@@ -294,6 +295,13 @@ class PanelKit(discord.ui.View):
         discord.py's ``add_view`` raises ``ValueError('View is already finished.')``.
         """
         return getattr(self, "_stop_requested", False) or super().is_finished()
+
+    @property
+    def owner(self) -> "PanelKit":
+        """The panel itself — so ``self.view.owner.build_render_view()`` works from any
+        callback, whether ``self.view`` is this canonical panel (``add_view``'d, after a
+        summon or a restart) or a :class:`PanelCloneView` (whose ``owner`` is this panel)."""
+        return self
 
     # -- child assembly -------------------------------------------------------- #
 
