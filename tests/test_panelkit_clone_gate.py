@@ -20,7 +20,7 @@ import discord
 import pytest
 from structlog.testing import capture_logs
 
-from yahir_reusable_bot.discord.panelkit import DispatchOutcome, PanelKit
+from yahir_reusable_bot.discord.panelkit import DispatchOutcome, PanelCloneView, PanelKit
 from yahir_reusable_bot.discord.selection import SelectedContext
 
 MARKER = "mk:"  # neutral placeholder marker
@@ -305,8 +305,6 @@ def test_documented_rerender_recipe_works_on_the_canonical_panel_and_a_clone(bou
     """Review r1 D: after a summon or a restart the tapped item's ``self.view`` is the
     canonical ``PanelKit`` (the ``add_view``'d / posted view), not a clone. The documented
     recipe must not raise there (before the fix: AttributeError -> on_error backstop)."""
-    from yahir_reusable_bot.discord.panelkit import PanelCloneView
-
     rendered: list[Any] = []
 
     async def _main() -> list[str]:
