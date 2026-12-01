@@ -140,19 +140,30 @@ and later taps run the `interaction_check` / `on_error` of the view that owns th
 and error backstop delegate to the panel — the ONE operator gate, the ONE backstop. A contributor
 that edits the message itself (e.g. a select re-rendering on change) must attach this view, never
 a hand-built `discord.ui.View(...)`, which would leave every control open to any user after that
-edit. Inside a callback, `self.view` may be a clone: re-render with
-`self.view.owner.build_render_view()`. `summon_panel`'s `panel_factory` must return the `PanelKit`
-itself, for the same reason: since v0.3.2 any other result (a plain `discord.ui.View`, a
-`PanelCloneView`, a non-view) raises `TypeError` before anything is posted, pinned or deleted, and
-the error propagates to the caller (it is not swallowed like the `discord.Forbidden` backstop). The
-`panel_factory` annotation stays `Callable[[], View]` until v0.4.0 narrows it.
+edit. Inside a callback, re-render with `self.view.owner.build_render_view()`: it works whether
+`self.view` is a clone or the canonical `PanelKit` (after a summon or a restart the tapped item
+belongs to the panel itself; `PanelKit.owner` is the panel). **Call `build_render_view()` on the
+bot loop** (inside a callback, or in code awaited from one): off the running loop it raises
+`RuntimeError`, because a view built off-loop would be bound to the message yet drop every tap.
+
+**Every registration door takes a `PanelKit` only.** A plain `discord.ui.View` has discord.py's
+default allow-all `interaction_check`, so the hub refuses it at each door with `TypeError`
+(identity-free; it propagates to the caller, it is not swallowed like the `discord.Forbidden`
+backstop): `summon_panel`'s `panel_factory()` result (a plain View, a `PanelCloneView`, a
+non-view — refused before anything is posted, pinned or deleted) and `build_client(view=...)`
+(refused in `setup_hook` before `add_view`). Both annotations stay `View` until v0.4.0 narrows
+them. **Contributors may not return a `discord.ui.DynamicItem`:** discord.py dispatches dynamic
+items through a global pattern map that runs only the item's own check, never the panel's gate,
+so `PanelKit` construction (and every clone render) raises `TypeError` for one.
 
 **Building the panel before the loop runs is fine (FR-070).** You may construct the `PanelKit` in
 a sync composition root and pass it to `build_client(view=...)`: `setup_hook` arms the view on
 the bot's running loop (public `View.wait()`) before `add_view`, so taps dispatch. A view that is
-already stopped makes `add_view` raise `ValueError` at startup. Build a fresh view for each client run: the arming
-`wait()` task is cancelled when that run's loop shuts down, which finishes the view, so reusing
-it on a later run fails loudly the same way.
+already finished (`is_finished()`) is not armed and makes `add_view` raise `ValueError` at
+startup; a `PanelKit` is finished once `stop()` ran, even when it was built and stopped with no
+loop running. Build a fresh view for each client run: the arming `wait()` task is cancelled when
+that run's loop shuts down, which finishes the view, so reusing it on a later run fails loudly the
+same way.
 
 ## 7. Secret redaction — insertion seams into a consumer's own logging (SEAM-08, implemented)
 

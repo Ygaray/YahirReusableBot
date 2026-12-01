@@ -73,9 +73,10 @@ REQUIRED_PANEL_PERMS: tuple[str, ...] = (
 REASON_LOGIN_FAILURE = "login_failure"
 REASON_CRASHED = "crashed"
 
-# Type aliases for the injected collaborators (kept generic). The one runtime check:
-# ``summon_panel`` refuses a ``panel_factory()`` result that is not a ``PanelKit`` (the alias
-# stays ``Callable[[], View]`` until v0.4.0 narrows it).
+# Type aliases for the injected collaborators (kept generic). The runtime check is the one
+# door helper ``_require_panelkit``: ``summon_panel`` refuses a ``panel_factory()`` result and
+# ``build_client``'s ``setup_hook`` refuses a ``view`` that is not a ``PanelKit`` (the
+# annotations stay ``View`` until v0.4.0 narrows them).
 OnMessage = Callable[[discord.Message], Awaitable[None]]
 OwnedPredicate = Callable[[discord.Message], bool]
 PanelFactory = Callable[[], discord.ui.View]
