@@ -212,12 +212,16 @@ def test_public_render_view_helper_is_gated_persistent_and_canonical_order():
     hand-built ungated View. It keeps timeout=None and the canonical custom_id order."""
     hits: list[int] = []
     panel = _panel(hits=hits)
-    view = panel.build_render_view()
-    assert view.timeout is None
-    assert [c.custom_id for c in view.children] == [c.custom_id for c in panel.children]
-    assert all(c.disabled for c in panel.build_render_view(disabled=True).children)
-    tap = _Interaction(_User(NON_OPERATOR_ID), custom_id=f"{MARKER}probe")
-    assert asyncio.run(view.interaction_check(tap)) is False
+
+    async def _main() -> None:  # on the bot loop (review r1 C1: off-loop now refuses)
+        view = panel.build_render_view()
+        assert view.timeout is None
+        assert [c.custom_id for c in view.children] == [c.custom_id for c in panel.children]
+        assert all(c.disabled for c in panel.build_render_view(disabled=True).children)
+        tap = _Interaction(_User(NON_OPERATOR_ID), custom_id=f"{MARKER}probe")
+        assert await view.interaction_check(tap) is False
+
+    asyncio.run(_main())
 
 
 def test_clone_on_error_chain_never_reraises_when_the_error_edit_fails():
@@ -244,8 +248,39 @@ def test_clone_exposes_its_owner_so_a_callback_can_re_render_gated():
     attribute — ``clone.owner.build_render_view()``."""
     hits: list[int] = []
     panel = _panel(hits=hits)
-    clone = panel.build_render_view()
-    assert clone.owner is panel
-    again = clone.owner.build_render_view()
-    tap = _Interaction(_User(NON_OPERATOR_ID), custom_id=f"{MARKER}probe")
-    assert asyncio.run(again.interaction_check(tap)) is False
+
+    async def _main() -> None:  # on the bot loop (review r1 C1)
+        clone = panel.build_render_view()
+        assert clone.owner is panel
+        again = clone.owner.build_render_view()
+        tap = _Interaction(_User(NON_OPERATOR_ID), custom_id=f"{MARKER}probe")
+        assert await again.interaction_check(tap) is False
+
+    asyncio.run(_main())
+
+
+def test_build_render_view_off_loop_fails_loudly():
+    """Review r1 C1: a clone built with no running loop has no stop future (discord.py 2.7.1
+    view.py:243-246) so ``_dispatch_item`` (view.py:622-624) drops every tap on it silently.
+    ``build_render_view`` must refuse off-loop with a clear ``RuntimeError`` instead."""
+    panel = _panel(hits=[])
+    with pytest.raises(RuntimeError, match="build_render_view must be called on the bot"):
+        panel.build_render_view()
+    with pytest.raises(RuntimeError, match="build_render_view must be called on the bot"):
+        panel._build_clone_view()  # the gated alias takes the same path
+
+
+def test_build_render_view_on_loop_returns_a_dispatchable_clone():
+    """Guard for C1: on the loop the clone is armed (a tap through _dispatch_item schedules)."""
+    hits: list[int] = []
+    panel = _panel(hits=hits)
+
+    async def _main() -> None:
+        clone = panel.build_render_view()
+        tap = _Interaction(_User(OPERATOR_ID), custom_id=f"{MARKER}probe")
+        task = clone._dispatch_item(_item(clone, f"{MARKER}probe"), tap)
+        assert task is not None
+        await task
+
+    asyncio.run(_main())
+    assert hits == [1]
