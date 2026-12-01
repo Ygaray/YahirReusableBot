@@ -8,6 +8,8 @@ plumbing an app wires its own cosmetics + ``render`` into:
   (an app parameterizes it with its own item type, e.g. ``SelectedContext[str]``).
 - :class:`PanelKit` — the persistent-view machinery + registry-derived command buttons +
   ownership test + clone path; ``marker`` / ``render`` / ``contributors`` are injected.
+- :class:`PanelCloneView` — the message-bound render clone ``PanelKit.build_render_view``
+  returns; its gate and error backstop delegate to the owning panel.
 - :class:`BotThread` + :func:`build_client` — the gateway thread+own-loop + persistent-view
   registration + the create-before-delete summon orchestration.
 
@@ -19,7 +21,14 @@ root (the Phase-25 ``build_runtime``).
 from __future__ import annotations
 
 from yahir_reusable_bot.discord.gateway import BotThread, build_client, summon_panel
-from yahir_reusable_bot.discord.panelkit import PanelKit
+from yahir_reusable_bot.discord.panelkit import PanelCloneView, PanelKit
 from yahir_reusable_bot.discord.selection import SelectedContext
 
-__all__ = ["BotThread", "build_client", "PanelKit", "SelectedContext", "summon_panel"]
+__all__ = [
+    "BotThread",
+    "build_client",
+    "PanelCloneView",
+    "PanelKit",
+    "SelectedContext",
+    "summon_panel",
+]

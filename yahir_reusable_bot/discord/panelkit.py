@@ -4,7 +4,8 @@ The reusable-module home of the app's persistent panel view. ``PanelKit`` owns t
 generic, domain-agnostic mechanics:
 
 - the persistent-view contract (``timeout=None``, all-static-``custom_id`` children,
-  the build-time child-cap asserts, the single clone path),
+  the build-time child-cap asserts, the single clone path ``build_render_view`` returning a
+  :class:`PanelCloneView` gated + backstopped by the owning panel — FR-069),
 - the **registry-derived command buttons** built FROM the Phase-26 ``CommandRegistry``
   (one :class:`CmdButton` per curated ``command_names`` entry),
 - the **operator gate** (``interaction_check`` — bot reject with no ephemeral, non-operator
@@ -35,7 +36,10 @@ discord.py 2.7.1) therefore goes DEAD after the first tap with no log. The cure:
 path rebuilds every child as a REAL callback-bearing item bound to ``self`` — the module
 rebuilds its own :class:`CmdButton`s and RE-INVOKES each app contributor (never an
 ``isinstance`` check on an app component class). ``disabled`` is applied post-construction
-(the item ctors take no ``disabled`` param).
+(the item ctors take no ``disabled`` param). Because discord.py runs the gate of the view that
+OWNS the tapped item, the clone is a :class:`PanelCloneView` whose ``interaction_check`` /
+``on_error`` delegate to the canonical panel (FR-069) — a plain ``View`` clone would be
+ungated after the first tap.
 """
 
 from __future__ import annotations
@@ -52,6 +56,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "PanelKit",
+    "PanelCloneView",
     "CmdButton",
     "ItemContributor",
     "DispatchOutcome",
@@ -140,6 +145,38 @@ class CmdButton(discord.ui.Button):
 
     async def callback(self, interaction: discord.Interaction) -> None:
         await self._panel.on_command(interaction, self._name)
+
+
+class PanelCloneView(discord.ui.View):
+    """The render-clone view — gated by, and backstopped by, its owning :class:`PanelKit`.
+
+    FR-069: discord.py 2.7.1 binds the view passed to ``edit_message`` /
+    ``edit_original_response`` to the panel message, and ``View._scheduled_task`` runs the
+    ``interaction_check`` and ``on_error`` of the view that OWNS the tapped item — i.e. this
+    clone, not the ``add_view``'d canonical panel. A plain ``discord.ui.View`` clone would run
+    the default ``interaction_check`` (``True``): after the operator's first tap anyone who
+    can see the message could use every control, and a raising callback would skip the
+    backstop. This class carries NO gate or backstop logic of its own — both methods are pure
+    delegations to the owner, so there is exactly ONE gate and ONE backstop.
+
+    ``timeout=None`` (persistence discipline). Build it through
+    :meth:`PanelKit.build_render_view`, never by hand.
+    """
+
+    def __init__(self, owner: "PanelKit") -> None:
+        super().__init__(timeout=None)
+        self._owner = owner
+
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        return await self._owner.interaction_check(interaction)
+
+    async def on_error(
+        self,
+        interaction: discord.Interaction,
+        error: Exception,
+        item: discord.ui.Item,
+    ) -> None:
+        await self._owner.on_error(interaction, error, item)
 
 
 class PanelKit(discord.ui.View):
@@ -383,7 +420,7 @@ class PanelKit(discord.ui.View):
             # component (double-tap guard) on the always-visible full panel.
             await interaction.response.edit_message(
                 content=_FETCHING_CUE,
-                view=self._build_clone_view(disabled=True),
+                view=self.build_render_view(disabled=True),
             )
             outcome = await self._dispatch(name, self._selection)
             if outcome.error_message is not None:
@@ -391,7 +428,7 @@ class PanelKit(discord.ui.View):
                 await interaction.edit_original_response(
                     content=outcome.error_message,
                     embed=None,
-                    view=self._build_clone_view(),
+                    view=self.build_render_view(),
                 )
                 return
             # ② result lands via the FOLLOWUP path — the injected render builds the embed
@@ -401,7 +438,7 @@ class PanelKit(discord.ui.View):
             await interaction.edit_original_response(
                 content=None,
                 embed=self._render(outcome.reply, outcome.render_arg),
-                view=self._build_clone_view(),
+                view=self.build_render_view(),
             )
         except Exception:  # noqa: BLE001 — non-propagating (failure isolation)
             _log.exception(
@@ -429,34 +466,44 @@ class PanelKit(discord.ui.View):
         )
         await self._safe_error_edit(interaction)
 
-    # -- the single clone path (re-invokes contributors; no isinstance) -------- #
+    # -- the single clone path (re-invokes contributors; no isinstance; gated) -- #
 
-    def _build_clone_view(self, *, disabled: bool = False) -> discord.ui.View:
+    def build_render_view(self, *, disabled: bool = False) -> PanelCloneView:
         """Build a fresh render-clone — the SINGLE child-cloning path (the live-routing fix).
 
-        The one parameterized clone path the disabled-cue ack and the plain re-render both
-        flow through. It rebuilds a fresh ``timeout=None`` view carrying REAL callback-bearing
-        clones of EVERY child, with one knob (``disabled``).
+        PUBLIC: any code that re-renders the panel message (the module's own ack / result /
+        error edits, AND a consumer contributor such as a select that edits the message in
+        place) must attach the view this returns — never a hand-built ``discord.ui.View``,
+        which would bind an UNGATED view to the panel message (FR-069).
+
+        It returns a :class:`PanelCloneView` (``timeout=None``) whose ``interaction_check``
+        and ``on_error`` delegate to ``self`` — the one operator gate and the one backstop —
+        carrying REAL callback-bearing clones of EVERY child, with one knob (``disabled``).
 
         It NEVER mutates the registered persistent view (``self``): the canonical view keeps
         all its children (so ``add_view`` registers every ``custom_id`` and post-restart taps
-        route); this only produces a cosmetic clone for ``edit_message``.
+        route); this only produces the message-bound clone.
 
         THE LIVE-ROUTING TRAP: the clone MUST carry the REAL callback-bearing items, NOT plain
         ``discord.ui.Button``/``Select`` (whose base ``callback`` is a no-op ``pass``).
         discord.py binds THIS clone to the panel message, so every tap after the first render
-        dispatches to the clone's children. The cure: rebuild the module's own command buttons
+        dispatches to the clone's children — and through the clone's own gate, hence the
+        delegating subclass. The cure for the items: rebuild the module's own command buttons
         AND re-invoke each app contributor (which returns fresh callback-bearing items bound to
         the app's own handlers) — never an ``isinstance`` check against an app component class.
         ``disabled`` is applied post-construction (the item ctors take no ``disabled`` param).
         """
-        view = discord.ui.View(timeout=None)
+        view = PanelCloneView(self)
         for clone in self._build_children():
             # Applied post-construction — the callback-bearing items take no ``disabled``
             # ctor param; a disabled child still renders but cannot be tapped.
             clone.disabled = disabled
             view.add_item(clone)
         return view
+
+    def _build_clone_view(self, *, disabled: bool = False) -> PanelCloneView:
+        """Back-compat private alias of :meth:`build_render_view` (same single path)."""
+        return self.build_render_view(disabled=disabled)
 
     async def _safe_error_edit(self, interaction: discord.Interaction) -> None:
         """Best-effort generic in-place error answer — never re-raises.
@@ -471,14 +518,15 @@ class PanelKit(discord.ui.View):
         """
         try:
             try:
-                # Attach a fresh clone (NOT the raw persistent ``self``): the clone carries
-                # REAL callback-bearing items bound to the panel, so the message-bound error
-                # view still routes live. Callback routing on the persistent ``self``
+                # Attach a fresh gated clone (NOT the raw persistent ``self``, NOT a plain
+                # View): the clone carries REAL callback-bearing items bound to the panel and
+                # delegates its gate/backstop to ``self`` (FR-069), so the message-bound error
+                # view still routes live AND stays operator-gated. Callback routing on the persistent ``self``
                 # (add_view) is unaffected; this only re-renders the message.
                 await interaction.edit_original_response(
                     content=_ERROR_REPLY,
                     embed=None,
-                    view=self._build_clone_view(),
+                    view=self.build_render_view(),
                 )
             except Exception:  # noqa: BLE001
                 if not interaction.response.is_done():
