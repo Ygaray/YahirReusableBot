@@ -44,6 +44,7 @@ ungated after the first tap.
 
 from __future__ import annotations
 
+import asyncio
 from collections import Counter
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Awaitable, Callable
@@ -524,7 +525,21 @@ class PanelKit(discord.ui.View):
         AND re-invoke each app contributor (which returns fresh callback-bearing items bound to
         the app's own handlers) — never an ``isinstance`` check against an app component class.
         ``disabled`` is applied post-construction (the item ctors take no ``disabled`` param).
+
+        CALL IT ON THE BOT LOOP (review r1 C1): discord.py 2.7.1 gives a view its internal
+        stop future only when built under a running loop; a clone built off-loop would be
+        bound to the message yet drop every tap silently. Off-loop it raises
+        ``RuntimeError`` before building anything. Every real caller (an interaction
+        callback, ``summon_panel``'s factory) already runs on the bot loop.
         """
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            raise RuntimeError(
+                "PanelKit.build_render_view must be called on the bot's running event loop "
+                "(e.g. inside an interaction callback); a clone built off-loop would drop "
+                "every tap silently."
+            ) from None
         view = PanelCloneView(self)
         for clone in self._build_children():
             # Applied post-construction — the callback-bearing items take no ``disabled``
