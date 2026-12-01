@@ -126,8 +126,10 @@ def _refuse_dynamic_items(items: list[discord.ui.Item]) -> None:
     any registration or Discord I/O; the message names no id, user or marker.
     """
     for item in items:
-        walk = getattr(item, "walk_children", None)
-        nodes = [item, *(walk() if callable(walk) else ())]
+        nodes: list[object] = [item]
+        walk: Any = getattr(item, "walk_children", None)
+        if walk is not None:
+            nodes.extend(walk())  # container items (ActionRow / Container) nest children
         for node in nodes:
             if isinstance(node, discord.ui.DynamicItem):
                 raise TypeError(
