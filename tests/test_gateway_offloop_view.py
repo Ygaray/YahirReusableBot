@@ -150,6 +150,33 @@ def test_stopped_view_fails_loudly_at_setup_hook():
         asyncio.run(_main())
 
 
+def test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived():
+    """Review r1 C2: ``stop()`` on a view built off-loop cannot resolve its (absent) stop
+    future, so discord.py's ``is_finished()`` stays False and arming would REVIVE it. The
+    decision: refuse it. A stopped ``PanelKit`` reports ``is_finished()`` True however it was
+    stopped, so arming is skipped and discord.py's ``add_view`` raises
+    ``ValueError('View is already finished.')``; nothing is registered, a tap does nothing."""
+    hits: list[int] = []
+    panel = _panel(hits)  # built with NO running loop
+    panel.stop()  # also off-loop
+    client = build_client(on_message=_noop, view=panel)
+    store = client._connection._view_store
+
+    async def _main() -> str:
+        try:
+            await _setup_and_tap(client)
+        except ValueError as exc:
+            store.dispatch_view(2, PROBE_ID, _Interaction())
+            for _ in range(5):
+                await asyncio.sleep(0)
+            return f"refused: {exc}"
+        return "armed (revived)"
+
+    assert asyncio.run(_main()) == "refused: View is already finished."
+    assert hits == []
+    assert len(store._views) == 0
+
+
 def test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing():
     """Edge (plan-check finding 3): a view whose stop future belongs to ANOTHER loop is
     already armed for dispatch; the arming wait() on this loop fails with a foreign-loop
