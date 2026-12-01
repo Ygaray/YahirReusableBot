@@ -1,159 +1,408 @@
-"""FR-069 fail-closed claim, pinned structurally (AST row).
+"""FR-069 fail-closed claim, pinned structurally (AST row; RESOLVED, not name-based).
 
-Every view the hub binds to a panel message must carry the operator gate: either the
-``PanelKit`` itself (``summon_panel``'s ``panel_factory()``) or the ONE gated clone
-constructor (``build_render_view`` -> ``PanelCloneView``). This row parses every module under
-``yahir_reusable_bot/discord`` and fails if any call passes ``view=`` something else (a bare
-local name passes only when every binding of it in the enclosing function is a plain
-assignment from one of those calls, e.g. ``summon_panel``'s type-checked ``panel``), or if a
-new ``discord.ui.View`` subclass appears there (a second, possibly ungated, view type).
-The lists are derived from the code on every run; nothing here names a line number.
+The enforced claim (review r1, item A): every route a tap can take reaches
+``PanelKit.interaction_check``. Statically that means, for every module under
+``yahir_reusable_bot/discord``:
+
+1. Every view-binding site — any ``view=`` keyword (also inside a ``**{"view": ...}``
+   literal) and the first positional argument of any ``add_view`` / ``store_view`` call —
+   passes a gated view, which is ONLY one of:
+   - a call to THE door helper ``_require_panelkit`` (resolved through the module's imports
+     to ``yahir_reusable_bot.discord.panelkit._require_panelkit``; a same-named local
+     function is not it), the one ``isinstance(PanelKit)`` check that ``summon_panel`` and
+     ``build_client``'s ``setup_hook`` both use;
+   - ``<receiver>.build_render_view(...)`` where the receiver is ``self`` inside a plain
+     method of the ``PanelKit`` class itself, or a local whose every binding in the
+     enclosing function is a ``PanelKit``-annotated parameter or a helper-call assignment;
+   - a local whose every binding in the enclosing function is a plain assignment from one
+     of the two calls above.
+   Factory results, parameters, closure variables and anything else are refused.
+2. The only ``discord.ui`` view classes are ``PanelKit`` and ``PanelCloneView`` (both
+   directly on ``discord.ui.View``). Bases are resolved through import aliases
+   (``from discord.ui import View as V``, ``import discord.ui as dui``, relative imports) and
+   subclassing is walked transitively inside the package, so a subclass of ``PanelKit`` or
+   ``PanelCloneView`` (which could override the gate) is a violation too.
+3. The helper really is the check: ``panelkit._require_panelkit`` raises unless
+   ``isinstance(<view>, PanelKit)`` and returns the view; ``summon_panel`` and ``setup_hook``
+   call it. (The third route, ``DynamicItem`` children, is refused at runtime by
+   ``PanelKit`` construction and pinned by ``tests/test_panelkit_dynamic_item_refusal.py``.)
+
+Everything is derived from the code on every run; nothing here names a line number. Each
+blind spot of the earlier name-based check has a mutant row below (a scratch copy of the
+package under ``tmp_path`` that must turn the guard red).
 """
 from __future__ import annotations
 
 import ast
+import shutil
 from pathlib import Path
+from typing import Iterator
 
 import pytest
 
 DISCORD_PKG = Path(__file__).resolve().parents[1] / "yahir_reusable_bot" / "discord"
-ALLOWED_VIEW_CALLEES = {"build_render_view", "panel_factory", "_require_panelkit"}
-ALLOWED_VIEW_SUBCLASSES = {"PanelKit", "PanelCloneView"}
-VIEW_BASE_SPELLINGS = {"View", "ui.View", "discord.ui.View"}
+PKG = "yahir_reusable_bot.discord"
+HELPER = f"{PKG}.panelkit._require_panelkit"
+PANELKIT = f"{PKG}.panelkit.PanelKit"
+CLONE = f"{PKG}.panelkit.PanelCloneView"
+GATED_CLASSES = {PANELKIT, CLONE}
+VIEW_ROOTS = {
+    "discord.ui.View",
+    "discord.ui.view.View",
+    "discord.ui.LayoutView",
+    "discord.ui.view.LayoutView",
+    "discord.ui.view.BaseView",
+    "discord.ui.Modal",
+    "discord.ui.modal.Modal",
+}
+BIND_CALLS = {"add_view", "store_view"}
+_FUNCS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)
 
 
 def _modules(root: Path) -> list[Path]:
-    return sorted(root.rglob("*.py"))
+    return sorted(p for p in root.rglob("*.py") if "__pycache__" not in p.parts)
 
 
-def _callee_name(node: ast.expr) -> str | None:
-    """``f()`` -> ``f``; ``a.b.f()`` -> ``f`` (any receiver)."""
-    if not isinstance(node, ast.Call):
+class _Module:
+    """One parsed module: dotted name, import aliases, top-level defs, parent links."""
+
+    def __init__(self, path: Path, root: Path) -> None:
+        self.path = path
+        self.tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        parts = list(path.relative_to(root).with_suffix("").parts)
+        is_pkg = parts[-1] == "__init__"
+        if is_pkg:
+            parts = parts[:-1]
+        self.name = ".".join([PKG, *parts])
+        self.package = self.name if is_pkg else self.name.rsplit(".", 1)[0]
+        self.aliases: dict[str, str] = {}
+        self.toplevel: dict[str, str] = {}
+        self.locally_bound: set[str] = set()  # names bound by anything other than an import
+        for node in ast.walk(self.tree):
+            for child in ast.iter_child_nodes(node):
+                child._parent = node  # type: ignore[attr-defined]
+            if isinstance(node, ast.Import):
+                for a in node.names:
+                    if a.asname:
+                        self.aliases[a.asname] = a.name
+                    else:
+                        top = a.name.split(".")[0]
+                        self.aliases[top] = top
+            elif isinstance(node, ast.ImportFrom):
+                base = self._from_base(node)
+                for a in node.names:
+                    self.aliases[a.asname or a.name] = f"{base}.{a.name}" if base else a.name
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                self.locally_bound.add(node.name)
+            elif isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+                self.locally_bound.add(node.id)
+            elif isinstance(node, ast.arg):
+                self.locally_bound.add(node.arg)
+            elif isinstance(node, (ast.Global, ast.Nonlocal)):
+                self.locally_bound.update(node.names)
+        for node in self.tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                self.toplevel[node.name] = f"{self.name}.{node.name}"
+
+    def _from_base(self, node: ast.ImportFrom) -> str:
+        if not node.level:
+            return node.module or ""
+        pkg = self.package.split(".")
+        pkg = pkg[: len(pkg) - (node.level - 1)]
+        return ".".join(pkg + ([node.module] if node.module else []))
+
+    def resolve(self, expr: ast.expr | None) -> str | None:
+        """Dotted full name of a Name/Attribute/string-annotation, or None if unknowable.
+        A name both imported and locally (re)bound is unknowable (never trusted)."""
+        if isinstance(expr, ast.Name):
+            name = expr.id
+            if name in self.aliases:
+                return None if name in self.locally_bound else self.aliases[name]
+            if name in self.toplevel:
+                defs = sum(
+                    1
+                    for n in ast.walk(self.tree)
+                    if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+                    and n.name == name
+                )
+                return self.toplevel[name] if defs == 1 else None
+            return None
+        if isinstance(expr, ast.Attribute):
+            inner = self.resolve(expr.value)
+            return f"{inner}.{expr.attr}" if inner else None
+        if isinstance(expr, ast.Constant) and isinstance(expr.value, str):
+            try:
+                return self.resolve(ast.parse(expr.value, mode="eval").body)
+            except SyntaxError:
+                return None
         return None
-    fn = node.func
-    if isinstance(fn, ast.Name):
-        return fn.id
-    if isinstance(fn, ast.Attribute):
-        return fn.attr
-    return None
 
 
-def _dotted(node: ast.expr) -> str | None:
-    if isinstance(node, ast.Name):
-        return node.id
-    if isinstance(node, ast.Attribute):
-        inner = _dotted(node.value)
-        return f"{inner}.{node.attr}" if inner else None
-    return None
+def _parent(node: ast.AST) -> ast.AST | None:
+    return getattr(node, "_parent", None)
+
+
+def _enclosing_func(node: ast.AST) -> ast.AST | None:
+    p = _parent(node)
+    while p is not None and not isinstance(p, _FUNCS):
+        p = _parent(p)
+    return p
 
 
 def _name_bindings(func: ast.AST, name: str) -> list[ast.AST]:
-    """Every node in ``func`` that (re)binds ``name``: assignment targets, loop/with/except
-    targets, walrus, parameters, imports. Only a plain ``name = <call>`` is ever allowed."""
+    """Every node in ``func`` (nested scopes included) that (re)binds ``name``."""
     out: list[ast.AST] = []
     for node in ast.walk(func):
-        if isinstance(node, ast.Name) and node.id == name and isinstance(node.ctx, ast.Store):
+        if isinstance(node, ast.Name) and node.id == name and isinstance(
+            node.ctx, (ast.Store, ast.Del)
+        ):
             out.append(node)
         elif isinstance(node, ast.arg) and node.arg == name:
             out.append(node)
         elif isinstance(node, (ast.Import, ast.ImportFrom)) and any(
-            (a.asname or a.name) == name for a in node.names
+            (a.asname or a.name.split(".")[0]) == name for a in node.names
         ):
             out.append(node)
         elif isinstance(node, ast.ExceptHandler) and node.name == name:
             out.append(node)
+        elif isinstance(node, (ast.Global, ast.Nonlocal)) and name in node.names:
+            out.append(node)
+        elif isinstance(node, (ast.MatchAs, ast.MatchStar)) and node.name == name:
+            out.append(node)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and (
+            node.name == name and node is not func
+        ):
+            out.append(node)
     return out
 
 
-def _is_gated_name(func: ast.AST | None, name: str) -> bool:
-    """A bare ``view=<name>`` is gated only when, inside its enclosing function, EVERY binding
-    of ``name`` is a plain ``name = <allowed constructor call>(...)`` statement."""
-    if func is None:
-        return False
-    binds = _name_bindings(func, name)
-    if not binds:
-        return False
-    plain_ok = {
-        id(t)
-        for node in ast.walk(func)
-        if isinstance(node, ast.Assign)
-        and _callee_name(node.value) in ALLOWED_VIEW_CALLEES
-        for t in node.targets
-        if isinstance(t, ast.Name) and t.id == name
-    }
-    return all(id(b) in plain_ok for b in binds)
+def _plain_assign_value(binding: ast.AST) -> ast.expr | None:
+    """``name = <value>`` (single plain target) -> value; any other binding -> None."""
+    p = _parent(binding)
+    if (
+        isinstance(binding, ast.Name)
+        and isinstance(p, ast.Assign)
+        and len(p.targets) == 1
+        and p.targets[0] is binding
+    ):
+        return p.value
+    return None
 
 
-def view_kwarg_violations(root: Path) -> list[str]:
-    """Every ``view=`` keyword whose value is not a call to an allowed constructor (directly,
-    or via a local name bound only to such a call in the same function)."""
+def _is_helper_call(m: _Module, e: ast.expr | None) -> bool:
+    return isinstance(e, ast.Call) and m.resolve(e.func) == HELPER
+
+
+def _is_panelkit_self(m: _Module, func: ast.AST | None) -> bool:
+    if not isinstance(func, (ast.FunctionDef, ast.AsyncFunctionDef)) or func.decorator_list:
+        return False
+    cls = _parent(func)
+    if not (
+        isinstance(cls, ast.ClassDef)
+        and cls in m.tree.body
+        and f"{m.name}.{cls.name}" == PANELKIT
+    ):
+        return False
+    first = func.args.args[0] if func.args.args else None
+    if first is None or first.arg != "self":
+        return False
+    return _name_bindings(func, "self") == [first]
+
+
+def _is_panelkit_receiver(m: _Module, e: ast.expr, func: ast.AST | None) -> bool:
+    if _is_helper_call(m, e):
+        return True
+    if not isinstance(e, ast.Name) or func is None:
+        return False
+    if e.id == "self" and _is_panelkit_self(m, func):
+        return True
+    binds = _name_bindings(func, e.id)
+    return bool(binds) and all(
+        (isinstance(b, ast.arg) and b.annotation is not None
+         and m.resolve(b.annotation) == PANELKIT)
+        or _is_helper_call(m, _plain_assign_value(b))
+        for b in binds
+    )
+
+
+def _is_gated_call(m: _Module, e: ast.expr | None, func: ast.AST | None) -> bool:
+    if _is_helper_call(m, e):
+        return True
+    return (
+        isinstance(e, ast.Call)
+        and isinstance(e.func, ast.Attribute)
+        and e.func.attr == "build_render_view"
+        and _is_panelkit_receiver(m, e.func.value, func)
+    )
+
+
+def _is_gated_view(m: _Module, e: ast.expr, func: ast.AST | None) -> bool:
+    if _is_gated_call(m, e, func):
+        return True
+    if isinstance(e, ast.Name) and func is not None:
+        if e.id == "self" and _is_panelkit_self(m, func):
+            return True
+        binds = _name_bindings(func, e.id)
+        return bool(binds) and all(
+            _is_gated_call(m, _plain_assign_value(b), func) for b in binds
+        )
+    return False
+
+
+def _bind_sites(m: _Module) -> Iterator[tuple[ast.Call, ast.expr]]:
+    for node in ast.walk(m.tree):
+        if not isinstance(node, ast.Call):
+            continue
+        for kw in node.keywords:
+            if kw.arg == "view":
+                yield node, kw.value
+            elif kw.arg is None and isinstance(kw.value, ast.Dict):
+                for k, v in zip(kw.value.keys, kw.value.values):
+                    if isinstance(k, ast.Constant) and k.value == "view":
+                        yield node, v
+        fn = node.func
+        callee = fn.attr if isinstance(fn, ast.Attribute) else getattr(fn, "id", None)
+        if callee in BIND_CALLS and node.args:
+            yield node, node.args[0]
+
+
+def _parse(root: Path) -> list[_Module]:
+    return [_Module(p, root) for p in _modules(root)]
+
+
+def view_site_violations(root: Path) -> list[str]:
     bad: list[str] = []
-    for path in _modules(root):
-        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
-        funcs = [
-            n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
-        ]
-        for node in ast.walk(tree):
-            if not isinstance(node, ast.Call):
-                continue
-            for kw in node.keywords:
-                if kw.arg != "view":
-                    continue
-                if _callee_name(kw.value) in ALLOWED_VIEW_CALLEES:
-                    continue
-                if isinstance(kw.value, ast.Name):
-                    # innermost enclosing function of this call
-                    enclosing = [
-                        f for f in funcs
-                        if f.lineno <= node.lineno <= (f.end_lineno or f.lineno)
-                        and any(c is node for c in ast.walk(f))
-                    ]
-                    inner = max(enclosing, key=lambda f: f.lineno, default=None)
-                    if _is_gated_name(inner, kw.value.id):
-                        continue
-                bad.append(f"{path.name}:{kw.value.lineno}: view={ast.unparse(kw.value)}")
+    for m in _parse(root):
+        for call, value in _bind_sites(m):
+            if not _is_gated_view(m, value, _enclosing_func(call)):
+                bad.append(f"{m.path.name}:{value.lineno}: {ast.unparse(call)[:80]}")
     return bad
 
 
+view_kwarg_violations = view_site_violations  # the pre-r1 name, kept for the snippet rows
+
+
 def view_kwarg_sites(root: Path) -> list[str]:
-    sites: list[str] = []
-    for path in _modules(root):
-        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Call):
-                sites += [
-                    f"{path.name}:{kw.value.lineno}"
-                    for kw in node.keywords
-                    if kw.arg == "view"
-                ]
-    return sites
+    return [
+        f"{m.path.name}:{v.lineno}" for m in _parse(root) for _, v in _bind_sites(m)
+    ]
+
+
+def view_class_bases(root: Path) -> dict[str, list[str | None]]:
+    """Every class in the package that is (transitively) a ``discord.ui`` view -> its
+    resolved bases."""
+    classes: dict[str, list[str | None]] = {}
+    for m in _parse(root):
+        for node in ast.walk(m.tree):
+            if isinstance(node, ast.ClassDef):
+                where = m.name if node in m.tree.body else f"{m.name}.<local>"
+                classes[f"{where}.{node.name}"] = [m.resolve(b) for b in node.bases]
+    views: set[str] = set()
+    changed = True
+    while changed:
+        changed = False
+        for cls, bases in classes.items():
+            if cls not in views and any(
+                b is not None
+                and (b in VIEW_ROOTS or b in views or b in GATED_CLASSES
+                     or (b.startswith("discord.ui.") and b.endswith("View")))
+                for b in bases
+            ):
+                views.add(cls)
+                changed = True
+    return {c: classes[c] for c in views}
 
 
 def view_subclasses(root: Path) -> set[str]:
-    found: set[str] = set()
-    for path in _modules(root):
-        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
-        for node in ast.walk(tree):
-            if isinstance(node, ast.ClassDef) and any(
-                _dotted(b) in VIEW_BASE_SPELLINGS for b in node.bases
-            ):
-                found.add(node.name)
-    return found
+    return set(view_class_bases(root))
+
+
+def helper_violations(root: Path) -> list[str]:
+    """The door helper exists in panelkit.py, really checks isinstance(PanelKit), returns
+    the checked view, and both registration doors call it."""
+    mods = {m.name: m for m in _parse(root)}
+    pk = mods.get(f"{PKG}.panelkit")
+    if pk is None:
+        return ["panelkit.py missing"]
+    fn = next(
+        (n for n in pk.tree.body if isinstance(n, ast.FunctionDef)
+         and n.name == "_require_panelkit"),
+        None,
+    )
+    if fn is None or not fn.args.args:
+        return ["panelkit._require_panelkit missing"]
+    arg0 = fn.args.args[0].arg
+    bad: list[str] = []
+    checks = [
+        n for n in fn.body
+        if isinstance(n, ast.If)
+        and isinstance(n.test, ast.UnaryOp) and isinstance(n.test.op, ast.Not)
+        and isinstance(n.test.operand, ast.Call)
+        and getattr(n.test.operand.func, "id", None) == "isinstance"
+        and len(n.test.operand.args) == 2
+        and getattr(n.test.operand.args[0], "id", None) == arg0
+        and pk.resolve(n.test.operand.args[1]) == PANELKIT
+        and any(isinstance(s, ast.Raise) for s in n.body)
+    ]
+    if not checks:
+        bad.append("_require_panelkit has no `if not isinstance(view, PanelKit): raise`")
+    returns = [n for n in ast.walk(fn) if isinstance(n, ast.Return)]
+    if not returns or any(getattr(r.value, "id", None) != arg0 for r in returns):
+        bad.append("_require_panelkit must return exactly the checked view")
+    users = {
+        getattr(_enclosing_func(n), "name", None)
+        for m in mods.values()
+        for n in ast.walk(m.tree)
+        if _is_helper_call(m, n)  # type: ignore[arg-type]
+    }
+    for door in ("summon_panel", "setup_hook"):
+        if door not in users:
+            bad.append(f"registration door {door} does not call _require_panelkit")
+    return bad
+
+
+def guard_violations(root: Path) -> list[str]:
+    """Every violation the whole guard reports for the package rooted at ``root``."""
+    bases = view_class_bases(root)
+    extra = [f"view subclass {c}" for c in sorted(set(bases) - GATED_CLASSES)]
+    shape = [
+        f"gated class {c} bases {bases.get(c)}"
+        for c in sorted(GATED_CLASSES)
+        if bases.get(c) != ["discord.ui.View"]
+    ]
+    return view_site_violations(root) + extra + shape + helper_violations(root)
 
 
 def test_the_scan_sees_the_package() -> None:
     names = {p.name for p in _modules(DISCORD_PKG)}
     assert {"gateway.py", "panelkit.py"} <= names
-    # Non-vacuous: the known binding sites exist (count derived, not hard-coded per line).
-    assert len(view_kwarg_sites(DISCORD_PKG)) >= 2
+    # Non-vacuous: binding sites of both kinds exist (derived, not hard-coded per line).
+    sites = view_kwarg_sites(DISCORD_PKG)
+    assert len(sites) >= 2
+    kinds = {
+        "add_view" if isinstance(v._parent, ast.Call) and v in v._parent.args else "view="
+        for m in _parse(DISCORD_PKG)
+        for _, v in _bind_sites(m)
+    }
+    assert kinds == {"add_view", "view="}
 
 
 def test_every_view_kwarg_is_a_gated_constructor() -> None:
-    assert view_kwarg_violations(DISCORD_PKG) == []
+    assert view_site_violations(DISCORD_PKG) == []
 
 
 def test_only_the_gated_view_classes_subclass_discord_view() -> None:
-    assert view_subclasses(DISCORD_PKG) == ALLOWED_VIEW_SUBCLASSES
+    bases = view_class_bases(DISCORD_PKG)
+    assert set(bases) == GATED_CLASSES
+    assert all(bases[c] == ["discord.ui.View"] for c in GATED_CLASSES)
+
+
+def test_the_door_helper_is_the_isinstance_check_and_both_doors_use_it() -> None:
+    assert helper_violations(DISCORD_PKG) == []
+
+
+def test_the_whole_guard_is_clean_on_the_package() -> None:
+    assert guard_violations(DISCORD_PKG) == []
 
 
 @pytest.mark.parametrize(
@@ -166,6 +415,9 @@ def test_only_the_gated_view_classes_subclass_discord_view() -> None:
         "    await r.edit_message(view=v)\n",
         "async def f(r, panel_factory):\n    for v in [discord.ui.View()]:\n"
         "        await r.edit_message(view=v)\n",
+        "async def f(ch, panel_factory):\n    panel = panel_factory()\n"
+        "    await ch.send(view=panel)\n",
+        "async def f(ch, p):\n    await ch.send(**{'view': p})\n",
     ],
 )
 def test_the_row_can_fail_on_an_ungated_view(tmp_path: Path, snippet: str) -> None:
@@ -173,31 +425,38 @@ def test_the_row_can_fail_on_an_ungated_view(tmp_path: Path, snippet: str) -> No
     assert view_kwarg_violations(tmp_path) != []
 
 
-def test_a_local_bound_only_to_the_factory_is_accepted(tmp_path: Path) -> None:
-    (tmp_path / "ok.py").write_text(
-        "async def f(ch, panel_factory):\n    panel = panel_factory()\n"
-        "    await ch.send(view=panel)\n",
-        encoding="utf-8",
-    )
-    assert view_kwarg_violations(tmp_path) == []
+@pytest.mark.parametrize(
+    "snippet",
+    [
+        # the door helper, imported from panelkit, bound to a local
+        "from yahir_reusable_bot.discord.panelkit import _require_panelkit\n"
+        "async def f(ch, panel_factory):\n    panel = _require_panelkit(panel_factory(), 'd')\n"
+        "    await ch.send(view=panel)\n    ch.add_view(panel)\n",
+        # relative import of the helper
+        "from .panelkit import _require_panelkit as rp\n"
+        "def f(client, v):\n    client.add_view(rp(v, 'd'))\n",
+        # build_render_view on a PanelKit-typed parameter (string annotation too)
+        "from yahir_reusable_bot.discord.panelkit import PanelKit\n"
+        "async def f(r, p: PanelKit, q: 'PanelKit'):\n"
+        "    await r.edit_message(view=p.build_render_view())\n"
+        "    await r.edit_message(view=q.build_render_view(disabled=True))\n",
+    ],
+)
+def test_the_gated_forms_are_accepted(tmp_path: Path, snippet: str) -> None:
+    (tmp_path / "ok.py").write_text(snippet, encoding="utf-8")
+    assert view_site_violations(tmp_path) == []
 
 
 def test_the_row_can_fail_on_a_new_view_subclass(tmp_path: Path) -> None:
     (tmp_path / "rogue.py").write_text(
         "import discord\nclass Rogue(discord.ui.View):\n    pass\n", encoding="utf-8"
     )
-    assert view_subclasses(tmp_path) == {"Rogue"}
+    assert view_subclasses(tmp_path) == {f"{PKG}.rogue.Rogue"}
 
 
 # --------------------------------------------------------------------------------------- #
 # Review r1 item B — blind-spot mutants. Each copies the real package into tmp_path and
 # applies ONE mutant (a scratch file or an in-place edit); the whole guard must go red.
-
-
-def guard_violations(root: Path) -> list[str]:
-    """Every violation the guard reports for the package rooted at ``root``."""
-    extra = sorted(view_subclasses(root) - ALLOWED_VIEW_SUBCLASSES)
-    return view_kwarg_violations(root) + [f"view subclass {n}" for n in extra]
 
 
 ROGUE_FILES = {
@@ -238,6 +497,12 @@ ROGUE_FILES = {
 }
 
 IN_PLACE_EDITS = {
+    # the helper no longer checks anything (rule 3 of the module docstring)
+    "helper-isinstance-removed": (
+        "panelkit.py",
+        "    if not isinstance(view, PanelKit):\n",
+        "    if False:\n",
+    ),
     # setup_hook add_view's the injected view without the door check
     "gateway-setup_hook-unchecked": (
         "gateway.py",
@@ -254,8 +519,6 @@ IN_PLACE_EDITS = {
 
 
 def _scratch_pkg(tmp_path: Path) -> Path:
-    import shutil
-
     dst = tmp_path / "discord"
     shutil.copytree(DISCORD_PKG, dst, ignore=shutil.ignore_patterns("__pycache__"))
     return dst
