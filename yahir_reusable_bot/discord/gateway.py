@@ -112,8 +112,11 @@ def build_client(
     root). discord.py 2.7.1 then leaves the view's internal stop future unset and silently
     drops every tap routed to it. ``setup_hook`` therefore arms the view on the dispatching
     loop (a background ``View.wait()`` task, the public API that creates that future) before
-    ``add_view``. A view that is already stopped is not armed and ``add_view`` raises
-    ``ValueError`` — a loud failure at startup, never a silently dead panel.
+    ``add_view``. A view that is already finished (``is_finished()``) is not armed and
+    ``add_view`` raises ``ValueError`` — a loud failure at startup, never a silently dead
+    panel. A ``PanelKit`` reports ``is_finished()`` once ``stop()`` ran, even when it was
+    built and stopped with no running loop (discord.py's own flag would stay False there and
+    arming would revive it), so a stopped panel is refused the same way.
     Build a fresh view per client run: the arming task is cancelled when that run's loop
     shuts down, which finishes the view, so reusing it later fails loudly the same way.
 
@@ -212,7 +215,7 @@ async def _arm_view_on_running_loop(
     is consumed and logged at debug rather than surfacing as an unretrieved-task error.
     """
     if view.is_finished():
-        return  # add_view raises ValueError('View is already finished.') — loud, not here
+        return  # finished (is_finished()): add_view raises ValueError — loud, not here
     task = asyncio.create_task(view.wait(), name=f"view-arm-{view.id}")
     keep.append(task)
 

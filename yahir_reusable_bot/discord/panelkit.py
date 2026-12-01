@@ -277,6 +277,24 @@ class PanelKit(discord.ui.View):
 
         self._assert_layout()
 
+    # -- lifecycle: stop is final however it was called (review r1 C2) ---------- #
+
+    def stop(self) -> None:
+        """Stop the panel. Final, on or off the loop (see :meth:`is_finished`)."""
+        self._stop_requested = True
+        super().stop()
+
+    def is_finished(self) -> bool:
+        """``True`` once :meth:`stop` ran (or discord.py finished the view).
+
+        discord.py 2.7.1 ``View.stop()`` can only resolve the internal stop future when one
+        exists; a panel built AND stopped with no running loop has none, so the base
+        ``is_finished()`` would stay ``False`` and ``build_client``'s arming would revive a
+        stopped panel. Recording the stop makes it final: ``setup_hook`` skips arming and
+        discord.py's ``add_view`` raises ``ValueError('View is already finished.')``.
+        """
+        return getattr(self, "_stop_requested", False) or super().is_finished()
+
     # -- child assembly -------------------------------------------------------- #
 
     def _build_command_buttons(self) -> list[discord.ui.Item]:
