@@ -132,6 +132,22 @@ deferred import). The `discord.py==2.7.1` pin lives in this module's `pyproject.
 panel's persistent-view `custom_id` routing contract is valid only against that exact version —
 do NOT loosen it.
 
+**Re-rendering the panel message — use `PanelKit.build_render_view()` (FR-069).** discord.py
+binds whatever view you pass to `edit_message` / `edit_original_response` to the panel message,
+and later taps run the `interaction_check` / `on_error` of the view that owns the tapped item.
+`panel.build_render_view(disabled=False)` returns a `PanelCloneView` (exported from
+`yahir_reusable_bot.discord`, `timeout=None`) carrying fresh callback-bearing children whose gate
+and error backstop delegate to the panel — the ONE operator gate, the ONE backstop. A contributor
+that edits the message itself (e.g. a select re-rendering on change) must attach this view, never
+a hand-built `discord.ui.View(...)`, which would leave every control open to any user after that
+edit. `summon_panel`'s `panel_factory` must return the `PanelKit` (or a `build_render_view()`
+result) for the same reason.
+
+**Building the panel before the loop runs is fine (FR-070).** You may construct the `PanelKit` in
+a sync composition root and pass it to `build_client(view=...)`: `setup_hook` arms the view on
+the bot's running loop (public `View.wait()`) before `add_view`, so taps dispatch. A view that is
+already stopped makes `add_view` raise `ValueError` at startup.
+
 ## 7. Secret redaction — insertion seams into a consumer's own logging (SEAM-08, implemented)
 
 **Source:** `yahir_reusable_bot/redact/` (`core.py`, `registry.py`, `sink.py`, `verify.py`,
