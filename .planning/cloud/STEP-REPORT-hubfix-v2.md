@@ -1277,3 +1277,4 @@ with `--exit-kind converged` was refused (`bad_exit_kind`, owner plan-phase) and
 gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x64); its sha256 matched
 `gitleaks_8.30.1_checksums.txt`. `gitleaks detect --source . --log-opts=7659472..HEAD` ran before each push: b6fe1d5 had
 no leaks (pushed as a fast-forward).
+Result: no leaks found over 7659472..HEAD (b6fe1d5 and the round 9 report commit). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch, no tag, no PR, no merge. Next step (owner-gated): execute the sealed plan (estimated 10-12.5 h); R9-01/R9-02 are optional INFO advisories.
