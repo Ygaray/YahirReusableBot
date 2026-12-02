@@ -27,6 +27,23 @@ The enforced claim (review r1, item A): every route a tap can take reaches
    call it. (The third route, ``DynamicItem`` children, is refused at runtime by
    ``PanelKit`` construction and pinned by ``tests/test_panelkit_dynamic_item_refusal.py``.)
 
+4. Nothing is skipped as unknowable (review r2): a class base the guard cannot resolve (an
+   assignment alias ``PK = PanelKit``, a call, an attribute of an unknown object) is a
+   violation (``Generic[I]`` resolves through its subscript value, builtins resolve), and
+   so is any ``**`` argument that is not a dict literal with string-constant keys.
+
+Limits (stated, not modelled): the guard is static and covers only the hub's own
+``yahir_reusable_bot/discord`` package. It does not see dynamic class or view creation
+(``type(...)``, ``setattr``, ``exec``), views passed positionally to a method other than
+``add_view`` / ``store_view``, or anything a consumer does with its own client
+(``client.add_view``, ``add_dynamic_items``, a hand-built ``discord.ui.View`` in its own
+callback). Those routes are covered at RUNTIME instead: ``PanelKit`` / ``PanelCloneView``
+refuse gate overrides at class definition, the doors (``_require_panelkit``) validate the
+whole view, ``add_item`` refuses DynamicItems, and the registration point
+(``_start_listening_from_store``, the first call of ``ViewStore.add_view``) re-checks the
+gate and the children of every hub view however it is bound
+(``tests/test_panel_gate_one_door.py``). A consumer's own plain View stays out of reach.
+
 Everything is derived from the code on every run; nothing here names a line number. Each
 blind spot of the earlier name-based check has a mutant row below (a scratch copy of the
 package under ``tmp_path`` that must turn the guard red).
@@ -34,6 +51,7 @@ package under ``tmp_path`` that must turn the guard red).
 from __future__ import annotations
 
 import ast
+import builtins
 import shutil
 from pathlib import Path
 from typing import Iterator
@@ -288,6 +306,64 @@ def view_kwarg_sites(root: Path) -> list[str]:
     ]
 
 
+def _resolve_base(m: _Module, base: ast.expr) -> str | None:
+    """A class base, resolved: ``Generic[I]`` resolves through its ``value``; a builtin name
+    (``object``, ``Exception``) that the module neither imports nor rebinds resolves to
+    ``builtins.<name>``. Anything else unknowable stays ``None`` (a violation, review r2)."""
+    if isinstance(base, ast.Subscript):
+        base = base.value
+    got = m.resolve(base)
+    if (
+        got is None
+        and isinstance(base, ast.Name)
+        and base.id not in m.aliases
+        and base.id not in m.locally_bound
+        and base.id not in m.toplevel
+        and hasattr(builtins, base.id)
+    ):
+        return f"builtins.{base.id}"
+    return got
+
+
+def unresolved_base_violations(root: Path) -> list[str]:
+    """Review r2 item 2 (claude F2): a class base the guard cannot resolve (an assignment
+    alias such as ``PK = PanelKit; class S(PK)`` or ``V = discord.ui.View; class R(V)``, a
+    call, an attribute of an unknown object) could be a view class, so it is a violation,
+    never skipped."""
+    bad: list[str] = []
+    for m in _parse(root):
+        for node in ast.walk(m.tree):
+            if isinstance(node, ast.ClassDef):
+                for b in node.bases:
+                    if _resolve_base(m, b) is None:
+                        bad.append(
+                            f"{m.path.name}:{node.lineno}: unresolved base "
+                            f"{ast.unparse(b)} of class {node.name}"
+                        )
+    return bad
+
+
+def double_star_violations(root: Path) -> list[str]:
+    """Review r2 item 2: a ``**`` argument the guard cannot read could carry ``view=``. Only
+    a dict literal whose every key is a string constant is inspected (its ``"view"`` entry
+    is a binding site); any other ``**`` in a call inside the package is a violation."""
+    bad: list[str] = []
+    for m in _parse(root):
+        for node in ast.walk(m.tree):
+            if not isinstance(node, ast.Call):
+                continue
+            for kw in node.keywords:
+                if kw.arg is not None:
+                    continue
+                v = kw.value
+                literal = isinstance(v, ast.Dict) and all(
+                    isinstance(k, ast.Constant) and isinstance(k.value, str) for k in v.keys
+                )
+                if not literal:
+                    bad.append(f"{m.path.name}:{node.lineno}: non-literal ** {ast.unparse(v)}")
+    return bad
+
+
 def view_class_bases(root: Path) -> dict[str, list[str | None]]:
     """Every class in the package that is (transitively) a ``discord.ui`` view -> its
     resolved bases."""
@@ -296,7 +372,7 @@ def view_class_bases(root: Path) -> dict[str, list[str | None]]:
         for node in ast.walk(m.tree):
             if isinstance(node, ast.ClassDef):
                 where = m.name if node in m.tree.body else f"{m.name}.<local>"
-                classes[f"{where}.{node.name}"] = [m.resolve(b) for b in node.bases]
+                classes[f"{where}.{node.name}"] = [_resolve_base(m, b) for b in node.bases]
     views: set[str] = set()
     changed = True
     while changed:
@@ -370,7 +446,14 @@ def guard_violations(root: Path) -> list[str]:
         for c in sorted(GATED_CLASSES)
         if bases.get(c) != ["discord.ui.View"]
     ]
-    return view_site_violations(root) + extra + shape + helper_violations(root)
+    return (
+        view_site_violations(root)
+        + extra
+        + shape
+        + helper_violations(root)
+        + unresolved_base_violations(root)
+        + double_star_violations(root)
+    )
 
 
 def test_the_scan_sees_the_package() -> None:
@@ -399,6 +482,11 @@ def test_only_the_gated_view_classes_subclass_discord_view() -> None:
 
 def test_the_door_helper_is_the_isinstance_check_and_both_doors_use_it() -> None:
     assert helper_violations(DISCORD_PKG) == []
+
+
+def test_no_unresolved_base_and_no_opaque_double_star_in_the_package() -> None:
+    assert unresolved_base_violations(DISCORD_PKG) == []
+    assert double_star_violations(DISCORD_PKG) == []
 
 
 def test_the_whole_guard_is_clean_on_the_package() -> None:
