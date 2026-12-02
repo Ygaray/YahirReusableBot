@@ -248,7 +248,7 @@ round is required unless a later fold reopens it. Rows: 39 red-first build rows 
 ### gitleaks
 gitleaks 8.30.1 came from the official GitHub release tarball (linux x64), sha256 OK against
 `gitleaks_8.30.1_checksums.txt`; `gitleaks version` -> 8.30.1 before the fold work. `gitleaks detect --source .
---log-opts=aece47858d398ba6f02642d6cf3864b4ed80ae2f..HEAD` runs before the push; result below in the push note.
+--log-opts=aece47858d398ba6f02642d6cf3864b4ed80ae2f..HEAD` at the seal commit 7b1a232f38516a70c77c883e5aff8f2f5ed59b6d: 5 commits scanned, `no leaks found` (exit 0); re-run on the final commit before the push. A checker's scratch id list (`261202-8y5-PLAN.md.ids`, untracked) was moved out of the task dir, not committed.
 
 ### Wall time
 Start 2026-12-02T13:03:21Z; seal 13:51:25Z; push time is the final commit's timestamp (~50 min).
