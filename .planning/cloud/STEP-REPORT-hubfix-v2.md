@@ -1364,3 +1364,4 @@ gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x6
 `551f6fc8…f2470eb` matched `gitleaks_8.30.1_checksums.txt`, and `gitleaks version` printed 8.30.1.
 `gitleaks detect --source . --log-opts=15d2c84..HEAD` ran before each push: c2fe1c0 had no leaks (pushed as a
 fast-forward).
+Result: no leaks found over 15d2c84..HEAD (c2fe1c0 and the round 10 report/seal commit). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch (the inputs branch is not pushed), no tag, no PR, no merge. Next step (owner-gated): execute the sealed plan (estimated 10.25-13 h); R9-01/R9-02 and R10-01/R10-02 are optional INFO advisories.
