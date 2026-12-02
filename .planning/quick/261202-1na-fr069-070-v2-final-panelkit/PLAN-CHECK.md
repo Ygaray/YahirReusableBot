@@ -1,4 +1,4 @@
-# PLAN-CHECK — quick 261202-1na (round 6 after the round 5 fold: PASSED, 0 BLOCKER, 0 WARNING, 5 INFO — re-sealed)
+# PLAN-CHECK — quick 261202-1na (round 7 after the review r1 fold: ISSUES FOUND, 1 BLOCKER, 2 WARNING, 2 INFO — NOT sealed)
 
 | Round | Checker | Verdict | Open after round |
 |---|---|---|---|
@@ -7,9 +7,10 @@
 | 3 | fresh gsd-plan-checker (**opus**) | ISSUES FOUND: 0 BLOCKER, 1 WARNING (R3-01), 1 INFO (R3-02) | fixed by the r3 standing-order fold |
 | 4 | fresh gsd-plan-checker (**opus**), scope = the fold | 0 BLOCKER, 0 WARNING, 3 INFO (R4-01..03) | clean; sealed (seal superseded by the §B fold) |
 | 5 | fresh gsd-plan-checker (**opus**), scope = the §B fold (B1/B2, n1-n4) | ISSUES FOUND: 0 BLOCKER, 2 WARNING (W-1, W-2), 6 INFO (I-1..I-6) | fixed by the round 5 fold |
-| 6 | fresh gsd-plan-checker (**opus**), scope = the round 5 fold (40ab456..34556c0) | PASSED: 0 BLOCKER, 0 WARNING, 5 INFO (N-1..N-5) | clean; **sealed** |
+| 6 | fresh gsd-plan-checker (**opus**), scope = the round 5 fold (40ab456..34556c0) | PASSED: 0 BLOCKER, 0 WARNING, 5 INFO (N-1..N-5) | clean; sealed (seal superseded by the review r1 fold) |
+| 7 | fresh gsd-plan-checker (**opus**), scope = the review r1 fold (918260f..c1ed0e4) | ISSUES FOUND: 1 BLOCKER (R7-01), 2 WARNING (R7-02, R7-03), 2 INFO (R7-04, R7-05) | **open; NOT sealed** |
 
-Full verdicts: `PLAN-CHECK-r1.md`, `PLAN-CHECK-r2.md`, `PLAN-CHECK-r3.md`, `PLAN-CHECK-r4.md`, `PLAN-CHECK-r5.md`, `PLAN-CHECK-r6.md`. Round 3 was a one-step close-out ordered
+Full verdicts: `PLAN-CHECK-r1.md`, `PLAN-CHECK-r2.md`, `PLAN-CHECK-r3.md`, `PLAN-CHECK-r4.md`, `PLAN-CHECK-r5.md`, `PLAN-CHECK-r6.md`, `PLAN-CHECK-r7.md`. Round 3 was a one-step close-out ordered
 by the owner (one planner revision + one fresh check). The check was not clean, so the seal was NOT forced.
 GSD gate (cloud session, files excluded from git): a new `plan-open` attempt; `plan-check-record` cycle 3 finished
 with verdict `issues` (0 blockers, 1 warning); `plan-seal` not run.
@@ -58,3 +59,21 @@ the unbuilt head and its plants are caught). Advisory INFO left open (not folded
 GSD gate (cloud session, gate files excluded from git): new `plan-open` attempt 76946e0d…; `plan-check-record` cycle 1
 finished with verdict `passed` (0 blockers, 0 warnings); `plan-seal` outcome `not_required` (quick task), check
 `checked`/`passed`, wrote `.gsd-stage-plan.done.json`.
+
+## Round 7 (the review r1 fold: RV-003407, RV-003408, ruling T-6429) — open items, seal NOT forced
+All 12 review findings (codex F1-F6, claude F1-F6) are folded; the checker re-ran every script and its own simulated
+build (140/140). Open:
+- **R7-01 (BLOCKER):** the mandated hook line `_start_listening_from_store = property(_registration_hook, _hook_is_fixed,
+  _hook_is_fixed)` (A-43/A-44) raises a NEW pyright `reportAssignmentType` error on each class (pyright 1.1.411, basic),
+  so Task 2's "no new diagnostic" gate cannot pass. Fix: mandate `# pyright: ignore[reportAssignmentType]` on both lines
+  and in A-43/A-44 (checked: it clears the error).
+- **R7-02 (WARNING):** truth 1, change 12 and Task 3's EXTENSION-GUIDE sentence say an object made past finality
+  (including a `__class__`-property object) is refused at the registration point; it is a plain View, so View's own hook
+  runs. Narrow the three statements to match Out of model 3 and R54.
+- **R7-03 (WARNING, S-489):** fold-touched text still uses non-neutral words (rows R1-R3 "rogue_*", the round 5 log line,
+  the new probe's locals/label) while the revision log says the wording is neutral.
+- **R7-04 (INFO):** MP15's marker `R54` passes on any one param; list per class for a per-class proof.
+- **R7-05 (INFO):** exact types refuse `MagicMock(spec=PanelKit)` / `create_autospec(PanelKit)`; add a consumer grep to
+  the pre-tag check.
+GSD gate (cloud session, gate files excluded from git): new `plan-open` attempt 974922f2…; `plan-check-record` cycle 1
+finished with verdict `issues` (1 blocker, 2 warnings); `plan-seal` NOT run.

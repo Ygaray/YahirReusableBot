@@ -1,4 +1,4 @@
-RESULT: DONE
+RESULT: PARTIAL (round 7 plan-check not clean: 1 BLOCKER R7-01 pyright error on the mandated B2 hook line, 2 WARNING R7-02 overclaim + R7-03 S-489 wording; plan NOT re-sealed)
 
 # Step report — hub fix FR-069/FR-070 v2 (final PanelKit, redesign-lite), quick 261202-1na
 
@@ -1015,3 +1015,92 @@ gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x6
 before each push. The first push (34556c0) scanned 2 commits: no leaks found.
 Result: see the last line of this section.
 Result: no leaks found over 40ab456..HEAD (all round 5 fold commits, including the one carrying this line). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch, no tag, no PR, no merge. Next step (owner-gated): execute quick 261202-1na (not chained); consider folding N-4 (`export YAHIR_RIG`) at execute start.
+
+## Review r1 fold
+
+One planner revision for plan review round 1 (codex RV-003407 F1-F6, claude RV-003408 F1-F6), following the lead's
+ruling T-6429 (escalated to the owner as a D-2292 call; if the owner rules differently, a later fold redoes it). Then
+one fresh plan-checker round (round 7). Planning docs, scripts and probes only: `git diff` on `yahir_reusable_bot/` and
+`tests/` is empty. Branch `cloud/hub-fix-fr069-070-v2`, fast-forward from 19dcedb: 918260f (verdicts saved verbatim in
+`review-r1/`), c1ed0e4 (the fold), then the commit carrying this report. yahir-rig b3de07a read-only (only
+docs/triage/precheck-redruns.py used). yahir-gsd origin/personal 53c2638, `npm ci` + `npm run build:lib` local only.
+
+### Result
+**PARTIAL.** All 12 review findings are folded and every script check passes as required. The round 7 checker
+(opus, fresh) returned **ISSUES FOUND: 1 BLOCKER, 2 WARNING, 2 INFO**, so the plan was NOT re-sealed and nothing
+was forced. The open items are recorded in `PLAN-CHECK.md` (round 7 section) and in full in `PLAN-CHECK-r7.md`:
+- **R7-01 BLOCKER:** the mandated B2 line `_start_listening_from_store = property(_registration_hook, _hook_is_fixed,
+  _hook_is_fixed)` (A-43/A-44) raises a new pyright `reportAssignmentType` error on each class. Task 2's "no new
+  diagnostic" gate cannot pass. Fix (one line each, checked by the checker): mandate
+  `# pyright: ignore[reportAssignmentType]` in both lines and in A-43/A-44.
+- **R7-02 WARNING:** truth 1, change 12 and Task 3's EXTENSION-GUIDE sentence say an object made past finality,
+  including a `__class__`-property object, is refused at the registration point. That object is a plain View, so
+  View's own hook runs. Narrow the three statements to match Out of model 3 and R54.
+- **R7-03 WARNING (S-489):** text the fold touched still uses non-neutral words: rows R1-R3 `rogue_*`, the round 5 log
+  line, and the new probe's locals and label.
+- **R7-04 INFO:** MP15's marker `R54` passes when any single param fails. Listing it per class would prove each class.
+- **R7-05 INFO:** exact types refuse `MagicMock(spec=PanelKit)` / `create_autospec(PanelKit)`. Add a consumer grep to
+  the pre-tag check.
+
+All three blocking items are text-only. The next fold is small (about 0.5 h by the checker's estimate).
+
+### Finding → where it is held
+| Finding | Plan section / task / row / MP |
+|---|---|
+| RV-003407 F1 (non-chaining mixin skips finality) | Ruling A. Exact types (`type(x) is PanelKit`, `type(view) is PanelCloneView`) in `_require_panelkit`, `_bindable` (view+owner), `_assert_registrable` (view+owner, plus refusal of any other class), `PanelCloneView.__init__`. Anchors A-29, A-35..A-40. Rows R53 (guard: three ways past `__init_subclass__`; `isinstance` accepts them), R54 (20 params: both classes × mixin/bases/class-property × setup_hook/summon/cue/registration; all red on e1513f5). MP15 (puts `isinstance` back). Truth 1, Design, stays/goes, change 12, rule-3 shape (R42, R49 `helper-exact-type-reverted`). Probe `red-probes/test_fold_r1_probe.py`. |
+| RV-003407 F2 (alias-call bind site) | B1. AST rule 1b `bind_callable_violations` (allowlist from empty). Guard R55, R48 `bind-method-*` rows (5), anchors T-50..T-52. |
+| RV-003407 F3 (hook shadowed via `vars()`) | B2. **Enforcement point:** `_start_listening_from_store` becomes a data-descriptor property on both classes, so a `vars()` entry cannot shadow it and is itself refused as a shadow. R56 (4 params, red on e1513f5), MP18, R14[hook-read-through-the-instance], anchors A-41..A-45. **Open:** R7-01 (pyright). |
+| RV-003407 F4 (`__class__` proxy) | Ruling A. R54 class-property params at setup_hook and summon; MP15. **Open:** R7-02 (registration-point overclaim). |
+| RV-003407 F5 (`.py.bak` credit) | C2. change-list.sh gives no credit when a dot-word suffix follows the path; selftest plant `.py.bak`. |
+| RV-003407 F6 (stale counts) | C3. R49 cites R43's 7 scoped violations; Sizing recounted; one estimate range (9.5-12 h). |
+| RV-003408 F1 BLOCKER (finality skippable; regression) | Same as RV-003407 F1 (Ruling A: R53, R54, MP15, A-29/A-35..A-40; stays/goes now explains the method compare and snapshots are dead under exact types). |
+| RV-003408 F2 (item re-pointing; writable `_operator_id`/`_stop_requested`) | B3. Out of model 7 (one hub view per item object; the fresh-items contract is now a security rule) and 8 (the two fields). Threat model, How-skipped table, EXTENSION-GUIDE anchors X-12/X-13, Task 3. Optional `CmdButton.interaction_check` **not taken**: it covers only the hub's own buttons, and running the gate twice per allowed tap would mean re-proving the R30 log and ephemeral counts. |
+| RV-003408 F3 (three overclaims) | B4. Out of model 2, change 12 and How-skipped now say a refused bind never unfiles what is filed (contributor callbacks still run). Truth 4 covers data vs non-data descriptors. Truth 6 says setup_hook runs inside `login`, after the HTTP login. |
+| RV-003408 F4 (`_bindable` walk/shadow unpinned) | B5. R6 bad kinds `clone-with-dynamic-item`, `clone-with-instance-shadow` (24 params; the new 12 red on e1513f5); MP16 (view-shadow line), MP17 (walk line); MP4b narrowed to the owner line. |
+| RV-003408 F5 (crash counted red; MP any-failure) | C1. New `red marker` column. R rows: `reason` + regexes, and FAILED ids must be exactly the row's `-k` tests, with no ERROR line and every `E` section matching. MP rows: `rows` list, where each listed row needs a FAILED id. Selftest plants: body crash with a pytest summary (plus a control showing plain precheck passes it), MP failing in another row, red row with no marker. R7-04 (INFO) on MP15 precision. |
+| RV-003408 F6 (callable add_view refs) | Same as RV-003407 F2 (B1: rule 1b, R55, R48 ×5 for alias call, `functools.partial`, `loop.call_soon`, `getattr(client, "add_view")(v)`). |
+| YAHIR_RIG default | **Chosen: fail loudly.** No `$HOME/yahir-rig` default in redruns.sh, selftest.sh or the plan. Unset, or a missing precheck file, exits 2. Task 1's save loop exports it. Two selftest plants. |
+
+### Script outputs (fold head c1ed0e4; full text in check-inputs.txt; re-run by the orchestrator and by the checker)
+| Script | Exit | Key line |
+|---|---|---|
+| anchor-sweep.sh (plan mode) | 0 | `# 140 sed rows, 0 failing` |
+| anchor-sweep.sh --build (unbuilt head, must FAIL) | 1 | `# 140 sed rows, 96 failing`: all 46 new + 50 replaced rows (A-3..A-46, G-1/2/5/7-11/13/15/16, I-2, T-2..T-52, C-3/4/6/8/9, X-3/5-13, E-2; new/replaced only) |
+| simulated correct build, --build (e1513f5 worktree + 91 mandated lines over 12 files, old lines removed) | 0 | 140/140 (planner and checker, independently) |
+| change-list.sh | 0 | `# 17 files covered, 0 omission(s)` (57 names) |
+| selftest.sh | 0 | 47 ok (was 40). New plants: body crash with a pytest summary, MP failing in another row, red row with no marker, `.py.bak`, YAHIR_RIG unset (exit 2), YAHIR_RIG without the precheck (exit 2). `every planted failure caught, every control clean` |
+| precheck-redruns.py check <plan> --json | 0 | `{"q2": [], "rows": 53, "build": 53}` |
+| redruns.sh check (unbuilt, must FAIL) | 1 | `# 53 red row(s), 21 guard row(s) selected, 74 failing` |
+| redruns.sh check with YAHIR_RIG unset | 2 | fails loudly |
+| test_fold_r1_probe.py on e1513f5 | — | 36 failed, 14 passed (as claimed; reasons match each row's marker) |
+
+### Checker verdict (round 7, **opus**, fresh): ISSUES FOUND
+1 BLOCKER, 2 WARNING, 2 INFO (above). The checker confirmed that the exact-type design holds on discord.py 2.7.1:
+- `type()` ignores a `__class__` property.
+- Rebased and mixin classes inherit the hook property.
+- ViewStore calls the hook only as `view._start_listening_from_store(self)` (ui/view.py:941).
+
+It found no consumer-visible regression except R7-05. GSD gate (gate files excluded from git): new `plan-open`
+attempt 974922f2…; `plan-check-record` cycle 1 `--begin`, then `--finish` with verdict `issues` (1 blocker, 2
+warnings). **`plan-seal` NOT run.**
+
+### Plan size and estimate
+- 954 lines (was 780), about 212 KB, 3 tasks.
+- 74 table rows: 53 red-first (31 R + 22 MP) + 21 guards. About 613 parametrized cases, 520 probed on e1513f5.
+- 73 distinct saved run files (51 R + 22 MP).
+- 140 anchor rows (44 kept, 46 new, 50 replaced); 91 mandated lines.
+- **Estimated build time: 9.5-12 h** (planner: round 6's 7.5-10 h plus ~2 h for this fold). The checker's estimate is
+  10-13 h, including ~0.5 h to fold R7-01..R7-03.
+
+### Wall time and tokens
+- Wall time: started 03:59Z; planner returned about 04:26Z; checker verdict about 04:37Z; report about 04:40Z (about
+  41 min).
+- Planner agent (opus, general-purpose, fresh): 371,357 tokens, 93 tool uses, 1,546 s.
+- Checker agent (opus, general-purpose, fresh): 221,884 tokens, 49 tool uses, 512 s.
+- The orchestrator's own count is not visible.
+
+### gitleaks
+gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x64); its sha256 matched
+`gitleaks_8.30.1_checksums.txt`. `gitleaks detect --source . --log-opts=19dcedbdac9b6465bb36d76e8ba8bb0c168eafce..HEAD`
+ran before each push: 918260f had no leaks, and c1ed0e4 had no leaks.
+Result: see the last line of this section.
