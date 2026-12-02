@@ -47,7 +47,7 @@ from __future__ import annotations
 import asyncio
 from collections import Counter
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Awaitable, Callable
+from typing import TYPE_CHECKING, Any, Awaitable, Callable, Self
 
 import discord
 import structlog
@@ -116,14 +116,18 @@ DispatchCallable = Callable[[str, "SelectedContext"], Awaitable[DispatchOutcome]
 
 
 def _refuse_dynamic_items(items: list[discord.ui.Item]) -> None:
-    """Refuse any ``discord.ui.DynamicItem`` (or one nested in a container item).
+    """THE one DynamicItem predicate: refuse any ``discord.ui.DynamicItem`` (or one nested
+    in a container item).
 
     discord.py 2.7.1 ``ViewStore.add_view`` files a DynamicItem's ``custom_id`` template in a
     GLOBAL pattern map, and a matching tap is run by ``schedule_dynamic_item_call`` on a fresh
     ``View.from_message`` view: only the item's own ``interaction_check`` runs, never the
     owning ``PanelKit.interaction_check`` / ``on_error``. A DynamicItem child would therefore
-    be usable by anyone who can see the panel. Raised at construction / render time, before
-    any registration or Discord I/O; the message names no id, user or marker.
+    be usable by anyone who can see the panel. Every child path calls this (review r2): the
+    contributor build, ``PanelKit.add_item`` / ``PanelCloneView.add_item``, the registration
+    doors (``_require_panelkit``) and the registration point itself
+    (``_start_listening_from_store``, the first call of ``ViewStore.add_view``). Raises
+    ``TypeError``; the message names no id, user or marker.
     """
     for item in items:
         nodes: list[object] = [item]
@@ -133,11 +137,77 @@ def _refuse_dynamic_items(items: list[discord.ui.Item]) -> None:
         for node in nodes:
             if isinstance(node, discord.ui.DynamicItem):
                 raise TypeError(
-                    "PanelKit: a contributor returned a discord.ui.DynamicItem "
-                    f"({type(node).__name__}). Dynamic items are dispatched through "
-                    "discord.py's global pattern map and never pass the panel's operator "
-                    "gate, so contributors must return static-custom_id items only."
+                    "PanelKit: a discord.ui.DynamicItem "
+                    f"({type(node).__name__}) cannot be part of the panel. Dynamic items "
+                    "are dispatched through discord.py's global pattern map and never pass "
+                    "the panel's operator gate, so the panel takes static-custom_id items "
+                    "only."
                 )
+
+
+# Review r2: the methods on discord.py 2.7.1's tap path that decide whether a tap reaches a
+# callback (``ViewStore.add_view`` -> ``_start_listening_from_store``; ``dispatch_view`` ->
+# ``_dispatch_item`` -> ``_scheduled_task`` -> ``interaction_check`` -> callback, errors ->
+# ``on_error``) plus the child door ``add_item``. A PanelKit / PanelCloneView subclass may
+# not replace any of them, on the class, on a base mixed in ahead of it, after definition
+# or on the instance: the gate is fixed, so every tap passes ``PanelKit.interaction_check``.
+_GATE_METHODS: tuple[str, ...] = (
+    "interaction_check",
+    "on_error",
+    "_scheduled_task",
+    "_dispatch_item",
+    "_start_listening_from_store",
+    "add_item",
+)
+
+
+def _replaced_gate_methods(target: object, originals: dict[str, object]) -> list[str]:
+    """The gate methods ``target`` (a class or an instance) does not take from ``originals``
+    (captured from PanelKit / PanelCloneView at import, so patching those classes counts)."""
+    cls = target if isinstance(target, type) else type(target)
+    own = {} if isinstance(target, type) else getattr(target, "__dict__", {})
+    return [
+        name
+        for name in _GATE_METHODS
+        if getattr(cls, name, None) is not originals.get(name) or name in own
+    ]
+
+
+def _refuse_gate_override(cls: type, originals: dict[str, object]) -> None:
+    replaced = _replaced_gate_methods(cls, originals)
+    if replaced:
+        raise TypeError(
+            f"{cls.__name__} may not override {', '.join(replaced)}: the panel's operator "
+            "gate, error backstop and the dispatch path that runs them are fixed, so every "
+            "tap passes PanelKit.interaction_check. Subclass without replacing them."
+        )
+
+
+def _assert_registrable(view: object) -> None:
+    """The registration-point check (review r2): run by ``_start_listening_from_store``, the
+    first call of discord.py 2.7.1 ``ViewStore.add_view`` — the one place every bind
+    converges (``Client.add_view``, ``send(view=)``, ``edit_message(view=)``,
+    ``edit_original_response(view=)``). Refuses a replaced gate (on the view, or on a
+    clone's owner) and any DynamicItem among the children, before anything is filed."""
+    if isinstance(view, PanelCloneView):
+        owner = view._owner
+        if not isinstance(owner, PanelKit):
+            raise TypeError(
+                "PanelCloneView: its owner must be a PanelKit (the operator-gated panel "
+                f"view); got {type(owner).__name__}. Nothing was registered."
+            )
+        replaced = _replaced_gate_methods(view, _CLONE_GATE) + _replaced_gate_methods(
+            owner, _PANELKIT_GATE
+        )
+    else:
+        replaced = _replaced_gate_methods(view, _PANELKIT_GATE)
+    if replaced:
+        raise TypeError(
+            f"{type(view).__name__}: the panel's operator gate is replaced "
+            f"({', '.join(replaced)}). Nothing was registered."
+        )
+    walk: Any = getattr(view, "walk_children")
+    _refuse_dynamic_items(list(walk()))
 
 
 class CmdButton(discord.ui.Button):
@@ -192,6 +262,21 @@ class PanelCloneView(discord.ui.View):
     def __init__(self, owner: "PanelKit") -> None:
         super().__init__(timeout=None)
         self._owner = owner
+
+    def __init_subclass__(cls) -> None:
+        # Review r2: a subclass may not replace the delegating gate / backstop / dispatch path.
+        _refuse_gate_override(cls, _CLONE_GATE)
+        super().__init_subclass__()
+
+    def add_item(self, item: discord.ui.Item[Any]) -> Self:
+        """Refuse a ``DynamicItem`` before it joins the clone (review r2 1b): a callback that
+        adds to ``self.view`` passes no registration door before ``edit_message``."""
+        _refuse_dynamic_items([item])
+        return super().add_item(item)
+
+    def _start_listening_from_store(self, store: Any) -> None:
+        _assert_registrable(self)  # the registration point (first call of add_view)
+        super()._start_listening_from_store(store)
 
     @property
     def owner(self) -> "PanelKit":
@@ -297,6 +382,25 @@ class PanelKit(discord.ui.View):
         discord.py's ``add_view`` raises ``ValueError('View is already finished.')``.
         """
         return getattr(self, "_stop_requested", False) or super().is_finished()
+
+    # -- the gate is fixed; every child and every registration is checked (review r2) -- #
+
+    def __init_subclass__(cls) -> None:
+        """A subclass may not replace a gate method (``_GATE_METHODS``): it is refused with
+        ``TypeError`` at class definition. A subclass that keeps them is allowed."""
+        _refuse_gate_override(cls, _PANELKIT_GATE)
+        super().__init_subclass__()
+
+    def add_item(self, item: discord.ui.Item[Any]) -> Self:
+        """Refuse a ``DynamicItem`` (or a container holding one) before it joins the panel."""
+        _refuse_dynamic_items([item])
+        return super().add_item(item)
+
+    def _start_listening_from_store(self, store: Any) -> None:
+        """discord.py 2.7.1 ``ViewStore.add_view`` calls this FIRST, for every registration
+        of this view; refusing here files nothing (no pattern, no dispatch entry)."""
+        _assert_registrable(self)
+        super()._start_listening_from_store(store)
 
     @property
     def owner(self) -> "PanelKit":
@@ -577,7 +681,8 @@ class PanelKit(discord.ui.View):
         return view
 
     def _build_clone_view(self, *, disabled: bool = False) -> PanelCloneView:
-        """Back-compat private alias of :meth:`build_render_view` (same single path)."""
+        """DEPRECATED back-compat private alias of :meth:`build_render_view` (same single,
+        gated path). Use ``build_render_view``; this alias is kept through v0.4.x."""
         return self.build_render_view(disabled=disabled)
 
     async def _safe_error_edit(self, interaction: discord.Interaction) -> None:
@@ -638,15 +743,23 @@ def is_owned_panel(
 
 
 def _require_panelkit(view: object, door: str) -> PanelKit:
-    """The ONE registration-door enforcement point for the operator gate (review r1 A).
+    """The ONE registration-door enforcement point for the operator gate (review r1 A, r2).
 
     Every hub door that binds a caller-supplied view to Discord calls this first:
     ``summon_panel`` (the ``panel_factory()`` result it posts) and ``build_client``'s
-    ``setup_hook`` (the view it ``add_view``s). A non-``PanelKit`` view would carry
-    discord.py's default ``interaction_check`` (``True``): every user could drive it. The
-    third route, a ``DynamicItem`` child, is refused at ``PanelKit`` construction
-    (``_refuse_dynamic_items``). Raises ``TypeError`` before any registration or Discord I/O;
-    the message names only the door and the offending type (no ids, users or markers).
+    ``setup_hook`` (the view it ``add_view``s). It validates the WHOLE view:
+
+    - it is a ``PanelKit`` (a plain View carries discord.py's allow-all ``interaction_check``);
+    - its gate is PanelKit's own: no ``_GATE_METHODS`` entry is replaced on its class, on a
+      base mixed in ahead of PanelKit, after definition, or on the instance (a subclass that
+      keeps them is allowed);
+    - no child, at any depth (``walk_children``), is a ``discord.ui.DynamicItem``.
+
+    Raises ``TypeError`` (identity-free: only the door, the type and the method names). At
+    ``summon_panel`` that is before any Discord I/O; at ``setup_hook`` it is before arming,
+    ``add_view`` and the gateway connect (the login HTTP call has already run there).
+    ``_start_listening_from_store`` repeats the gate and DynamicItem checks at the
+    registration point itself, for binds no door sees (a clone in a callback).
     Returns the checked view, typed ``PanelKit``.
     """
     if not isinstance(view, PanelKit):
@@ -654,4 +767,17 @@ def _require_panelkit(view: object, door: str) -> PanelKit:
             f"{door} a PanelKit (the operator-gated panel view); got "
             f"{type(view).__name__}. Nothing was registered or posted."
         )
+    replaced = _replaced_gate_methods(view, _PANELKIT_GATE)
+    if replaced:
+        raise TypeError(
+            f"{door} a PanelKit with its own operator gate; got {type(view).__name__} with "
+            f"{', '.join(replaced)} replaced. Nothing was registered or posted."
+        )
+    _refuse_dynamic_items(list(view.walk_children()))
     return view
+
+
+# The gate methods as defined at import (review r2): every check compares against these, so
+# patching PanelKit / PanelCloneView themselves after import is detected too.
+_PANELKIT_GATE: dict[str, object] = {n: getattr(PanelKit, n) for n in _GATE_METHODS}
+_CLONE_GATE: dict[str, object] = {n: getattr(PanelCloneView, n) for n in _GATE_METHODS}
