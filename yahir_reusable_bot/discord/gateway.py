@@ -41,7 +41,7 @@ from typing import Awaitable, Callable
 import discord
 import structlog
 
-from yahir_reusable_bot.discord.panelkit import _require_panelkit
+from yahir_reusable_bot.discord.panelkit import PanelKit, _require_panelkit
 
 __all__ = [
     "BotThread",
@@ -73,19 +73,20 @@ REQUIRED_PANEL_PERMS: tuple[str, ...] = (
 REASON_LOGIN_FAILURE = "login_failure"
 REASON_CRASHED = "crashed"
 
-# Type aliases for the injected collaborators (kept generic). The runtime check is the one
-# door helper ``_require_panelkit``: ``summon_panel`` refuses a ``panel_factory()`` result and
-# ``build_client``'s ``setup_hook`` refuses a ``view`` that is not a ``PanelKit`` (the
-# annotations stay ``View`` until v0.4.0 narrows them).
+# Type aliases for the injected collaborators (kept generic). v0.4.0 (HF-Q4) types the panel
+# doors as ``PanelKit`` so a consumer's type checker catches a wrong view; the runtime check is
+# still the one door helper ``_require_panelkit`` (annotations are not enforced at runtime):
+# ``summon_panel`` refuses a ``panel_factory()`` result and ``build_client``'s ``setup_hook``
+# refuses a ``view`` that is not a PanelKit with its own gate and no DynamicItem child.
 OnMessage = Callable[[discord.Message], Awaitable[None]]
 OwnedPredicate = Callable[[discord.Message], bool]
-PanelFactory = Callable[[], discord.ui.View]
+PanelFactory = Callable[[], PanelKit]
 
 
 def build_client(
     *,
     on_message: OnMessage,
-    view: discord.ui.View,
+    view: PanelKit,
     on_connection: Callable[[bool], None] | None = None,
 ) -> discord.Client:
     """Construct the gateway :class:`discord.Client` with minimal intents + injected handlers.
@@ -103,11 +104,14 @@ def build_client(
     a restart, with no boot-time scan. ``view`` is constructed by the caller (the app builds
     its panel with its own cosmetics injected) — so this function imports no app code.
 
-    Gated views only (review r1 A2): ``view`` must be a ``PanelKit``. ``setup_hook`` refuses
-    anything else with ``TypeError`` before arming and before ``add_view`` — a plain
-    ``discord.ui.View`` (default ``interaction_check`` is ``True``) re-bound to the pinned
-    panel's custom ids would answer every user's taps. The annotation stays
-    ``discord.ui.View`` until v0.4.0 narrows it; the refusal is the runtime enforcement.
+    Gated views only (review r1 A2, r2): ``view`` must be a ``PanelKit`` (typed so since
+    v0.4.0) whose gate methods are PanelKit's own and which holds no ``DynamicItem``.
+    ``setup_hook`` refuses anything else with ``TypeError`` before arming, before
+    ``add_view`` and before the gateway connect — a plain ``discord.ui.View`` (default
+    ``interaction_check`` is ``True``) re-bound to the pinned panel's custom ids would answer
+    every user's taps. The refusal (and ``add_view``'s ``ValueError`` for a finished view) is
+    logged at CRITICAL with its identity-free text and re-raised, so under ``BotThread`` the
+    thread dies loudly (``death_reason() == "crashed"``).
 
     FR-070: the caller may build ``view`` with NO running event loop (a sync composition
     root). discord.py 2.7.1 then leaves the view's internal stop future unset and silently
@@ -293,14 +297,20 @@ async def summon_panel(
     but unpinned, and a loud CRITICAL is emitted rather than silently swallowing it. This is a
     documented, out-of-authority edge: the hub cannot evict pins it does not own.
 
-    **Gated views only (FR-069 follow-up):** ``panel_factory()`` must return a ``PanelKit``
-    (the operator gate + error backstop). Any other result — a plain ``discord.ui.View``
-    (discord.py's default ``interaction_check`` lets every user in), a ``PanelCloneView``, or
-    a non-view — raises ``TypeError`` BEFORE any Discord I/O: no pin scan, no send, no pin, no
-    delete, no operator callback. The ``TypeError`` propagates to the caller (it is not one
-    of the swallowed ``discord.Forbidden`` cases): a wrong factory is a composition-root
-    programming error and must fail loudly, never degrade into a silent no-op summon. The
-    ``PanelFactory`` annotation stays ``Callable[[], View]`` until v0.4.0 narrows it.
+    **Gated views only (FR-069 follow-up, review r2):** ``panel_factory()`` must return a
+    ``PanelKit`` (the operator gate + error backstop; ``PanelFactory`` is typed so since
+    v0.4.0). Any other result — a plain ``discord.ui.View`` (discord.py's default
+    ``interaction_check`` lets every user in), a ``PanelCloneView``, a non-view, a PanelKit
+    whose gate methods are replaced, or one holding a ``DynamicItem`` — raises ``TypeError``
+    BEFORE any Discord I/O: no pin scan, no send, no pin, no delete, no operator callback.
+    The ``TypeError`` propagates to the caller (it is not one of the swallowed
+    ``discord.Forbidden`` cases): a wrong factory is a composition-root programming error and
+    must fail loudly, never degrade into a silent no-op summon. The factory is called first,
+    before the pin scan.
+
+    **Armed before posting (FR-070, review r2):** the factory's panel is armed on the running
+    loop (the helper ``setup_hook`` uses) before it is sent, so a PanelKit the factory built
+    off-loop still dispatches taps on the new message.
     """
     panel = _require_panelkit(panel_factory(), "summon_panel: panel_factory must return")
     # Review r2 item 3 (FR-070 at the summon door): arm the factory's panel on THIS (the

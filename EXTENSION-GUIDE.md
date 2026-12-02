@@ -151,16 +151,27 @@ default allow-all `interaction_check`, so the hub refuses it at each door with `
 (identity-free; it propagates to the caller, it is not swallowed like the `discord.Forbidden`
 backstop): `summon_panel`'s `panel_factory()` result (a plain View, a `PanelCloneView`, a
 non-view — refused before anything is posted, pinned or deleted) and `build_client(view=...)`
-(refused in `setup_hook` before `add_view`). Both annotations stay `View` until v0.4.0 narrows
-them. **Contributors may not return a `discord.ui.DynamicItem`:** discord.py dispatches dynamic
-items through a global pattern map that runs only the item's own check, never the panel's gate,
-so `PanelKit` construction (and every clone render) raises `TypeError` for one.
+(refused in `setup_hook` before `add_view`; logged at CRITICAL, then re-raised). Since v0.4.0
+both are typed `PanelKit`, so your type checker flags a wrong view too. The doors validate the
+WHOLE view, not only its type. **The gate is fixed:** a `PanelKit` subclass may add behaviour,
+but it may not override `interaction_check`, `on_error`, `_scheduled_task`, `_dispatch_item`,
+`_start_listening_from_store` or `add_item` (refused at class definition; a gate patched on the
+class later or on the instance is refused at the doors). **No `discord.ui.DynamicItem`
+anywhere:** discord.py dispatches dynamic items through a global pattern map that runs only the
+item's own check, never the panel's gate, so a contributor that returns one (even inside a
+container), `add_item` on the panel or on a clone (also `self.view.add_item(...)` in a
+callback), either door, and the registration point (`ViewStore.add_view`, reached by every
+`add_view` / `send(view=)` / `edit_message(view=)` of a hub view) all raise `TypeError`. What
+stays out of the hub's reach is a view you build and bind yourself: never pass a hand-built
+`discord.ui.View` to `edit_message`, and never register `DynamicItem`s on the bot's client whose
+template could match the panel's custom ids.
 
 **Building the panel before the loop runs is fine (FR-070).** You may construct the `PanelKit` in
 a sync composition root and pass it to `build_client(view=...)`: `setup_hook` arms the view on
 the bot's running loop (public `View.wait()`) before `add_view`, so taps dispatch. A view that is
 already finished (`is_finished()`) is not armed and makes `add_view` raise `ValueError` at
-startup; a `PanelKit` is finished once `stop()` ran, even when it was built and stopped with no
+startup (logged at CRITICAL); `summon_panel` arms its factory's panel the same way before posting
+it, so a factory may return a panel built off-loop; a `PanelKit` is finished once `stop()` ran, even when it was built and stopped with no
 loop running. Build a fresh view for each client run: the arming `wait()` task is cancelled when
 that run's loop shuts down, which finishes the view, so reusing it on a later run fails loudly the
 same way.

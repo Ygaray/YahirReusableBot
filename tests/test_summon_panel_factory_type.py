@@ -4,8 +4,9 @@
 gated clone constructor. A plain ``discord.ui.View`` posted there has discord.py's default
 ``interaction_check`` (``True``), so every control on the fresh panel message would be open to
 any user. The hub closes that door at runtime: a non-PanelKit result raises ``TypeError``
-BEFORE any Discord write (no send, no pin, no delete). The annotation stays
-``Callable[[], View]`` until v0.4.0 narrows it (HF-Q4). Synthetic fakes only; no network.
+BEFORE any Discord write (no send, no pin, no delete). v0.4.0 narrows the annotation to
+``Callable[[], PanelKit]`` (HF-Q4); these rows pass wrong types on purpose, to pin the runtime
+refusal that annotations cannot give. Synthetic fakes only; no network.
 """
 from __future__ import annotations
 
