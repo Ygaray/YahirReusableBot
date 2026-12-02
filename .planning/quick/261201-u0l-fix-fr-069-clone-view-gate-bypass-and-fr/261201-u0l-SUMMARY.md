@@ -46,14 +46,14 @@ behaviour changes. Every red reason is in `RED-OUTPUT.txt` §4-6, captured on 4a
 throwaway worktree.
 
 - **A (one enforcement point):** `panelkit._require_panelkit(view, door)` is the single
-  `isinstance(PanelKit)` check. `summon_panel` uses it (the message text is unchanged), and so
+  `isinstance(PanelKit)` check. `summon_panel` uses it (its message ending changed to "Nothing was registered or posted." — corrected in the r2 fold, which pins it), and so
   does `build_client`'s `setup_hook`: a non-PanelKit view raises `TypeError` before arming and
   before `add_view` (A2: red e14778e, fix 7266bc4). `PanelKit` construction and every clone
   render refuse `discord.ui.DynamicItem` children (A1: red fcb52dd, where the ViewStore probe
   recorded `hits=[222]`; fix 3f8ace4 + 39b169c).
 - **B:** the AST guard is now resolution-based (7c26566), covering import aliases, transitive
   subclassing, positional `add_view`/`store_view`, and the helper allowlisted by its resolved
-  name. All 13 blind-spot mutants were red first against the old guard (ed8fd30) and are red
+  name. All 13 blind-spot mutants (11 rogue-file rows + 2 in-place; a 12th rogue row was already green) were red first against the old guard (ed8fd30) and are red
   under the new one. One more mutant, `helper-isinstance-removed`, is also red under the new
   guard.
 - **C1:** `build_render_view` raises `RuntimeError` off the running loop (red 8189a3e, fix

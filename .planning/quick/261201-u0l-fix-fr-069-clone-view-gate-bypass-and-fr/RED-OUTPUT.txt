@@ -174,7 +174,8 @@ FAILED tests/test_panel_view_sites.py::test_the_whole_guard_is_clean_on_the_pack
     reason: AssertionError: assert ['gateway.py:...lkit missing'] == [] | Left contains 3 more items, first extra item: 'gateway.py:147: client.add_view(view)' | Use -v to get more diff
 
 ## Section 5 — review r1 item B: the 13 blind-spot mutants vs the 4ac96c5 (name-based) guard.
-## Rogue-file rows: tests from ed8fd30 run on the 4ac96c5 tree (13 rows; 12 red, keyword add_view(view=x) green: the
+## Rogue-file rows: tests from ed8fd30 run on the 4ac96c5 tree (12 rows; 11 red, keyword add_view(view=x) green: the
+## [counts corrected in the r2 fold: this header said '13 rows; 12 red'; 11 blind rogue + 2 blind in-place = 13 blind]
 ## old guard already saw view= keywords). The 2 in-place rows mutate the door-helper calls added in 3f8ace4/7266bc4, so
 ## their true red is on ed8fd30 itself (guard = the 4ac96c5 guard, code = after A1/A2): 'guard blind to mutant'.
 FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[aliased-View-base]
@@ -240,3 +241,156 @@ FAILED tests/test_gateway_offloop_view.py::test_view_built_on_a_foreign_loop_sti
     at:     assert errors == [], [e.get("message") for e in errors]
     reason: AssertionError: ['Task exception was never retrieved'] | assert [{'message': ...rent loop")>}] == []
 ## Restored (no mutant in the tree): the row passes on 4a5bd50 and on 4ac96c5.
+
+## Section 7 — review r2 fold: red rows on 0bf856e (throwaway worktree; tests from 0c41f0a = 82fa816 + 87a3538 + 0c41f0a
+## run on the 0bf856e code). 23 failed / 42 passed over the three files. The passes are the existing view-site and
+## summon rows plus the r2 guards (listed at the end of this section). Captured 2026-12-02, uv run --frozen pytest
+## --junitxml, parsed by a scratch script; memory addresses and pytest tmp paths stripped.
+FAILED tests/test_panel_gate_one_door.py::test_i_panel_add_item_dynamic_then_setup_hook_never_reaches_the_dynamic_callback
+    at:     assert _DYN_HITS == [], (
+    reason: AssertionError: non-operator 222 reached a DynamicItem added with panel.add_item (gate bypassed via schedule_dynamic_item_call): hits=[222] | assert [222] == []
+FAILED tests/test_panel_gate_one_door.py::test_ii_clone_add_item_dynamic_then_bound_never_reaches_the_dynamic_callback
+    at:     assert _DYN_HITS == [], (
+    reason: AssertionError: non-operator 222 reached a DynamicItem added to a render clone (bound with ViewStore.add_view, no door): hits=[222] | assert [222] == []
+FAILED tests/test_panel_gate_one_door.py::test_ii_registration_point_refuses_a_dynamic_item_that_skipped_add_item[clone]
+    at:     assert _DYN_HITS == [], f"non-operator reached the slipped DynamicItem: hits={_DYN_HITS}"
+    reason: AssertionError: non-operator reached the slipped DynamicItem: hits=[222] | assert [222] == []
+FAILED tests/test_panel_gate_one_door.py::test_ii_registration_point_refuses_a_dynamic_item_that_skipped_add_item[panel]
+    at:     assert _DYN_HITS == [], f"non-operator reached the slipped DynamicItem: hits={_DYN_HITS}"
+    reason: AssertionError: non-operator reached the slipped DynamicItem: hits=[222] | assert [222] == []
+FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[class-override]
+    at:     assert hits == [], f"non-operator reached the probe through a replaced gate: {hits}"
+    reason: AssertionError: non-operator reached the probe through a replaced gate: [222] | assert [222] == []
+FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[patched-after-definition]
+    at:     assert hits == [], f"non-operator reached the probe through a replaced gate: {hits}"
+    reason: AssertionError: non-operator reached the probe through a replaced gate: [222] | assert [222] == []
+FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
+    at:     assert hits == [], f"non-operator reached the probe through a replaced gate: {hits}"
+    reason: AssertionError: non-operator reached the probe through a replaced gate: [222] | assert [222] == []
+FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[class-override]
+    at:     assert hits == [], f"non-operator reached the probe on the summoned panel: {hits}"
+    reason: AssertionError: non-operator reached the probe on the summoned panel: [222] | assert [222] == []
+FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[patched-after-definition]
+    at:     assert hits == [], f"non-operator reached the probe on the summoned panel: {hits}"
+    reason: AssertionError: non-operator reached the probe on the summoned panel: [222] | assert [222] == []
+FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
+    at:     assert hits == [], f"non-operator reached the probe on the summoned panel: {hits}"
+    reason: AssertionError: non-operator reached the probe on the summoned panel: [222] | assert [222] == []
+FAILED tests/test_panel_gate_one_door.py::test_iii_every_gate_method_override_is_refused_at_class_definition[on_error]
+    at:     with pytest.raises(TypeError, match=gate):
+    reason: Failed: DID NOT RAISE TypeError
+FAILED tests/test_panel_gate_one_door.py::test_iii_every_gate_method_override_is_refused_at_class_definition[_scheduled_task]
+    at:     with pytest.raises(TypeError, match=gate):
+    reason: Failed: DID NOT RAISE TypeError
+FAILED tests/test_panel_gate_one_door.py::test_iii_every_gate_method_override_is_refused_at_class_definition[_dispatch_item]
+    at:     with pytest.raises(TypeError, match=gate):
+    reason: Failed: DID NOT RAISE TypeError
+FAILED tests/test_panel_gate_one_door.py::test_iii_a_mixin_that_replaces_the_gate_is_refused
+    at:     with pytest.raises(TypeError, match="interaction_check"):
+    reason: Failed: DID NOT RAISE TypeError
+FAILED tests/test_panel_gate_one_door.py::test_guard_the_door_refuses_a_dynamic_item_whatever_route_put_it_there
+    at:     with pytest.raises(TypeError, match="DynamicItem") as err:
+    reason: Failed: DID NOT RAISE TypeError
+FAILED tests/test_panel_gate_one_door.py::test_summon_arms_an_offloop_factory_panel_before_posting_it
+    at:     assert tasks == 1, "ViewStore dropped the tap: the summoned off-loop panel was never armed"
+    reason: AssertionError: ViewStore dropped the tap: the summoned off-loop panel was never armed | assert 0 == 1
+FAILED tests/test_panel_gate_one_door.py::test_setup_hook_logs_the_refusal_at_critical_then_reraises[plain-view]
+    at:     assert len(critical) == 1, f"no CRITICAL refusal log at setup_hook: {logs}"
+    reason: AssertionError: no CRITICAL refusal log at setup_hook: [] | assert 0 == 1
+FAILED tests/test_panel_gate_one_door.py::test_setup_hook_logs_the_refusal_at_critical_then_reraises[stopped-panel]
+    at:     assert len(critical) == 1, f"no CRITICAL refusal log at setup_hook: {logs}"
+    reason: AssertionError: no CRITICAL refusal log at setup_hook: [] | assert 0 == 1
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[assignment-alias-PanelKit-base]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'assignment-alias-PanelKit-base' | assert [] != []
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[assignment-alias-View-base]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'assignment-alias-View-base' | assert [] != []
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[double-star-computed-key]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'double-star-computed-key' | assert [] != []
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[double-star-name]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'double-star-name' | assert [] != []
+FAILED tests/test_panel_view_sites.py::test_a_rogue_file_makes_the_guard_red[double-star-pairs-call]
+    at:     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+    reason: AssertionError: guard blind to mutant 'double-star-pairs-call' | assert [] != []
+## Green on 0bf856e by design (guards and pins):
+## - test_guard_a_subclass_that_keeps_the_gate_is_accepted_and_still_gated[build_client] / [summon_panel]
+## - test_guard_a_container_holding_a_dynamic_item_is_refused (claude F3: r1's contributor walk already refused it)
+## - test_resolvable_non_view_bases_and_literal_double_star_stay_clean x3 (Generic[I], builtins, literal **)
+## - test_non_panelkit_factory_is_refused_before_any_write x3 now pin the WHOLE text (item 5; the text itself changed in r1)
+
+## Section 8 — review r2 mutation proofs: throwaway worktrees of 35dbd3c, ONE layer removed each, then
+## tests/test_panel_gate_one_door.py + test_panelkit_dynamic_item_refusal.py + test_gateway_offloop_view.py +
+## test_summon_panel_factory_type.py. Every mutant is red. In most of them the OTHER layers still refused the tap
+## (the failure is the layer assertion, not a hit), which is the defence in depth the r2 fold is built on.
+### 1a-door-dynamic-walk-removed
+FAILED tests/test_panel_gate_one_door.py::test_guard_the_door_refuses_a_dynamic_item_whatever_route_put_it_there
+    at:     with pytest.raises(TypeError, match="DynamicItem") as err:
+    reason: Failed: DID NOT RAISE TypeError
+### 1a-door-gate-check-removed
+FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[patched-after-definition]
+    at:     assert "build_client: view must be" in str(exc) and "interaction_check" in str(exc)
+    reason: TypeError: _Patched: the panel's operator gate is replaced (interaction_check). Nothing was registered. | assert ('build_client: view must be' in "_Patched: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
+FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
+    at:     assert "build_client: view must be" in str(exc) and "interaction_check" in str(exc)
+    reason: TypeError: PanelKit: the panel's operator gate is replaced (interaction_check). Nothing was registered. | assert ('build_client: view must be' in "PanelKit: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
+FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[patched-after-definition]
+    at:     assert "summon_panel: panel_factory must return" in str(exc)
+    reason: TypeError: _Patched: the panel's operator gate is replaced (interaction_check). Nothing was registered. | assert 'summon_panel: panel_factory must return' in "_Patched: the panel's operator gate is replaced (interaction_check). Nothing was registered."
+FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
+    at:     assert "summon_panel: panel_factory must return" in str(exc)
+    reason: TypeError: PanelKit: the panel's operator gate is replaced (interaction_check). Nothing was registered. | assert 'summon_panel: panel_factory must return' in "PanelKit: the panel's operator gate is replaced (interaction_check). Nothing was registered."
+### 1a-init_subclass-check-removed
+FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[class-override]
+    at:     assert outcome == expected
+    reason: AssertionError: assert 'refused at setup_hook' == 'refused at class definition' |  | - refused at class definition
+FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[class-override]
+    at:     assert outcome == expected
+    reason: AssertionError: assert 'refused at summon' == 'refused at class definition' |  | - refused at class definition
+FAILED tests/test_panel_gate_one_door.py::test_iii_every_gate_method_override_is_refused_at_class_definition[on_error]
+    at:     with pytest.raises(TypeError, match=gate):
+    reason: Failed: DID NOT RAISE TypeError
+FAILED tests/test_panel_gate_one_door.py::test_iii_every_gate_method_override_is_refused_at_class_definition[_scheduled_task]
+    at:     with pytest.raises(TypeError, match=gate):
+    reason: Failed: DID NOT RAISE TypeError
+FAILED tests/test_panel_gate_one_door.py::test_iii_every_gate_method_override_is_refused_at_class_definition[_dispatch_item]
+    at:     with pytest.raises(TypeError, match=gate):
+    reason: Failed: DID NOT RAISE TypeError
+FAILED tests/test_panel_gate_one_door.py::test_iii_a_mixin_that_replaces_the_gate_is_refused
+    at:     with pytest.raises(TypeError, match="interaction_check"):
+    reason: Failed: DID NOT RAISE TypeError
+### 1b-clone-add_item-refusal-removed
+FAILED tests/test_panel_gate_one_door.py::test_ii_clone_add_item_dynamic_then_bound_never_reaches_the_dynamic_callback
+    at:     raise TypeError(
+    reason: TypeError: PanelKit: a discord.ui.DynamicItem (_Dyn) cannot be part of the panel. Dynamic items are dispatched through discord.py's global pattern map and never pass the panel's operator gate, so the panel takes static-custom_id items only.
+### 1b-panelkit-add_item-refusal-removed
+FAILED tests/test_panel_gate_one_door.py::test_i_panel_add_item_dynamic_then_setup_hook_never_reaches_the_dynamic_callback
+    at:     assert outcome == "refused at add_item"
+    reason: AssertionError: assert 'added; refused at setup_hook' == 'refused at add_item' |  | - refused at add_item
+### 1b-registration-point-check-removed
+FAILED tests/test_panel_gate_one_door.py::test_ii_registration_point_refuses_a_dynamic_item_that_skipped_add_item[clone]
+    at:     assert _DYN_HITS == [], f"non-operator reached the slipped DynamicItem: hits={_DYN_HITS}"
+    reason: AssertionError: non-operator reached the slipped DynamicItem: hits=[222] | assert [222] == []
+FAILED tests/test_panel_gate_one_door.py::test_ii_registration_point_refuses_a_dynamic_item_that_skipped_add_item[panel]
+    at:     assert _DYN_HITS == [], f"non-operator reached the slipped DynamicItem: hits={_DYN_HITS}"
+    reason: AssertionError: non-operator reached the slipped DynamicItem: hits=[222] | assert [222] == []
+### 3-summon-arming-removed
+FAILED tests/test_panel_gate_one_door.py::test_summon_arms_an_offloop_factory_panel_before_posting_it
+    at:     assert tasks == 1, "ViewStore dropped the tap: the summoned off-loop panel was never armed"
+    reason: AssertionError: ViewStore dropped the tap: the summoned off-loop panel was never armed | assert 0 == 1
+### 4-critical-log-removed
+FAILED tests/test_panel_gate_one_door.py::test_setup_hook_logs_the_refusal_at_critical_then_reraises[plain-view]
+    at:     assert len(critical) == 1, f"no CRITICAL refusal log at setup_hook: {logs}"
+    reason: AssertionError: no CRITICAL refusal log at setup_hook: [] | assert 0 == 1
+FAILED tests/test_panel_gate_one_door.py::test_setup_hook_logs_the_refusal_at_critical_then_reraises[stopped-panel]
+    at:     assert len(critical) == 1, f"no CRITICAL refusal log at setup_hook: {logs}"
+    reason: AssertionError: no CRITICAL refusal log at setup_hook: [] | assert 0 == 1
+## Item 2 mutants: the 5 new rogue rows of Section 7 ARE the mutation proof (blind on 0bf856e, red under 2c2f1a8+).
+## Section 8b — the 5 new AST mutants under the r2 guard (2c2f1a8+), violation reported for each:
+    assignment-alias-PanelKit-base: ['rogue.py:5: unresolved base PK of class S']
+    assignment-alias-View-base: ['rogue.py:5: unresolved base V of class R']
+    double-star-name: ['rogue.py:5: non-literal ** kw']
+    double-star-computed-key: ['rogue.py:5: non-literal ** {key: discord.ui.View()}']
+    double-star-pairs-call: ["rogue.py:4: non-literal ** dict([('view', discord.ui.View())])"]
