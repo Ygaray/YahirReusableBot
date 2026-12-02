@@ -1014,3 +1014,4 @@ gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x6
 `gitleaks_8.30.1_checksums.txt`. It ran `gitleaks detect --source . --log-opts=40ab4560773306c5b423b4b1c65d6180feec77ab..HEAD`
 before each push. The first push (34556c0) scanned 2 commits: no leaks found.
 Result: see the last line of this section.
+Result: no leaks found over 40ab456..HEAD (all round 5 fold commits, including the one carrying this line). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch, no tag, no PR, no merge. Next step (owner-gated): execute quick 261202-1na (not chained); consider folding N-4 (`export YAHIR_RIG`) at execute start.
