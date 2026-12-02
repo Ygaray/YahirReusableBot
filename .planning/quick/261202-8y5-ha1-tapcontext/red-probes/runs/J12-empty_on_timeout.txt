@@ -4,8 +4,8 @@ F...                                                                     [100%]
 ____________ test_j12_fresh_fails_closed[empty_on_timeout-timeout] _____________
 
 variant = 'empty_on_timeout', param = 'timeout'
-bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f61284e8ad0>, <test_ha2_probe.LoopThread object at 0x7f6129532a50>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f61284f4050>
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f8b63ce4ad0>, <test_ha2_probe.LoopThread object at 0x7f8b64d62a50>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f8b63cf0180>
 
     @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises"])
     @pytest.mark.parametrize("variant", ["contract", "empty_on_timeout", "empty_on_stopped", "raise_through", "no_proof_guard"])
@@ -44,14 +44,14 @@ E
 E         Right contains one more item: 'proof unavailable: timeout'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:380: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:389: AssertionError
 ------------------------------ Captured log setup ------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 13:25:19 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-02 15:37:00 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[empty_on_timeout-timeout]
-1 failed, 3 passed, 53 deselected in 0.91s
+1 failed, 3 passed, 53 deselected in 1.00s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

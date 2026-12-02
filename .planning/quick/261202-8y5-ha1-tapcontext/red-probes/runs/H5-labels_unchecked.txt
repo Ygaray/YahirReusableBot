@@ -43,12 +43,12 @@ variant = 'labels_unchecked', shape = 'wrong-length'
 E       AssertionError: H5: the labels result wrong-length was not refused by its rule before any edit: calls=['edit_message'] errors=[]
 E       assert ([('edit_messa...children=1>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f1e458fb5b0>, 'view': <PanelCloneView timeout=None children=1>})
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f47c5313910>, 'view': <PanelCloneView timeout=None children=1>})
 E         Use -v to get more diff)
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:633: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:645: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 08:01:47 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 15:36:44 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ______________ test_h5_labels_shape[labels_unchecked-not-a-list] _______________
 
 variant = 'labels_unchecked', shape = 'not-a-list'
@@ -94,9 +94,9 @@ E
 E         Use -v to get more diff and 1 == 1 and 'labels must return a list of 9 entries' in 'TapContext.ack failed: TypeError: slot_contributor: labels raised; no slot was rendered')
 E        +  where 1 = len(['TapContext.ack failed: TypeError: slot_contributor: labels raised; no slot was rendered'])
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:633: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:645: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 08:01:47 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 15:36:44 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ____________ test_h5_labels_shape[labels_unchecked-entry-not-tuple] ____________
 
 variant = 'labels_unchecked', shape = 'entry-not-tuple'
@@ -139,12 +139,12 @@ variant = 'labels_unchecked', shape = 'entry-not-tuple'
 E       AssertionError: H5: the labels result entry-not-tuple was not refused by its rule before any edit: calls=['edit_message'] errors=[]
 E       assert ([('edit_messa...children=1>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f1e4587b490>, 'view': <PanelCloneView timeout=None children=1>})
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f47c50afc70>, 'view': <PanelCloneView timeout=None children=1>})
 E         Use -v to get more diff)
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:633: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:645: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 08:01:47 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 15:36:44 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ___________ test_h5_labels_shape[labels_unchecked-primary-not-bool] ____________
 
 variant = 'labels_unchecked', shape = 'primary-not-bool'
@@ -187,12 +187,12 @@ variant = 'labels_unchecked', shape = 'primary-not-bool'
 E       AssertionError: H5: the labels result primary-not-bool was not refused by its rule before any edit: calls=['edit_message'] errors=[]
 E       assert ([('edit_messa...children=1>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f1e4587a0e0>, 'view': <PanelCloneView timeout=None children=1>})
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f47c50afd00>, 'view': <PanelCloneView timeout=None children=1>})
 E         Use -v to get more diff)
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:633: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:645: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 08:01:47 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 15:36:44 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ______________ test_h5_labels_shape[labels_unchecked-empty-label] ______________
 
 variant = 'labels_unchecked', shape = 'empty-label'
@@ -235,12 +235,12 @@ variant = 'labels_unchecked', shape = 'empty-label'
 E       AssertionError: H5: the labels result empty-label was not refused by its rule before any edit: calls=['edit_message'] errors=[]
 E       assert ([('edit_messa...children=1>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f1e458795a0>, 'view': <PanelCloneView timeout=None children=1>})
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f47c50adcf0>, 'view': <PanelCloneView timeout=None children=1>})
 E         Use -v to get more diff)
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:633: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:645: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 08:01:47 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 15:36:44 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _____________ test_h5_labels_shape[labels_unchecked-label-over-80] _____________
 
 variant = 'labels_unchecked', shape = 'label-over-80'
@@ -283,12 +283,12 @@ variant = 'labels_unchecked', shape = 'label-over-80'
 E       AssertionError: H5: the labels result label-over-80 was not refused by its rule before any edit: calls=['edit_message'] errors=[]
 E       assert ([('edit_messa...children=1>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f1e458796c0>, 'view': <PanelCloneView timeout=None children=1>})
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f47c50adf30>, 'view': <PanelCloneView timeout=None children=1>})
 E         Use -v to get more diff)
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:633: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:645: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 08:01:47 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 15:36:44 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-wrong-length]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-not-a-list]
@@ -296,6 +296,6 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-primary-not-bool]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-empty-label]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-label-over-80]
-6 failed, 1 passed, 221 deselected in 0.38s
+6 failed, 1 passed, 224 deselected in 0.30s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

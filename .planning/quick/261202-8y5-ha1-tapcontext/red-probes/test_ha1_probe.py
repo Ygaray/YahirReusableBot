@@ -9,7 +9,10 @@ rows into tests/test_tap_context.py against yahir_reusable_bot.discord.slots. R9
 methods on the tap path; H10 (r1, item R1-05) the factory's argument checks; the failure rows run over CASES (op x
 failure, r1 item R1-03). r2: R10 (item R2-01) checks the kit's other inputs on a tap render; H11 (item R2-02)
 finish after an ephemeral reply; CASES gains finish_after_reply-refused. r3: H12 (item R3-01) finish(view=None)
-removes the slot buttons (a no-slot clone); H2 covers finish(view="clone") only.
+removes the slot buttons (a no-slot clone); H2 covers finish(view="clone") only. r6: R6 gains ``weak_key`` (B1: the r5
+tap keyed in a WeakKeyDictionary; the walker now follows ``__weakref__`` and a weak reference's ``__callback__``) and
+walks labels' arguments at each call on the tap's ack (Q1, ``labels_gets_kit``); G2 gains the WeakKeyDictionary-key
+plants and a ``walker`` parameter (``r5_walker`` = the r5 harness, probe-only, red; ``contract`` = the current one).
 """
 
 from __future__ import annotations
@@ -214,18 +217,24 @@ def test_r5_traceback_frames(variant: str, case: str) -> None:
     assert hits == [], f"R5: a discord object reached app code through the traceback frames' f_locals: {hits}"
 
 
-@pytest.mark.parametrize("variant", ["contract", "reach_attr", "reach_closure"])
+@pytest.mark.parametrize("variant", ["contract", "reach_attr", "reach_closure", "weak_key", "labels_gets_kit"])
 def test_r6_tap_attributes_and_on_tap_args(variant: str) -> None:
     sk = use(variant)
-    seen: dict[str, Any] = {}
+    seen: dict[str, Any] = {"labels": []}
+
+    def labels(*args: Any, **kwargs: Any) -> list[Any]:
+        # r6 (Q1): labels' arguments are a channel entry too, walked at each call (the tap's ack renders its clone)
+        seen["labels"].append(h.walk([("labels.args", args), ("labels.kwargs", kwargs)]))
+        return _labels_default(None)
 
     async def on_tap(tap: Any, i: int) -> None:
         seen["hits"] = h.walk([("on_tap.args", (tap, i))])  # walked while the tap is open
         seen["public"] = sorted(n for n in dir(tap) if not n.startswith("_"))
         seen["vars"] = getattr(tap, "__dict__", None)
+        await tap.ack(embed=EMBED, content="r6", disabled=True)
 
     async def main() -> None:
-        _k, client = await _armed(sk, on_tap)
+        _k, client = await _armed(sk, on_tap, labels=labels)
         await _tap(client)
 
     asyncio.run(main())
@@ -236,6 +245,9 @@ def test_r6_tap_attributes_and_on_tap_args(variant: str) -> None:
     assert seen["public"] == ["ack", "finish", "message_id", "reply_ephemeral", "user_id"] and seen["vars"] is None, (
         f"R6: TapContext's public surface is {seen['public']}, vars={seen['vars']!r}"
     )
+    assert seen["labels"], "R6: labels never ran on the tap's ack"
+    via_labels = sorted({p for hits in seen["labels"] for p in hits})
+    assert via_labels == [], f"R6: a discord object reached app code through labels' arguments: {via_labels}"
 
 
 @pytest.mark.parametrize("variant", ["contract", "no_run_tap"])
@@ -866,7 +878,19 @@ def test_g1_predicate_fires_on_every_stand_in() -> None:
     assert [k for k, v in quiet.items() if h.is_discord(v)] == []
 
 
-def test_g2_walker_follows_every_named_edge_and_no_excluded_edge() -> None:
+def _ignore(*_a: Any) -> None:
+    return None
+
+
+@pytest.fixture
+def walker(request: Any) -> Any:
+    h.WALKER[0] = "r5" if request.param == "r5_walker" else "current"
+    yield request.param
+    h.WALKER[0] = "current"
+
+
+@pytest.mark.parametrize("walker", ["contract", "r5_walker"], indirect=True)
+def test_g2_walker_follows_every_named_edge_and_no_excluded_edge(walker: str) -> None:
     x = h.FakeInteraction(lambda v, m: None, custom_id=h.custom_id(1))
 
     class Slotted:
@@ -903,6 +927,20 @@ def test_g2_walker_follows_every_named_edge_and_no_excluded_edge() -> None:
         return a
 
     holder = Plain()
+
+    class WeakSlotted:  # r6 (B1): the r5 TapContext shape, a __weakref__ slot, keyed in a WeakKeyDictionary
+        __slots__ = ("a", "__weakref__")
+
+        def __init__(self) -> None:
+            self.a = 0
+
+    class WeakPlain:  # a __dict__ class keyed the same way (reached through weakref.getweakrefs)
+        pass
+
+    wk_slotted, wk_plain, wk_kept = WeakSlotted(), WeakPlain(), WeakPlain()
+    wkd: Any = weakref.WeakKeyDictionary()
+    wkd[wk_slotted] = Plain()  # the value holds the stand-in (.v), as _TapState held the interaction
+    wkd[wk_plain] = Plain()
     included = {
         "slot (mangled)": Slotted(), "vars": holder, "list": [x], "tuple": (x,), "set": {x}, "dict value": {"k": x},
         "dict key": {x: 1}, "exception args": RuntimeError(x), "__cause__": cause, "__context__": ctx,
@@ -911,9 +949,15 @@ def test_g2_walker_follows_every_named_edge_and_no_excluded_edge() -> None:
         "partial func": functools.partial(holder.m), "partial args": functools.partial(print, x),
         "partial keywords": functools.partial(print, end=x), "deque": collections.deque([x]),
         "mappingproxy": types.MappingProxyType({"k": x}),
+        "WeakKeyDictionary key (__weakref__ slot)": wk_slotted, "WeakKeyDictionary key (getweakrefs)": wk_plain,
+        "weakref callback": weakref.ref(wk_kept, functools.partial(_ignore, x)),
     }
     missed = [k for k, v in included.items() if not h.walk([(k, v)])]
     assert missed == [], f"G2: the walk does not follow {missed}"
+    via = h.walk([("k", wk_slotted)])
+    assert any(p.startswith("k.__weakref__.__callback__.__defaults__[0]") for p in via), (
+        f"G2: the walk does not report the __weakref__.__callback__ path: {via}"
+    )
 
     mod = types.ModuleType("m")
     mod.x = x  # type: ignore[attr-defined]

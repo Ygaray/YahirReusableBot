@@ -36,11 +36,18 @@ every other name changes ONE thing, so that a row turns red for its own reason:
   finish_any_order    ``finish`` ignores the kind of the first response (r2: no ``_order_refusal``)
   none_keeps_view     ``finish(view=None)`` sends no view argument, so the card keeps its buttons (r2 shape; r3)
   none_renders_slots  the contributor ignores the "none" mode, so finish(view=None)'s clone still has the slots (r3)
+  weak_key            the r5 shape (r6, B1): the tap has a ``__weakref__`` slot and is the key of a
+                      ``WeakKeyDictionary`` holding its state (``_WeakKeyTap`` / ``_TAP_WEAK``), instead of an int
+                      token keying the plain ``_TAP_STATE`` dict
+  labels_gets_kit     ``labels`` receives a holder of the selection AND the rendering kit, not the selection alone
+                      (r6, Q1)
 """
 
 from __future__ import annotations
 
 import inspect
+import itertools
+import types
 import weakref
 from collections.abc import Mapping
 from contextvars import ContextVar
@@ -97,17 +104,22 @@ class _TapState:
         self.first: str | None = None  # the kind of the interaction's one response: "edit" or "reply" (r2)
 
 
-_TAP_STATE: "weakref.WeakKeyDictionary[TapContext, _TapState]" = weakref.WeakKeyDictionary()
+# r6 (B1): the private state is keyed by an int token the tap holds in a slot; the dict is reachable only through
+# module globals. Tokens come from a module-private counter starting at 1 (0, a TapContext the app built, is never
+# issued; no token is issued twice), written by _open_tap, popped by _run_tap's finally.
+_TAP_STATE: dict[int, _TapState] = {}
+_TAP_TOKENS = itertools.count(1)
 
 
 class TapContext:
     """What on_tap gets: user_id, message_id, ack, finish, reply_ephemeral. Nothing else is public."""
 
-    __slots__ = ("_user_id", "_message_id", "_spare", "__weakref__")
+    __slots__ = ("_user_id", "_message_id", "_token", "_spare")  # the build: no "_spare" (variants only)
 
     def __init__(self, user_id: int, message_id: int) -> None:
         self._user_id = user_id
         self._message_id = message_id
+        self._token = 0  # names no entry until _open_tap sets a fresh one
 
     @property
     def user_id(self) -> int:
@@ -127,11 +139,38 @@ class TapContext:
         return await _surface(self, "reply_ephemeral", None, text, None)
 
 
+class _WeakKeyTap(TapContext):
+    """weak_key variant only: the r5 shape, a TapContext with a ``__weakref__`` slot, keyed weakly."""
+
+    __slots__ = ("__weakref__",)
+
+
+_TAP_WEAK: "weakref.WeakKeyDictionary[TapContext, _TapState]" = weakref.WeakKeyDictionary()
+
+
+def _state_of(tap: TapContext) -> _TapState | None:
+    """The open tap's state, or None. Exact types only: an unbound call with another object, or a ``_token`` slot
+    the app rewrote to a non-int, runs no app method (no __hash__ / __eq__ / descriptor of an app object)."""
+    if _v("weak_key"):
+        return _TAP_WEAK.get(tap)
+    if type(tap) is not TapContext:
+        return None
+    token = tap._token
+    return dict.get(_TAP_STATE, token) if type(token) is int else None
+
+
+def _close(tap: TapContext) -> None:
+    if _v("weak_key"):
+        _TAP_WEAK.pop(tap, None)
+    else:
+        _TAP_STATE.pop(tap._token, None)
+
+
 async def _surface(tap: TapContext, op: str, embed: Any, content: Any, flag: Any) -> None:
     """The frame app code sees in a traceback: it holds tap, op, the app's own arguments, their plain copy and a
     str only (no discord object). App inputs are made plain HERE (``_plain``), before any frame holds one."""
     if _v("reach_frame"):
-        held = _TAP_STATE.get(tap)  # noqa: F841 - the variant keeps the tap's state in the raising frame
+        held = _state_of(tap)  # noqa: F841 - the variant keeps the tap's state in the raising frame
     if _v("no_plain"):
         args, text = (embed, content, flag), None
     else:
@@ -141,11 +180,11 @@ async def _surface(tap: TapContext, op: str, embed: Any, content: Any, flag: Any
     if text is not None:
         raise TapError(text) from None
     if _v("raw_errors"):
-        await _OPS[op](_TAP_STATE[tap], *args)
+        await _OPS[op](_state_of(tap), *args)
         return None
     if _v("reach_context") or _v("reach_cause"):
         try:
-            await _OPS[op](_TAP_STATE[tap], *args)
+            await _OPS[op](_state_of(tap), *args)
         except Exception as exc:
             if _v("reach_cause"):
                 raise TapError(_describe(op, exc)) from exc
@@ -224,7 +263,7 @@ def _plain(op: str, embed: Any, content: Any, flag: Any) -> tuple[tuple[Any, ...
 async def _attempt(tap: TapContext, op: str, args: tuple[Any, ...]) -> tuple[str | None, Any, Any]:
     """Runs one operation; RETURNS its failure text (never raises), so no frame holding the interaction is
     ever on a TapError's traceback."""
-    state = _TAP_STATE.get(tap)
+    state = _state_of(tap)
     if state is None:
         return f"TapContext.{op}: this tap is closed (on_tap returned); nothing was sent.", None, None
     try:
@@ -240,7 +279,7 @@ async def _attempt(tap: TapContext, op: str, args: tuple[Any, ...]) -> tuple[str
 def _order_refusal(tap: TapContext, op: str) -> str | None:
     """finish edits only after ack or as the first response: after an ephemeral reply, ``@original`` is the reply,
     not the tapped card (discord.py 2.7.1 edit_original_response), so finish is refused and nothing is sent (r2)."""
-    state = _TAP_STATE.get(tap)
+    state = _state_of(tap)
     if op == "finish" and state is not None and state.first == "reply":
         return "TapContext.finish: the tap's response was an ephemeral reply; finish edits only after ack; nothing was sent."
     return None
@@ -310,7 +349,12 @@ def _render(kit: PanelKit, disabled: bool, mode: str) -> PanelCloneView:
         _TAP_RENDER.reset(token)
 
 
+_LABELS_KIT: list[Any] = [None]  # labels_gets_kit variant only: the kit of the clone being rendered
+
+
 async def _op_ack(state: _TapState, embed: Any, content: Any, disabled: Any) -> Any:
+    if _v("labels_gets_kit"):
+        _LABELS_KIT[0] = state.kit
     clone = _render(state.kit, disabled is True, "labels")
     if _v("ack_plain_view"):
         plain = discord.ui.View(timeout=None)
@@ -368,8 +412,13 @@ _OPS = {"ack": _op_ack, "finish": _op_finish, "reply_ephemeral": _op_reply}
 
 
 def _open_tap(interaction: Any, kit: PanelKit) -> TapContext:
-    tap = TapContext(int(interaction.user.id), int(interaction.message.id))
-    _TAP_STATE[tap] = _TapState(interaction, kit)
+    if _v("weak_key"):
+        tap: TapContext = _WeakKeyTap(int(interaction.user.id), int(interaction.message.id))
+        _TAP_WEAK[tap] = _TapState(interaction, kit)
+    else:
+        tap = TapContext(int(interaction.user.id), int(interaction.message.id))
+        tap._token = next(_TAP_TOKENS)
+        _TAP_STATE[tap._token] = _TapState(interaction, kit)
     if _v("reach_attr"):
         tap._spare = interaction
     if _v("reach_closure"):
@@ -385,7 +434,7 @@ async def _run_tap(on_tap: Callable[..., Any], tap: TapContext, index: int) -> N
         pass
     finally:
         if not _v("keep_state"):
-            _TAP_STATE.pop(tap, None)
+            _close(tap)
 
 
 def _kit_of(view: object) -> PanelKit | None:
@@ -419,7 +468,7 @@ class _SlotButton(discord.ui.Button):
             try:
                 await self._on_tap(tap, self._index)
             finally:
-                _TAP_STATE.pop(tap, None)
+                _close(tap)
             return
         await _run_tap(self._on_tap, tap, self._index)
 
@@ -494,7 +543,8 @@ def slot_contributor(
         if mode == "none" and not _v("none_renders_slots"):
             return []
         if mode == "labels" or _v("canonical_calls_labels"):
-            specs = _slot_specs(labels, selection, count)
+            arg = types.SimpleNamespace(selection=selection, kit=_LABELS_KIT[0]) if _v("labels_gets_kit") else selection
+            specs = _slot_specs(labels, arg, count)
         else:
             specs = [(str(i), False) for i in range(1, count + 1)]
         items: list[discord.ui.Item] = []

@@ -4,7 +4,7 @@ F                                                                        [100%]
 ______________ test_j10_fresh_sees_a_later_mutation[cached_fresh] ______________
 
 variant = 'cached_fresh'
-bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f45412e0ad0>, <test_ha2_probe.LoopThread object at 0x7f454230aa50>, <PanelKit timeout=None children=1>)
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f5f9daf4ad0>, <test_ha2_probe.LoopThread object at 0x7f5f9eba6a50>, <PanelKit timeout=None children=1>)
 
     @pytest.mark.parametrize("variant", ["contract", "cached_fresh"])
     def test_j10_fresh_sees_a_later_mutation(variant: str, bot: Any) -> None:
@@ -31,9 +31,9 @@ E         Use -v to get more diff
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 13:25:17 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-02 15:36:57 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j10_fresh_sees_a_later_mutation[cached_fresh]
-1 failed, 56 deselected in 0.21s
+1 failed, 56 deselected in 0.18s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

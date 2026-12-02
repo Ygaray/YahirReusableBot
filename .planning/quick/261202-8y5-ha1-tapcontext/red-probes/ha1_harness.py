@@ -10,6 +10,9 @@ as it catches the real objects; G1 proves it fires on each. The failure rows rai
 The walk (rows R1-R8; G2 proves each edge, included and excluded):
   included edges  instance ``vars()``; every ``__slots__`` slot along the MRO (name-mangled); list / tuple / set /
                   frozenset / collections.deque items; dict and types.MappingProxyType keys and values;
+                  (r6, B1) an object's weak references: its ``__weakref__`` slot (``obj.__weakref__`` when not None)
+                  and every ``weakref.getweakrefs(obj)`` entry; a weak reference's ``__callback__`` (a function, so
+                  its ``__defaults__`` / ``__closure__`` follow) and its own slots (``KeyedRef.key``);
                   functools.partial ``func``, ``args``, ``keywords``; BaseException ``args``, ``__cause__``, ``__context__``,
                   ``__traceback__``; traceback ``tb_frame`` -> that frame's ``f_locals`` and ``tb_next``; a frame
                   reached directly -> its ``f_locals``; function ``__closure__`` cells, ``__defaults__``,
@@ -20,7 +23,8 @@ The walk (rows R1-R8; G2 proves each edge, included and excluded):
                   ``__globals__``; frame ``f_globals``, ``f_builtins``, ``f_back``, ``f_code``; coroutine /
                   generator frames (``cr_frame``, ``cr_await``, ``gi_frame``); asyncio task introspection; ``gc``;
                   the items of C containers that expose neither ``__dict__`` nor ``__slots__`` and are not listed
-                  above (``array.array``, ``memoryview``, ``itertools`` objects, ``contextvars.Context``): leaves.
+                  above (``array.array``, ``memoryview``, ``itertools`` objects, ``contextvars.Context``): leaves;
+                  (r6) weakref proxies (``weakref.ProxyType`` / ``CallableProxyType``): leaves.
   Containers are read through their base type's own iterator (``list.__iter__``, ``dict.items``), so a container
   subclass's methods never run inside the walk. A discord object is reported and not descended into. The walk FAILS (AssertionError) when it reaches its node
   limit, so an over-large graph never passes as "nothing reached".
@@ -46,6 +50,9 @@ MESSAGE_ID = 999
 REPLY_ID = 7001  # the ephemeral message a type-4 send_message response creates (r2, R2-02)
 
 HUB_MODULE_PREFIXES = ("yahir_reusable_bot", "tap_sketch")
+# Probe-only switch (r6, B1; NOT moved into tests/): "r5" restores the r5 walker, which skipped the ``__weakref__``
+# slot and followed no weak reference's callback, so G2's ``r5_walker`` case shows the edge it could not see.
+WALKER = ["current"]
 _LEAF = (type(None), bool, int, float, complex, str, bytes, bytearray, range, type, types.ModuleType,
          types.CodeType, types.BuiltinFunctionType, types.CoroutineType, types.GeneratorType,
          types.AsyncGeneratorType, asyncio.Task, asyncio.Future)
@@ -72,7 +79,7 @@ def _slot_names(cls: type) -> list[str]:
         if isinstance(slots, str):
             slots = (slots,)
         for s in slots:
-            if s in ("__dict__", "__weakref__"):
+            if s == "__dict__" or (s == "__weakref__" and WALKER[0] == "r5"):
                 continue
             if s.startswith("__") and not s.endswith("__"):
                 s = f"_{klass.__name__.lstrip('_')}{s}"
@@ -81,8 +88,18 @@ def _slot_names(cls: type) -> list[str]:
 
 
 def edges(obj: object) -> list[tuple[str, object]]:
-    if isinstance(obj, _LEAF) or is_discord(obj):
+    if type(obj) in _PROXIES or isinstance(obj, _LEAF) or is_discord(obj):
         return []
+    out = _edges(obj)
+    if WALKER[0] != "r5":  # (r6, B1) every weak reference to obj, after its own edges (a slot path is found first)
+        out += [(f".getweakrefs()[{n}]", r) for n, r in enumerate(weakref.getweakrefs(obj))]
+    return out
+
+
+_PROXIES = (weakref.ProxyType, weakref.CallableProxyType)
+
+
+def _edges(obj: object) -> list[tuple[str, object]]:
     out: list[tuple[str, object]] = []
     if isinstance(obj, types.TracebackType):
         out.append((".tb_frame", obj.tb_frame))
@@ -107,7 +124,16 @@ def edges(obj: object) -> list[tuple[str, object]]:
         return out
     if isinstance(obj, weakref.ref):
         ref = obj()
-        return [(".()", ref)] if ref is not None else []
+        out = [(".()", ref)] if ref is not None else []
+        if WALKER[0] != "r5":  # (r6, B1) the callback and a subclass's own slots (KeyedRef.key, WeakMethod's)
+            if obj.__callback__ is not None:
+                out.append((".__callback__", obj.__callback__))
+            for s in _slot_names(type(obj)):
+                try:
+                    out.append((f".{s}", getattr(obj, s)))
+                except AttributeError:
+                    pass
+        return out
     if isinstance(obj, functools.partial):
         return [(".func", obj.func), (".args", obj.args), (".keywords", obj.keywords)]
     for base in (list, tuple, set, frozenset, collections.deque):

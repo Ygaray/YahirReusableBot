@@ -11,14 +11,9 @@
 #     MP rows:    rows `ID[sub] ID ...` [reason `PATTERN` ...]   the rows the mutation proof must turn red; `[sub]`
 #                 narrows to the params whose pytest id contains `sub`; the optional `reason` patterns are added to
 #                 each listed row's probe reasons (r2, R2-05: see the MP check below)
-# Cell macros (r2, R2-07; expanded in every CMD and PATH before anything else, so a saved header is the EXPANDED
-# command): {PROBE} = uv run --frozen pytest -q -p no:cacheprovider <task dir>/red-probes/test_ha1_probe.py,
-# {PRUNS} = <task dir>/red-probes/runs, {TAP} = uv run --frozen pytest -q tests/test_tap_context.py,
-# {SITES} = uv run --frozen pytest -q tests/test_panel_view_sites.py, {RRUNS} = <task dir>/red-runs; HA-2 fold (r4):
-# {PROBE2} = uv run --frozen pytest -q -p no:cacheprovider <task dir>/red-probes/test_ha2_probe.py (the HA-2 probes, rows
-# PJ*), {REG} = uv run --frozen pytest -q tests/test_registration_proof.py (the HA-2 build rows J1-J13, S2)
-# (<task dir> = .planning/quick/261202-8y5-ha1-tapcontext). Marker macros (r4, expanded in the `red marker` cell only):
-# {NOSLOTS} / {NOREG} = the regex `No module named 'yahir_reusable_bot\.discord\.slots'` / `...registration'`.
+# No cell macros (r6, pre-check Q2): the r2/r4 macros ({PROBE}, {PRUNS}, {TAP}, ...) were expanded once in the plan
+# by expand-cells.py, because the room's precheck-redruns.py has no macro step. Every cell is literal: `save` runs
+# exactly the cell's CMD and `check` compares each saved header with exactly the cell's CMD.
 # `build` marks a run the BUILD makes (red-runs/, absent at the plan head). Probe rows (ids `P...`) carry no `build`
 # tag: their files are saved at plan time under red-probes/runs/.
 #
@@ -55,23 +50,9 @@ plan, root, argv = sys.argv[1], sys.argv[2], sys.argv[3:]
 CELL = re.compile(r"^`(?P<cmd>[^`]+)`\s*(?:->|→)\s*`(?P<path>[^`]+)`\s*(?P<build>build)?\s*$")
 SEP = re.compile(r"^\s*\|[\s:|-]+\|\s*$")
 MARK = re.compile(r"^(?P<kind>reason|rows)\s+(?P<body>(?:`[^`]+`\s*)+?)(?:\s*reason\s+(?P<extra>(?:`[^`]+`\s*)+))?$")
-TASK = ".planning/quick/261202-8y5-ha1-tapcontext"
-MACROS = {"{PROBE}": f"uv run --frozen pytest -q -p no:cacheprovider {TASK}/red-probes/test_ha1_probe.py",
-          "{PRUNS}": f"{TASK}/red-probes/runs", "{TAP}": "uv run --frozen pytest -q tests/test_tap_context.py",
-          "{SITES}": "uv run --frozen pytest -q tests/test_panel_view_sites.py", "{RRUNS}": f"{TASK}/red-runs",
-          "{PROBE2}": f"uv run --frozen pytest -q -p no:cacheprovider {TASK}/red-probes/test_ha2_probe.py",
-          "{REG}": "uv run --frozen pytest -q tests/test_registration_proof.py",
-          "{NOSLOTS}": r"No module named 'yahir_reusable_bot\.discord\.slots'",
-          "{NOREG}": r"No module named 'yahir_reusable_bot\.discord\.registration'"}
-
-def expand(text):
-    for k, v in MACROS.items():
-        text = text.replace(k, v)
-    return text
-
 def cell_match(cell):
-    """CELL on the macro-expanded cell (a macro never holds a backtick)."""
-    return CELL.match(expand(cell))
+    """CELL on the cell exactly as the plan holds it (r6: no macro expansion)."""
+    return CELL.match(cell)
 KOPT = re.compile(r"""(?:^|\s)-k\s+(?:"([^"]+)"|'([^']+)'|(\S+))""")
 NODE = re.compile(r"::(test_\w+)")
 FAILED = re.compile(r"^FAILED (\S+)")
@@ -188,7 +169,7 @@ for kind, rid, cell, _ in found:
         cmd_of[rid] = m["cmd"]
 probe_marks = {}
 for kind, rid, cell, mk in found:
-    pm = MARK.match(expand(mk.strip())) if kind == "red" and rid.startswith("P") else None
+    pm = MARK.match(mk.strip()) if kind == "red" and rid.startswith("P") else None
     if pm and pm["kind"] == "reason":
         probe_marks[rid] = re.findall(r"`([^`]+)`", pm["body"])
 n_red = n_guard = 0
@@ -213,7 +194,7 @@ for kind, rid, cell, mk in found:
     n_red += 1
     if not m:
         bad.append(f"{rid}\tred\tcell isn't `CMD` -> `PATH` [build]"); continue
-    mm = MARK.match(expand(mk.strip()))
+    mm = MARK.match(mk.strip())
     if not mm:
         bad.append(f"{rid}\tred\tno parsable red marker (reason `PATTERN`... or rows `ID[sub] ...`)"); continue
     got = read_saved(os.path.join(root, m["path"]), m["cmd"])

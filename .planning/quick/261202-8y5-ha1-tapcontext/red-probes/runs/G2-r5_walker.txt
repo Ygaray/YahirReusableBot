@@ -1,0 +1,84 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_g2_walker_follows_every_named_edge_and_no_excluded_edge and r5_walker"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_g2_walker_follows_every_named_edge_and_no_excluded_edge[r5_walker] ____
+
+walker = 'r5_walker'
+
+    @pytest.mark.parametrize("walker", ["contract", "r5_walker"], indirect=True)
+    def test_g2_walker_follows_every_named_edge_and_no_excluded_edge(walker: str) -> None:
+        x = h.FakeInteraction(lambda v, m: None, custom_id=h.custom_id(1))
+    
+        class Slotted:
+            __slots__ = ("a", "__b")
+    
+            def __init__(self) -> None:
+                self.a = 0
+                self.__b = x
+    
+        class Plain:
+            def __init__(self) -> None:
+                self.v = x
+    
+            def m(self) -> None:
+                return None
+    
+        def raiser() -> None:
+            local = x  # noqa: F841 - the frame local the walk must find
+            raise RuntimeError("synthetic")
+    
+        try:
+            raiser()
+        except RuntimeError as err:
+            tb_err = err
+        cause = RuntimeError("c")
+        cause.__cause__ = RuntimeError("inner", x)
+        ctx = RuntimeError("c")
+        ctx.__context__ = RuntimeError("inner", x)
+    
+        def closure() -> Any:
+            return x
+    
+        def with_default(a: Any = x) -> Any:
+            return a
+    
+        holder = Plain()
+    
+        class WeakSlotted:  # r6 (B1): the r5 TapContext shape, a __weakref__ slot, keyed in a WeakKeyDictionary
+            __slots__ = ("a", "__weakref__")
+    
+            def __init__(self) -> None:
+                self.a = 0
+    
+        class WeakPlain:  # a __dict__ class keyed the same way (reached through weakref.getweakrefs)
+            pass
+    
+        wk_slotted, wk_plain, wk_kept = WeakSlotted(), WeakPlain(), WeakPlain()
+        wkd: Any = weakref.WeakKeyDictionary()
+        wkd[wk_slotted] = Plain()  # the value holds the stand-in (.v), as _TapState held the interaction
+        wkd[wk_plain] = Plain()
+        included = {
+            "slot (mangled)": Slotted(), "vars": holder, "list": [x], "tuple": (x,), "set": {x}, "dict value": {"k": x},
+            "dict key": {x: 1}, "exception args": RuntimeError(x), "__cause__": cause, "__context__": ctx,
+            "traceback frame local": tb_err, "closure cell": closure, "function default": with_default,
+            "bound method __self__": holder.m, "weakref": weakref.ref(holder),
+            "partial func": functools.partial(holder.m), "partial args": functools.partial(print, x),
+            "partial keywords": functools.partial(print, end=x), "deque": collections.deque([x]),
+            "mappingproxy": types.MappingProxyType({"k": x}),
+            "WeakKeyDictionary key (__weakref__ slot)": wk_slotted, "WeakKeyDictionary key (getweakrefs)": wk_plain,
+            "weakref callback": weakref.ref(wk_kept, functools.partial(_ignore, x)),
+        }
+        missed = [k for k, v in included.items() if not h.walk([(k, v)])]
+>       assert missed == [], f"G2: the walk does not follow {missed}"
+E       AssertionError: G2: the walk does not follow ['WeakKeyDictionary key (__weakref__ slot)', 'WeakKeyDictionary key (getweakrefs)', 'weakref callback']
+E       assert ['WeakKeyDict...ref callback'] == []
+E         
+E         Left contains 3 more items, first extra item: 'WeakKeyDictionary key (__weakref__ slot)'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:956: AssertionError
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_g2_walker_follows_every_named_edge_and_no_excluded_edge[r5_walker]
+1 failed, 230 deselected in 0.17s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

@@ -22,7 +22,8 @@
 #           header; a test BODY crash with a pytest `failed` summary (reason mismatch); an MP file whose failures are in
 #           another row; an MP marker listed per param group with one group not red; (r2, R2-05) an MP file whose listed
 #           row fails for another reason, and an MP marker with no reason to check; a red row with no marker; a guard
-#           that exits 1; a build-tagged row with no file.
+#           that exits 1; a build-tagged row with no file; (r6, Q2) a cell that still holds a macro (`{PRUNS}`): redruns.sh
+#           expands nothing, so it is read literally and fails (no saved file).
 # usage: selftest.sh [REV]     (exit 1 if any case is not as expected; the temp dir is removed on exit)
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -247,6 +248,8 @@ sed -i 's/^exit: 0$/exit: 1/' "$RROOT/runs/PG1.txt"
 expect "planted: green guard whose run exits 1"      1 "PG1	guard	.*must end .exit: 0." rr check '^P'
 rm -f "$RROOT/red-runs/R5.txt"
 expect "planted: build row with no file"             1 "R5	red	no saved file at red-runs/R5.txt" rr check '^R'
+sed 's#`runs/PR1.txt`#`{PRUNS}/PR1.txt`#' "$RP" > "$TMP/rr-macro.md"
+expect "planted: a macro left in a cell (r6: none expanded)" 1 "PR1	red	no saved file at \{PRUNS\}/PR1.txt" env PLAN="$TMP/rr-macro.md" ROOT="$RROOT" "$RR" check '^P'
 
 [ $fail = 0 ] && echo "# selftest: every planted failure caught, every control clean" || echo "# selftest: FAILED"
 exit $fail

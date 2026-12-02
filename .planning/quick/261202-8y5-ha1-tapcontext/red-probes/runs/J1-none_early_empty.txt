@@ -4,7 +4,7 @@ F                                                                        [100%]
 _______ test_j1_clean_after_setup_hook_and_none_before[none_early_empty] _______
 
 variant = 'none_early_empty'
-bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f5b654f4ad0>, <test_ha2_probe.LoopThread object at 0x7f5b665cea50>, <PanelKit timeout=None children=1>)
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f9bcfef0ad0>, <test_ha2_probe.LoopThread object at 0x7f9bd0f2ea50>, <PanelKit timeout=None children=1>)
 
     @pytest.mark.parametrize("variant", ["contract", "none_early_empty"])
     def test_j1_clean_after_setup_hook_and_none_before(variant: str, bot: Any) -> None:
@@ -22,6 +22,6 @@ WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j1_clean_after_setup_hook_and_none_before[none_early_empty]
-1 failed, 56 deselected in 0.25s
+1 failed, 56 deselected in 0.20s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1
