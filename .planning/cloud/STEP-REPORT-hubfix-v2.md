@@ -1188,3 +1188,4 @@ c4bd250e…; `plan-check-record` cycle 1 `--begin`, then `--finish` with verdict
 gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x64); its sha256 matched
 `gitleaks_8.30.1_checksums.txt`. `gitleaks detect --source . --log-opts=1e240be..HEAD` ran before each push: e6e88da had
 no leaks (pushed as a fast-forward).
+Result: no leaks found over 1e240be..HEAD (e6e88da and the round 8 report commit). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch, no tag, no PR, no merge. Next step (owner-gated): one small fold of R8-01 (plus R8-02/R8-03 INFO), a fresh check, then re-seal.
