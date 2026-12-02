@@ -93,16 +93,16 @@ async def _anoop(*a: Any) -> None:
 @pytest.mark.parametrize("variant", ["panel-assign", "panel-dict-write", "clone-assign",
                                      "clone-dict-write"])
 def test_R3_instance_walk_children_patch(variant: str):
-    rogue_hits: list[int] = []
+    other_hits: list[int] = []
 
     async def _main() -> tuple[str, bool]:
-        rogue = discord.ui.View(timeout=None)
-        rogue.add_item(_Probe(rogue_hits))
+        plain = discord.ui.View(timeout=None)
+        plain.add_item(_Probe(other_hits))
         panel = PanelKit(**_kwargs([]))
         client = build_client(on_message=_noop, view=panel)
         store = _store(client)
         target: Any = panel if variant.startswith("panel") else panel.build_render_view()
-        shadow = lambda: iter(rogue.children)  # noqa: E731
+        shadow = lambda: iter(plain.children)  # noqa: E731
         outcome = ""
         if variant.endswith("assign"):
             try:
@@ -124,14 +124,14 @@ def test_R3_instance_walk_children_patch(variant: str):
                 outcome = "registered"
         store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
         await _drain()
-        rogue_filed = any(
-            getattr(it, "view", None) is rogue for m in store._views.values() for it in m.values()
+        plain_filed = any(
+            getattr(it, "view", None) is plain for m in store._views.values() for it in m.values()
         )
-        return outcome, rogue_filed
+        return outcome, plain_filed
 
-    outcome, rogue_filed = asyncio.run(_main())
-    assert rogue_hits == [], (
-        f"non-operator reached a rogue item via an instance walk_children patch: hits={rogue_hits}"
+    outcome, plain_filed = asyncio.run(_main())
+    assert other_hits == [], (
+        f"non-operator reached a rogue item via an instance walk_children patch: hits={other_hits}"
     )
     expected = {
         "panel-assign": "refused at assignment",
@@ -140,7 +140,7 @@ def test_R3_instance_walk_children_patch(variant: str):
         "clone-dict-write": "refused at registration",
     }[variant]
     assert outcome == expected
-    assert not rogue_filed
+    assert not plain_filed
 
 
 # ---------------------------------------------------------------------------------- #
@@ -148,7 +148,7 @@ def test_R3_instance_walk_children_patch(variant: str):
 
 
 def test_R4_instance_build_render_view_patch_dict_write():
-    rogue_hits: list[int] = []
+    other_hits: list[int] = []
     executed: list[int] = []
 
     async def _main() -> str:
@@ -157,7 +157,7 @@ def test_R4_instance_build_render_view_patch_dict_write():
         def _plain(*, disabled: bool = False) -> Any:
             executed.append(1)
             v = discord.ui.View(timeout=None)
-            v.add_item(_Probe(rogue_hits))
+            v.add_item(_Probe(other_hits))
             return v
 
         panel.__dict__["build_render_view"] = _plain
@@ -176,8 +176,8 @@ def test_R4_instance_build_render_view_patch_dict_write():
         return "registered"
 
     outcome = asyncio.run(_main())
-    assert rogue_hits == [], (
-        f"non-operator reached the item via a dict-written build_render_view: hits={rogue_hits}"
+    assert other_hits == [], (
+        f"non-operator reached the item via a dict-written build_render_view: hits={other_hits}"
     )
     assert outcome == "refused at setup_hook"
     assert executed == [], "the door executed the shadow before refusing it"

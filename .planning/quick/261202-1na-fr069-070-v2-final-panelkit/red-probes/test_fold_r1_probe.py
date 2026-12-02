@@ -430,8 +430,8 @@ def _bind_callable_violations(tree: ast.AST, name: str) -> list[str]:
     "def f(state, v):\n    s = state.store_view\n    s(v, 1)\n",
 ], ids=["alias-call", "functools-partial", "loop-call_soon", "getattr-string", "store_view-alias"])
 def test_B1_rule_1b_flags_every_value_use(snippet: str) -> None:
-    got = _bind_callable_violations(ast.parse(snippet), "rogue.py")
-    assert got and all(g.startswith("rogue.py:") for g in got), got
+    got = _bind_callable_violations(ast.parse(snippet), "added.py")
+    assert got and all(g.startswith("added.py:") for g in got), got
 
 
 def test_B1_rule_1b_package_is_clean() -> None:
@@ -449,13 +449,13 @@ def test_B1_rule_1b_package_is_clean() -> None:
 
 
 def test_e1513f5_fact_a_mixin_subclass_is_accepted_and_reached() -> None:
-    rogue_hits: list[int] = []
+    other_hits: list[int] = []
 
     async def _main() -> None:
-        rogue = discord.ui.View(timeout=None)
-        rogue.add_item(_Probe(rogue_hits))
+        plain = discord.ui.View(timeout=None)
+        plain.add_item(_Probe(other_hits))
         cls = type("_PastFinalWalk", (_Swallow, PanelKit),
-                   {"walk_children": lambda self: iter(rogue.children)})
+                   {"walk_children": lambda self: iter(plain.children)})
         panel = cls(**_panel_kwargs([]))
         client = build_client(on_message=_noop, view=panel)
         await client.setup_hook()  # accepted: no TypeError at e1513f5
@@ -465,4 +465,4 @@ def test_e1513f5_fact_a_mixin_subclass_is_accepted_and_reached() -> None:
         await _drain()
 
     asyncio.run(_main())
-    assert rogue_hits == [NON_OPERATOR_ID]
+    assert other_hits == [NON_OPERATOR_ID]

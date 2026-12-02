@@ -25,12 +25,12 @@ class _EditResp:
 
 def test_r3_f1_build_render_view_override_binds_a_plain_view():
     hits: list[int] = []
-    rogue_hits: list[int] = []
+    other_hits: list[int] = []
 
     class _Sub(PanelKit):  # accepted on e1513f5: build_render_view is not in _GATE_METHODS
         def build_render_view(self, *, disabled: bool = False) -> Any:
             v = discord.ui.View(timeout=None)
-            v.add_item(_Probe(rogue_hits))
+            v.add_item(_Probe(other_hits))
             return v
 
     async def _main() -> None:
@@ -52,21 +52,21 @@ def test_r3_f1_build_render_view_override_binds_a_plain_view():
         return None
 
     asyncio.run(_main())
-    assert rogue_hits == [], f"non-operator reached the item via the hub's cue bind of an overridden build_render_view: hits={rogue_hits}"
+    assert other_hits == [], f"non-operator reached the item via the hub's cue bind of an overridden build_render_view: hits={other_hits}"
 
 
 def test_r3_codex_walk_children_override_hides_a_rogue_views_items():
-    rogue_hits: list[int] = []
+    other_hits: list[int] = []
     holder: dict[str, Any] = {}
 
     class _Sub(PanelKit):  # accepted on e1513f5: walk_children is not in _GATE_METHODS
         def walk_children(self):  # the door and registration point walk this; so does ViewStore.add_view
-            yield from holder['rogue'].children
+            yield from holder['plain'].children
 
     async def _main() -> None:
-        rogue = discord.ui.View(timeout=None)  # built on the running loop (dispatchable)
-        rogue.add_item(_Probe(rogue_hits))
-        holder['rogue'] = rogue
+        plain = discord.ui.View(timeout=None)  # built on the running loop (dispatchable)
+        plain.add_item(_Probe(other_hits))
+        holder['plain'] = plain
         panel = _Sub(**_kwargs([]))
         client = build_client(on_message=_noop, view=panel)
         await client.setup_hook()
@@ -77,18 +77,18 @@ def test_r3_codex_walk_children_override_hides_a_rogue_views_items():
         await _drain()
 
     asyncio.run(_main())
-    assert rogue_hits == [], f"non-operator reached a rogue View's item filed through an overridden walk_children: hits={rogue_hits}"
+    assert other_hits == [], f"non-operator reached a rogue View's item filed through an overridden walk_children: hits={other_hits}"
 
 
 def test_r3_instance_walk_children_patch_on_a_plain_panelkit():
     """Finality does not stop an INSTANCE attribute: same route without a subclass."""
-    rogue_hits: list[int] = []
+    other_hits: list[int] = []
 
     async def _main() -> None:
-        rogue = discord.ui.View(timeout=None)
-        rogue.add_item(_Probe(rogue_hits))
+        plain = discord.ui.View(timeout=None)
+        plain.add_item(_Probe(other_hits))
         panel = PanelKit(**_kwargs([]))
-        panel.walk_children = lambda: iter(rogue.children)
+        panel.walk_children = lambda: iter(plain.children)
         client = build_client(on_message=_noop, view=panel)
         await client.setup_hook()
         store = client._connection._view_store
@@ -96,16 +96,16 @@ def test_r3_instance_walk_children_patch_on_a_plain_panelkit():
         await _drain()
 
     asyncio.run(_main())
-    assert rogue_hits == [], f"non-operator reached a rogue item via an instance walk_children patch: hits={rogue_hits}"
+    assert other_hits == [], f"non-operator reached a rogue item via an instance walk_children patch: hits={other_hits}"
 
 
 def test_r3_instance_build_render_view_patch_on_a_plain_panelkit():
-    rogue_hits: list[int] = []
+    other_hits: list[int] = []
 
     async def _main() -> None:
         panel = PanelKit(**_kwargs([]))
         def _plain(*, disabled: bool = False) -> Any:
-            v = discord.ui.View(timeout=None); v.add_item(_Probe(rogue_hits)); return v
+            v = discord.ui.View(timeout=None); v.add_item(_Probe(other_hits)); return v
         panel.build_render_view = _plain
         client = build_client(on_message=_noop, view=panel)
         await client.setup_hook()
@@ -121,7 +121,7 @@ def test_r3_instance_build_render_view_patch_on_a_plain_panelkit():
         await _drain()
 
     asyncio.run(_main())
-    assert rogue_hits == [], f"non-operator reached the item via an instance build_render_view patch: hits={rogue_hits}"
+    assert other_hits == [], f"non-operator reached the item via an instance build_render_view patch: hits={other_hits}"
 
 
 def test_any_panelkit_subclass_is_refused_at_class_definition():

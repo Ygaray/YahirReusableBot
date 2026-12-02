@@ -19,7 +19,8 @@
 #           a red row whose run exits 0, a red row that crashes, a green guard whose run exits non-zero, and a run
 #           saved with its CMD split into words (precheck-redruns.py requotes `"a or b"` as `'a or b'`, I-3); review r1
 #           fold C1: a test BODY crash (ImportError) WITH a pytest `failed` summary (precheck alone passes it, shown by a
-#           control), a mutation-proof file whose failures are in another row, a red row with no red marker; and
+#           control), a mutation-proof file whose failures are in another row, a red row with no red marker, an MP
+#           marker listed per param group with one group not red (review r1 fold b, R7-04); and
 #           YAHIR_RIG unset or naming a tree without precheck-redruns.py (both exit 2).
 #           part 2 also plants (review r1 fold C2) a scope cell naming `tests/test_reporting_hooks.py.bak`: no credit.
 #           precheck-redruns.py comes from $YAHIR_RIG (read-only). NO default (review r1 fold): this script and
@@ -298,6 +299,11 @@ cp "$TMP/R1.keep" "$RROOT/red-runs/R1.txt"
 resave "$RROOT/red-runs/MP1.txt" "bash fx/red.sh" "$TMP/fx/red5.sh"
 expect "planted: MP file whose failures are in another row (C1)" 1 "MP1	red	.*listed row R1\[p1\] has no FAILED id" rr check
 cp "$TMP/MP1.keep" "$RROOT/red-runs/MP1.txt"
+# R7-04 (review r1 fold b): a marker listing one entry per param group, as MP15 lists `R54[PanelKit-] R54[PanelCloneView-]`,
+# fails when one group is not red: the saved MP1 run fails R1[p1] only, so `R1[p2]` has no FAILED id
+sed 's#rows `R1\[p1\]`#rows `R1[p1] R1[p2]`#' "$RP" > "$TMP/rr-pergroup.md"
+grep -qF 'rows `R1[p1] R1[p2]`' "$TMP/rr-pergroup.md" || { echo "WRONG  precondition: the per-group plant did not land"; fail=1; }
+expect "planted: MP marker per group, one group not red (R7-04)" 1 "MP1	red	.*listed row R1\[p2\] has no FAILED id" env PLAN="$TMP/rr-pergroup.md" ROOT="$RROOT" "$RR" check
 sed 's#^| R5 | another row | reason [^|]*|#| R5 | another row | - |#' "$RP" > "$TMP/rr-nomarker.md"
 grep -q '^| R5 | another row | - |' "$TMP/rr-nomarker.md" || { echo "WRONG  precondition: the no-marker plant did not land"; fail=1; }
 expect "planted: red row with no red marker (C1)" 1 "R5	red	no parsable red marker" env PLAN="$TMP/rr-nomarker.md" ROOT="$RROOT" "$RR" check
