@@ -6,3 +6,8 @@
   0.4.0 (one tag); (c) patch 0.4.1.
   **Recommendation: (a).** Why: tags are immutable and v2's 0.4.0 is a sealed, reviewed security release; an additive
   API is a minor under the 0.x rule (ECOSYSTEM §7), at the cost of one more tag (GsdAlertBot repins once to v0.5.0).
+
+## HA-2 fold
+
+No new owner-level question (0). HA-2 is additive, rides HA1-Q1's release (0.5.0) and the same repin; engineering
+details are decided in the plan.

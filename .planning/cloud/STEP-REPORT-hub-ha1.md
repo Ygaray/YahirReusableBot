@@ -1,4 +1,6 @@
-RESULT: PARTIAL (round cap reached: check round 3 found 1 BLOCKER (R3-01, finish(view=None) kept the buttons); revision r3 fixed it but no 4th check round is allowed, so the plan is NOT sealed and no seal file exists)
+RESULT: DONE (HA-2 fold)
+
+(Earlier first line, for the HA-1 step: RESULT: PARTIAL (round cap reached ... not sealed). Superseded by the HA-2 fold below, which re-checked and sealed the whole unit.)
 
 # Step report: hub HA-1, `slot_contributor` + `TapContext` (quick 261202-8y5): plan step
 
@@ -135,3 +137,127 @@ Start 2026-12-02T06:25:30Z; push time is in the final commit's timestamp (about 
 | checker r3 | opus | 180,496 | 39 | 7.9 min |
 | planner revision r3 | opus | 207,413 | 71 | 10.0 min |
 | total (subagents) | | 1,784,098 | 396 | |
+
+## HA-2 fold
+
+Scheduled step: fold hub ask HA-2 (registration proof; teamlead T-6474, Q-743) into the HA-1 unit, fresh check rounds,
+seal. Plan only: no library code, no tests under `tests/`.
+
+### HEADs
+- YahirReusableBot-cloud `cloud/hub-ha1-tapcontext`, fast-forward from aece47858d398ba6f02642d6cf3864b4ed80ae2f:
+  r4 (fold) 35ed215eab98dfbd102e3ca0f210dc17c9205d0c; plan-check f1 ca33e4e; r5 8e3481bf8e708571c4ee89353ab6500a11a37cef;
+  plan-check f2 35f1b239a185e4c95f1cfad0a12bdf871c9e083d (the seal's `head_sha` 35f1b23); the seal file and this report
+  are in the next commit, which is the pushed HEAD (`git log -1 origin/cloud/hub-ha1-tapcontext`).
+- Ask input: `origin/cloud/hub-ha1-ha2-inputs` @2d36750f662b4bf5754916649ebe70597d928559, `.planning/cloud/inputs/hub-ask-HA-2.md`,
+  copied unchanged to the task dir as `hub-ask-HA-2.md` (not pushed to that branch).
+- GSD-alert-bot: 4c1b45909d2b042c77353901d932e75070e10314 (cloud/p4-s13-inputs, detached, read-only, not pushed).
+- yahir-gsd: origin/personal 53c2638326c3a2bdb50379b7d9667204054b9af5 (`npm ci` + `npm run build:lib` local only).
+
+### Plan
+`261202-8y5-PLAN.md`: 1,147 lines, 153,598 bytes, sha256 9e1ca40e55d4ffc7a60e61b9175038e16e1b90918a01ebfc96069cbbfbc9927d
+(the sealed digest). Tasks 1-3 now cover HA-1 and HA-2 (no new task); build gate: after v2 lands (V-1..V-10).
+
+### HA-2 surface (new module `yahir_reusable_bot/discord/registration.py`, re-exported from `yahir_reusable_bot.discord`)
+- `registration_proof(client) -> list[str]`: text only, `[]` = clean, never raises.
+- Record: `build_client` records what it installed once, just before `return client` (the kit, the view store,
+  `on_*` names with their function objects, `_listeners`, `extra_events`) in a module-private `WeakKeyDictionary`
+  (values keep their key alive: one record per client for the process; stated, F1-03).
+- Equality: one helper compares current state to the record in both directions, by name and object identity, for
+  `on_*` and both listener maps (D-71: extra, changed, missing all count; never a list of forms).
+- Views: clean only if the view is the kit itself or an exact `PanelCloneView` whose owner is the kit; any other view
+  (plain View, another kit's clone, incl. summon's clone of a different `panel_factory()` kit, Out of model 13) is
+  reported. Dynamic items: any registered one is reported.
+- `setup_hook` runs the proof as its last step (after v2's checks and the registered log) and keeps the result.
+- `BotThread.registration_mismatches(*, fresh=False, timeout=2.0) -> list[str] | None`: fresh=False returns a copy of
+  the kept result (read once; assigned once, never mutated) or None before setup_hook; fresh=True runs the proof on the
+  bot loop via `run_coroutine_threadsafe` (directly if already on the loop thread), fail-closed one-entry lists
+  `proof unavailable: timeout` / `proof unavailable: bot loop not running` / `proof unavailable: raised <Type>`, never
+  `[]` on failure, never raises; None before setup_hook.
+- `gateway.py` is now edited (about 25 added lines; no existing line changed); the HA-1 text saying it is not edited
+  is fixed. v2's registration checks (`_require_panelkit`, `_bindable` / `_refuse_dynamic_items`,
+  `_start_listening_from_store` -> `_assert_registrable`) run at registration and are separate; HA-2 only reads and
+  reports after them and does not replace or weaken any of them.
+
+### Ask rows and mutants -> row / MP / red run (saved under `red-probes/runs/`; sketch `red-probes/proof_sketch.py`, probe `red-probes/test_ha2_probe.py`)
+| ask row / mutant | row | MP | red run |
+|---|---|---|---|
+| clean `[]`; None before setup_hook | J1 | | J1-none_early_empty.txt |
+| extra view | J2 | MP29 (owner not compared) | J2-no_view_check.txt, J2-any_clone.txt |
+| dynamic item | J3 | | J3-no_dynamic_check.txt |
+| extra `on_*` (`on_interaction` set after setup) | J4 | | J4-record_late.txt |
+| changed `on_*` (`on_message` swapped) | J5 | MP28 (names only) | J5-names_only.txt |
+| missing hub `on_*` | J6 | MP25 | J6-subset.txt |
+| extra listener | J7 | | J7-no_listener_check.txt |
+| missing listener | J8 | MP25 | J8-subset.txt, J8-no_listener_check.txt |
+| clone of the kit built after taps stays clean | J9 | | J9-kit_only.txt (via HA-1's tap path) |
+| fresh=True from a non-loop thread sees a later mutation | J10 | | J10-cached_fresh.txt |
+| fail closed: timeout / stopped loop / raising proof | J12 | MP27 ([] on timeout) | J12-empty_on_timeout.txt, J12-empty_on_stopped.txt, J12-raise_through.txt, J12-no_proof_guard.txt |
+| mutant: subset instead of equality | J6 / J8 | MP25 | J6-subset.txt, J8-subset.txt |
+| mutant: caller-thread read (assertion on the loop thread) | J11 | MP26 | J11-caller_thread.txt, J11-block_on_loop.txt |
+| mutant: `[]` on timeout | J12[timeout] | MP27 | J12-empty_on_timeout.txt |
+| text only (HA-1's reach walker on the result) | J13 | | J13-objects_in_result.txt |
+| export | S2 | | build-time red |
+Contract run: contract-ha2.txt. HA-2 probe totals: 57 cases, 21 failed (exactly the variant cases, each for its own
+row's reason), 36 passed. HA-1 probe totals unchanged: 98 failed / 130 passed.
+
+### Check rounds (whole unit HA-1 + HA-2; every agent general-purpose, model opus, FRESH, told to read agents/gsd-planner.md / agents/gsd-plan-checker.md first)
+| round | verdict | revision |
+|---|---|---|
+| fold | n/a | r4: HA-2 folded (planner) |
+| f1 | ISSUES FOUND (0 BLOCKER, 1 WARNING, 6 INFO). R3-01 (finish(view=None) removes the buttons) verified closed by r3; r1-r3 items closed. F1-01 WARNING: summon's clone is owned by `panel_factory()`'s kit, not always the build_client kit | r5: closed F1-01..F1-07 exactly |
+| f2 | PASSED (0 BLOCKER, 0 WARNING, 3 INFO); F1-01..07, R3-01, r1-r3 closed | none |
+Open INFO (in `PLAN-CHECK.md`): F2-01 size at the ~150 KiB ceiling; F2-02 PJ11 saved with the r4 probe source (re-run
+gives the same reason); F2-03 two wording slips (:234-235, :388).
+
+### Seal
+GSD gate: plan-open attempt 232afb5cf34de2bd1160d672a12fec99; plan-check-record cycle 1 `issues` (0/1), cycle 2
+`passed` (0/0); plan-seal exit 0. Committed seal file:
+`.planning/quick/261202-8y5-ha1-tapcontext/.gsd-stage-plan.done.json`, sha256
+5da263f93ef2880498dc74d174f410582d107ef09ffbdbf38e762b26958b0a49 (head_sha 35f1b23, plan digest 9e1ca40e..., check cycle 2
+passed). Read before commit: no credential, no host path. `.git/info/exclude` holds only `*.lock` and `.gsd-plan-check*`.
+
+### Script outputs (orchestrator re-run at r5; full outputs in check-inputs.txt)
+- `anchor-sweep.sh` plan mode: exit 0, `# 126 sed rows, 0 failing; mode: plan (base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)`; `--build`: exit 1, 116 of 126 failing (by design).
+- `change-list.sh`: exit 0, `# 14 files covered, 0 omission(s)`.
+- `selftest.sh`: exit 0, `# selftest: every planted failure caught, every control clean`.
+- `redruns.sh check '^P'`: exit 0, `# 47 red row(s), 6 guard row(s) selected, 0 failing`; all rows: exit 1, 73 failing
+  (build files absent, by design).
+- Pre-fold baseline at aece478: 89 rows / 9 files / selftest clean / 28 red + 5 guard, all exit 0.
+
+### S-489 grep
+`grep -rniE "bypass|rogue|hostile|attack|exploit|malicious|leak"` over the task dir excluding BRIEF*, CHECKER-BRIEF*
+and PLAN-CHECK* (which quote the rule itself): 0 hits.
+
+### Size and hours (whole unit; estimates from the plan's Sizing)
+About 2,110 changed lines (HA-1 1,510 + HA-2 600: registration.py ~200, gateway.py ~25,
+tests/test_registration_proof.py ~330, __init__ 3, CHANGELOG 9, EXTENSION-GUIDE 35). Build 9.5-10.5 agent-hours (HA-2
+adds ~2.5 h); review: one code-review round after Task 2 (~1.5-2 h); the plan is sealed, so no further plan-check
+round is required unless a later fold reopens it. Rows: 39 red-first build rows + V40, 29 MPs, 4 guards.
+
+### Deviations
+1. Two optional extras by the planner beyond the ask: MP28 (names only) and MP29 (clone owner); fresh=True on the
+   loop's own thread runs the proof directly; an unfillable record reports "unreadable" instead of raising.
+2. Plan is 153,598 bytes, at the brief's ~150 KB ceiling only in KiB (F2-01, INFO).
+3. Briefs `BRIEF-HA2.md` and `CHECKER-BRIEF-HA2.md` are committed in the task dir. The gate's lock and check files
+   stay uncommitted (excluded).
+4. Release stays 0.5.0 (HA1-Q1); HA-2 rides the same tag and repin. Tag/repin/deploy stay human-gated.
+
+### Questions
+0 new owner-level questions (a "HA-2 fold" section saying so is appended to `.planning/cloud/QUESTIONS-hub-ha1.md`).
+
+### gitleaks
+gitleaks 8.30.1 came from the official GitHub release tarball (linux x64), sha256 OK against
+`gitleaks_8.30.1_checksums.txt`; `gitleaks version` -> 8.30.1 before the fold work. `gitleaks detect --source .
+--log-opts=aece47858d398ba6f02642d6cf3864b4ed80ae2f..HEAD` runs before the push; result below in the push note.
+
+### Wall time
+Start 2026-12-02T13:03:21Z; seal 13:51:25Z; push time is the final commit's timestamp (~50 min).
+
+### Tokens (subagents, as reported by the harness; the orchestrator's own count is not visible)
+| agent | model | tokens | tool uses | wall |
+|---|---|---|---|---|
+| planner r4 (fold) | opus | 336,826 | 83 | 22.2 min |
+| checker f1 | opus | 193,337 | 46 | 7.0 min |
+| planner r5 | opus | 220,867 | 73 | 10.6 min |
+| checker f2 | opus | 167,536 | 27 | 4.6 min |
+| total | | 918,566 | 229 | |
