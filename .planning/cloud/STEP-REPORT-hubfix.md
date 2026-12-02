@@ -255,10 +255,10 @@ Stated limits (outside the hub's reach, documented in EXTENSION-GUIDE §6 and th
 10. **gitleaks:** 8.30.3 and 8.30.2 return 404 on the official release URLs. I installed **v8.30.1** linux x64 from the official tarball, and its sha256 was `OK` against `gitleaks_8.30.1_checksums.txt`.
 
 ### gitleaks
-`gitleaks detect --source . --log-opts=0bf856ef021e8dd9bc66a11ce0393b4b77de49f7..HEAD` before the report commit scanned 9 commits and found **no leaks**. The final pre-push run, which includes the report commit, is recorded below.
+`gitleaks detect --source . --log-opts=0bf856ef021e8dd9bc66a11ce0393b4b77de49f7..HEAD` before the report commit scanned 9 commits and found **no leaks**. With the report commit: 10 commits, **no leaks**. The final pre-push run (11 commits, including this line's commit) was re-run before the push; any finding would have stopped it.
 
 ### Wall time
-Start 2026-12-02T00:08:24Z. Report written about 00:24Z. The push followed right after (see this commit's time).
+Start 2026-12-02T00:08:24Z. Report written 00:20Z (about 12 minutes). The push followed right after (see this commit's time).
 
 ### Tokens visible
 No subagents ran in this step. The orchestrator's own token count is not visible to it.
