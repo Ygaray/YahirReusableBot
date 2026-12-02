@@ -1,4 +1,4 @@
-# check inputs — §B fold, plan head 64cbc9f (the commit before this file), base e1513f5
+# check inputs — round 5 fold, plan head 42ae44b (the commit before this file), base e1513f5
 
 ## anchor-sweep.sh (plan mode: base e1513f5 + mandated lines)
 ```
@@ -252,10 +252,88 @@ E-2	ECOSYSTEM.md	0 changed	ANCHOR
 exit 1
 ```
 
-## precheck-redruns.py check --json (yahir-rig b3de07a)
+## precheck-redruns.py check --json (yahir-rig b3de07a; plan-time: every cell is build, so this passes without files)
 ```
-{"q2": [], "rows": 65, "build": 65}
+{"q2": [], "rows": 47, "build": 47}
 exit 0
+```
+
+## redruns.sh check (the build criterion; at this unbuilt head it FAILS: no saved file yet)
+```
+R40	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R40.txt
+R44	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R44.txt
+R48	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R48.txt
+# 47 red row(s), 19 guard row(s) selected, 66 failing
+exit 1
+```
+
+## redruns.sh list (what the build saves: 65 distinct files; R29 reuses R5's)
+```
+R1	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R1.txt	red
+R2	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R2.txt	red
+R3	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R3.txt	red
+R4	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R4.txt	red
+R5	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R5.txt	red
+R6	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R6.txt	red
+R7	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R7.txt	red
+R8	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R8.txt	red
+R9	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R9.txt	red
+R11	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R11.txt	red
+R12a	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R12a.txt	red
+R12b	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R12b.txt	red
+R15	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R15.txt	red
+R16	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R16.txt	red
+R17	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R17.txt	red
+R18	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R18.txt	red
+R20	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R20.txt	red
+R22	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R22.txt	red
+R24	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R24.txt	red
+R25	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R25.txt	red
+R33	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R33.txt	red
+R41	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R41.txt	red
+R42	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R42.txt	red
+R43	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R43.txt	red
+R49	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R49.txt	red
+R50	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R50.txt	red
+R51	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R51.txt	red
+R52	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R52.txt	red
+MP1	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP1.txt	red
+MP2	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP2.txt	red
+MP3	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP3.txt	red
+MP4a	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP4a.txt	red
+MP4b	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP4b.txt	red
+MP4c	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP4c.txt	red
+MP5	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP5.txt	red
+MP6	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP6.txt	red
+MP7	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP7.txt	red
+MP8	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP8.txt	red
+MP9	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP9.txt	red
+MP10	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP10.txt	red
+MP11	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP11.txt	red
+MP12	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP12.txt	red
+MP13	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP13.txt	red
+MP14a	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP14a.txt	red
+MP14b	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP14b.txt	red
+MP14c	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP14c.txt	red
+R10	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R10.txt	guard
+R12c	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R12c.txt	guard
+R13	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R13.txt	guard
+R14	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R14.txt	guard
+R19	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R19.txt	guard
+R21	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R21.txt	guard
+R23	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R23.txt	guard
+R26	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R26.txt	guard
+R27	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R27.txt	guard
+R28	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R28.txt	guard
+R30	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R30.txt	guard
+R31	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R31.txt	guard
+R32	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R32.txt	guard
+R34	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R34.txt	guard
+R35	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R35.txt	guard
+R36	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R36.txt	guard
+R40	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R40.txt	guard
+R44	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R44.txt	guard
+R48	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R48.txt	guard
 ```
 
 ## change-list.sh
@@ -322,10 +400,12 @@ exit 0
 
 ## selftest.sh
 ```
-# selftest — scripts and plan as committed at 64cbc9f9d090, detached worktree /tmp/tmp.CCe8PXPUym/wt
+# selftest — scripts and plan as committed at 42ae44bfa683, detached worktree /tmp/tmp.kE5AWJbT4Y/wt
 ok     committed: anchor sweep, plan mode (exit 0, shows /# [0-9]+ sed rows, 0 failing/)
 ok     committed: anchor sweep --build, unbuilt (exit 1, shows /A-29	.*ANCHOR/)
 ok     committed: change list (exit 0, shows / 0 omission/)
+ok     committed: plan-time Q2 (all build) (exit 0, shows /"q2": \[\]/)
+ok     committed: redruns.sh check, unbuilt (exit 1, shows /red row\(s\), [0-9]+ guard row\(s\) selected, [1-9][0-9]* failing/)
 ok     planted: drifted mandated line (A-29) (exit 1, shows /^A-29	.*0 changed	ANCHOR/)
 ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
 ok     planted: drifted kept base line (A-2) (exit 1, shows /^A-2	.*0 changed	ANCHOR/)
@@ -348,9 +428,26 @@ ok     fixture: missing anchor (exit 1, shows /A-4	.*0 changed	ANCHOR/)
 ok     fixture: duplicate anchor (exit 1, shows /A-5	.*2 changed	ANCHOR/)
 ok     fixture: anchor file missing (exit 1, shows /A-6	.*0 changed	ANCHOR/)
 ok     fixture control: near-miss name not a hit (exit 0, shows / 0 omission/)
+ok     fixture: map row with no parsable sed (I-6) (exit 1, shows /A-7	-	0 changed	ANCHOR \(no parsable sed/)
 ok     fixture: empty anchor map fails closed (exit 1, shows /# 0 sed rows/)
 ok     fixture: empty names fail closed (exit 1, shows /0 derived names/)
 ok     fixture: a list line is not a table cell (exit 1, shows /0 scope paths/)
+ok     fixture control: plain precheck passes with no files (exit 0, shows /"build": 2/)
+ok     fixture: redruns check before any save (exit 1, shows /R1	red	no saved file/)
+ok     fixture: list dedupes a cited file (exit 0, shows /^R3	red-runs/R3.txt	/)
+ok     fixture: saved runs pass (header = cell) (exit 0, shows /2 red row\(s\), 1 guard row\(s\) selected, 0 failing/)
+ok     fixture: ROWS filter selects one row (exit 0, shows /1 red row\(s\), 0 guard row\(s\) selected, 0 failing/)
+ok     planted: red row whose run exits 0 (exit 1, shows /R1	red	.*exit 0: not red/)
+ok     planted: red row that crashes (exit 1, shows /R1	red	.*is a crash/)
+ok     planted: CMD split into words (I-3) (exit 1, shows /R1	red	.*is the output of .bash -c 'echo/)
+ok     planted: green guard whose run exits 1 (exit 1, shows /R3	guard	.*must end .exit: 0./)
 # selftest: every planted failure caught, every control clean
+exit 0
+```
+
+## simulated correct build (worktree of e1513f5; every Mandated line appended, every replaced OLD line removed), --build
+```
+12 files mandated, 71 lines; 46 OLD lines removed
+# 120 sed rows, 0 failing; mode: --build (real files)
 exit 0
 ```
