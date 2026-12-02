@@ -1,0 +1,25 @@
+E       AssertionError: non-operator reached the item via the hub's cue bind of an overridden build_render_view: hits=[222]
+E         Left contains one more item: 222
+E         Use -v to get more diff
+2026-12-02 01:14:04 [error    ] panel command callback failed  custom_id=mk:cmd:status
+E       AssertionError: non-operator reached a rogue View's item filed through an overridden walk_children: hits=[222]
+E         Left contains one more item: 222
+E         Use -v to get more diff
+E       AssertionError: non-operator reached a rogue item via an instance walk_children patch: hits=[222]
+E         Left contains one more item: 222
+E         Use -v to get more diff
+E       AssertionError: non-operator reached the item via an instance build_render_view patch: hits=[222]
+E         Left contains one more item: 222
+E         Use -v to get more diff
+2026-12-02 01:14:04 [error    ] panel command callback failed  custom_id=mk:cmd:status
+E       Failed: DID NOT RAISE TypeError
+E       Failed: DID NOT RAISE TypeError
+E       Failed: DID NOT RAISE any of (TypeError, ValueError)
+FAILED tests/test_r3_routes_probe.py::test_r3_f1_build_render_view_override_binds_a_plain_view
+FAILED tests/test_r3_routes_probe.py::test_r3_codex_walk_children_override_hides_a_rogue_views_items
+FAILED tests/test_r3_routes_probe.py::test_r3_instance_walk_children_patch_on_a_plain_panelkit
+FAILED tests/test_r3_routes_probe.py::test_r3_instance_build_render_view_patch_on_a_plain_panelkit
+FAILED tests/test_r3_routes_probe.py::test_any_panelkit_subclass_is_refused_at_class_definition
+FAILED tests/test_r3_routes_probe.py::test_any_panelclone_subclass_is_refused_at_class_definition
+FAILED tests/test_r3_routes_probe.py::test_f3_summon_refuses_a_stopped_factory_panel_before_any_write
+7 failed in 0.16s
