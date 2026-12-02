@@ -320,12 +320,18 @@ def test_j11_fresh_reads_on_the_bot_loop(variant: str, param: str, bot: Any, mon
     use(variant)
     _setup_on_loop(bt, lt)
     real, seen = sk.registration_proof, []
+    real_prove, seen_prove = sk._prove, []  # r5 (F1-07): the read itself, not only the public name
 
     def recording(client: Any) -> list[str]:
         seen.append(threading.get_ident())
         return real(client)
 
+    def recording_prove(client: Any) -> list[Any]:
+        seen_prove.append(threading.get_ident())
+        return real_prove(client)
+
     monkeypatch.setattr(sk, "registration_proof", recording)
+    monkeypatch.setattr(sk, "_prove", recording_prove)
     if param == "worker-thread":
         out: list[Any] = []
         t = threading.Thread(target=lambda: out.append(sk.registration_mismatches(bt, fresh=True)))
@@ -334,6 +340,9 @@ def test_j11_fresh_reads_on_the_bot_loop(variant: str, param: str, bot: Any, mon
         assert out == [[]], f"J11: fresh=True from a worker thread: {out!r}"
         assert seen == [lt.ident], (
             f"J11: the proof read client state on a thread other than the bot loop's: ran on {seen!r}, loop {lt.ident!r}")
+        assert seen_prove == [lt.ident], (
+            f"J11: the proof read client state on a thread other than the bot loop's: _prove ran on {seen_prove!r}, "
+            f"loop {lt.ident!r}")
     else:
         async def on_loop() -> Any:
             t0 = time.monotonic()

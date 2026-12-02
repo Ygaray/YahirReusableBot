@@ -1,6 +1,6 @@
-# check inputs — quick 261202-8y5 (HA-1 + HA-2) plan head r4 (HA-2 fold) = aece478 + this task dir's working tree
+# check inputs — quick 261202-8y5 (HA-1 + HA-2) plan head r5 (plan-check f1 fold) = aece478 + this task dir's working tree
 # (uncommitted; the orchestrator commits it). Every output below was produced by running the command shown, from the
-# hub checkout /home/user/YahirReusableBot-cloud, at 2026-12-02T13:25Z. selftest.sh tests the task dir's working copy against a
+# hub checkout /home/user/YahirReusableBot-cloud, at 2026-12-02T13:44Z. selftest.sh tests the task dir's working copy against a
 # scratch export of HEAD (git archive; nothing written outside its temp dir).
 
 ## 1. anchor-sweep.sh (plan mode: base 15d2c8451 + v2 mandated lines + HA-1/HA-2 mandated lines)
@@ -302,7 +302,7 @@ exit: 0
 
 ```
 $ bash .planning/quick/261202-8y5-ha1-tapcontext/selftest.sh
-# selftest — scripts and plan from the working copy of .planning/quick/261202-8y5-ha1-tapcontext; tree = export of HEAD in /tmp/tmp.CUtH7TACYf/wt
+# selftest — scripts and plan from the working copy of .planning/quick/261202-8y5-ha1-tapcontext; tree = export of HEAD in /tmp/tmp.S1hQvrzyHk/wt
 ok     plan mode (base + v2 overlay + HA-1 mandated) (exit 0, shows /# [0-9]+ sed rows, 0 failing/)
 ok     plan mode without the v2 overlay (exit 1, shows /V-1	.*ANCHOR/)
 ok     --build at the unbuilt head (v2 rows) (exit 1, shows /V-1	.*ANCHOR/)
@@ -552,7 +552,7 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h7_canonical_mode_builds_all_slots_without_labels[canonical_calls_labels]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_host_check]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[keep_state]
-98 failed, 130 passed in 2.49s
+98 failed, 130 passed in 2.80s
 exit: 1
 ```
 
@@ -581,7 +581,7 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[raise_through-raises]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[no_proof_guard-body-raises]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j13_result_is_text_only[objects_in_result]
-21 failed, 36 passed in 4.48s
+21 failed, 36 passed in 4.47s
 exit: 1
 ```
 
@@ -591,29 +591,29 @@ exit: 1
 $ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/frames_probe.py
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 (1) live stack while on_tap runs (innermost first, via f_back; f_back is an EXCLUDED edge):
-2026-12-02 13:26:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 13:45:31 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     on_tap_stack           locals=['_', 'f', 'i', 'tap'] discord_locals=[]
     _run_tap               locals=['index', 'on_tap', 'tap'] discord_locals=[]
     callback               locals=['interaction', 'kit', 'self', 'tap'] discord_locals=['interaction', 'kit', 'self']
     _scheduled_task        locals=['allow', 'interaction', 'item', 'self'] discord_locals=['interaction', 'item', 'self']
 (2) traceback chain of the TapError app code catches (ack on a deleted message):
-2026-12-02 13:26:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 13:45:31 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 Task was destroyed but it is pending!
-task: <Task pending name='view-arm-9689044e6436b66b258cf2affbb740a6' coro=<BaseView.wait() done, defined at /home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py:686> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /home/user/YahirReusableBot-cloud/yahir_reusable_bot/discord/gateway.py:245]>
+task: <Task pending name='view-arm-1edf5340132dc69fae4d005306bcba76' coro=<BaseView.wait() done, defined at /home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py:686> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /home/user/YahirReusableBot-cloud/yahir_reusable_bot/discord/gateway.py:245]>
     on_tap_ack             locals=['caught', 'i', 'tap'] discord_locals=[]
     ack                    locals=['content', 'disabled', 'embed', 'self'] discord_locals=[]
     _surface               locals=['args', 'carried', 'content', 'embed', 'flag', 'op', 'result', 'tap', 'text'] discord_locals=[]
     type=TapError args=('TapContext.ack failed: NotFound: 404 Not Found (error code: 10008): Unknown Message',) vars={} cause=None context=None suppress_context=True
 (3) traceback chain of an Exception that leaves on_tap:
-2026-12-02 13:26:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 13:45:31 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     _run_tap               locals=['index', 'on_tap', 'tap'] discord_locals=[]
     on_tap_raise           locals=['i', 'stored', 'tap'] discord_locals=[]
 (4) traceback chain of an exception raised by labels:
-2026-12-02 13:26:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 13:45:31 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     _labels_result         locals=['count', 'labels', 'selection'] discord_locals=[]
     labels                 locals=['lab', 'selection'] discord_locals=[]
 (5) an exception the kit's registry raised on a tap render, as _attempt catches it (before / after _detach):
-2026-12-02 13:26:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-02 13:45:31 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
     before tb[0] hub=True  _attempt               locals=['args', 'exc', 'op', 'state', 'tap', 'text'] discord_locals=[]
     before tb[1] hub=True  _op_ack                locals=['content', 'disabled', 'embed', 'state'] discord_locals=[]
     before tb[2] hub=True  _render                locals=['disabled', 'kit', 'mode', 'token'] discord_locals=['kit']
@@ -635,4 +635,4 @@ exit: 0
 ```
 
 ## Footer
-Plan: 261202-8y5-PLAN.md, 1150 lines, 159071 bytes at this head (r4, HA-2 fold). Expected exits: §1 0, §1b 1, §2 0, §3 0, §4 0, §4b 1, §5 1, §5b 1, §6 0 (all as observed above).
+Plan: 261202-8y5-PLAN.md, 1147 lines, 153598 bytes at this head (r5, plan-check f1 fold; r4 was 1150 lines, 159071 bytes). Expected exits: §1 0, §1b 1, §2 0, §3 0, §4 0, §4b 1, §5 1, §5b 1, §6 0 (all as observed above).
