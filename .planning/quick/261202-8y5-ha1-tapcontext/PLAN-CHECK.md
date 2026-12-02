@@ -1,6 +1,7 @@
 # Plan check summary: quick 261202-8y5 (HA-1 slot_contributor + TapContext, with HA-2 registration proof folded in)
 
-STATUS: NOT SEALED. Pre-check B1 fold (r6) check round b1: ISSUES FOUND (1 BLOCKER, 0 WARNING, 3 INFO). The r5 seal was removed by plan-open (the plan changed); no new seal.
+STATUS: NOT SEALED. B1F-01 fold (r7) check round b2: ISSUES FOUND (0 BLOCKER, 1 WARNING, 1 INFO); b1's B1F-01..04 closed. No seal.
+(Earlier: pre-check B1 fold (r6) check round b1: ISSUES FOUND (1 BLOCKER, 0 WARNING, 3 INFO).)
 (The r5 seal file `.gsd-stage-plan.done.json` is deleted in this commit: plan-open removed it and its digest no longer matches r6.)
 
 ## HA-1 rounds (earlier step; round cap reached there, not sealed)
@@ -40,3 +41,21 @@ STATUS: NOT SEALED. Pre-check B1 fold (r6) check round b1: ISSUES FOUND (1 BLOCK
 2. B1F-02 INFO: MP30 / MP31 name only `R6`; add reason patterns `__weakref__\.__callback__` / `labels' arguments`.
 3. B1F-03 INFO: sketch `ack`/`finish` keyword defaults (`disabled=True`, `view="clone"`) vs the plan's no-defaults N-4/N-5.
 4. B1F-04 INFO: plan 179,339 bytes (r5 153,598; Q2 macro expansion ~16.8 KB, accepted by BRIEF-B1).
+
+
+## B1F-01 fold (this step; whole unit; GSD plan-open attempt 3d1aae21..., cycle 1 `issues` (0/1), attempt aborted)
+| round | checker (fresh, opus) | verdict | revision (fresh planner, opus) |
+|---|---|---|---|
+| fold | n/a | n/a | r7 (3a42787): B1F-01 (`_run_tap` pops by `token` read once; H9 `token-rewritten`, PH9b, MP32, N-123), B1F-02 (MP30/MP31 reasons; redruns.sh pins MP reasons), B1F-03 (sketch no defaults), B1F-04 (183,324 bytes) |
+| b2 | PLAN-CHECK-b2.md | ISSUES FOUND (0 BLOCKER, 1 WARNING, 1 INFO); B1F-01..04 verified closed | none (one round only; not forced) |
+
+## Open items after b2 (for the next fold)
+1. B2-01 WARNING (pre-existing since r6): `_state_of` (sketch tap_sketch.py:160, N-121, Private state :165-167) reads
+   `tap._token` unguarded; an unset slot (`del tap._token` in on_tap, or `object.__new__(TapContext)`) makes
+   `ack`/`finish`/`reply_ephemeral` raise `AttributeError` instead of the one text-only `TapError` (truth :35, Out of
+   model 2 :717-719). No discord reach, no app code, no state left (probed). Fix: `try: token = tap._token` /
+   `except AttributeError: return None` (or `getattr(tap, "_token", None)`); H9/H4 case `token-deleted` (del and
+   `__new__`), sketch variant + saved red run, probe row, MP; correct the r7 revision-log "`_state_of` ... no change";
+   totals, Sizing.
+2. B2-02 INFO: H9 `token-rewritten` runs both variants in one case, so PH9b / MP32's reason show only variant (a); both
+   verified separately (green on contract, red on `pop_by_slot`). Optional split `token-unhashable` / `token-restored`.
