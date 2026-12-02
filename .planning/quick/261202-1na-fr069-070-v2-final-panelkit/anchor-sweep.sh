@@ -4,7 +4,8 @@
 # substring to occur EXACTLY ONCE in its file. Prints the per-file anchor map (path, anchor id, line, count, ok/FAIL).
 #   default : the files at BASE (git show BASE:path) — the tree the executor starts from.
 #   --build : the REAL files in the working tree (REPO/path); also writes the per-file map to <plan dir>/anchor-map.txt.
-# A file that does not exist at the source counts 0 (FAIL). Exit 1 on any FAIL or when the plan has no anchor rows.
+# A file that does not exist at the source counts 0 (FAIL). A failing row is tagged `ANCHOR FAIL` (a drifted or missing
+# mandated line). Exit 1 on any FAIL or when the plan has no anchor rows.
 # usage: anchor-sweep.sh [--build] [PLAN] [REPO] [BASE]
 set -euo pipefail
 BUILD=0; if [ "${1:-}" = "--build" ]; then BUILD=1; shift; fi
@@ -46,7 +47,7 @@ for aid, path, sub in rows:
         n = src.count(sub)
     ok = n == 1
     bad += not ok
-    out.setdefault(path, []).append(f"  {aid}\tline {lines[0] if len(lines) == 1 else lines or '-'}\t{n} hit{'s' if n != 1 else ''}\t{'ok' if ok else 'FAIL'}\t{sub[:70]}")
+    out.setdefault(path, []).append(f"  {aid}\tline {lines[0] if len(lines) == 1 else lines or '-'}\t{n} hit{'s' if n != 1 else ''}\t{'ok' if ok else 'ANCHOR FAIL'}\t{sub[:70]}")
 src_label = "working tree (--build)" if build else f"base {base[:9]}"
 report = [f"# anchor map — {len(rows)} anchors over {len(out)} files, source: {src_label}"]
 for path in sorted(out):
