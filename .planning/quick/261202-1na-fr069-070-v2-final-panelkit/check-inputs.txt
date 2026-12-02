@@ -1,8 +1,9 @@
-# check inputs — review r1 fold c (PLAN-CHECK-r8.md R8-01..R8-03), plan head = 7659472 + this fold's working tree (the
-# orchestrator commits it), base e1513f5, YAHIR_RIG=/home/user/yahir-rig (read-only). Every script output below was re-run
-# on this fold's tree; §1, §2, §3, §4, §6, §7 and the list are line-for-line identical to fold b's (only §5's rev differs).
-# selftest.sh tests the scripts and plan AS COMMITTED (default REV = HEAD), so it ran on a scratch commit object of this
-# working tree (`git stash create`, bf616a53908c, no ref moved, nothing committed in this repository).
+# check inputs — item-check fold d (rig-triager item check of 15d2c84: N1, N2, N3), plan head = 15d2c84 + this fold's
+# working tree (the orchestrator commits it), base e1513f5, YAHIR_RIG=/home/user/yahir-rig (read-only). Every script
+# output below was re-run on this fold's tree. selftest.sh tests the scripts and plan AS COMMITTED (default REV = HEAD),
+# so it ran on a scratch commit object of this working tree incl. its new files (8b7b4735c2e4: a temporary index,
+# `git write-tree` + `git commit-tree`; no ref moved, nothing committed in this repository). §8 and §9 are kept from
+# folds b and c (records of those folds; their inputs did not change). §11 is new (N1's red runs on e1513f5).
 
 ## 1. anchor-sweep.sh (plan mode: base e1513f5 + mandated lines)
 ```
@@ -70,6 +71,7 @@ G-15	yahir_reusable_bot/discord/gateway.py	1 changed	ok
 G-16	yahir_reusable_bot/discord/gateway.py	1 changed	ok
 I-1	yahir_reusable_bot/discord/__init__.py	1 changed	ok
 I-2	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+I-3	yahir_reusable_bot/discord/__init__.py	1 changed	ok
 T-1	tests/test_panel_view_sites.py	1 changed	ok
 T-2	tests/test_panel_view_sites.py	1 changed	ok
 T-3	tests/test_panel_view_sites.py	1 changed	ok
@@ -122,6 +124,7 @@ T-49	tests/test_panel_final_bind.py	1 changed	ok
 T-50	tests/test_panel_view_sites.py	1 changed	ok
 T-51	tests/test_panel_view_sites.py	1 changed	ok
 T-52	tests/test_panel_view_sites.py	1 changed	ok
+T-53	tests/test_panel_final_bind.py	1 changed	ok
 C-1	CHANGELOG.md	1 changed	ok
 C-2	CHANGELOG.md	1 changed	ok
 C-3	CHANGELOG.md	1 changed	ok
@@ -145,13 +148,14 @@ X-11	EXTENSION-GUIDE.md	1 changed	ok
 X-12	EXTENSION-GUIDE.md	1 changed	ok
 X-13	EXTENSION-GUIDE.md	1 changed	ok
 X-14	EXTENSION-GUIDE.md	1 changed	ok
+X-15	EXTENSION-GUIDE.md	1 changed	ok
 E-1	ECOSYSTEM.md	1 changed	ok
 E-2	ECOSYSTEM.md	1 changed	ok
-# 141 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)
+# 144 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)
 exit 0
 ```
 
-## 2. anchor-sweep.sh --build (real files; this head is UNBUILT, so every new and replaced row fails: 47 new + 50 replaced)
+## 2. anchor-sweep.sh --build (real files; this head is UNBUILT, so every new and replaced row fails: 50 new + 50 replaced)
 ```
 A-1	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
 A-2	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
@@ -217,6 +221,7 @@ G-15	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still pre
 G-16	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
 I-1	yahir_reusable_bot/discord/__init__.py	1 changed	ok
 I-2	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+I-3	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
 T-1	tests/test_panel_view_sites.py	1 changed	ok
 T-2	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
 T-3	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
@@ -269,6 +274,7 @@ T-49	tests/test_panel_final_bind.py	0 changed	ANCHOR
 T-50	tests/test_panel_view_sites.py	0 changed	ANCHOR
 T-51	tests/test_panel_view_sites.py	0 changed	ANCHOR
 T-52	tests/test_panel_view_sites.py	0 changed	ANCHOR
+T-53	tests/test_panel_final_bind.py	0 changed	ANCHOR
 C-1	CHANGELOG.md	1 changed	ok
 C-2	CHANGELOG.md	1 changed	ok
 C-3	CHANGELOG.md	0 changed	ANCHOR (base line still present x1)
@@ -292,19 +298,21 @@ X-11	EXTENSION-GUIDE.md	0 changed	ANCHOR
 X-12	EXTENSION-GUIDE.md	0 changed	ANCHOR
 X-13	EXTENSION-GUIDE.md	0 changed	ANCHOR
 X-14	EXTENSION-GUIDE.md	0 changed	ANCHOR
+X-15	EXTENSION-GUIDE.md	0 changed	ANCHOR
 E-1	ECOSYSTEM.md	1 changed	ok
 E-2	ECOSYSTEM.md	0 changed	ANCHOR
-# 141 sed rows, 97 failing; mode: --build (real files)
+# 144 sed rows, 100 failing; mode: --build (real files)
 exit 1
 ```
 
-## 3. simulated correct build (detached worktree of e1513f5 under /tmp/claude-0/planner-c/wt; every Mandated line appended where
+## 3. simulated correct build (detached worktree of e1513f5 under the planner's scratch dir; every Mandated line appended where
 ##    missing, every replaced OLD line removed (whole-line), then --build against it; worktree removed, `git worktree list` = main only)
 ```
-12 files mandated, 92 lines; 49 distinct OLD lines, 50 base lines removed
-# 141 sed rows, 0 failing; mode: --build (real files)
+12 files mandated, 95 lines; 49 distinct OLD lines, 50 base lines removed
+# 144 sed rows, 0 failing; mode: --build (real files)
 exit 0
 ```
+The fold d rows in that run: A-13 ok, I-2 ok, I-3 ok, T-53 ok, C-3 ok, X-15 ok.
 
 ## 4. change-list.sh
 ```
@@ -371,9 +379,9 @@ double_star_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_p
 exit 0
 ```
 
-## 5. selftest.sh (scratch commit object bf616a5 of this working tree; its own throwaway detached worktree; 48 ok)
+## 5. selftest.sh (scratch commit object 8b7b473 of this working tree; its own throwaway detached worktree; 48 ok)
 ```
-# selftest — scripts and plan as committed at bf616a53908c, detached worktree /tmp/tmp.aBow0zINBc/wt
+# selftest — scripts and plan as committed at 8b7b4735c2e4, detached worktree /tmp/tmp.drys8PDwKj/wt
 ok     committed: anchor sweep, plan mode (exit 0, shows /# [0-9]+ sed rows, 0 failing/)
 ok     committed: anchor sweep --build, unbuilt (exit 1, shows /A-29	.*ANCHOR/)
 ok     committed: change list (exit 0, shows / 0 omission/)
@@ -432,9 +440,9 @@ selftest.sh: YAHIR_RIG is not set (export YAHIR_RIG=<yahir-rig clone>; no defaul
 exit 2
 ```
 
-## 6. precheck-redruns.py check PLAN --json (plan-time: every red cell is build, so this passes without files; 53 red-first rows)
+## 6. precheck-redruns.py check PLAN --json (plan-time: every red cell is build, so this passes without files; 55 red-first rows)
 ```
-{"q2": [], "rows": 53, "build": 53}
+{"q2": [], "rows": 55, "build": 55}
 exit 0
 ```
 Note: the literal order `precheck-redruns.py check --json PLAN` exits 1 before reading anything (the script takes argv[2] as
@@ -479,6 +487,7 @@ R51	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/
 R52	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R52.txt
 R54	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R54.txt
 R56	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R56.txt
+R57	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R57.txt
 MP1	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP1.txt
 MP2	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP2.txt
 MP3	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP3.txt
@@ -501,6 +510,7 @@ MP15	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit
 MP16	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP16.txt
 MP17	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP17.txt
 MP18	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP18.txt
+MP19	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP19.txt
 R10	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R10.txt
 R12c	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R12c.txt
 R13	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R13.txt
@@ -522,7 +532,7 @@ R44	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelki
 R48	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R48.txt
 R53	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R53.txt
 R55	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R55.txt
-# 53 red row(s), 21 guard row(s) selected, 74 failing
+# 55 red row(s), 21 guard row(s) selected, 76 failing
 exit 1
 ```
 
@@ -562,30 +572,69 @@ Saved extracts re-cut in the same shape:
   lines) carry the new message, equal to the re-run's `E` lines joined by ` | `. Every other `reason:` line was compared
   with the re-run: 83 equal, 2 differ only in random `view-arm-<hex>` task names (R17 block), none changed.
 
-## 10. S-489 grep over every file this unit owns (review r1 fold c)
+## 10. S-489 grep over every file this unit owns (item-check fold d)
 `grep -rniE "$WORDS" D` with WORDS = the S-489 word list of PLAN-CHECK-r8.md R8-01 plus the word for ill-intended
 (spelled there, not here, so this record does not hit itself), excluding review-r1/* and PLAN-CHECK-r*.md (saved
-verdicts, kept verbatim). Every remaining hit (file:line) is kept:
+verdicts, kept verbatim). The same grep over this fold's added lines (`git diff -U0`, `+` lines) and its three new files
+(red-probes/test_fold_d_probe.py, fold-d-probe-output-e1513f5.txt, fold-d-redrun-sim-e1513f5.txt) gives 0 hits. Every
+remaining hit (file:line) is one fold c kept, at its shifted line:
 ```
-261202-1na-PLAN.md:353
-261202-1na-PLAN.md:406
-261202-1na-PLAN.md:569
-261202-1na-PLAN.md:824
-261202-1na-PLAN.md:987
-261202-1na-PLAN.md:988
+261202-1na-PLAN.md:359
+261202-1na-PLAN.md:414
+261202-1na-PLAN.md:579
+261202-1na-PLAN.md:839
+261202-1na-PLAN.md:1006
 261202-1na-PLAN.md:1007
-261202-1na-PLAN.md:1008
-PLAN-CHECK.md:74
-check-inputs.txt:358
+261202-1na-PLAN.md:1026
+261202-1na-PLAN.md:1027
+PLAN-CHECK.md:75
+check-inputs.txt:366
 ```
-- PLAN l.353, l.406, l.569, l.824: inherited e1513f5 test identifiers in tests/test_panel_view_sites.py
-  (test names at l.642/l.649, the dict at l.550, the added module file name at l.512/539/644), cited verbatim by R48/R49,
-  T-12 and the Change scope.
-- PLAN l.987-988 (fold b log) and l.1007-1008 (fold c log): the same inherited identifiers, named as the kept exception.
-- check-inputs.txt l.358: change-list.sh output naming the inherited dict.
-- PLAN-CHECK.md l.74: the saved round 7 verdict summary quoting the old local name.
+- PLAN l.359 (R49), l.414 (R48), l.579 (T-12), l.839 (Change scope): inherited e1513f5 test identifiers in
+  tests/test_panel_view_sites.py, cited verbatim (fold c's l.353, l.406, l.569, l.824).
+- PLAN l.1006-1007 (fold b log) and l.1026-1027 (fold c log): the same inherited identifiers, named as the kept exception.
+- check-inputs.txt l.366: change-list.sh output naming the inherited dict.
+- PLAN-CHECK.md l.75: the saved round 7 verdict summary quoting the old local name.
 
-## redruns.sh list (what the build saves: 73 distinct files; R29 reuses R5's)
+## 11. N1 red runs on e1513f5 (item-check fold d): R57 and MP19
+red-probes/test_fold_d_probe.py copied into tests/ of a detached e1513f5 worktree (`git diff --quiet e1513f5 --
+yahir_reusable_bot tests` -> identical; `uv sync --frozen` from the lock), run with
+`uv run --frozen --no-sync pytest tests/test_fold_d_probe.py -q -rA -p no:cacheprovider`; worktree removed.
+Extract (red-probes/fold-d-probe-output-e1513f5.txt):
+```
+# item-check fold d probe (N1: row R57, mutation proof MP19 prototype), e1513f5 code: detached worktree of e1513f5 (git diff --quiet e1513f5 -- yahir_reusable_bot tests -> identical), this probe copied into its tests/, discord.py 2.7.1
+# uv run --frozen --no-sync pytest tests/test_fold_d_probe.py -q -rA -p no:cacheprovider
+# reasons = first E-line of each failure section; 4 failed, 4 passed
+PASSED  test_MP19_prototype_init_clause[exact-clone-mixin]
+PASSED  test_MP19_prototype_init_clause[exact-owner-mixin]
+PASSED  test_MP19_prototype_controls[exact]
+PASSED  test_MP19_prototype_controls[isinstance]
+FAILED  test_R57_panelclone_init_refuses_a_type_made_past_finality[clone-mixin]
+          AssertionError: clone-mixin at construction: constructed
+FAILED  test_R57_panelclone_init_refuses_a_type_made_past_finality[owner-mixin]
+          AssertionError: owner-mixin at construction: constructed
+FAILED  test_MP19_prototype_init_clause[isinstance-clone-mixin]
+          AssertionError: clone-mixin at construction: constructed (form isinstance)
+FAILED  test_MP19_prototype_init_clause[isinstance-owner-mixin]
+          AssertionError: owner-mixin at construction: constructed (form isinstance)
+# R57: both params red on e1513f5 (its __init__ checks neither the class nor the owner); marker `at construction: constructed`.
+# MP19 prototype: the A-39 clause patched onto e1513f5's PanelCloneView.__init__; the exact form refuses both R57 subjects
+# (PASSED [exact-*]); the isinstance form MP19 restores constructs both (FAILED [isinstance-*]); both forms build an exact
+# clone of an exact PanelKit and refuse R11's owners (plain View, None, object): R11 alone cannot tell them apart.
+```
+The way the build will run them (red-probes/fold-d-redrun-sim-e1513f5.txt; same worktree, tests/test_panel_final_bind.py =
+R57 alone under its row name; scratch ROOT, nothing written under this repo's red-runs/):
+```
+redruns.sh save R57 <e1513f5 wt>                       -> exit: 1, FAILED [clone-mixin], [owner-mixin] (2 failed)
+redruns.sh check '^R57$'                               -> # 1 red row(s), 0 guard row(s) selected, 0 failing (exit 0)
+redruns.sh save MP19 (R57 + isinstance clause patched) -> exit: 1, 2 failed, 74 passed (only R57's two params)
+redruns.sh check '^MP19$'                              -> # 1 red row(s), 0 guard row(s) selected, 0 failing (exit 0)
+redruns.sh save MP19 (R57 + exact clause, control)     -> exit: 0, 76 passed
+redruns.sh check '^MP19$'                              -> MP19 red ... MP19.txt exit 0: not red; 1 failing (exit 1)
+```
+ruff check red-probes/test_fold_d_probe.py: All checks passed.
+
+## redruns.sh list (what the build saves: 75 distinct files; R29 reuses R5's)
 ```
 R1	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R1.txt	red
 R2	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R2.txt	red
@@ -617,6 +666,7 @@ R51	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R51.txt	red
 R52	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R52.txt	red
 R54	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R54.txt	red
 R56	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R56.txt	red
+R57	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R57.txt	red
 MP1	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP1.txt	red
 MP2	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP2.txt	red
 MP3	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP3.txt	red
@@ -639,6 +689,7 @@ MP15	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP15.txt	re
 MP16	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP16.txt	red
 MP17	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP17.txt	red
 MP18	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP18.txt	red
+MP19	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP19.txt	red
 R10	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R10.txt	guard
 R12c	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R12c.txt	guard
 R13	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R13.txt	guard

@@ -1,0 +1,19 @@
+# item-check fold d probe (N1: row R57, mutation proof MP19 prototype), e1513f5 code: detached worktree of e1513f5 (git diff --quiet e1513f5 -- yahir_reusable_bot tests -> identical), this probe copied into its tests/, discord.py 2.7.1
+# uv run --frozen --no-sync pytest tests/test_fold_d_probe.py -q -rA -p no:cacheprovider
+# reasons = first E-line of each failure section; 4 failed, 4 passed
+PASSED  test_MP19_prototype_init_clause[exact-clone-mixin]
+PASSED  test_MP19_prototype_init_clause[exact-owner-mixin]
+PASSED  test_MP19_prototype_controls[exact]
+PASSED  test_MP19_prototype_controls[isinstance]
+FAILED  test_R57_panelclone_init_refuses_a_type_made_past_finality[clone-mixin]
+          AssertionError: clone-mixin at construction: constructed
+FAILED  test_R57_panelclone_init_refuses_a_type_made_past_finality[owner-mixin]
+          AssertionError: owner-mixin at construction: constructed
+FAILED  test_MP19_prototype_init_clause[isinstance-clone-mixin]
+          AssertionError: clone-mixin at construction: constructed (form isinstance)
+FAILED  test_MP19_prototype_init_clause[isinstance-owner-mixin]
+          AssertionError: owner-mixin at construction: constructed (form isinstance)
+# R57: both params red on e1513f5 (its __init__ checks neither the class nor the owner); marker `at construction: constructed`.
+# MP19 prototype: the A-39 clause patched onto e1513f5's PanelCloneView.__init__; the exact form refuses both R57 subjects
+# (PASSED [exact-*]); the isinstance form MP19 restores constructs both (FAILED [isinstance-*]); both forms build an exact
+# clone of an exact PanelKit and refuse R11's owners (plain View, None, object): R11 alone cannot tell them apart.

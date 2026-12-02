@@ -1,0 +1,100 @@
+# item-check fold d: R57 and MP19 run the way the build will (redruns.sh save -> precheck-redruns.py save, CMD as ONE argument),
+# in a detached e1513f5 worktree (library and tests/ == e1513f5) whose tests/test_panel_final_bind.py held ONLY R57, moved from
+# red-probes/test_fold_d_probe.py under its row name; scratch ROOT, so nothing was written under red-runs/ of this repo.
+# MP19 stand-in: the same file plus an autouse fixture patching PanelCloneView.__init__ with the fold d prototype of the
+# A-39 clause in the form MP19 restores (isinstance), then the exact form as a control. Each file was read back with
+# `ROOT=<scratch> redruns.sh check '^<id>$'` (result after each block).
+
+## R57.txt (e1513f5)
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_panelclone_init_refuses_a_type_made_past_finality
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____ test_panelclone_init_refuses_a_type_made_past_finality[clone-mixin] ______
+
+kind = 'clone-mixin'
+
+    @pytest.mark.parametrize("kind", KINDS)
+    def test_panelclone_init_refuses_a_type_made_past_finality(kind: str) -> None:
+        outcome = _construct(kind)
+>       assert outcome == "refused at construction", f"{kind} at construction: {outcome}"
+E       AssertionError: clone-mixin at construction: constructed
+E       assert 'constructed' == 'refused at construction'
+E         
+E         - refused at construction
+E         + constructed
+
+tests/test_panel_final_bind.py:77: AssertionError
+_____ test_panelclone_init_refuses_a_type_made_past_finality[owner-mixin] ______
+
+kind = 'owner-mixin'
+
+    @pytest.mark.parametrize("kind", KINDS)
+    def test_panelclone_init_refuses_a_type_made_past_finality(kind: str) -> None:
+        outcome = _construct(kind)
+>       assert outcome == "refused at construction", f"{kind} at construction: {outcome}"
+E       AssertionError: owner-mixin at construction: constructed
+E       assert 'constructed' == 'refused at construction'
+E         
+E         - refused at construction
+E         + constructed
+
+tests/test_panel_final_bind.py:77: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_panelclone_init_refuses_a_type_made_past_finality[clone-mixin]
+FAILED tests/test_panel_final_bind.py::test_panelclone_init_refuses_a_type_made_past_finality[owner-mixin]
+2 failed in 0.16s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1
+## redruns.sh check '^R57$': # 1 red row(s), 0 guard row(s) selected, 0 failing (exit 0)
+
+## MP19.txt stand-in, isinstance clause (the MP19 mutation)
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+FF...................................................................... [ 94%]
+....                                                                     [100%]
+=================================== FAILURES ===================================
+_____ test_panelclone_init_refuses_a_type_made_past_finality[clone-mixin] ______
+
+kind = 'clone-mixin'
+
+    @pytest.mark.parametrize("kind", KINDS)
+    def test_panelclone_init_refuses_a_type_made_past_finality(kind: str) -> None:
+        outcome = _construct(kind)
+>       assert outcome == "refused at construction", f"{kind} at construction: {outcome}"
+E       AssertionError: clone-mixin at construction: constructed
+E       assert 'constructed' == 'refused at construction'
+E         
+E         - refused at construction
+E         + constructed
+
+tests/test_panel_final_bind.py:77: AssertionError
+_____ test_panelclone_init_refuses_a_type_made_past_finality[owner-mixin] ______
+
+kind = 'owner-mixin'
+
+    @pytest.mark.parametrize("kind", KINDS)
+    def test_panelclone_init_refuses_a_type_made_past_finality(kind: str) -> None:
+        outcome = _construct(kind)
+>       assert outcome == "refused at construction", f"{kind} at construction: {outcome}"
+E       AssertionError: owner-mixin at construction: constructed
+E       assert 'constructed' == 'refused at construction'
+E         
+E         - refused at construction
+E         + constructed
+
+tests/test_panel_final_bind.py:77: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_panelclone_init_refuses_a_type_made_past_finality[clone-mixin]
+FAILED tests/test_panel_final_bind.py::test_panelclone_init_refuses_a_type_made_past_finality[owner-mixin]
+2 failed, 74 passed in 3.07s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1
+## redruns.sh check '^MP19$': # 1 red row(s), 0 guard row(s) selected, 0 failing (exit 0)
+
+## MP19.txt control, exact clause (the A-39 line as mandated): the marker is not met
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 2.87s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0
+## redruns.sh check '^MP19$': MP19 red ... MP19.txt exit 0: not red; # 1 red row(s), 0 guard row(s) selected, 1 failing (exit 1)
