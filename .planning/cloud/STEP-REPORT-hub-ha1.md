@@ -543,7 +543,7 @@ agent-hours (r8 +0.2 h); one code-review round after Task 2 (~1.5-2 h).
 
 ### gitleaks
 gitleaks 8.30.1 from the official GitHub release tarball (linux x64), sha256 551f6fc8... OK against
-`gitleaks_8.30.1_checksums.txt`; `gitleaks version` -> 8.30.1 before the fold work. GITLEAKS_RESULT
+`gitleaks_8.30.1_checksums.txt`; `gitleaks version` -> 8.30.1 before the fold work. `gitleaks detect --source . --log-opts=52eca2e..HEAD` before the push: on the seal/report commit 3 commits scanned, `no leaks found` (exit 0); re-run after this line was added: see the push (a finding would have stopped it).
 
 ### Wall time
 Start 2026-12-02T16:32Z; r8 committed 16:47Z; b3 done and sealed 16:52Z; push time is the final commit's timestamp
