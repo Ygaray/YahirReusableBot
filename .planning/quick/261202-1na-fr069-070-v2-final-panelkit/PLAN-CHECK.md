@@ -109,3 +109,20 @@ checked plan stays the sealed plan):
 GSD gate (cloud session, gate files excluded from git): new `plan-open` attempt 3752297d…; `plan-check-record` cycle 1
 `--begin`, then `--finish` with verdict `passed` (0 blockers, 0 warnings); `plan-seal` outcome `not_required` (quick
 task), check `checked`/`passed`, wrote `.gsd-stage-plan.done.json`.
+
+## Round 10 (item-check fold d: N1, N2, N3) — clean, re-sealed
+Closed: N1 (red-first row R57 `[clone-mixin / owner-mixin]` reaches each exact-type half of `PanelCloneView.__init__`;
+MP19 reverts A-39 to `isinstance` with marker `R57[clone-mixin] R57[owner-mixin]`; R57 red on e1513f5 for its own
+reason, MP19 marker met and its exact-clause control not red), N2 (A-13, I-2 + new I-3 and the CHANGELOG line now read
+"defining a subclass raises TypeError (class statement, type(), a cooperative mixin); every check also requires the exact
+class"; C-3 fails on the old wording, shown by a control), N3 (Out of model 9 in both copies, anchor X-15; side effects
+checked against the code). The checker re-ran every script, its own simulated build (144/144) and the fold d probe.
+Advisory INFO left open (not folded, so the checked plan stays the sealed plan):
+- **R10-01:** How-skipped route g row (l.870) still says every `__class__` reassignment fails the exact-type checks;
+  add "to a class other than exactly PanelKit/PanelCloneView; INTO the class, Out of model 9" (l.871 already covers it).
+- **R10-02:** R5's mandated test name `test_any_subclass_is_refused` keeps the "any subclass" wording; a test name, not
+  consumer-facing; renaming touches R5's cell, anchor and markers.
+GSD gate (cloud session; only `*.lock` and `.gsd-plan-check*` excluded from git): new `plan-open` attempt 1d892b06…;
+`plan-check-record` cycle 1 `--begin`, then `--finish` with verdict `passed` (0 blockers, 0 warnings); `plan-seal
+--exit-kind plan-phase` outcome `not_required` (quick task), check `checked`/`passed`; the seal file
+`.gsd-stage-plan.done.json` is committed from now on (S12-Q1 = 1).

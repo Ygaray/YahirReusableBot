@@ -1278,3 +1278,89 @@ gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x6
 `gitleaks_8.30.1_checksums.txt`. `gitleaks detect --source . --log-opts=7659472..HEAD` ran before each push: b6fe1d5 had
 no leaks (pushed as a fast-forward).
 Result: no leaks found over 7659472..HEAD (b6fe1d5 and the round 9 report commit). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch, no tag, no PR, no merge. Next step (owner-gated): execute the sealed plan (estimated 10-12.5 h); R9-01/R9-02 are optional INFO advisories.
+
+## Item-check fold (fold d)
+
+One small planner revision for the review lead's item check of 15d2c84 (10 FIXED, 2 PARTLY, 0 NOT): N1, N2 and the N3
+Out-of-model line, then one fresh plan-checker round (round 10). This is the SECOND run of fold d: the first run's
+commit was never pushed (gitleaks could not run in that session), so the fold was redone from 15d2c84. Planning docs,
+probes and check inputs only: `git diff 15d2c84..HEAD` on `yahir_reusable_bot/` and `tests/` is empty. Branch
+`cloud/hub-fix-fr069-070-v2`, fast-forward from 15d2c84: c2fe1c0 (the fold; pushed after a clean gitleaks), then the
+commit carrying this report, PLAN-CHECK.md round 10, PLAN-CHECK-r10.md and the seal file. yahir-rig b3de07a read-only
+(only docs/triage/precheck-redruns.py). yahir-gsd origin/personal 53c2638, `npm ci` + `npm run build:lib` local only.
+D-2815 (exact types) stands.
+
+### Result
+**DONE.** The round 10 checker (opus, fresh) returned **PASSED: 0 BLOCKER, 0 WARNING, 2 INFO**. The plan is re-sealed
+and the seal file is committed. The two INFO items (R10-01, R10-02) stay open as advisories, so the checked plan is the
+sealed plan.
+
+### Item -> where it is held (plan c2fe1c0)
+| Item | Where | Round 10 |
+|---|---|---|
+| N1 MINOR (PanelCloneView.__init__ exact-type halves) | New red-first row **R57** (l.365) `F::test_panelclone_init_refuses_a_type_made_past_finality[clone-mixin / owner-mixin]`: `clone-mixin` = `type("_S", (_Swallow, PanelCloneView), {})(good)` with an exact PanelKit owner (only `type(self)` can refuse it); `owner-mixin` = `PanelCloneView(mixin_panel)` (only `type(owner)` can refuse it); both must raise TypeError at construction; red marker `reason \`at construction: constructed\``. New **MP19** (l.388) reverts A-39 to `isinstance`, marker `rows \`R57[clone-mixin] R57[owner-mixin]\`` (a new MP rather than extending MP12: under the `isinstance` form R11 stays green, so one mutant cannot redden both). Anchor T-53 (l.620) + Mandated test signature (l.762); truth 1 (l.30), legend "fd", Task 1 (b''), Task 2 (MP1-MP19, A-39 sentence), row map (l.422), How-skipped (l.861). Evidence: `red-probes/test_fold_d_probe.py`, `red-probes/fold-d-probe-output-e1513f5.txt`, `red-probes/fold-d-redrun-sim-e1513f5.txt` | CLOSED |
+| N2 MINOR (stale "any subclass raises") | A-13 Mandated `__init_subclass__` docstring (l.659, row l.515); package docstring now two lines (l.704-705; I-2 l.566 + new I-3 l.567); CHANGELOG first line (l.767) with the C-3 sed prefix (l.623) extended so the old wording fails; Task 2 (l.276) and Task 3 (l.284). Wording: "defining a subclass raises TypeError (class statement, type(), a cooperative mixin); every check also requires the exact class". "any subclass" remains only quoted in the fold d log | CLOSED (checker control: old CHANGELOG wording fails only C-3) |
+| N3 INFO (exact-class objects not built by `__init__`) | **Out of model 9** in both copies (plan l.457; EXTENSION-GUIDE Mandated block l.786), new anchor **X-15** (l.644): such an object (`object.__new__`, `copy.copy`, `__class__` assignment INTO the class) is the consumer's own panel; the hub claims only that its gate is PanelKit's; an uninitialised one fails closed by `AttributeError` outside setup_hook's CRITICAL log; a copy of an off-loop panel is not stopped by the original's `stop()`. Out of model 5 (l.453/782) points to 9; header (l.440), Task 3 (9 items), How-skipped row (l.871), Lesson 12 (l.901), Design pointer (l.172). No new row | CLOSED (side effects checked against the code by the checker) |
+| Revision log | "item-check fold d" l.1032-1059; Self-check line updated | — |
+
+### Script outputs (fold head c2fe1c0; YAHIR_RIG=/home/user/yahir-rig; run by planner, orchestrator and checker)
+| Script | Exit | Key line |
+|---|---|---|
+| anchor-sweep.sh (plan mode) | 0 | `# 144 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)` |
+| anchor-sweep.sh --build (unbuilt head, must FAIL) | 1 | `# 144 sed rows, 100 failing; mode: --build (real files)` (50 new + 50 replaced) |
+| simulated correct build (e1513f5 worktree + 95 Mandated lines over 12 files, 50 replaced OLD lines removed), --build | 0 | `# 144 sed rows, 0 failing` (planner and checker independently; worktrees removed) |
+| change-list.sh | 0 | `# 17 files covered, 0 omission(s)` |
+| selftest.sh | 0 | 48 ok; `# selftest: every planted failure caught, every control clean` (checker on HEAD c2fe1c0) |
+| precheck-redruns.py check <plan> --json | 0 | `{"q2": [], "rows": 55, "build": 55}` |
+| redruns.sh check (unbuilt, must FAIL) | 1 | `# 55 red row(s), 21 guard row(s) selected, 76 failing` |
+| redruns.sh / selftest.sh, YAHIR_RIG unset | 2 | fails loudly |
+| fold d probe on e1513f5 (detached worktree, probe copied into its tests/) | 1 | 4 failed, 4 passed; R57 both params red: `clone-mixin at construction: constructed` / `owner-mixin at construction: constructed` |
+| R57 `redruns.sh save` + `check` (scratch ROOT) | save 1 / check 0 | marker met, 0 failing |
+| MP19 stand-in (A-39 as `isinstance`) save + check | save 1 / check 0 | 2 failed (only R57's params), 74 passed; marker met |
+| MP19 control (exact clause) save + check | save 0 / check 1 | `exit 0: not red` (the proof can fail) |
+| ruff on the new probe | 0 | All checks passed |
+
+### S-489 grep
+`grep -iE 'bypass|rogue|hostile|attack|exploit|malicious'` over the `+` lines of `git diff 15d2c84..HEAD`: 0 hits
+(PLAN-CHECK-r10.md l.93 names the pattern itself when reporting this grep). Over the task dir only the inherited
+e1513f5 identifiers fold c already kept remain (plan l.359, 414, 579, 839, 1006-1007, 1026-1027; check-inputs.txt
+l.366; PLAN-CHECK.md l.75), listed in check-inputs.txt §10. No hit in the three new red-probes files.
+
+### Checker verdict (round 10, **opus**, fresh): PASSED
+0 BLOCKER, 0 WARNING, 2 INFO (full text in `PLAN-CHECK-r10.md`; summary in `PLAN-CHECK.md`):
+- **R10-01 INFO:** How-skipped route g row (l.870) still says every `__class__` reassignment fails the exact-type checks
+  at the next bind; since fold d that holds only for a class other than exactly PanelKit/PanelCloneView (INTO the class
+  is Out of model 9). The next row (l.871) covers it.
+- **R10-02 INFO:** R5's mandated test name `test_any_subclass_is_refused` keeps the "any subclass" wording; a test name,
+  not consumer-facing; renaming touches R5's cell, anchor and markers.
+Minor notes (no finding): the A-39 anchor note still cites only R11/R54 (Task 2 names R57, MP12, MP19); the new A-13
+docstring is a 169-character line (line length not enforced).
+
+### Seal
+GSD gate (only `*.lock` and `.gsd-plan-check*` excluded via .git/info/exclude): new `plan-open` attempt 1d892b06…;
+`plan-check-record` cycle 1 `--begin`, then `--finish` with verdict `passed` (0 blockers, 0 warnings); `plan-seal
+--exit-kind plan-phase` outcome `not_required` (quick task), check `checked`/`passed`.
+**Seal file committed:** `.planning/quick/261202-1na-fr069-070-v2-final-panelkit/.gsd-stage-plan.done.json`, sha256
+`75f417634265e2fcf6f3542da521c17308f6ab42a2752408f625f7173000d8ee`. Read before committing: stage, phase, exit_kind,
+anchor mtime, `head_sha` c2fe1c0, written_at, plan_set, plan digest (`261202-1na-PLAN.md` sha256
+`8fd60b02d69e23f60d6ab54358ba163ca9fe07efcb9d3722bb3e33bd8b030556`, matches the committed plan), review/check verdict.
+No credential and no host path.
+
+### Plan size and estimate
+- 1060 lines (was 1014), 240,884 bytes, 3 tasks.
+- 76 table rows (55 red-first: 32 R + 23 MP; 21 guards); 75 saved run files; 144 anchor rows (44 kept, 50 new, 50
+  replaced); 95 Mandated lines over 12 files.
+- **Estimated build time: 10.25-13 h** (planner; fold d adds about 0.25-0.5 h). Checker: 10.75-13.5 h.
+
+### Wall time and tokens
+- Wall time: started 06:45Z (gitleaks installed and `gitleaks version` = 8.30.1 confirmed first); planner returned about
+  06:57Z; checker verdict about 07:03Z; seal 07:04Z; report about 07:07Z (about 22 min).
+- Planner agent (opus, general-purpose, fresh): 223,246 tokens, 68 tool uses, 658 s.
+- Checker agent (opus, general-purpose, fresh): 139,253 tokens, 37 tool uses, 355 s.
+- The orchestrator's own count is not visible.
+
+### gitleaks
+gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x64) before the fold work; its sha256
+`551f6fc8…f2470eb` matched `gitleaks_8.30.1_checksums.txt`, and `gitleaks version` printed 8.30.1.
+`gitleaks detect --source . --log-opts=15d2c84..HEAD` ran before each push: c2fe1c0 had no leaks (pushed as a
+fast-forward).
