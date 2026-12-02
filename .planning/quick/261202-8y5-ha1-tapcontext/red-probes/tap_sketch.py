@@ -14,7 +14,8 @@ every other name changes ONE thing, so that a row turns red for its own reason:
   reach_attr          the TapContext keeps the interaction in a slot
   reach_closure       the TapContext keeps a closure over the interaction in a slot
   no_run_tap          the button callback awaits on_tap itself (no ``_run_tap`` frame that catches)
-  labels_direct       the contributor calls ``labels`` with no catching frame of its own
+  labels_direct       the contributor calls ``labels`` with no catching frame of its own (r2: and no ``_detach``,
+                      the second layer over the same route)
   ack_plain_view      ack binds a plain discord.ui.View holding the clone's items, not the kit's clone
   finish_fresh        finish(view="clone") builds a new clone instead of rebinding the ack's
   reply_response_only reply_ephemeral always uses interaction.response (fails after ack)
@@ -25,10 +26,14 @@ every other name changes ONE thing, so that a row turns red for its own reason:
   no_host_check       the button callback does not require its view to be exactly the kit or its clone
   keep_state          the tap's private state is not dropped when on_tap returns
   no_plain            ``_surface`` skips ``_plain``: app-supplied embed/content/text reach the ops as given (r0 shape)
-  labels_raw          ``_labels_result`` returns the raw labels result and ``_slot_specs`` validates it (r0 shape)
+  labels_raw          ``_labels_result`` returns the raw labels result and ``_slot_specs`` validates it (r0 shape;
+                      r2: and no ``_detach``)
   describe_str        ``_describe`` formats ``str(exc)`` (runs an exception's own ``__str__``)
   labels_unchecked    ``_label_specs`` accepts any labels result unchecked (no length, type or label rule)
   factory_unchecked   ``slot_contributor`` checks none of its arguments
+  no_detach           ``_attempt`` keeps the caught exception's traceback (r2: no ``_detach``)
+  no_clear            ``_detach`` detaches but does not clear the finished hub frames (r2)
+  finish_any_order    ``finish`` ignores the kind of the first response (r2: no ``_order_refusal``)
 """
 
 from __future__ import annotations
@@ -80,12 +85,13 @@ class TapError(Exception):
 
 
 class _TapState:
-    __slots__ = ("interaction", "kit", "clone")
+    __slots__ = ("interaction", "kit", "clone", "first")
 
     def __init__(self, interaction: Any, kit: PanelKit) -> None:
         self.interaction = interaction
         self.kit = kit
         self.clone: PanelCloneView | None = None
+        self.first: str | None = None  # the kind of the interaction's one response: "edit" or "reply" (r2)
 
 
 _TAP_STATE: "weakref.WeakKeyDictionary[TapContext, _TapState]" = weakref.WeakKeyDictionary()
@@ -127,6 +133,8 @@ async def _surface(tap: TapContext, op: str, embed: Any, content: Any, flag: Any
         args, text = (embed, content, flag), None
     else:
         args, text = _plain(op, embed, content, flag)
+    if text is None and not _v("finish_any_order"):
+        text = _order_refusal(tap, op)
     if text is not None:
         raise TapError(text) from None
     if _v("raw_errors"):
@@ -219,8 +227,51 @@ async def _attempt(tap: TapContext, op: str, args: tuple[Any, ...]) -> tuple[str
     try:
         result = await _OPS[op](state, *args)
     except Exception as exc:  # noqa: BLE001 - every failure becomes text
-        return _describe(op, exc), None, (exc if _v("carry_args") else None)
+        text = _describe(op, exc)
+        if not (_v("no_detach") or _v("labels_direct") or _v("labels_raw")):
+            _detach(exc)
+        return text, None, (exc if _v("carry_args") else None)
     return None, (result if _v("reach_return") else None), None
+
+
+def _order_refusal(tap: TapContext, op: str) -> str | None:
+    """finish edits only after ack or as the first response: after an ephemeral reply, ``@original`` is the reply,
+    not the tapped card (discord.py 2.7.1 edit_original_response), so finish is refused and nothing is sent (r2)."""
+    state = _TAP_STATE.get(tap)
+    if op == "finish" and state is not None and state.first == "reply":
+        return "TapContext.finish: the tap's response was an ephemeral reply; finish edits only after ack; nothing was sent."
+    return None
+
+
+_HUB_MODULES = ("yahir_reusable_bot.", "discord.", "discord", __name__)
+
+
+def _is_hub_frame(frame: Any) -> bool:
+    name = dict.get(frame.f_globals, "__name__")
+    return type(name) is str and (name in _HUB_MODULES or name.startswith(_HUB_MODULES[:2]))
+
+
+def _detach(exc: BaseException) -> None:
+    """Called in ``_attempt``'s except block on the exception it caught (r2, R2-01). (1) Clears the LEADING RUN of
+    hub and discord.py frames below ``_attempt`` on its traceback: the exception unwound them, so they have finished
+    (``_attempt``'s own entry, tb[0], is executing and is skipped; the run stops at the first app frame, so the app's
+    own frames keep their locals). (2) Sets its ``__traceback__``, ``__cause__`` and ``__context__`` to None through
+    BaseException's own descriptors (no method of an app exception runs). An app object that recorded this exception
+    then reaches no hub frame through it. Never raises."""
+    try:
+        tb = BaseException.__traceback__.__get__(exc)
+        nxt = None if tb is None else tb.tb_next
+        while nxt is not None and not _v("no_clear") and _is_hub_frame(nxt.tb_frame):
+            try:
+                nxt.tb_frame.clear()
+            except RuntimeError:  # an executing or suspended frame: none below _attempt, kept as a guard
+                pass
+            nxt = nxt.tb_next
+        BaseException.__traceback__.__set__(exc, None)
+        BaseException.__cause__.__set__(exc, None)
+        BaseException.__context__.__set__(exc, None)
+    except Exception:  # noqa: BLE001 - defensive: C-level descriptors on a BaseException cannot fail
+        pass
 
 
 def _name_of(cls: type) -> str:
@@ -269,6 +320,7 @@ async def _op_ack(state: _TapState, embed: Any, content: Any, disabled: Any) -> 
             content=content, embed=_embed(embed), view=_bindable(clone, state.kit)
         )
     state.clone = clone
+    state.first = "edit"
     return result
 
 
@@ -279,7 +331,9 @@ async def _op_finish(state: _TapState, embed: Any, content: Any, view: Any) -> A
     if view is None:
         if interaction.response.is_done():
             return await interaction.edit_original_response(content=content, embed=_embed(embed))
-        return await interaction.response.edit_message(content=content, embed=_embed(embed))
+        result = await interaction.response.edit_message(content=content, embed=_embed(embed))
+        state.first = "edit"
+        return result
     clone = state.clone
     if clone is None or _v("finish_fresh"):
         clone = _render(state.kit, True)
@@ -291,6 +345,7 @@ async def _op_finish(state: _TapState, embed: Any, content: Any, view: Any) -> A
         result = await interaction.response.edit_message(
             content=content, embed=_embed(embed), view=_bindable(clone, state.kit)
         )
+        state.first = "edit"
     state.clone = clone
     return result
 
@@ -299,7 +354,9 @@ async def _op_reply(state: _TapState, _embed_unused: Any, text: Any, _flag: Any)
     interaction = state.interaction
     if interaction.response.is_done() and not _v("reply_response_only"):
         return await interaction.followup.send(text, ephemeral=True)
-    return await interaction.response.send_message(text, ephemeral=True)
+    result = await interaction.response.send_message(text, ephemeral=True)
+    state.first = "reply"
+    return result
 
 
 _OPS = {"ack": _op_ack, "finish": _op_finish, "reply_ephemeral": _op_reply}

@@ -43,6 +43,7 @@ PREFIX = "s:"
 OPERATOR = 111
 OTHER = 222
 MESSAGE_ID = 999
+REPLY_ID = 7001  # the ephemeral message a type-4 send_message response creates (r2, R2-02)
 
 HUB_MODULE_PREFIXES = ("yahir_reusable_bot", "tap_sketch")
 _LEAF = (type(None), bool, int, float, complex, str, bytes, bytearray, range, type, types.ModuleType,
@@ -217,6 +218,7 @@ class FakeResponse(discord.InteractionResponse):
         if self.fail is not None:
             raise self.fail
         self._response_type = InteractionResponseType.message_update
+        self._parent._original_id = self._parent.message.id  # @original = the tapped card
         bound = kw.get("view")
         if bound and not bound.is_finished() and bound.is_dispatchable():
             self._store(bound, self._parent.message.id)
@@ -229,6 +231,7 @@ class FakeResponse(discord.InteractionResponse):
         if self.fail is not None:
             raise self.fail
         self._response_type = InteractionResponseType.channel_message
+        self._parent._original_id = REPLY_ID  # @original = the NEW ephemeral message (discord.py 2.7.1)
         return _blank(discord.InteractionCallbackResponse)
 
 
@@ -268,8 +271,11 @@ class FakeInteraction(discord.Interaction):
         self.calls: list[tuple[str, dict[str, Any]]] = []
         self.fail_original = fail_original
         self._store_fn = store
+        self._original_id = message_id
 
     async def edit_original_response(self, **kw: Any) -> Any:  # type: ignore[override]
+        """PATCH .../messages/@original: the message of the interaction's one response (discord.py 2.7.1
+        webhook/async_.py:484-529); a bound view is filed under THAT message's id (interactions.py:612-618)."""
         self.calls.append(("edit_original_response", kw))
         if not self.response.is_done():
             raise unknown_webhook_error()
@@ -277,7 +283,7 @@ class FakeInteraction(discord.Interaction):
             raise self.fail_original
         bound = kw.get("view")
         if bound and not bound.is_finished() and bound.is_dispatchable():
-            self._store_fn(bound, self.message.id)
+            self._store_fn(bound, self._original_id)
         return _blank(discord.InteractionMessage)
 
 

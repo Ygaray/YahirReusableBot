@@ -19,7 +19,8 @@
 #           a row with no parsable sed; empty inputs; a near-miss control.
 #   part 4  redruns.sh on a fixture plan: saved runs pass; a red run that exits 0; a crash; a CMD requoted in the
 #           header; a test BODY crash with a pytest `failed` summary (reason mismatch); an MP file whose failures are in
-#           another row; an MP marker listed per param group with one group not red; a red row with no marker; a guard
+#           another row; an MP marker listed per param group with one group not red; (r2, R2-05) an MP file whose listed
+#           row fails for another reason, and an MP marker with no reason to check; a red row with no marker; a guard
 #           that exits 1; a build-tagged row with no file.
 # usage: selftest.sh [REV]     (exit 1 if any case is not as expected; the temp dir is removed on exit)
 set -uo pipefail
@@ -202,7 +203,7 @@ cat > "$RP" <<'MD'
 |---|---|---|---|
 | PR1 | probe row, -k with words | reason `discord object reached` | `bash fx/red.sh -k "test_one or test_two"` -> `runs/PR1.txt` |
 | R5 | build row | reason `R5: a discord` | `bash fx/red5.sh -k test_five` -> `red-runs/R5.txt` build |
-| MP1 | turns PR1[p1] red | rows `PR1[p1]` | `bash fx/red.sh` -> `red-runs/MP1.txt` build |
+| MP1 | turns PR1[p1] red | rows `PR1[p1]` reason `R1: a discord` | `bash fx/red.sh` -> `red-runs/MP1.txt` build |
 
 | id | claim | guard run |
 |---|---|---|
@@ -226,7 +227,11 @@ expect "planted: body crash WITH a pytest summary"   1 "PR1	red	.*test_one\[p1\]
 cp "$TMP/PR1.keep" "$RROOT/runs/PR1.txt"
 { echo '$ bash fx/red.sh'; bash "$TMP/fx/red5.sh"; echo "exit: 1"; } > "$RROOT/red-runs/MP1.txt"
 expect "planted: MP file whose failures are in another row" 1 "MP1	red	.*listed row PR1\[p1\] has no FAILED id" rr check
+{ echo '$ bash fx/red.sh'; bash "$TMP/fx/crash.sh"; echo "exit: 1"; } > "$RROOT/red-runs/MP1.txt"
+expect "planted: MP file, listed row red for another reason" 1 "MP1	red	.*test_one\[p1\] \(row PR1\[p1\]\) failed for another reason than the row's: ModuleNotFoundError" rr check
 cp "$TMP/MP1.keep" "$RROOT/red-runs/MP1.txt"
+sed 's#rows `PR1\[p1\]` reason `R1: a discord`#rows `PR1[p1]`#' "$RP" > "$TMP/rr-noreason.md"
+expect "planted: MP marker with no reason to check"  1 "MP1	red	listed row PR1\[p1\]: no reason to check" env PLAN="$TMP/rr-noreason.md" ROOT="$RROOT" "$RR" check
 sed 's#rows `PR1\[p1\]`#rows `PR1[p1] PR1[p2]`#' "$RP" > "$TMP/rr-pergroup.md"
 expect "planted: MP marker per group, one group not red" 1 "MP1	red	.*listed row PR1\[p2\] has no FAILED id" env PLAN="$TMP/rr-pergroup.md" ROOT="$RROOT" "$RR" check
 sed 's#^| R5 | build row | reason [^|]*|#| R5 | build row | - |#' "$RP" > "$TMP/rr-nomarker.md"

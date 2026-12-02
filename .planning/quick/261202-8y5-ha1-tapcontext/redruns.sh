@@ -8,8 +8,14 @@
 #     `CMD` -> `PATH` [build]
 # A `red run` table also has a `red marker` column:
 #     R/H/P rows: reason `PATTERN` [`PATTERN` ...]  Python regexes, any one may match (a table cell cannot hold `|`)
-#     MP rows:    rows `ID[sub] ID ...`              the rows the mutation proof must turn red; `[sub]` narrows to the
-#                                                    params whose pytest id contains `sub`
+#     MP rows:    rows `ID[sub] ID ...` [reason `PATTERN` ...]   the rows the mutation proof must turn red; `[sub]`
+#                 narrows to the params whose pytest id contains `sub`; the optional `reason` patterns are added to
+#                 each listed row's probe reasons (r2, R2-05: see the MP check below)
+# Cell macros (r2, R2-07; expanded in every CMD and PATH before anything else, so a saved header is the EXPANDED
+# command): {PROBE} = uv run --frozen pytest -q -p no:cacheprovider <task dir>/red-probes/test_ha1_probe.py,
+# {PRUNS} = <task dir>/red-probes/runs, {TAP} = uv run --frozen pytest -q tests/test_tap_context.py,
+# {SITES} = uv run --frozen pytest -q tests/test_panel_view_sites.py, {RRUNS} = <task dir>/red-runs
+# (<task dir> = .planning/quick/261202-8y5-ha1-tapcontext).
 # `build` marks a run the BUILD makes (red-runs/, absent at the plan head). Probe rows (ids `P...`) carry no `build`
 # tag: their files are saved at plan time under red-probes/runs/.
 #
@@ -26,7 +32,9 @@
 #            node ids), each of them has at least one FAILED id, there is no `ERROR` summary line, and EVERY failure
 #            section (`___ test_id ___` under FAILURES) has an `E` line matching one of the row's reason patterns;
 #     MP rows - for each listed row, at least one FAILED id of that row's tests (from that row's own run cell),
-#            within `[sub]` when given.
+#            within `[sub]` when given, AND (r2, R2-05) every such FAILED id has a failure section with an `E` line
+#            matching that row's reason: the `reason` patterns of every probe row (id `P...`) whose `row` column is
+#            the listed row, plus the MP marker's own `reason` patterns; a listed row with neither fails the check.
 #   every selected guard row: header equal to the cell's CMD, `exit: 0`, a pytest `N passed` and no `failed`/`error`.
 # usage (env PLAN = this unit's plan, ROOT = the checkout that holds the files; both default to this checkout):
 #   redruns.sh list  [ROWS]     rows, one per distinct PATH: id TAB path TAB cmd TAB red|guard TAB build|plan
@@ -43,7 +51,20 @@ import os, re, subprocess, sys
 plan, root, argv = sys.argv[1], sys.argv[2], sys.argv[3:]
 CELL = re.compile(r"^`(?P<cmd>[^`]+)`\s*(?:->|→)\s*`(?P<path>[^`]+)`\s*(?P<build>build)?\s*$")
 SEP = re.compile(r"^\s*\|[\s:|-]+\|\s*$")
-MARK = re.compile(r"^(?P<kind>reason|rows)\s+(?P<body>(?:`[^`]+`\s*)+)$")
+MARK = re.compile(r"^(?P<kind>reason|rows)\s+(?P<body>(?:`[^`]+`\s*)+?)(?:\s*reason\s+(?P<extra>(?:`[^`]+`\s*)+))?$")
+TASK = ".planning/quick/261202-8y5-ha1-tapcontext"
+MACROS = {"{PROBE}": f"uv run --frozen pytest -q -p no:cacheprovider {TASK}/red-probes/test_ha1_probe.py",
+          "{PRUNS}": f"{TASK}/red-probes/runs", "{TAP}": "uv run --frozen pytest -q tests/test_tap_context.py",
+          "{SITES}": "uv run --frozen pytest -q tests/test_panel_view_sites.py", "{RRUNS}": f"{TASK}/red-runs"}
+
+def expand(text):
+    for k, v in MACROS.items():
+        text = text.replace(k, v)
+    return text
+
+def cell_match(cell):
+    """CELL on the macro-expanded cell (a macro never holds a backtick)."""
+    return CELL.match(expand(cell))
 KOPT = re.compile(r"""(?:^|\s)-k\s+(?:"([^"]+)"|'([^']+)'|(\S+))""")
 NODE = re.compile(r"::(test_\w+)")
 FAILED = re.compile(r"^FAILED (\S+)")
@@ -51,6 +72,8 @@ HEADER = re.compile(r"^_+ ([A-Za-z]\S*) _+$")
 
 def split_row(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
+
+ROWCOL = {}  # probe row id -> its `row` column (the build row it probes)
 
 def tables(lines):
     """(kind, row id, cell, marker cell) for every row of a table with a `red run` or `guard run` column."""
@@ -61,10 +84,13 @@ def tables(lines):
             kind = "red" if "red run" in head else "guard" if "guard run" in head else None
             col = head.index(kind + " run") if kind else None
             mcol = head.index("red marker") if "red marker" in head else None
+            rcol = head.index("row") if "row" in head else None
             i += 2
             while i < len(lines) and lines[i].lstrip().startswith("|"):
                 if kind:
                     c = split_row(lines[i])
+                    if rcol is not None and rcol < len(c):
+                        ROWCOL[c[0]] = c[rcol]
                     yield kind, c[0], c[col] if col < len(c) else "", c[mcol] if mcol is not None and mcol < len(c) else ""
                 i += 1
             continue
@@ -122,7 +148,7 @@ sel = re.compile(argv[1] if verb in ("list", "check") and len(argv) > 1 else ".*
 if verb == "list":
     seen = set()
     for kind, rid, cell, _ in found:
-        m = CELL.match(cell)
+        m = cell_match(cell)
         if sel.search(rid) and m and m["path"] not in seen:
             seen.add(m["path"])
             print(f"{rid}\t{m['path']}\t{m['cmd']}\t{kind}\t{'build' if m['build'] else 'plan'}")
@@ -132,7 +158,7 @@ if verb == "save":
     if len(argv) != 3:
         print("save needs ID CWD", file=sys.stderr); sys.exit(2)
     hit = [c for k, r, c, _ in found if r == argv[1]]
-    m = CELL.match(hit[0]) if hit else None
+    m = cell_match(hit[0]) if hit else None
     if not m:
         print(f"no parsable cell for row {argv[1]}", file=sys.stderr); sys.exit(2)
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
@@ -150,14 +176,19 @@ if verb == "save":
 bad = []
 cmd_of = {}
 for kind, rid, cell, _ in found:
-    m = CELL.match(cell)
+    m = cell_match(cell)
     if m and rid not in cmd_of:
         cmd_of[rid] = m["cmd"]
+probe_marks = {}
+for kind, rid, cell, mk in found:
+    pm = MARK.match(mk.strip()) if kind == "red" and rid.startswith("P") else None
+    if pm and pm["kind"] == "reason":
+        probe_marks[rid] = re.findall(r"`([^`]+)`", pm["body"])
 n_red = n_guard = 0
 for kind, rid, cell, mk in found:
     if not sel.search(rid):
         continue
-    m = CELL.match(cell)
+    m = cell_match(cell)
     if kind == "guard":
         n_guard += 1
         if not m:
@@ -189,14 +220,27 @@ for kind, rid, cell, mk in found:
         bad.append(f"{rid}\tred\t{m['path']} is a crash (exit {rc}, no pytest failure)"); continue
     ids, items = failed_ids(out), re.findall(r"`([^`]+)`", mm["body"])
     if mm["kind"] == "rows":
+        extra = re.findall(r"`([^`]+)`", mm["extra"] or "")
+        secs = sections(out)
         for ref in " ".join(items).split():
             r = re.match(r"^([A-Z]+[\w-]*?)(?:\[([^\]]+)\])?$", ref)
             if not r or r.group(1) not in cmd_of:
                 bad.append(f"{rid}\tred\tmarker names {ref!r}, not a row with a run cell"); continue
             names = names_of(cmd_of[r.group(1)])
-            if not any(named(t, names, r.group(2)) for t in ids):
+            mine = [t for t in ids if named(t, names, r.group(2))]
+            if not mine:
                 bad.append(f"{rid}\tred\t{m['path']}: listed row {ref} has no FAILED id "
-                           f"(failed: {', '.join(ids[:4]) or 'none'}{' ...' if len(ids) > 4 else ''})")
+                           f"(failed: {', '.join(ids[:4]) or 'none'}{' ...' if len(ids) > 4 else ''})"); continue
+            pats = [re.compile(x) for x in extra + [p for pid, pm in probe_marks.items()
+                                                    if ROWCOL.get(pid) == r.group(1) for p in pm]]
+            if not pats:
+                bad.append(f"{rid}\tred\tlisted row {ref}: no reason to check (no probe row for it, no `reason` "
+                           "in the MP marker)"); continue
+            off = [t for t in mine if not any(p.search("\n".join(secs.get(t, []))) for p in pats)]
+            if off:
+                first = (secs.get(off[0]) or ["no E line"])[0]
+                bad.append(f"{rid}\tred\t{m['path']}: {off[0]} (row {ref}) failed for another reason than the "
+                           f"row's: {first[:120]}")
         continue
     names, pats = names_of(m["cmd"]), [re.compile(x) for x in items]
     if not ids:

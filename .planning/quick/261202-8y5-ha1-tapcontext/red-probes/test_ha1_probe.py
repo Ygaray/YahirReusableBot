@@ -7,7 +7,8 @@ the row's own reason). Rows R1-R8 are the reach channels (each a WALKER over the
 full walk of ha1_harness.edges); H1-H9 are the happy path; G1-G4 are guards (no variant). The build moves these
 rows into tests/test_tap_context.py against yahir_reusable_bot.discord.slots. R9 (r1, item R1-01) checks app-object
 methods on the tap path; H10 (r1, item R1-05) the factory's argument checks; the failure rows run over CASES (op x
-failure, r1 item R1-03).
+failure, r1 item R1-03). r2: R10 (item R2-01) checks the kit's other inputs on a tap render; H11 (item R2-02)
+finish after an ephemeral reply; CASES gains finish_after_reply-refused.
 """
 
 from __future__ import annotations
@@ -90,10 +91,12 @@ CASES = [
     "ack-responded", "ack-deleted", "ack-http",
     "finish_after_ack-deleted", "finish_after_ack-http",
     "finish_first-deleted", "finish_first-http", "finish_view-refused",
-    "reply_before-http", "reply_after-http",
+    "reply_before-http", "reply_after-http", "finish_after_reply-refused",
 ]
 OP_NAME = {"ack": "ack", "finish_after_ack": "finish", "finish_first": "finish", "finish_view": "finish",
-           "reply_before": "reply_ephemeral", "reply_after": "reply_ephemeral"}
+           "reply_before": "reply_ephemeral", "reply_after": "reply_ephemeral", "finish_after_reply": "finish"}
+REFUSED = {"finish_view": 'TapContext.finish: view must be "clone" or None',
+           "finish_after_reply": "TapContext.finish: the tap's response was an ephemeral reply"}
 
 
 def _fail_kw(op: str, failure: str) -> dict[str, Any]:
@@ -112,7 +115,7 @@ def _caught_tap_error(variant: str, case: str) -> BaseException:
     one = the REAL InteractionResponded, or the first ack failing), finish_after_ack (ack, then finish's
     edit_original_response fails), finish_first (finish as the first response fails), finish_view (finish with a view
     other than "clone"/None: refused, nothing sent), reply_before (send_message fails), reply_after (ack, then
-    followup.send fails); failure deleted = REAL NotFound 10008, http = REAL HTTPException 500."""
+    followup.send fails), finish_after_reply (reply_ephemeral, then finish: refused, nothing sent); failure deleted = REAL NotFound 10008, http = REAL HTTPException 500."""
     sk = use(variant)
     op, failure = case.split("-")
     caught: list[BaseException] = []
@@ -120,6 +123,8 @@ def _caught_tap_error(variant: str, case: str) -> BaseException:
     async def on_tap(tap: Any, i: int) -> None:
         if failure == "responded" or op in ("finish_after_ack", "reply_after"):
             await tap.ack(embed=EMBED, content="first", disabled=True)
+        if op == "finish_after_reply":
+            await tap.reply_ephemeral("noted")
         try:
             if op == "ack":
                 await tap.ack(embed=EMBED, content="second", disabled=True)
@@ -285,7 +290,7 @@ def test_r8_exception_raised_by_labels(variant: str) -> None:
     assert hits == [], (
         f"R8: a discord object reached app code through the traceback of an exception raised by labels: {hits}"
     )
-    assert texts and "labels" in texts[0], f"R8: the ack's failure text does not name labels: {texts}"
+    assert texts and "labels raised; no slot was rendered" in texts[0], f"R8: the ack's failure text is not the labels rule: {texts}"
 
 
 class _AppErr(Exception):
@@ -389,6 +394,108 @@ def test_r9_app_object_methods_on_the_tap_path(variant: str, param: str) -> None
         )
 
 
+R10_PARAMS = ["registry", "command-names", "labels-map", "emoji-map", "rows-map", "contributor", "self-caught"]
+
+
+@pytest.mark.parametrize("param", R10_PARAMS)
+@pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear"])
+def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
+    """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
+    inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
+    the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
+    traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally). Walk every
+    recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+    by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
+    sk = use(variant)
+    armed = {"on": False}
+    recorded: list[Any] = []
+    above: list[Any] = []
+    caught: list[str] = []
+
+    def boom() -> Any:
+        try:
+            raise LookupError("synthetic kit input failure")
+        except LookupError as e:
+            recorded.extend([e, e.__traceback__])
+            above.append(e.__traceback__.tb_frame.f_back)  # the app method's frame; its f_back = the hub caller
+            raise
+
+    def hit(name: str) -> bool:
+        if armed["on"] and param == "self-caught" and name == "registry":
+            try:
+                boom()
+            except LookupError:
+                above.clear()  # nothing left the app frame: no hub frame above it has finished
+            return False
+        return armed["on"] and param == name
+
+    class AppRegistry:
+        @property
+        def by_name(self) -> Any:
+            if hit("registry"):
+                boom()
+            return {"go": "go"}
+
+    class AppNames:
+        def __iter__(self) -> Any:
+            if hit("command-names"):
+                boom()
+            return iter(["go"])
+
+    class AppMap:
+        def __init__(self, name: str, value: Any) -> None:
+            self.name, self.value = name, value
+
+        def __getitem__(self, key: Any) -> Any:
+            if hit(self.name):
+                boom()
+            return self.value
+
+        def get(self, key: Any, default: Any = None) -> Any:
+            if hit(self.name):
+                boom()
+            return None
+
+        def __len__(self) -> int:
+            return 1
+
+    def other_contributor(selection: Any) -> list[Any]:
+        if hit("contributor"):
+            boom()
+        return []
+
+    async def on_tap(tap: Any, i: int) -> None:
+        armed["on"] = True
+        try:
+            await tap.ack(embed=EMBED, content="answering", disabled=True)
+        except Exception as e:  # noqa: BLE001
+            caught.append(f"{type(e).__name__}: {e}")
+        armed["on"] = False
+
+    async def main() -> None:
+        kit = PanelKit(
+            registry=AppRegistry(), command_names=AppNames(), marker=h.MARKER, operator_id=h.OPERATOR,  # type: ignore[arg-type]
+            selection=SelectedContext(None),
+            contributors=[sk.slot_contributor(marker=h.MARKER, prefix=h.PREFIX, count=COUNT, labels=_labels_default,
+                                              on_tap=on_tap), other_contributor],
+            render=lambda reply, arg: discord.Embed(), dispatch=_never,
+            labels=AppMap("labels-map", "Go"), emoji=AppMap("emoji-map", None), command_rows=AppMap("rows-map", 2),  # type: ignore[arg-type]
+        )
+        client = build_client(on_message=_noop, view=kit)
+        await client.setup_hook()
+        await _tap(client)
+
+    asyncio.run(main())
+    assert recorded, f"R10: the {param} input never ran on the tap render"
+    hits = h.walk([(f"recorded[{n}]", v) for n, v in enumerate(recorded)])
+    assert hits == [], f"R10: a discord object reached app code through an exception a kit input recorded: {hits}"
+    back = [(f"{f.f_code.co_name}.f_back[{f.f_back.f_code.co_name}]", f.f_back) for f in above if f.f_back is not None]
+    held = h.walk(back)
+    assert held == [], f"R10: a finished hub frame above the app frame still holds a discord object: {held}"
+    want = [] if param == "self-caught" else ["TapError: TapContext.ack failed: LookupError: synthetic kit input failure"]
+    assert caught == want, f"R10: the ack's failure is {caught}, not {want}"
+
+
 # ============================================================ H1-H9: the happy path
 
 @pytest.mark.parametrize("variant", ["contract", "ack_plain_view"])
@@ -485,7 +592,7 @@ def test_h4_failures_become_one_text_only_tap_error(variant: str, case: str) -> 
     name = OP_NAME[op]
     assert type(e) is use(variant).TapError, f"H4: {name} raised {type(e).__name__}, not the hub's TapError"
     want = {"responded": "InteractionResponded", "deleted": "NotFound", "http": "HTTPException"}.get(failure)
-    prefix = f"TapContext.{name} failed: {want}" if want else f'TapContext.{name}: view must be "clone" or None'
+    prefix = f"TapContext.{name} failed: {want}" if want else REFUSED[op]
     assert e.args[0].startswith(prefix), f"H4: unexpected text {e.args[0]!r}"
 
 
@@ -563,6 +670,34 @@ def test_h10_slot_contributor_refuses_bad_arguments(variant: str, case: str) -> 
         assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
         return
     raise AssertionError(f"H10: slot_contributor accepted {case}")
+
+
+@pytest.mark.parametrize("variant", ["contract", "finish_any_order"])
+def test_h11_finish_after_an_ephemeral_reply_is_refused(variant: str) -> None:
+    """After a reply-only response, @original is the ephemeral reply: finish must not edit it (nor file the clone
+    under its id); it raises the refusal TapError and sends nothing (r2, R2-02)."""
+    sk = use(variant)
+    errors: list[str] = []
+
+    async def on_tap(tap: Any, i: int) -> None:
+        await tap.reply_ephemeral("noted")
+        try:
+            await tap.finish(embed=EMBED, content="done", view="clone")
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{type(e).__name__}: {e}")
+
+    async def main() -> tuple[Any, Any]:
+        _kit, client = await _armed(sk, on_tap)
+        inter = await _tap(client)
+        return inter, client._connection._view_store._synced_message_views.get(h.REPLY_ID)
+
+    inter, filed = asyncio.run(main())
+    assert inter.calls == [] and filed is None, (
+        f"H11: finish after an ephemeral reply edited @original (message {h.REPLY_ID}): "
+        f"calls={[c[0] for c in inter.calls]} filed={type(filed).__name__}"
+    )
+    assert errors == ["TapError: TapContext.finish: the tap's response was an ephemeral reply; finish edits only "
+                      "after ack; nothing was sent."], f"H11: {errors}"
 
 
 @pytest.mark.parametrize("variant", ["contract", "ids_zero_based"])

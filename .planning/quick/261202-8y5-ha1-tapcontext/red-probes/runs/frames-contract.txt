@@ -1,22 +1,44 @@
 $ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/frames_probe.py
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 (1) live stack while on_tap runs (innermost first, via f_back; f_back is an EXCLUDED edge):
-2026-12-02 07:18:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 07:43:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     on_tap_stack           locals=['_', 'f', 'i', 'tap'] discord_locals=[]
     _run_tap               locals=['index', 'on_tap', 'tap'] discord_locals=[]
     callback               locals=['interaction', 'kit', 'self', 'tap'] discord_locals=['interaction', 'kit', 'self']
     _scheduled_task        locals=['allow', 'interaction', 'item', 'self'] discord_locals=['interaction', 'item', 'self']
 (2) traceback chain of the TapError app code catches (ack on a deleted message):
-2026-12-02 07:18:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 07:43:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+Task was destroyed but it is pending!
+task: <Task pending name='view-arm-3076716ead650c2b0b61a60f7b12bf4b' coro=<BaseView.wait() done, defined at /home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py:686> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /home/user/YahirReusableBot-cloud/yahir_reusable_bot/discord/gateway.py:245]>
     on_tap_ack             locals=['caught', 'i', 'tap'] discord_locals=[]
     ack                    locals=['content', 'disabled', 'embed', 'self'] discord_locals=[]
     _surface               locals=['args', 'carried', 'content', 'embed', 'flag', 'op', 'result', 'tap', 'text'] discord_locals=[]
     type=TapError args=('TapContext.ack failed: NotFound: 404 Not Found (error code: 10008): Unknown Message',) vars={} cause=None context=None suppress_context=True
 (3) traceback chain of an Exception that leaves on_tap:
-2026-12-02 07:18:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 07:43:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     _run_tap               locals=['index', 'on_tap', 'tap'] discord_locals=[]
     on_tap_raise           locals=['i', 'stored', 'tap'] discord_locals=[]
 (4) traceback chain of an exception raised by labels:
-2026-12-02 07:18:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 07:43:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     _labels_result         locals=['count', 'labels', 'selection'] discord_locals=[]
     labels                 locals=['lab', 'selection'] discord_locals=[]
+(5) an exception the kit's registry raised on a tap render, as _attempt catches it (before / after _detach):
+2026-12-02 07:43:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+    before tb[0] hub=True  _attempt               locals=['args', 'exc', 'op', 'state', 'tap', 'text'] discord_locals=[]
+    before tb[1] hub=True  _op_ack                locals=['content', 'disabled', 'embed', 'state'] discord_locals=[]
+    before tb[2] hub=True  _render                locals=['disabled', 'kit', 'token'] discord_locals=['kit']
+    before tb[3] hub=True  build_render_view      locals=['disabled', 'self', 'view'] discord_locals=['self', 'view']
+    before tb[4] hub=True  _build_children        locals=['contributor', 'items', 'self'] discord_locals=['self']
+    before tb[5] hub=True  _build_command_buttons locals=['self'] discord_locals=['self']
+    before tb[6] hub=False by_name                locals=['armed', 'self'] discord_locals=[]
+    tb[0].tb_frame.clear() -> RuntimeError: cannot clear an executing frame
+    after  tb[0] _attempt               locals=['args', 'exc', 'op', 'state', 'tap', 'text'] discord_locals=[]
+    after  tb[1] _op_ack                locals=[] discord_locals=[]
+    after  tb[2] _render                locals=[] discord_locals=[]
+    after  tb[3] build_render_view      locals=[] discord_locals=[]
+    after  tb[4] _build_children        locals=[] discord_locals=[]
+    after  tb[5] _build_command_buttons locals=[] discord_locals=[]
+    after  tb[6] by_name                locals=['armed', 'self'] discord_locals=[]
+    after  exc.__traceback__=None __cause__=None __context__=None
+    app caught TapError: TapContext.ack failed: LookupError: synthetic
 exit: 0
