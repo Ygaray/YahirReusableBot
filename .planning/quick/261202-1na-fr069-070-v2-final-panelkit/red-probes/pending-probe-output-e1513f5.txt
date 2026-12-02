@@ -1,0 +1,295 @@
+v2 PENDING-PROBE red run on e1513f5 (scratch; quick 261202-1na)
+date: 2026-12-02 01:36:17 UTC
+code: e1513f5 (detached worktree /tmp/claude-0/wt-e1513f5, yahir_reusable_bot/ unchanged), discord.py 2.7.1
+tests: red-probes/test_v2_pending_probe.py (copied to tests/ in the worktree for the run, then removed)
+command: cd /tmp/claude-0/wt-e1513f5 && UV_PROJECT_ENVIRONMENT=/home/user/YahirReusableBot-cloud/.venv uv run --frozen --no-sync pytest -q -p no:cacheprovider tests/test_v2_pending_probe.py -rA
+memory addresses stripped. Each row asserts the plan's v2 expectation; the first failing assert is the red reason.
+
+=== R3 (4 case(s): 4 FAILED, 0 PASSED)
+R3 test_R3_instance_walk_children_patch[panel-assign] FAILED
+reason: AssertionError: non-operator reached a rogue item via an instance walk_children patch: hits=[222] | assert [222] == [] | Left contains one more item: 222
+R3 test_R3_instance_walk_children_patch[panel-dict-write] FAILED
+reason: AssertionError: non-operator reached a rogue item via an instance walk_children patch: hits=[222] | assert [222] == [] | Left contains one more item: 222
+R3 test_R3_instance_walk_children_patch[clone-assign] FAILED
+reason: AssertionError: non-operator reached a rogue item via an instance walk_children patch: hits=[222] | assert [222] == [] | Left contains one more item: 222
+R3 test_R3_instance_walk_children_patch[clone-dict-write] FAILED
+reason: AssertionError: non-operator reached a rogue item via an instance walk_children patch: hits=[222] | assert [222] == [] | Left contains one more item: 222
+note: prediction holds: hits=[222] for every variant ([panel-assign] reproduces the orchestrator probe).
+
+=== R4 (1 case(s): 1 FAILED, 0 PASSED)
+R4 test_R4_instance_build_render_view_patch_dict_write FAILED
+reason: AssertionError: non-operator reached the item via a dict-written build_render_view: hits=[222] | assert [222] == [] | Left contains one more item: 222
+note: prediction holds: hits=[222] ([dict-write]; the shadow is executed by the cue bind).
+
+=== R5 (42 case(s): 42 FAILED, 0 PASSED)
+R5 test_R5_any_subclass_is_refused[PanelKit-class-stmt-empty] FAILED
+reason: Failed: DID NOT RAISE TypeError
+R5 test_R5_any_subclass_is_refused[PanelKit-class-stmt-interaction_check] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override interaction_check: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-class-stmt-on_error] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override on_error: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-class-stmt-_scheduled_task] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _scheduled_task: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-class-stmt-_dispatch_item] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _dispatch_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-class-stmt-_start_listening_from_store] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _start_listening_from_store: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-class-stmt-add_item] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override add_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-type()-empty] FAILED
+reason: Failed: DID NOT RAISE TypeError
+R5 test_R5_any_subclass_is_refused[PanelKit-type()-interaction_check] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override interaction_check: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-type()-on_error] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override on_error: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-type()-_scheduled_task] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _scheduled_task: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-type()-_dispatch_item] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _dispatch_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-type()-_start_listening_from_store] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _start_listening_from_store: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-type()-add_item] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override add_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-mixin-empty] FAILED
+reason: Failed: DID NOT RAISE TypeError
+R5 test_R5_any_subclass_is_refused[PanelKit-mixin-interaction_check] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override interaction_check: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-mixin-on_error] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override on_error: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-mixin-_scheduled_task] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _scheduled_task: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-mixin-_dispatch_item] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _dispatch_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-mixin-_start_listening_from_store] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _start_listening_from_store: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelKit-mixin-add_item] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override add_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-class-stmt-empty] FAILED
+reason: Failed: DID NOT RAISE TypeError
+R5 test_R5_any_subclass_is_refused[PanelCloneView-class-stmt-interaction_check] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override interaction_check: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-class-stmt-on_error] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override on_error: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-class-stmt-_scheduled_task] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _scheduled_task: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-class-stmt-_dispatch_item] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _dispatch_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-class-stmt-_start_listening_from_store] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _start_listening_from_store: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-class-stmt-add_item] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override add_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-type()-empty] FAILED
+reason: Failed: DID NOT RAISE TypeError
+R5 test_R5_any_subclass_is_refused[PanelCloneView-type()-interaction_check] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override interaction_check: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-type()-on_error] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override on_error: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-type()-_scheduled_task] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _scheduled_task: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-type()-_dispatch_item] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _dispatch_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-type()-_start_listening_from_store] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _start_listening_from_store: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-type()-add_item] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override add_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-mixin-empty] FAILED
+reason: Failed: DID NOT RAISE TypeError
+R5 test_R5_any_subclass_is_refused[PanelCloneView-mixin-interaction_check] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override interaction_check: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-mixin-on_error] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override on_error: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-mixin-_scheduled_task] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _scheduled_task: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-mixin-_dispatch_item] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _dispatch_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-mixin-_start_listening_from_store] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override _start_listening_from_store: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+R5 test_R5_any_subclass_is_refused[PanelCloneView-mixin-add_item] FAILED
+reason: AssertionError: Regex pattern did not match. | Expected regex: 'is final' | Actual message: "_S may not override add_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+note: prediction holds: empty body -> DID NOT RAISE (6 cases); each r2 name -> Regex pattern did not match ('may not override', 36 cases). Holds for class-stmt, type() and mixin alike.
+
+=== R6 (12 case(s): 12 FAILED, 0 PASSED)
+R6 test_R6_every_bind_site_refuses_a_wrong_view_before_any_io[cue-plain-view] FAILED
+reason: AssertionError: the bad view was bound at cue: 2 edit(s) | assert [{'content': ... children=1>}] == [] | Left contains 2 more items, first extra item: {'content': '⏳ Fetching…', 'view': <View timeout=None children=1>}
+R6 test_R6_every_bind_site_refuses_a_wrong_view_before_any_io[cue-foreign-owner-clone] FAILED
+reason: AssertionError: the bad view was bound at cue: 2 edit(s) | assert [{'content': ... children=1>}] == [] | Left contains 2 more items, first extra item: {'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=1>}
+R6 test_R6_every_bind_site_refuses_a_wrong_view_before_any_io[error_message-plain-view] FAILED
+reason: AssertionError: the bad view was bound at error_message: 1 edit(s) | assert [{'content': ... children=1>}] == [] | Left contains one more item: {'content': 'bad pick', 'embed': None, 'view': <View timeout=None children=1>}
+R6 test_R6_every_bind_site_refuses_a_wrong_view_before_any_io[error_message-foreign-owner-clone] FAILED
+reason: AssertionError: the bad view was bound at error_message: 1 edit(s) | assert [{'content': ... children=1>}] == [] | Left contains one more item: {'content': 'bad pick', 'embed': None, 'view': <PanelCloneView timeout=None children=1>}
+R6 test_R6_every_bind_site_refuses_a_wrong_view_before_any_io[success-plain-view] FAILED
+reason: AssertionError: the bad view was bound at success: 1 edit(s) | assert [{'content': ... children=1>}] == [] | Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object>, 'view': <View timeout=None children=1>}
+R6 test_R6_every_bind_site_refuses_a_wrong_view_before_any_io[success-foreign-owner-clone] FAILED
+reason: AssertionError: the bad view was bound at success: 1 edit(s) | assert [{'content': ... children=1>}] == [] | Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object>, 'view': <PanelCloneView timeout=None children=1>}
+R6 test_R6_every_bind_site_refuses_a_wrong_view_before_any_io[safe_error_edit-plain-view] FAILED
+reason: AssertionError: the bad view was bound at safe_error_edit: 1 edit(s) | assert [{'content': ... children=1>}] == [] | Left contains one more item: {'content': 'Sorry — something went wrong.', 'embed': None, 'view': <View timeout=None children=1>}
+R6 test_R6_every_bind_site_refuses_a_wrong_view_before_any_io[safe_error_edit-foreign-owner-clone] FAILED
+reason: AssertionError: the bad view was bound at safe_error_edit: 1 edit(s) | assert [{'content': ... children=1>}] == [] | Left contains one more item: {'content': 'Sorry — something went wrong.', 'embed': None, 'view': <PanelCloneView timeout=None children=1>}
+R6 test_R6_every_bind_site_refuses_a_wrong_view_before_any_io[setup_hook-plain-view] FAILED
+reason: Failed: DID NOT RAISE TypeError
+R6 test_R6_every_bind_site_refuses_a_wrong_view_before_any_io[setup_hook-foreign-owner-clone] FAILED
+reason: Failed: DID NOT RAISE TypeError
+R6 test_R6_every_bind_site_refuses_a_wrong_view_before_any_io[summon-plain-view] FAILED
+reason: Failed: DID NOT RAISE TypeError
+R6 test_R6_every_bind_site_refuses_a_wrong_view_before_any_io[summon-foreign-owner-clone] FAILED
+reason: Failed: DID NOT RAISE TypeError
+note: prediction holds: S1-S4 the bad view is recorded in the edits (cue: 2 edits carry it, the cue and the _safe_error_edit fallback, since the lever returns it from call 1 onward); setup_hook/summon DID NOT RAISE TypeError (e1513f5 never calls build_render_view at the doors; it binds the PanelKit).
+
+=== R7 (4 case(s): 2 FAILED, 2 PASSED)
+R7 test_R7_hub_binds_only_clones_owned_by_the_panel[cue] PASSED
+R7 test_R7_hub_binds_only_clones_owned_by_the_panel[success] PASSED
+R7 test_R7_hub_binds_only_clones_owned_by_the_panel[setup_hook] FAILED
+reason: AssertionError: setup_hook bound the PanelKit itself | assert <PanelKit timeout=None children=2> is not <PanelKit timeout=None children=2>
+R7 test_R7_hub_binds_only_clones_owned_by_the_panel[summon] FAILED
+reason: AssertionError: summon bound the PanelKit itself | assert <PanelKit timeout=None children=2> is not <PanelKit timeout=None children=2>
+note: prediction holds: setup_hook/summon bind the PanelKit itself; cue/success PASS on e1513f5 (green guard params).
+
+=== R8 (1 case(s): 1 FAILED, 0 PASSED)
+R8 test_R8_f3_summon_refuses_a_stopped_factory_panel_before_any_io_offloop FAILED
+reason: Failed: DID NOT RAISE ValueError
+note: prediction holds: [off-loop] DID NOT RAISE ValueError (same as the [on-loop] probe).
+
+=== R9 (3 case(s): 3 FAILED, 0 PASSED)
+R9 test_R9_stop_ends_the_panel_on_every_bound_clone[operator] FAILED
+reason: AssertionError: a tap reached the callback after panel.stop(): hits=[111] | assert [111] == [] | Left contains one more item: 111
+R9 test_R9_stop_ends_the_panel_on_every_bound_clone[none] FAILED
+reason: AssertionError: expected 2 'panel reject (stopped)' logs, got events ['persistent view registered', 'panel reject (no user)'] | assert 0 == 2 | +  where 0 = len([])
+R9 test_R9_stop_ends_the_panel_on_every_bound_clone[missing] FAILED
+reason: AssertionError: expected 2 'panel reject (stopped)' logs, got events ['persistent view registered', 'panel reject (no user)'] | assert 0 == 2 | +  where 0 = len([])
+note: PREDICTION PARTLY WRONG. [operator] holds (hits=[111], the clone at 999 still dispatches). [none]/[missing] are NOT green on e1513f5 when the row asserts the v2 expectation 'each logs panel reject (stopped)': hits == [] passes (the no-user check rejects), but the stopped-log assert fails (0 'panel reject (stopped)' logs; only 1 'panel reject (no user)' because stop() removed the PanelKit from the None map, so the persistent tap dispatched nothing). Either the row drops the stopped-log assert for [none]/[missing] (then green guard as predicted) or the table must list them red with this reason.
+
+=== R11 (3 case(s): 3 FAILED, 0 PASSED)
+R11 test_R11_panelclone_refuses_a_non_panelkit_owner_at_construction[plain-view] FAILED
+reason: Failed: DID NOT RAISE TypeError
+R11 test_R11_panelclone_refuses_a_non_panelkit_owner_at_construction[none] FAILED
+reason: Failed: DID NOT RAISE TypeError
+R11 test_R11_panelclone_refuses_a_non_panelkit_owner_at_construction[object] FAILED
+reason: Failed: DID NOT RAISE TypeError
+note: prediction holds: DID NOT RAISE TypeError for all three owners.
+
+=== R12a (111 case(s): 111 FAILED, 0 PASSED)
+R12a test_R12a_... [PanelKit] x60 FAILED
+reason: Failed: DID NOT RAISE TypeError   (e.g. [PanelKit-_BaseView__timeout_task_impl])
+  params: PanelKit-_BaseView__timeout_task_impl, PanelKit-__delattr__, PanelKit-__dir__, PanelKit-__eq__, PanelKit-__format__, PanelKit-__ge__, PanelKit-__getattribute__, PanelKit-__getstate__, PanelKit-__gt__, PanelKit-__hash__, PanelKit-__init__, PanelKit-__init_subclass__, PanelKit-__le__, PanelKit-__lt__, PanelKit-__ne__, PanelKit-__reduce__, PanelKit-__reduce_ex__, PanelKit-__repr__, PanelKit-__setattr__, PanelKit-__sizeof__, PanelKit-__str__, PanelKit-__subclasshook__, PanelKit-_add_count, PanelKit-_assert_layout, PanelKit-_assert_layout_children, PanelKit-_build_children, PanelKit-_build_clone_view, PanelKit-_build_command_buttons, PanelKit-_dispatch_item, PanelKit-_dispatch_timeout, PanelKit-_get_snapshot, PanelKit-_get_snapshot_diff, PanelKit-_init_children, PanelKit-_is_layout, PanelKit-_refresh, PanelKit-_refresh_timeout, PanelKit-_safe_error_edit, PanelKit-_scheduled_task, PanelKit-_start_listening_from_store, PanelKit-_swap_item, PanelKit-add_item, PanelKit-build_render_view, PanelKit-clear_items, PanelKit-find_item, PanelKit-from_message, PanelKit-has_components_v2, PanelKit-interaction_check, PanelKit-is_dispatchable, PanelKit-is_dispatching, PanelKit-is_finished, PanelKit-is_owned_panel, PanelKit-is_persistent, PanelKit-on_command, PanelKit-on_error, PanelKit-on_timeout, PanelKit-remove_item, PanelKit-stop, PanelKit-to_components, PanelKit-wait, PanelKit-walk_children
+R12a test_R12a_... [PanelCloneView] x51 FAILED
+reason: Failed: DID NOT RAISE TypeError   (e.g. [PanelCloneView-_BaseView__timeout_task_impl])
+  params: PanelCloneView-_BaseView__timeout_task_impl, PanelCloneView-__delattr__, PanelCloneView-__dir__, PanelCloneView-__eq__, PanelCloneView-__format__, PanelCloneView-__ge__, PanelCloneView-__getattribute__, PanelCloneView-__getstate__, PanelCloneView-__gt__, PanelCloneView-__hash__, PanelCloneView-__init__, PanelCloneView-__init_subclass__, PanelCloneView-__le__, PanelCloneView-__lt__, PanelCloneView-__ne__, PanelCloneView-__reduce__, PanelCloneView-__reduce_ex__, PanelCloneView-__repr__, PanelCloneView-__setattr__, PanelCloneView-__sizeof__, PanelCloneView-__str__, PanelCloneView-__subclasshook__, PanelCloneView-_add_count, PanelCloneView-_dispatch_item, PanelCloneView-_dispatch_timeout, PanelCloneView-_get_snapshot, PanelCloneView-_get_snapshot_diff, PanelCloneView-_init_children, PanelCloneView-_is_layout, PanelCloneView-_refresh, PanelCloneView-_refresh_timeout, PanelCloneView-_scheduled_task, PanelCloneView-_start_listening_from_store, PanelCloneView-_swap_item, PanelCloneView-add_item, PanelCloneView-clear_items, PanelCloneView-find_item, PanelCloneView-from_message, PanelCloneView-has_components_v2, PanelCloneView-interaction_check, PanelCloneView-is_dispatchable, PanelCloneView-is_dispatching, PanelCloneView-is_finished, PanelCloneView-is_persistent, PanelCloneView-on_error, PanelCloneView-on_timeout, PanelCloneView-remove_item, PanelCloneView-stop, PanelCloneView-to_components, PanelCloneView-wait, PanelCloneView-walk_children
+note: prediction holds: DID NOT RAISE TypeError for every MRO-derived non-data-descriptor name (PanelKit 60 names, PanelCloneView 51).
+
+=== R12b (263 case(s): 245 FAILED, 18 PASSED)
+R12b test_R12b_... [panel@setup_hook] x6 PASSED
+  params: panel@setup_hook-_dispatch_item, panel@setup_hook-_scheduled_task, panel@setup_hook-_start_listening_from_store, panel@setup_hook-add_item, panel@setup_hook-interaction_check, panel@setup_hook-on_error
+R12b test_R12b_... [panel@summon] x6 PASSED
+  params: panel@summon-_dispatch_item, panel@summon-_scheduled_task, panel@summon-_start_listening_from_store, panel@summon-add_item, panel@summon-interaction_check, panel@summon-on_error
+R12b test_R12b_... [clone@registration] x6 PASSED
+  params: clone@registration-_dispatch_item, clone@registration-_scheduled_task, clone@registration-_start_listening_from_store, clone@registration-add_item, clone@registration-interaction_check, clone@registration-on_error
+R12b test_R12b_... [panel@setup_hook] x62 FAILED
+reason: Failed: DID NOT RAISE TypeError   (e.g. [panel@setup_hook-_BaseView__timeout_task_impl])
+  params: panel@setup_hook-_BaseView__timeout_task_impl, panel@setup_hook-__class__, panel@setup_hook-__delattr__, panel@setup_hook-__dict__, panel@setup_hook-__dir__, panel@setup_hook-__eq__, panel@setup_hook-__format__, panel@setup_hook-__ge__, panel@setup_hook-__getattribute__, panel@setup_hook-__getstate__, panel@setup_hook-__gt__, panel@setup_hook-__hash__, panel@setup_hook-__init__, panel@setup_hook-__init_subclass__, panel@setup_hook-__le__, panel@setup_hook-__lt__, panel@setup_hook-__ne__, panel@setup_hook-__reduce__, panel@setup_hook-__reduce_ex__, panel@setup_hook-__repr__, panel@setup_hook-__setattr__, panel@setup_hook-__sizeof__, panel@setup_hook-__str__, panel@setup_hook-__subclasshook__, panel@setup_hook-__weakref__, panel@setup_hook-_add_count, panel@setup_hook-_assert_layout, panel@setup_hook-_assert_layout_children, panel@setup_hook-_build_children, panel@setup_hook-_build_clone_view, panel@setup_hook-_build_command_buttons, panel@setup_hook-_dispatch_timeout, panel@setup_hook-_get_snapshot, panel@setup_hook-_get_snapshot_diff, panel@setup_hook-_init_children, panel@setup_hook-_is_layout, panel@setup_hook-_refresh, panel@setup_hook-_refresh_timeout, panel@setup_hook-_safe_error_edit, panel@setup_hook-_snapshot, panel@setup_hook-_swap_item, panel@setup_hook-build_render_view, panel@setup_hook-children, panel@setup_hook-clear_items, panel@setup_hook-find_item, panel@setup_hook-from_message, panel@setup_hook-has_components_v2, panel@setup_hook-is_dispatchable, panel@setup_hook-is_dispatching, panel@setup_hook-is_finished, panel@setup_hook-is_owned_panel, panel@setup_hook-is_persistent, panel@setup_hook-on_command, panel@setup_hook-on_timeout, panel@setup_hook-owner, panel@setup_hook-remove_item, panel@setup_hook-stop, panel@setup_hook-timeout, panel@setup_hook-to_components, panel@setup_hook-total_children_count, panel@setup_hook-wait, panel@setup_hook-walk_children
+R12b test_R12b_... [panel@summon] x62 FAILED
+reason: Failed: DID NOT RAISE TypeError   (e.g. [panel@summon-_BaseView__timeout_task_impl])
+  params: panel@summon-_BaseView__timeout_task_impl, panel@summon-__class__, panel@summon-__delattr__, panel@summon-__dict__, panel@summon-__dir__, panel@summon-__eq__, panel@summon-__format__, panel@summon-__ge__, panel@summon-__getattribute__, panel@summon-__getstate__, panel@summon-__gt__, panel@summon-__hash__, panel@summon-__init__, panel@summon-__init_subclass__, panel@summon-__le__, panel@summon-__lt__, panel@summon-__ne__, panel@summon-__reduce__, panel@summon-__reduce_ex__, panel@summon-__repr__, panel@summon-__setattr__, panel@summon-__sizeof__, panel@summon-__str__, panel@summon-__subclasshook__, panel@summon-__weakref__, panel@summon-_add_count, panel@summon-_assert_layout, panel@summon-_assert_layout_children, panel@summon-_build_children, panel@summon-_build_clone_view, panel@summon-_build_command_buttons, panel@summon-_dispatch_timeout, panel@summon-_get_snapshot, panel@summon-_get_snapshot_diff, panel@summon-_init_children, panel@summon-_is_layout, panel@summon-_refresh, panel@summon-_refresh_timeout, panel@summon-_safe_error_edit, panel@summon-_snapshot, panel@summon-_swap_item, panel@summon-build_render_view, panel@summon-children, panel@summon-clear_items, panel@summon-find_item, panel@summon-from_message, panel@summon-has_components_v2, panel@summon-is_dispatchable, panel@summon-is_dispatching, panel@summon-is_finished, panel@summon-is_owned_panel, panel@summon-is_persistent, panel@summon-on_command, panel@summon-on_timeout, panel@summon-owner, panel@summon-remove_item, panel@summon-stop, panel@summon-timeout, panel@summon-to_components, panel@summon-total_children_count, panel@summon-wait, panel@summon-walk_children
+R12b test_R12b_... [panel@on_command] x68 FAILED
+reason: AssertionError: panel@on_command: edits not empty after a dict-written shadow of _BaseView__timeout_task_impl | assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]   (e.g. [panel@on_command-_BaseView__timeout_task_impl])
+  params: panel@on_command-_BaseView__timeout_task_impl, panel@on_command-__class__, panel@on_command-__delattr__, panel@on_command-__dict__, panel@on_command-__dir__, panel@on_command-__eq__, panel@on_command-__format__, panel@on_command-__ge__, panel@on_command-__getattribute__, panel@on_command-__getstate__, panel@on_command-__gt__, panel@on_command-__hash__, panel@on_command-__init__, panel@on_command-__init_subclass__, panel@on_command-__le__, panel@on_command-__lt__, panel@on_command-__ne__, panel@on_command-__reduce__, panel@on_command-__reduce_ex__, panel@on_command-__repr__, panel@on_command-__setattr__, panel@on_command-__sizeof__, panel@on_command-__str__, panel@on_command-__subclasshook__, panel@on_command-__weakref__, panel@on_command-_add_count, panel@on_command-_assert_layout, panel@on_command-_assert_layout_children, panel@on_command-_build_children, panel@on_command-_build_clone_view, panel@on_command-_build_command_buttons, panel@on_command-_dispatch_item, panel@on_command-_dispatch_timeout, panel@on_command-_get_snapshot, panel@on_command-_get_snapshot_diff, panel@on_command-_init_children, panel@on_command-_is_layout, panel@on_command-_refresh, panel@on_command-_refresh_timeout, panel@on_command-_safe_error_edit, panel@on_command-_scheduled_task, panel@on_command-_snapshot, panel@on_command-_start_listening_from_store, panel@on_command-_swap_item, panel@on_command-add_item, panel@on_command-build_render_view, panel@on_command-children, panel@on_command-clear_items, panel@on_command-find_item, panel@on_command-from_message, panel@on_command-has_components_v2, panel@on_command-interaction_check, panel@on_command-is_dispatchable, panel@on_command-is_dispatching, panel@on_command-is_finished, panel@on_command-is_owned_panel, panel@on_command-is_persistent, panel@on_command-on_command, panel@on_command-on_error, panel@on_command-on_timeout, panel@on_command-owner, panel@on_command-remove_item, panel@on_command-stop, panel@on_command-timeout, panel@on_command-to_components, panel@on_command-total_children_count, panel@on_command-wait, panel@on_command-walk_children
+R12b test_R12b_... [clone@registration] x53 FAILED
+reason: Failed: DID NOT RAISE TypeError   (e.g. [clone@registration-_BaseView__timeout_task_impl])
+  params: clone@registration-_BaseView__timeout_task_impl, clone@registration-__class__, clone@registration-__delattr__, clone@registration-__dict__, clone@registration-__dir__, clone@registration-__eq__, clone@registration-__format__, clone@registration-__ge__, clone@registration-__getattribute__, clone@registration-__getstate__, clone@registration-__gt__, clone@registration-__hash__, clone@registration-__init__, clone@registration-__init_subclass__, clone@registration-__le__, clone@registration-__lt__, clone@registration-__ne__, clone@registration-__reduce__, clone@registration-__reduce_ex__, clone@registration-__repr__, clone@registration-__setattr__, clone@registration-__sizeof__, clone@registration-__str__, clone@registration-__subclasshook__, clone@registration-__weakref__, clone@registration-_add_count, clone@registration-_dispatch_timeout, clone@registration-_get_snapshot, clone@registration-_get_snapshot_diff, clone@registration-_init_children, clone@registration-_is_layout, clone@registration-_refresh, clone@registration-_refresh_timeout, clone@registration-_snapshot, clone@registration-_swap_item, clone@registration-children, clone@registration-clear_items, clone@registration-find_item, clone@registration-from_message, clone@registration-has_components_v2, clone@registration-is_dispatchable, clone@registration-is_dispatching, clone@registration-is_finished, clone@registration-is_persistent, clone@registration-on_timeout, clone@registration-owner, clone@registration-remove_item, clone@registration-stop, clone@registration-timeout, clone@registration-to_components, clone@registration-total_children_count, clone@registration-wait, clone@registration-walk_children
+note: PREDICTION SLIGHTLY WRONG on the exception set: e1513f5 refuses the six r2 names (_dispatch_item, _scheduled_task, _start_listening_from_store, add_item, interaction_check, on_error) on THREE targets, not two: panel@setup_hook, panel@summon AND clone@registration (_assert_registrable checks `name in own` against _CLONE_GATE). So 18 params pass, not 12. panel@on_command fails for every name incl. the six (the cue bind has no check). Every other param: DID NOT RAISE TypeError (doors/registration) or edit recorded (on_command).
+
+=== R15 (1 case(s): 1 FAILED, 0 PASSED)
+R15 test_R15_offloop_panelkit_tap_is_scheduled_and_reaches_callback FAILED
+reason: AssertionError: the None-map item's view is PanelKit | assert False | +  where False = isinstance(<PanelKit timeout=None children=2>, PanelCloneView)
+note: prediction holds: isinstance(item.view, PanelCloneView) fails, the PanelKit is filed (tasks == 1 and hits == [1] pass first).
+
+=== R16 (1 case(s): 1 FAILED, 0 PASSED)
+R16 test_R16_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel FAILED
+reason: AssertionError: ch.sent[0] is PanelKit | assert False | +  where False = isinstance(<PanelKit timeout=None children=2>, PanelCloneView)
+note: prediction holds: ch.sent[0] is the PanelKit (tasks == 1 and hits == [111] pass first).
+
+=== R17 (1 case(s): 1 FAILED, 0 PASSED)
+R17 test_R17_no_view_task_outlives_setup_hook_or_three_summons FAILED
+reason: AssertionError: 4 pending view-arm-* task(s) | assert ['view-arm-61...77e11ad6cd34'] == [] | Left contains 4 more items, first extra item: 'view-arm-618e95a52cbe66a20a7dc8e605f599a6'
+note: prediction holds: 4 pending view-arm-* tasks (setup_hook + 3 summons).
+
+=== R18 (1 case(s): 1 FAILED, 0 PASSED)
+R18 test_R18_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing FAILED
+reason: AssertionError: arming log present: [{'error': 'RuntimeError("Task <Task pending name=\'view-arm-074fd0c722da0b0e1de1615732138fbe\' coro=<BaseView.wait() running at /home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py:703> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /tmp/claude-0/wt-e1513f5/yahir_reusable_bot/discord/gateway.py:245]> got Future <Future pending> attached to a different loop")', 'event': 'view arming wait ended', 'log_level': 'debug'}] | assert 1 == 0 | +  where 1 = len([{'error': 'RuntimeError("Task <Task pending name=\'view-arm-074fd0c722da0b0e1de1615732138fbe\' coro=<BaseView.wait() ... got Future <Future pending> attached to a different loop")', 'event': 'view arming wait ended', 'log_level': 'debug'}])
+note: prediction holds: 1 'view arming wait ended' log (tasks == 1, hits == [1], errors == [] pass first).
+
+=== R20 (2 case(s): 2 FAILED, 0 PASSED)
+R20 test_R20_stopped_view_is_refused_at_setup_hook_with_the_door_text[on-loop] FAILED
+reason: AssertionError: assert 'View is already finished.' == 'build_client...ed or posted.' | - build_client: view must be a PanelKit that is not finished (stop() ran); got a finished PanelKit. Nothing was registered or posted. | + View is already finished.
+R20 test_R20_stopped_view_is_refused_at_setup_hook_with_the_door_text[off-loop] FAILED
+reason: AssertionError: assert 'View is already finished.' == 'build_client...ed or posted.' | - build_client: view must be a PanelKit that is not finished (stop() ran); got a finished PanelKit. Nothing was registered or posted. | + View is already finished.
+note: prediction holds: text mismatch, discord.py's 'View is already finished.' for both [on-loop] and [off-loop].
+
+=== R22 (2 case(s): 2 FAILED, 0 PASSED)
+R22 test_R22_setup_hook_logs_the_refusal_at_critical_then_reraises[shadowed-panel] FAILED
+reason: Failed: DID NOT RAISE any of (TypeError, ValueError)
+R22 test_R22_setup_hook_logs_the_refusal_at_critical_then_reraises[bad-clone] FAILED
+reason: Failed: DID NOT RAISE any of (TypeError, ValueError)
+note: prediction holds: DID NOT RAISE for [shadowed-panel] and [bad-clone].
+
+=== R24 (4 case(s): 2 FAILED, 2 PASSED)
+R24 test_R24_build_client_refuses_a_panelkit_whose_gate_is_replaced[class-override] PASSED
+R24 test_R24_build_client_refuses_a_panelkit_whose_gate_is_replaced[instance-dict-write] PASSED
+R24 test_R24_build_client_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched] FAILED
+reason: AssertionError: assert 'refused at setup_hook' == 'refused at class definition' | - refused at class definition | + refused at setup_hook
+R24 test_R24_build_client_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute] FAILED
+reason: AssertionError: assert 'refused at setup_hook' == 'refused at assignment' | - refused at assignment | + refused at setup_hook
+note: prediction holds: [subclass-then-patched] and [instance-attribute] red as predicted; [class-override] and [instance-dict-write] PASS on e1513f5 (green params, as predicted).
+
+=== R25 (4 case(s): 2 FAILED, 2 PASSED)
+R25 test_R25_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[class-override] PASSED
+R25 test_R25_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-dict-write] PASSED
+R25 test_R25_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched] FAILED
+reason: AssertionError: assert 'refused at summon' == 'refused at class definition' | - refused at class definition | + refused at summon
+R25 test_R25_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute] FAILED
+reason: AssertionError: assert 'refused at summon' == 'refused at assignment' | - refused at assignment | + refused at summon
+note: prediction holds: as R24 with 'refused at summon'; [class-override]/[instance-dict-write] PASS.
+
+=== R33 (1 case(s): 1 FAILED, 0 PASSED)
+R33 test_R33_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before FAILED
+reason: AssertionError: sends[0]['view'] is PanelKit | assert False | +  where False = isinstance(<PanelKit timeout=None children=1>, PanelCloneView)
+note: prediction holds: sends[0]['view'] is the PanelKit.
+
+=== R41 (1 case(s): 1 FAILED, 0 PASSED)
+R41 test_R41_every_bind_site_is_a_direct_bindable_call FAILED
+reason: AssertionError: assert ['discord/gat... view=self.b'] == [] | Left contains 6 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+note: prediction holds: 6 violations at panelkit.py:588, 596, 606, 709; gateway.py:173, 329.
+
+=== R42 (1 case(s): 1 FAILED, 0 PASSED)
+R42 test_R42_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check FAILED
+reason: AssertionError: assert ['panelkit._bindable missing'] == [] | Left contains one more item: 'panelkit._bindable missing'
+note: prediction holds: 'panelkit._bindable missing' (the door half passes: both doors call _require_panelkit).
+
+=== R43 (2 case(s): 2 FAILED, 0 PASSED)
+R43 test_R43_the_whole_guard_is_clean_on_the_package FAILED
+reason: AssertionError: assert ['discord/gat...=self.b', ...] == [] | Left contains 10 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+R43 test_R43_the_scratch_copy_of_the_package_is_clean FAILED
+reason: AssertionError: assert ['discord/gat...=self.b', ...] == [] | Left contains 10 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+note: PREDICTION INCOMPLETE: 10 violations, not R41 + R42 (7). The widened scan root (yahir_reusable_bot/, E6) also reports 3 PRE-EXISTING non-literal ** violations outside discord/: channels/reporting.py:52 `deliver(*args, **kwargs)`, scheduler/engine.py:112 and :123 `callback(*a, **kw)`. These are not touched by Task 2, so R43 (and R35's double-star row, listed as a green guard) would stay red after the fix unless AST rule 4 is scoped or those call sites are handled. Probed with the v2 guard as written in this scratch file (rule 4 = the e1513f5 double_star_violations, unchanged, over the new root).
+
+=== R40 (1 case(s): 0 FAILED, 1 PASSED)
+R40 test_R40_control_bind_site_list_matches_at_e1513f5 PASSED
+note: CONTROL (not a PENDING-PROBE row): derived site keys == the six pinned keys on e1513f5, as the plan states (green guard).
+
+=== Summary
+PENDING-PROBE rows probed: 22 (R3, R4, R5, R6, R7, R8, R9, R11, R12a, R12b, R15, R16, R17, R18, R20, R22, R24, R25, R33, R41, R42, R43) + 1 control (R40)
+cases: 466 total = 441 FAILED, 25 PASSED (excluding the R40 control: 441 FAILED, 24 PASSED)
+PASSED cases are all expected green params: R7[cue,success], R24/R25[class-override,instance-dict-write], R12b six r2 names x3 targets, R40 control.
+prediction mismatches: R9[none]/[missing] (red on the stopped-log assert, not green); R12b (six r2 names also refused at clone@registration: 18 passes, not 12); R43 (+3 pre-existing non-literal ** violations outside discord/ under the widened root: 10 violations, not 7).
+
+=== Appendix: full v2-guard violation list on e1513f5 (R41 = first 6; R43 = all 10)
+  discord/gateway.py:173: client.add_view(panel)
+  discord/gateway.py:329: channel.send(embed=idle_embed, view=panel)
+  discord/panelkit.py:588: interaction.response.edit_message(content=_FETCHING_CUE, view=self.build_render_
+  discord/panelkit.py:606: interaction.edit_original_response(content=None, embed=self._render(outcome.repl
+  discord/panelkit.py:596: interaction.edit_original_response(content=outcome.error_message, embed=None, vi
+  discord/panelkit.py:709: interaction.edit_original_response(content=_ERROR_REPLY, embed=None, view=self.b
+  panelkit._bindable missing
+  reporting.py:52: non-literal ** kwargs
+  engine.py:123: non-literal ** kw
+  engine.py:112: non-literal ** kw
+  (the last three are yahir_reusable_bot/channels/reporting.py:52 and yahir_reusable_bot/scheduler/engine.py:112, :123; rule 4 reports m.path.name only)
