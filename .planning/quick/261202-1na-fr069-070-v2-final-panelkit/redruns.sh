@@ -1,16 +1,30 @@
 #!/bin/bash
-# quick 261202-1na red-run helper (pre-check §B B2; plan-check round 5: W-1, I-3, I-5).
+# quick 261202-1na red-run helper (pre-check §B B2; plan-check round 5: W-1, I-3, I-5; review r1 fold C1 + YAHIR_RIG).
 # The plan's "## Test rows" section holds two tables, both in yahir-rig precheck-redruns.py cell format
 # (`CMD` -> `PATH` build):
-#   "red run" column   red-first rows (R*, MP*). precheck-redruns.py reads this table.
+#   "red run" column   red-first rows (R*, MP*). precheck-redruns.py reads this table. Each row also has a
+#                      "red marker" cell (review r1 fold C1), machine-readable:
+#                        R rows:  reason `PATTERN` [`PATTERN` ...]   Python regexes, any one may match (a table cell
+#                                 cannot hold `|`, so alternatives are separate backticked patterns)
+#                        MP rows: rows `Rn[sub] Rm ...`              the rows the mutation proof must turn red; `[sub]`
+#                                 narrows to the params whose pytest id contains `sub`
 #   "guard run" column green guards. Their saved run must end `exit: 0`. precheck-redruns.py does not read this table
 #                      (it has no `red run` column); this script checks it.
 # The `build` tag lets the plan pass the plan-time Q2 check before red-runs/ exists. After the build has written the
 # files, `check` re-reads the selected rows as PLAN-TIME rows: it drops their `build` tag in a derived copy of the plan
 # and runs precheck-redruns.py check on that copy, so each saved red file must carry its cell's `$ CMD` header, a
-# non-zero `exit: N` trailer and an assertion marker (not a crash). Each saved guard file must carry its header,
-# `exit: 0` and a pytest `N passed` line with no `failed` or `error` count. So the criterion reads the files.
-# precheck-redruns.py is used read-only from ${YAHIR_RIG:-$HOME/yahir-rig}/docs/triage/precheck-redruns.py.
+# non-zero `exit: N` trailer and a pytest failure marker (precheck only rejects a collection-style crash). Then this
+# script reads each red file itself (C1):
+#   R row  - the FAILED ids of the pytest summary name only the row's own tests (the `-k` names of its CMD), every
+#            `-k` name has at least one FAILED id, no `ERROR` summary line, and EVERY failure section (the
+#            `___ test_id ___` blocks under FAILURES) has an `E` line matching one of the row's reason patterns. So a
+#            test body that dies on ImportError / NameError / AttributeError is caught even though pytest prints
+#            `1 failed` (precheck counts that as red; the reason does not match).
+#   MP row - the FAILED ids include, for each listed row, at least one id of that row's tests (its `-k` names, from
+#            its own red-run or guard-run cell), within `[sub]` when given. Failures in other rows do not count.
+# Each saved guard file must carry its header, `exit: 0` and a pytest `N passed` line with no `failed` or `error` count.
+# precheck-redruns.py is used read-only from $YAHIR_RIG/docs/triage/precheck-redruns.py. YAHIR_RIG has NO default
+# (review r1 fold): unset, or pointing at a tree without that file, exits 2 with a message.
 # usage (env PLAN = this unit's plan, ROOT = the checkout that holds red-runs/; both default to this checkout):
 #   redruns.sh list  [ROWS]    rows to save, one per distinct PATH: id TAB path TAB cmd TAB red|guard
 #   redruns.sh save  ID CWD    run row ID's cell CMD in CWD with precheck-redruns.py save. CMD is passed as ONE argument,
@@ -20,9 +34,9 @@
 #   selected keep their `build` tag, so they pass without being read.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-RIG=${YAHIR_RIG:-$HOME/yahir-rig}
-PRE="$RIG/docs/triage/precheck-redruns.py"
-[ -f "$PRE" ] || { echo "redruns.sh: no $PRE (set YAHIR_RIG to the yahir-rig clone)" >&2; exit 2; }
+[ -n "${YAHIR_RIG:-}" ] || { echo "redruns.sh: YAHIR_RIG is not set (export YAHIR_RIG=<yahir-rig clone>; no default)" >&2; exit 2; }
+PRE="$YAHIR_RIG/docs/triage/precheck-redruns.py"
+[ -f "$PRE" ] || { echo "redruns.sh: no $PRE (YAHIR_RIG must name the yahir-rig clone)" >&2; exit 2; }
 PLAN=${PLAN:-$HERE/261202-1na-PLAN.md}
 ROOT=${ROOT:-$(git -C "$HERE" rev-parse --show-toplevel)}
 exec /usr/bin/python3 -I - "$PRE" "$PLAN" "$ROOT" "$@" <<'PY'
@@ -35,21 +49,60 @@ def split_row(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 def tables(lines):
-    """Yield (kind, row id, cell, line index) for every row of a table with a `red run` or `guard run` column."""
+    """Yield (kind, row id, cell, line index, marker cell) for every row of a table with a `red run` or `guard run`
+    column (the marker cell is the `red marker` column, "" when the table has none)."""
     i = 0
     while i < len(lines):
         if lines[i].lstrip().startswith("|") and i + 1 < len(lines) and SEP.match(lines[i + 1]):
             head = [h.lower() for h in split_row(lines[i])]
             kind = "red" if "red run" in head else "guard" if "guard run" in head else None
             col = head.index(kind + " run") if kind else None
+            mcol = head.index("red marker") if "red marker" in head else None
             i += 2
             while i < len(lines) and lines[i].lstrip().startswith("|"):
                 if kind:
                     cells = split_row(lines[i])
-                    yield kind, cells[0], cells[col] if col < len(cells) else "", i
+                    mk = cells[mcol] if mcol is not None and mcol < len(cells) else ""
+                    yield kind, cells[0], cells[col] if col < len(cells) else "", i, mk
                 i += 1
             continue
         i += 1
+
+MARK = re.compile(r"^(?P<kind>reason|rows)\s+(?P<body>(?:`[^`]+`\s*)+)$")
+KOPT = re.compile(r"""(?:^|\s)-k\s+(?:"([^"]+)"|'([^']+)'|(\S+))""")
+FAILED = re.compile(r"^FAILED (\S+)")
+HEADER = re.compile(r"^_+ ([A-Za-z]\S*) _+$")
+
+def k_names(cmd):
+    """The test names a row selects: the ` or `-separated words of its `-k` expression ([] = no -k)."""
+    m = KOPT.search(cmd)
+    if not m:
+        return []
+    expr = next(g for g in m.groups() if g)
+    return [w.strip() for w in expr.split(" or ") if w.strip()]
+
+def failed_ids(out):
+    """pytest ids (`name[param]`) of the summary's FAILED lines."""
+    return [m.group(1).split("::")[-1] for m in map(FAILED.match, out.splitlines()) if m]
+
+def sections(out):
+    """{test id: its E lines} for every failure section under the FAILURES heading."""
+    secs, cur, inside = {}, None, False
+    for line in out.splitlines():
+        if re.match(r"^=+ FAILURES =+$", line):
+            inside = True; continue
+        if inside and re.match(r"^=+ .* =+$", line):
+            break
+        h = HEADER.match(line) if inside else None
+        if h:
+            cur = h.group(1); secs.setdefault(cur, []); continue
+        if inside and cur and line.startswith("E "):
+            secs[cur].append(line[1:].strip())
+    return secs
+
+def named(tid, names, sub=None):
+    base, _, param = tid.partition("[")
+    return (not names or base in names) and (sub is None or sub in param)
 
 text = open(plan, encoding="utf-8").read()
 lines = text.split("\n")
@@ -63,7 +116,7 @@ sel = re.compile(argv[1] if verb in ("list", "check") and len(argv) > 1 else ".*
 
 if verb == "list":
     seen = set()
-    for kind, rid, cell, _ in found:
+    for kind, rid, cell, _, _ in found:
         m = CELL.match(cell)
         if sel.search(rid) and m and m["path"] not in seen:
             seen.add(m["path"])
@@ -73,7 +126,7 @@ if verb == "list":
 if verb == "save":
     if len(argv) != 3:
         print("save needs ID CWD", file=sys.stderr); sys.exit(2)
-    hit = [(k, c) for k, r, c, _ in found if r == argv[1]]
+    hit = [(k, c) for k, r, c, _, _ in found if r == argv[1]]
     m = CELL.match(hit[0][1]) if hit else None
     if not m:
         print(f"no parsable cell for row {argv[1]}", file=sys.stderr); sys.exit(2)
@@ -83,7 +136,7 @@ if verb == "save":
 # check: red rows through precheck-redruns.py on a copy with the selected rows' `build` tag dropped
 bad = []
 view = list(lines)
-for kind, rid, cell, i in found:
+for kind, rid, cell, i, _ in found:
     if kind == "red" and sel.search(rid):
         cells = view[i].rsplit("` build |", 1)
         if len(cells) == 2:
@@ -100,9 +153,54 @@ with tempfile.TemporaryDirectory() as tmp:
     if r.returncode not in (0, 1) or (r.returncode == 1) != bool(q2):
         bad.append(f"-\tred\tprecheck-redruns.py exit {r.returncode} with {len(q2)} finding(s)")
 n_red = sum(1 for k, r_, *_ in found if k == "red" and sel.search(r_))
+# C1 (review r1 fold): read each selected red file for the row's own test ids and predicted reason (R rows) or for
+# the listed rows (MP rows). A file precheck already rejected is not read twice.
+cmd_of = {}
+for kind, rid, cell, _, _ in found:
+    m = CELL.match(cell)
+    if m and rid not in cmd_of:
+        cmd_of[rid] = m["cmd"]
+already = {b.split("\t", 1)[0] for b in bad}
+for kind, rid, cell, _, mk in found:
+    if kind != "red" or not sel.search(rid) or rid in already:
+        continue
+    m, mm = CELL.match(cell), MARK.match(mk.strip())
+    if not mm:
+        bad.append(f"{rid}\tred\tno parsable red marker (reason `PATTERN`... or rows `Rn[sub] ...`)"); continue
+    f = os.path.join(root, m["path"]) if m else ""
+    if not m or not os.path.isfile(f):
+        continue  # precheck reported it
+    out = open(f, errors="replace").read()
+    ids, items = failed_ids(out), re.findall(r"`([^`]+)`", mm["body"])
+    if mm["kind"] == "rows":
+        for ref in " ".join(items).split():
+            r = re.match(r"^(R\d+[a-z]?)(?:\[([^\]]+)\])?$", ref)
+            if not r or r.group(1) not in cmd_of:
+                bad.append(f"{rid}\tred\tmarker names {ref!r}, not a row with a run cell"); continue
+            names = k_names(cmd_of[r.group(1)])
+            if not any(named(t, names, r.group(2)) for t in ids):
+                bad.append(f"{rid}\tred\t{m['path']}: listed row {ref} has no FAILED id "
+                           f"(failed: {', '.join(ids[:4]) or 'none'}{' ...' if len(ids) > 4 else ''})")
+        continue
+    names, pats = k_names(m["cmd"]), [re.compile(x) for x in items]
+    if not ids:
+        bad.append(f"{rid}\tred\t{m['path']}: no FAILED id in the pytest summary"); continue
+    if re.search(r"^ERROR ", out, re.M):
+        bad.append(f"{rid}\tred\t{m['path']}: an ERROR summary line (a setup or collection error, not the row)"); continue
+    strays = [t for t in ids if not named(t, names)]
+    if strays:
+        bad.append(f"{rid}\tred\t{m['path']}: FAILED ids outside the row's tests: {', '.join(strays[:3])}"); continue
+    missing = [n for n in names if not any(t.partition("[")[0] == n for t in ids)]
+    if missing:
+        bad.append(f"{rid}\tred\t{m['path']}: no FAILED id for {', '.join(missing)}"); continue
+    secs = sections(out)
+    off = [t for t in ids if not any(p.search("\n".join(secs.get(t, []))) for p in pats)]
+    if off:
+        first = (secs.get(off[0]) or ["no E line"])[0]
+        bad.append(f"{rid}\tred\t{m['path']}: {off[0]} failed for another reason than predicted: {first[:120]}")
 # guard rows: header is the cell's command, `exit: 0`, a pytest `N passed` line and no failed/error count
 n_guard = 0
-for kind, rid, cell, _ in found:
+for kind, rid, cell, _, _ in found:
     if kind != "guard" or not sel.search(rid):
         continue
     n_guard += 1

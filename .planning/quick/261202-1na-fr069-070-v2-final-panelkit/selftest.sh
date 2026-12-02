@@ -17,10 +17,17 @@
 #   part 4  redruns.sh (round 5 W-1, I-3): at the committed unbuilt head `redruns.sh check` FAILS (it reads the files,
 #           so the criterion is not vacuous); on a fixture plan, saved runs pass, and each plant fails with its marker:
 #           a red row whose run exits 0, a red row that crashes, a green guard whose run exits non-zero, and a run
-#           saved with its CMD split into words (precheck-redruns.py requotes `"a or b"` as `'a or b'`, I-3).
-#           precheck-redruns.py comes from ${YAHIR_RIG:-$HOME/yahir-rig} (read-only).
+#           saved with its CMD split into words (precheck-redruns.py requotes `"a or b"` as `'a or b'`, I-3); review r1
+#           fold C1: a test BODY crash (ImportError) WITH a pytest `failed` summary (precheck alone passes it, shown by a
+#           control), a mutation-proof file whose failures are in another row, a red row with no red marker; and
+#           YAHIR_RIG unset or naming a tree without precheck-redruns.py (both exit 2).
+#           part 2 also plants (review r1 fold C2) a scope cell naming `tests/test_reporting_hooks.py.bak`: no credit.
+#           precheck-redruns.py comes from $YAHIR_RIG (read-only). NO default (review r1 fold): this script and
+#           redruns.sh exit 2 with a message when YAHIR_RIG is unset or the file is missing.
 # The worktree is removed on exit. usage: selftest.sh [REV]     (exit 1 if any case is not as expected)
 set -uo pipefail
+[ -n "${YAHIR_RIG:-}" ] || { echo "selftest.sh: YAHIR_RIG is not set (export YAHIR_RIG=<yahir-rig clone>; no default)" >&2; exit 2; }
+[ -f "$YAHIR_RIG/docs/triage/precheck-redruns.py" ] || { echo "selftest.sh: no $YAHIR_RIG/docs/triage/precheck-redruns.py (YAHIR_RIG must name the yahir-rig clone)" >&2; exit 2; }
 HERE=$(cd "$(dirname "$0")" && pwd)
 TOP=$(git -C "$HERE" rev-parse --show-toplevel); REL=${HERE#"$TOP"/}
 REV=$(git -C "$TOP" rev-parse "${1:-HEAD}")
@@ -29,7 +36,7 @@ TMP=$(mktemp -d); WT="$TMP/wt"
 git -C "$TOP" worktree add -q --detach "$WT" "$REV" || { echo "WRONG  cannot create worktree of $REV"; exit 1; }
 trap 'git -C "$TOP" worktree remove --force "$WT" >/dev/null 2>&1; git -C "$TOP" worktree prune; rm -rf "$TMP"' EXIT
 D="$WT/$REL"; AS="$D/anchor-sweep.sh"; CL="$D/change-list.sh"; RR="$D/redruns.sh"; PLAN="$D/261202-1na-PLAN.md"
-PRE="${YAHIR_RIG:-$HOME/yahir-rig}/docs/triage/precheck-redruns.py"
+PRE="$YAHIR_RIG/docs/triage/precheck-redruns.py"
 echo "# selftest — scripts and plan as committed at ${REV:0:12}, detached worktree $WT"
 fail=0
 expect() {  # name, want_rc, marker (ERE), cmd...
@@ -66,7 +73,7 @@ reset_wt
 /usr/bin/python3 -I - "$PLAN" "$TMP/p2a.md" <<'PY'
 import sys
 s = open(sys.argv[1], encoding="utf-8").read().split("\n")
-old = "    if not (isinstance(view, PanelCloneView) and view._owner is owner and isinstance(owner, PanelKit)):"
+old = "    if not (type(view) is PanelCloneView and view._owner is owner and type(owner) is PanelKit):"
 n = 0
 for i, l in enumerate(s):
     if l == old:
@@ -160,6 +167,10 @@ expect "planted: $VICTIM dropped from the table" 1 "OMISSION	$VICTIM	" "$CL" "$T
 # 2h the same path written as its basename only (no basename credit, D-2799)
 scope_edit "$TMP/p2h.md" "sec.replace('\`$VICTIM\`', '\`${VICTIM##*/}\`')"
 expect "planted: $VICTIM named by basename only" 1 "OMISSION	$VICTIM	" "$CL" "$TMP/p2h.md" "$WT"
+# 2i (review r1 fold C2) the same path written with a dot-word suffix: `...py.bak` names another file, no credit
+scope_edit "$TMP/p2i.md" "sec.replace('\`$VICTIM\`', '\`$VICTIM.bak\`')"
+grep -qF "$VICTIM.bak" "$TMP/p2i.md" || { echo "WRONG  precondition: the .bak plant did not land"; fail=1; }
+expect "planted: $VICTIM named with a .bak suffix (C2)" 1 "OMISSION	$VICTIM	" "$CL" "$TMP/p2i.md" "$WT"
 
 # ---- part 3: fixture rows (kept from r2, translated to the overlay format)
 R="$TMP/repo"; mkdir -p "$R/yahir_reusable_bot/discord" "$R/tests"
@@ -222,38 +233,79 @@ expect "fixture: empty names fail closed"         1 "0 derived names" "$CL" "$P8
 P9="$TMP/f9.md"; mkplan "$P9"; sed -i '/^| thing changed/,$d' "$P9"; printf -- '- `tests/test_x.py`\n' >> "$P9"
 expect "fixture: a list line is not a table cell" 1 "0 scope paths" "$CL" "$P9" "$R"
 
-# ---- part 4: redruns.sh on a fixture plan (round 5 W-1, I-3)
-RP="$TMP/rr.md"; RROOT="$TMP/rr"; mkdir -p "$RROOT"
+# ---- part 4: redruns.sh on a fixture plan (round 5 W-1, I-3; review r1 fold C1 + YAHIR_RIG)
+RP="$TMP/rr.md"; RROOT="$TMP/rr"; mkdir -p "$RROOT" "$TMP/fx"
+# pytest-shaped fixture runs: a failure section per test id (`___ id ___` + an `E` line), FAILED summary lines, `N failed`
+fx() {  # $1 script name, then "id|E-line" pairs; the script prints the run and exits 1
+  local f="$TMP/fx/$1" p; shift
+  {
+    echo 'cat <<'"'"'OUT'"'"''
+    echo 'FF'
+    echo '=================================== FAILURES ==================================='
+    for p in "$@"; do printf '____________________ %s ____________________\n\nE       %s\n\n' "${p%%|*}" "${p#*|}"; done
+    echo '=========================== short test summary info ============================'
+    for p in "$@"; do printf 'FAILED tests/test_x.py::%s\n' "${p%%|*}"; done
+    echo "$# failed in 0.01s"
+    echo 'OUT'
+    echo 'exit 1'
+  } > "$f"
+}
+fx red.sh 'test_one[p1]|AssertionError: non-operator reached the item: hits=[222]' \
+  'test_two|AssertionError: non-operator reached the item: hits=[222]'
+fx red5.sh 'test_five|AssertionError: non-operator reached the item: hits=[222]'
+fx crash.sh "test_one[p1]|ImportError: cannot import name '_bindable' from 'panelkit'" \
+  'test_two|AssertionError: non-operator reached the item: hits=[222]'
 cat > "$RP" <<'MD'
 # fixture plan
 ## Test rows
-| id | claim | red run |
-|---|---|---|
-| R1 | quoted -k style | `bash -c "echo AssertionError: x or y; exit 1"` -> `red-runs/R1.txt` build |
-| R2 | cites R1 | `bash -c "echo AssertionError: x or y; exit 1"` -> `red-runs/R1.txt` build |
+| id | claim | red marker | red run |
+|---|---|---|---|
+| R1 | quoted -k style | reason `hits=\[222\]` | `bash fx/red.sh -k "test_one or test_two"` -> `red-runs/R1.txt` build |
+| R2 | cites R1 | reason `no such text` `hits=\[222\]` | `bash fx/red.sh -k "test_one or test_two"` -> `red-runs/R1.txt` build |
+| R5 | another row | reason `hits=\[222\]` | `bash fx/red5.sh -k test_five` -> `red-runs/R5.txt` build |
+| MP1 | turns R1[p1] red | rows `R1[p1]` | `bash fx/red.sh` -> `red-runs/MP1.txt` build |
 
 | id | claim | guard run |
 |---|---|---|
 | R3 | a green guard | `bash -c "echo 3 passed in 0.01s"` -> `red-runs/R3.txt` build |
 MD
 rr() { env PLAN="$RP" ROOT="$RROOT" "$RR" "$@"; }
-expect "fixture control: plain precheck passes with no files" 0 '"build": 2' python3 "$PRE" check "$RP" --json
+resave() {  # $1 saved file, $2 header command, $3 fixture script whose output becomes the body (exit 1)
+  { echo "\$ $2"; bash "$3"; echo "exit: 1"; } > "$1"
+}
+expect "fixture control: plain precheck passes with no files" 0 '"build": 4' python3 "$PRE" check "$RP" --json
 expect "fixture: redruns check before any save"   1 "R1	red	no saved file" rr check
 expect "fixture: list dedupes a cited file"       0 "^R3	red-runs/R3.txt	" rr list
-[ "$(rr list | wc -l)" = 2 ] || { echo "WRONG  fixture: list should print 2 distinct files"; fail=1; }
-rr save R1 "$TMP" >/dev/null; rr save R3 "$TMP" >/dev/null
-expect "fixture: saved runs pass (header = cell)" 0 "2 red row\(s\), 1 guard row\(s\) selected, 0 failing" rr check
+[ "$(rr list | wc -l)" = 4 ] || { echo "WRONG  fixture: list should print 4 distinct files"; fail=1; }
+for r in R1 R5 MP1 R3; do rr save $r "$TMP" >/dev/null; done
+expect "fixture: saved runs pass (header, ids, reason, MP rows)" 0 "4 red row\(s\), 1 guard row\(s\) selected, 0 failing" rr check
 expect "fixture: ROWS filter selects one row"     0 "1 red row\(s\), 0 guard row\(s\) selected, 0 failing" rr check '^R2$'
-cp "$RROOT/red-runs/R1.txt" "$TMP/R1.keep"
+R1CMD='bash fx/red.sh -k "test_one or test_two"'
+cp "$RROOT/red-runs/R1.txt" "$TMP/R1.keep"; cp "$RROOT/red-runs/MP1.txt" "$TMP/MP1.keep"
 sed -i 's/^exit: 1$/exit: 0/' "$RROOT/red-runs/R1.txt"
 expect "planted: red row whose run exits 0"       1 "R1	red	.*exit 0: not red" rr check
-printf '$ %s\nImportError: no module\nexit: 1\n' 'bash -c "echo AssertionError: x or y; exit 1"' > "$RROOT/red-runs/R1.txt"
-expect "planted: red row that crashes"            1 "R1	red	.*is a crash" rr check
-python3 "$PRE" save --out "$RROOT/red-runs/R1.txt" -- bash -c "echo AssertionError: x or y; exit 1" >/dev/null
-expect "planted: CMD split into words (I-3)"      1 "R1	red	.*is the output of .bash -c 'echo" rr check
+printf '$ %s\nImportError: no module\nexit: 1\n' "$R1CMD" > "$RROOT/red-runs/R1.txt"
+expect "planted: red row that crashes (no summary)" 1 "R1	red	.*is a crash" rr check
+python3 "$PRE" save --out "$RROOT/red-runs/R1.txt" --cwd "$TMP" -- bash fx/red.sh -k "test_one or test_two" >/dev/null
+expect "planted: CMD split into words (I-3)"      1 "R1	red	.*is the output of .bash fx/red.sh -k 'test_one" rr check
+# C1a: the test BODY dies on ImportError and pytest still prints FAILED + `2 failed`: precheck alone passes it
+resave "$RROOT/red-runs/R1.txt" "$R1CMD" "$TMP/fx/crash.sh"
+sed 's#^\(| R1 | .*\)` build |$#\1` |#' "$RP" > "$TMP/rr-r1-built.md"
+expect "control: precheck alone passes the body crash" 0 '"q2": \[\]' python3 "$PRE" check "$TMP/rr-r1-built.md" --root "$RROOT" --json
+expect "planted: body crash WITH a pytest summary (C1)" 1 "R1	red	.*test_one\[p1\] failed for another reason than predicted: ImportError" rr check
 cp "$TMP/R1.keep" "$RROOT/red-runs/R1.txt"
+# C1b: a mutation-proof file whose failures are all in another row (R5's test_five): its listed row R1[p1] is not red
+resave "$RROOT/red-runs/MP1.txt" "bash fx/red.sh" "$TMP/fx/red5.sh"
+expect "planted: MP file whose failures are in another row (C1)" 1 "MP1	red	.*listed row R1\[p1\] has no FAILED id" rr check
+cp "$TMP/MP1.keep" "$RROOT/red-runs/MP1.txt"
+sed 's#^| R5 | another row | reason [^|]*|#| R5 | another row | - |#' "$RP" > "$TMP/rr-nomarker.md"
+grep -q '^| R5 | another row | - |' "$TMP/rr-nomarker.md" || { echo "WRONG  precondition: the no-marker plant did not land"; fail=1; }
+expect "planted: red row with no red marker (C1)" 1 "R5	red	no parsable red marker" env PLAN="$TMP/rr-nomarker.md" ROOT="$RROOT" "$RR" check
 sed -i 's/^exit: 0$/exit: 1/' "$RROOT/red-runs/R3.txt"
 expect "planted: green guard whose run exits 1"   1 "R3	guard	.*must end .exit: 0." rr check
+# YAHIR_RIG has no default (review r1 fold): unset, or a tree without precheck-redruns.py, exits 2 with a message
+expect "planted: YAHIR_RIG unset"                 2 "YAHIR_RIG is not set" env -u YAHIR_RIG PLAN="$RP" ROOT="$RROOT" "$RR" check
+expect "planted: YAHIR_RIG without the precheck"  2 "no .*/docs/triage/precheck-redruns.py" env YAHIR_RIG="$TMP/no-rig" PLAN="$RP" ROOT="$RROOT" "$RR" check
 
 [ $fail = 0 ] && echo "# selftest: every planted failure caught, every control clean" || echo "# selftest: FAILED"
 exit $fail

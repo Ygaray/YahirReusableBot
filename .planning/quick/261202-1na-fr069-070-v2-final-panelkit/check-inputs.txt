@@ -1,6 +1,9 @@
-# check inputs — round 5 fold, plan head 42ae44b (the commit before this file), base e1513f5
+# check inputs — review r1 fold (RV-003407 codex, RV-003408 claude; teamlead T-6429), plan head = 918260f + this fold's
+# working tree (the orchestrator commits it), base e1513f5, YAHIR_RIG=/home/user/yahir-rig (yahir-rig b3de07a, read-only).
+# selftest.sh tests the scripts and plan AS COMMITTED, so it ran on a scratch commit (6fb893e) of this working tree in a
+# throwaway clone (/tmp/claude-0/stclone, removed afterwards); nothing was committed in this repository.
 
-## anchor-sweep.sh (plan mode: base e1513f5 + mandated lines)
+## 1. anchor-sweep.sh (plan mode: base e1513f5 + mandated lines)
 ```
 A-1	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
 A-2	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
@@ -36,6 +39,18 @@ A-31	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
 A-32	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
 A-33	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
 A-34	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-35	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-36	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-37	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-38	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-39	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-40	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-41	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-42	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-43	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-44	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-45	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-46	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
 G-1	yahir_reusable_bot/discord/gateway.py	1 changed	ok
 G-2	yahir_reusable_bot/discord/gateway.py	1 changed	ok
 G-3	yahir_reusable_bot/discord/gateway.py	1 changed	ok
@@ -100,6 +115,12 @@ T-43	tests/test_panel_final_bind.py	1 changed	ok
 T-44	tests/test_panel_final_bind.py	1 changed	ok
 T-45	tests/test_panel_final_bind.py	1 changed	ok
 T-46	tests/test_gateway_offloop_view.py	1 changed	ok
+T-47	tests/test_panel_final_bind.py	1 changed	ok
+T-48	tests/test_panel_final_bind.py	1 changed	ok
+T-49	tests/test_panel_final_bind.py	1 changed	ok
+T-50	tests/test_panel_view_sites.py	1 changed	ok
+T-51	tests/test_panel_view_sites.py	1 changed	ok
+T-52	tests/test_panel_view_sites.py	1 changed	ok
 C-1	CHANGELOG.md	1 changed	ok
 C-2	CHANGELOG.md	1 changed	ok
 C-3	CHANGELOG.md	1 changed	ok
@@ -120,13 +141,15 @@ X-8	EXTENSION-GUIDE.md	1 changed	ok
 X-9	EXTENSION-GUIDE.md	1 changed	ok
 X-10	EXTENSION-GUIDE.md	1 changed	ok
 X-11	EXTENSION-GUIDE.md	1 changed	ok
+X-12	EXTENSION-GUIDE.md	1 changed	ok
+X-13	EXTENSION-GUIDE.md	1 changed	ok
 E-1	ECOSYSTEM.md	1 changed	ok
 E-2	ECOSYSTEM.md	1 changed	ok
-# 120 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)
+# 140 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)
 exit 0
 ```
 
-## anchor-sweep.sh --build (real files; this head is UNBUILT, so every new and replaced row fails)
+## 2. anchor-sweep.sh --build (real files; this head is UNBUILT, so every new and replaced row fails: 46 new + 50 replaced)
 ```
 A-1	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
 A-2	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
@@ -162,6 +185,18 @@ A-31	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
 A-32	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
 A-33	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
 A-34	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-35	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-36	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-37	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-38	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-39	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-40	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-41	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-42	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-43	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-44	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-45	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-46	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
 G-1	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
 G-2	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
 G-3	yahir_reusable_bot/discord/gateway.py	1 changed	ok
@@ -226,6 +261,12 @@ T-43	tests/test_panel_final_bind.py	0 changed	ANCHOR
 T-44	tests/test_panel_final_bind.py	0 changed	ANCHOR
 T-45	tests/test_panel_final_bind.py	0 changed	ANCHOR
 T-46	tests/test_gateway_offloop_view.py	0 changed	ANCHOR
+T-47	tests/test_panel_final_bind.py	0 changed	ANCHOR
+T-48	tests/test_panel_final_bind.py	0 changed	ANCHOR
+T-49	tests/test_panel_final_bind.py	0 changed	ANCHOR
+T-50	tests/test_panel_view_sites.py	0 changed	ANCHOR
+T-51	tests/test_panel_view_sites.py	0 changed	ANCHOR
+T-52	tests/test_panel_view_sites.py	0 changed	ANCHOR
 C-1	CHANGELOG.md	1 changed	ok
 C-2	CHANGELOG.md	1 changed	ok
 C-3	CHANGELOG.md	0 changed	ANCHOR (base line still present x1)
@@ -246,28 +287,247 @@ X-8	EXTENSION-GUIDE.md	0 changed	ANCHOR
 X-9	EXTENSION-GUIDE.md	0 changed	ANCHOR
 X-10	EXTENSION-GUIDE.md	0 changed	ANCHOR
 X-11	EXTENSION-GUIDE.md	0 changed	ANCHOR
+X-12	EXTENSION-GUIDE.md	0 changed	ANCHOR
+X-13	EXTENSION-GUIDE.md	0 changed	ANCHOR
 E-1	ECOSYSTEM.md	1 changed	ok
 E-2	ECOSYSTEM.md	0 changed	ANCHOR
-# 120 sed rows, 76 failing; mode: --build (real files)
+# 140 sed rows, 96 failing; mode: --build (real files)
 exit 1
 ```
 
-## precheck-redruns.py check --json (yahir-rig b3de07a; plan-time: every cell is build, so this passes without files)
+## 3. simulated correct build (detached worktree of e1513f5 under /tmp/claude-0/simbuild; every Mandated line appended where
+##    missing, every replaced OLD line removed (whole-line), then --build against it; worktree removed, `git worktree list` = main only)
 ```
-{"q2": [], "rows": 47, "build": 47}
+12 files mandated, 91 lines; 49 distinct OLD lines, 50 base lines removed
+# 140 sed rows, 0 failing; mode: --build (real files)
 exit 0
 ```
 
-## redruns.sh check (the build criterion; at this unbuilt head it FAILS: no saved file yet)
+## 4. change-list.sh
 ```
-R40	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R40.txt
-R44	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R44.txt
-R48	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R48.txt
-# 47 red row(s), 19 guard row(s) selected, 66 failing
+# change list — 57 derived names, 17 files hit, 24 exact paths in Change scope cells
+# spellings: mod = module.name, alias = alias.name, import = bare name in a file that imports it, word = whole word
+_GATE_METHODS	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_replaced_gate_methods	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_refuse_gate_override	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_PANELKIT_GATE	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_CLONE_GATE	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+PanelKit	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.panelkit	13 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway.py[import,word], tests/test_gateway_offloop_view.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[import,word], tests/test_panelkit_clone_gate.py[import,word], tests/test_panelkit_dynamic_item_refusal.py[import,word], tests/test_summon_panel_factory_type.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[mod,import,word], yahir_reusable_bot/discord/panelkit.py[word]
+PanelCloneView	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.panelkit	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[import,word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+__init_subclass__	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+__setattr__	owner: -	0 file(s)	(no hit: new or doc-only name)
+_require_panelkit	owner: yahir_reusable_bot.discord.panelkit	5 file(s)	CHANGELOG.md[alias,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[mod,alias,word], yahir_reusable_bot/discord/gateway.py[import,word], yahir_reusable_bot/discord/panelkit.py[word]
+_assert_registrable	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_start_listening_from_store	owner: -	5 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_registration_hook	owner: -	0 file(s)	(no hit: new or doc-only name)
+_hook_is_fixed	owner: -	0 file(s)	(no hit: new or doc-only name)
+_refuse_dynamic_items	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+is_finished	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_stop_requested	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+add_item	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+walk_children	owner: -	2 file(s)	CHANGELOG.md[word], yahir_reusable_bot/discord/panelkit.py[word]
+_build_children	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+owner	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], scripts/new_consumer.py[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/config/holder.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_owner	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_CLONE_OWNERS	owner: -	0 file(s)	(no hit: new or doc-only name)
+setup_hook	owner: -	8 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+summon_panel	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.gateway	11 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_discord_surface.py[import,word], tests/test_gateway.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[word], tests/test_summon_panel_factory_type.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+build_client	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.gateway	12 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], scripts/new_consumer.py[word], tests/test_gateway.py[import,word], tests/test_gateway_offloop_view.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit_dynamic_item_refusal.py[import,word], tests/test_reporting_hooks.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+PanelFactory	owner: yahir_reusable_bot.discord.gateway	2 file(s)	CHANGELOG.md[word], yahir_reusable_bot/discord/gateway.py[word]
+_arm_view_on_running_loop	owner: yahir_reusable_bot.discord.gateway	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
+_armers	owner: -	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
+_SUMMON_ARMERS	owner: yahir_reusable_bot.discord.gateway	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
+on_command	owner: -	3 file(s)	tests/test_panelkit.py[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_safe_error_edit	owner: -	2 file(s)	tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+edit_message	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+edit_original_response	owner: -	3 file(s)	EXTENSION-GUIDE.md[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+add_view	owner: -	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+store_view	owner: -	2 file(s)	tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word]
+build_render_view	owner: -	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/__init__.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_build_clone_view	owner: -	3 file(s)	CHANGELOG.md[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+interaction_check	owner: -	11 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+guard_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+bind_callable_violations	owner: -	0 file(s)	(no hit: new or doc-only name)
+helper_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+view_site_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+view_kwarg_sites	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+IN_PLACE_EDITS	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+ROGUE_FILES	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+GATED_CLASSES	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+BIND_CALLS	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+HELPER	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+DISCORD_PKG	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+_is_helper_call	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+_is_gated_view	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+_is_gated_call	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+_is_panelkit_receiver	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+_is_panelkit_self	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+_bind_sites	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+double_star_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+# 17 files covered, 0 omission(s)
+exit 0
+```
+
+## 5. selftest.sh (scratch commit 6fb893e of this working tree, in a throwaway clone)
+```
+# selftest — scripts and plan as committed at 6fb893ed97f3, detached worktree /tmp/tmp.BmLH1Fl4nq/wt
+ok     committed: anchor sweep, plan mode (exit 0, shows /# [0-9]+ sed rows, 0 failing/)
+ok     committed: anchor sweep --build, unbuilt (exit 1, shows /A-29	.*ANCHOR/)
+ok     committed: change list (exit 0, shows / 0 omission/)
+ok     committed: plan-time Q2 (all build) (exit 0, shows /"q2": \[\]/)
+ok     committed: redruns.sh check, unbuilt (exit 1, shows /red row\(s\), [0-9]+ guard row\(s\) selected, [1-9][0-9]* failing/)
+ok     planted: drifted mandated line (A-29) (exit 1, shows /^A-29	.*0 changed	ANCHOR/)
+ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
+ok     planted: drifted kept base line (A-2) (exit 1, shows /^A-2	.*0 changed	ANCHOR/)
+ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
+ok     planted: deleted base line still present (A-3) (exit 1, shows /^A-3	.*1 changed	ANCHOR \(base line still present/)
+ok     planted: unlisted test calls module.name (exit 1, shows /OMISSION	tests/test_planted_call.py	.*_require_panelkit\[mod/)
+ok     planted: unlisted test calls alias.name (exit 1, shows /OMISSION	tests/test_planted_alias.py	.*summon_panel\[alias/)
+ok     planted: unlisted bare import + call (exit 1, shows /OMISSION	tests/test_planted_bare.py	.*_require_panelkit\[(mod,|alias,)*import/)
+ok     planted: unlisted relative bare import (n3) (exit 1, shows /OMISSION	yahir_reusable_bot/discord/planted_rel.py	.*_require_panelkit\[import/)
+ok     planted: unlisted relative module alias (n3) (exit 1, shows /OMISSION	yahir_reusable_bot/discord/planted_rel_alias.py	.*summon_panel\[alias/)
+ok     planted: basename-substring file (D-2799) (exit 1, shows /OMISSION	tests/panelkit.py	/)
+ok     planted: stem-substring doc (D-2799) (exit 1, shows /OMISSION	docs/gateway.md	/)
+ok     planted: tests/test_reporting_hooks.py dropped from the table (exit 1, shows /OMISSION	tests/test_reporting_hooks.py	/)
+ok     planted: tests/test_reporting_hooks.py named by basename only (exit 1, shows /OMISSION	tests/test_reporting_hooks.py	/)
+ok     planted: tests/test_reporting_hooks.py named with a .bak suffix (C2) (exit 1, shows /OMISSION	tests/test_reporting_hooks.py	/)
+ok     fixture clean: anchor sweep, plan mode (exit 0, shows /3 sed rows, 0 failing/)
+ok     fixture: --build before the build (exit 1, shows /A-3	.*0 changed	ANCHOR \(base line still present/)
+ok     fixture: --build after a correct build (exit 0, shows /3 sed rows, 0 failing/)
+ok     fixture clean: change list (exit 0, shows / 0 omission/)
+ok     fixture: missing anchor (exit 1, shows /A-4	.*0 changed	ANCHOR/)
+ok     fixture: duplicate anchor (exit 1, shows /A-5	.*2 changed	ANCHOR/)
+ok     fixture: anchor file missing (exit 1, shows /A-6	.*0 changed	ANCHOR/)
+ok     fixture control: near-miss name not a hit (exit 0, shows / 0 omission/)
+ok     fixture: map row with no parsable sed (I-6) (exit 1, shows /A-7	-	0 changed	ANCHOR \(no parsable sed/)
+ok     fixture: empty anchor map fails closed (exit 1, shows /# 0 sed rows/)
+ok     fixture: empty names fail closed (exit 1, shows /0 derived names/)
+ok     fixture: a list line is not a table cell (exit 1, shows /0 scope paths/)
+ok     fixture control: plain precheck passes with no files (exit 0, shows /"build": 4/)
+ok     fixture: redruns check before any save (exit 1, shows /R1	red	no saved file/)
+ok     fixture: list dedupes a cited file (exit 0, shows /^R3	red-runs/R3.txt	/)
+ok     fixture: saved runs pass (header, ids, reason, MP rows) (exit 0, shows /4 red row\(s\), 1 guard row\(s\) selected, 0 failing/)
+ok     fixture: ROWS filter selects one row (exit 0, shows /1 red row\(s\), 0 guard row\(s\) selected, 0 failing/)
+ok     planted: red row whose run exits 0 (exit 1, shows /R1	red	.*exit 0: not red/)
+ok     planted: red row that crashes (no summary) (exit 1, shows /R1	red	.*is a crash/)
+ok     planted: CMD split into words (I-3) (exit 1, shows /R1	red	.*is the output of .bash fx/red.sh -k 'test_one/)
+ok     control: precheck alone passes the body crash (exit 0, shows /"q2": \[\]/)
+ok     planted: body crash WITH a pytest summary (C1) (exit 1, shows /R1	red	.*test_one\[p1\] failed for another reason than predicted: ImportError/)
+ok     planted: MP file whose failures are in another row (C1) (exit 1, shows /MP1	red	.*listed row R1\[p1\] has no FAILED id/)
+ok     planted: red row with no red marker (C1) (exit 1, shows /R5	red	no parsable red marker/)
+ok     planted: green guard whose run exits 1 (exit 1, shows /R3	guard	.*must end .exit: 0./)
+ok     planted: YAHIR_RIG unset (exit 2, shows /YAHIR_RIG is not set/)
+ok     planted: YAHIR_RIG without the precheck (exit 2, shows /no .*/docs/triage/precheck-redruns.py/)
+# selftest: every planted failure caught, every control clean
+exit 0
+```
+
+## 5b. selftest.sh with YAHIR_RIG unset (no default: fails loudly)
+```
+selftest.sh: YAHIR_RIG is not set (export YAHIR_RIG=<yahir-rig clone>; no default)
+exit 2
+```
+
+## 6. precheck-redruns.py check PLAN --json (plan-time: every red cell is build, so this passes without files; 53 red-first rows)
+```
+{"q2": [], "rows": 53, "build": 53}
+exit 0
+```
+Note: the literal order `precheck-redruns.py check --json PLAN` exits 1 before reading anything (the script takes argv[2] as
+the plan, so it opens a file named '--json'); the supported order `check PLAN --json` is the one recorded above.
+```
+                      ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '--json'
 exit 1
 ```
 
-## redruns.sh list (what the build saves: 65 distinct files; R29 reuses R5's)
+## 7. redruns.sh check (the build criterion; at this unbuilt head it FAILS: no saved file yet)
+```
+R1	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R1.txt
+R2	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R2.txt
+R3	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R3.txt
+R4	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R4.txt
+R5	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R5.txt
+R6	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R6.txt
+R7	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R7.txt
+R8	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R8.txt
+R9	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R9.txt
+R11	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R11.txt
+R12a	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R12a.txt
+R12b	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R12b.txt
+R15	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R15.txt
+R16	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R16.txt
+R17	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R17.txt
+R18	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R18.txt
+R20	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R20.txt
+R22	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R22.txt
+R24	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R24.txt
+R25	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R25.txt
+R29	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R5.txt
+R33	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R33.txt
+R41	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R41.txt
+R42	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R42.txt
+R43	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R43.txt
+R49	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R49.txt
+R50	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R50.txt
+R51	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R51.txt
+R52	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R52.txt
+R54	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R54.txt
+R56	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R56.txt
+MP1	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP1.txt
+MP2	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP2.txt
+MP3	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP3.txt
+MP4a	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP4a.txt
+MP4b	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP4b.txt
+MP4c	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP4c.txt
+MP5	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP5.txt
+MP6	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP6.txt
+MP7	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP7.txt
+MP8	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP8.txt
+MP9	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP9.txt
+MP10	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP10.txt
+MP11	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP11.txt
+MP12	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP12.txt
+MP13	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP13.txt
+MP14a	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP14a.txt
+MP14b	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP14b.txt
+MP14c	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP14c.txt
+MP15	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP15.txt
+MP16	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP16.txt
+MP17	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP17.txt
+MP18	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP18.txt
+R10	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R10.txt
+R12c	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R12c.txt
+R13	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R13.txt
+R14	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R14.txt
+R19	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R19.txt
+R21	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R21.txt
+R23	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R23.txt
+R26	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R26.txt
+R27	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R27.txt
+R28	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R28.txt
+R30	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R30.txt
+R31	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R31.txt
+R32	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R32.txt
+R34	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R34.txt
+R35	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R35.txt
+R36	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R36.txt
+R40	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R40.txt
+R44	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R44.txt
+R48	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R48.txt
+R53	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R53.txt
+R55	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R55.txt
+# 53 red row(s), 21 guard row(s) selected, 74 failing
+exit 1
+```
+
+## 7b. redruns.sh check with YAHIR_RIG unset (no default)
+```
+redruns.sh: YAHIR_RIG is not set (export YAHIR_RIG=<yahir-rig clone>; no default)
+exit 2
+```
+
+## redruns.sh list (what the build saves: 73 distinct files; R29 reuses R5's)
 ```
 R1	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R1.txt	red
 R2	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R2.txt	red
@@ -297,6 +557,8 @@ R49	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R49.txt	red
 R50	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R50.txt	red
 R51	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R51.txt	red
 R52	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R52.txt	red
+R54	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R54.txt	red
+R56	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R56.txt	red
 MP1	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP1.txt	red
 MP2	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP2.txt	red
 MP3	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP3.txt	red
@@ -315,6 +577,10 @@ MP13	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP13.txt	re
 MP14a	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP14a.txt	red
 MP14b	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP14b.txt	red
 MP14c	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP14c.txt	red
+MP15	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP15.txt	red
+MP16	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP16.txt	red
+MP17	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP17.txt	red
+MP18	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP18.txt	red
 R10	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R10.txt	guard
 R12c	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R12c.txt	guard
 R13	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R13.txt	guard
@@ -334,120 +600,7 @@ R36	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R36.txt	guar
 R40	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R40.txt	guard
 R44	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R44.txt	guard
 R48	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R48.txt	guard
-```
-
-## change-list.sh
-```
-# change list — 54 derived names, 17 files hit, 24 exact paths in Change scope cells
-# spellings: mod = module.name, alias = alias.name, import = bare name in a file that imports it, word = whole word
-_GATE_METHODS	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
-_replaced_gate_methods	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
-_refuse_gate_override	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
-_PANELKIT_GATE	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
-_CLONE_GATE	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
-PanelKit	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.panelkit	13 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway.py[import,word], tests/test_gateway_offloop_view.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[import,word], tests/test_panelkit_clone_gate.py[import,word], tests/test_panelkit_dynamic_item_refusal.py[import,word], tests/test_summon_panel_factory_type.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[mod,import,word], yahir_reusable_bot/discord/panelkit.py[word]
-PanelCloneView	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.panelkit	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[import,word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-__init_subclass__	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
-__setattr__	owner: -	0 file(s)	(no hit: new or doc-only name)
-_require_panelkit	owner: yahir_reusable_bot.discord.panelkit	5 file(s)	CHANGELOG.md[alias,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[mod,alias,word], yahir_reusable_bot/discord/gateway.py[import,word], yahir_reusable_bot/discord/panelkit.py[word]
-_assert_registrable	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
-_start_listening_from_store	owner: -	5 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-_refuse_dynamic_items	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
-is_finished	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-_stop_requested	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
-add_item	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-walk_children	owner: -	2 file(s)	CHANGELOG.md[word], yahir_reusable_bot/discord/panelkit.py[word]
-_build_children	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
-owner	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], scripts/new_consumer.py[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/config/holder.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-_owner	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
-_CLONE_OWNERS	owner: -	0 file(s)	(no hit: new or doc-only name)
-setup_hook	owner: -	8 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-summon_panel	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.gateway	11 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_discord_surface.py[import,word], tests/test_gateway.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[word], tests/test_summon_panel_factory_type.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-build_client	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.gateway	12 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], scripts/new_consumer.py[word], tests/test_gateway.py[import,word], tests/test_gateway_offloop_view.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit_dynamic_item_refusal.py[import,word], tests/test_reporting_hooks.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-PanelFactory	owner: yahir_reusable_bot.discord.gateway	2 file(s)	CHANGELOG.md[word], yahir_reusable_bot/discord/gateway.py[word]
-_arm_view_on_running_loop	owner: yahir_reusable_bot.discord.gateway	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
-_armers	owner: -	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
-_SUMMON_ARMERS	owner: yahir_reusable_bot.discord.gateway	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
-on_command	owner: -	3 file(s)	tests/test_panelkit.py[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-_safe_error_edit	owner: -	2 file(s)	tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-edit_message	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-edit_original_response	owner: -	3 file(s)	EXTENSION-GUIDE.md[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-add_view	owner: -	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-store_view	owner: -	2 file(s)	tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word]
-build_render_view	owner: -	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/__init__.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-_build_clone_view	owner: -	3 file(s)	CHANGELOG.md[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-interaction_check	owner: -	11 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-guard_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-helper_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-view_site_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-view_kwarg_sites	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-IN_PLACE_EDITS	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-ROGUE_FILES	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-GATED_CLASSES	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-BIND_CALLS	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-HELPER	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-DISCORD_PKG	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-_is_helper_call	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-_is_gated_view	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-_is_gated_call	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-_is_panelkit_receiver	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-_is_panelkit_self	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-_bind_sites	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-double_star_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
-# 17 files covered, 0 omission(s)
-exit 0
-```
-
-## selftest.sh
-```
-# selftest — scripts and plan as committed at 42ae44bfa683, detached worktree /tmp/tmp.kE5AWJbT4Y/wt
-ok     committed: anchor sweep, plan mode (exit 0, shows /# [0-9]+ sed rows, 0 failing/)
-ok     committed: anchor sweep --build, unbuilt (exit 1, shows /A-29	.*ANCHOR/)
-ok     committed: change list (exit 0, shows / 0 omission/)
-ok     committed: plan-time Q2 (all build) (exit 0, shows /"q2": \[\]/)
-ok     committed: redruns.sh check, unbuilt (exit 1, shows /red row\(s\), [0-9]+ guard row\(s\) selected, [1-9][0-9]* failing/)
-ok     planted: drifted mandated line (A-29) (exit 1, shows /^A-29	.*0 changed	ANCHOR/)
-ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
-ok     planted: drifted kept base line (A-2) (exit 1, shows /^A-2	.*0 changed	ANCHOR/)
-ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
-ok     planted: deleted base line still present (A-3) (exit 1, shows /^A-3	.*1 changed	ANCHOR \(base line still present/)
-ok     planted: unlisted test calls module.name (exit 1, shows /OMISSION	tests/test_planted_call.py	.*_require_panelkit\[mod/)
-ok     planted: unlisted test calls alias.name (exit 1, shows /OMISSION	tests/test_planted_alias.py	.*summon_panel\[alias/)
-ok     planted: unlisted bare import + call (exit 1, shows /OMISSION	tests/test_planted_bare.py	.*_require_panelkit\[(mod,|alias,)*import/)
-ok     planted: unlisted relative bare import (n3) (exit 1, shows /OMISSION	yahir_reusable_bot/discord/planted_rel.py	.*_require_panelkit\[import/)
-ok     planted: unlisted relative module alias (n3) (exit 1, shows /OMISSION	yahir_reusable_bot/discord/planted_rel_alias.py	.*summon_panel\[alias/)
-ok     planted: basename-substring file (D-2799) (exit 1, shows /OMISSION	tests/panelkit.py	/)
-ok     planted: stem-substring doc (D-2799) (exit 1, shows /OMISSION	docs/gateway.md	/)
-ok     planted: tests/test_reporting_hooks.py dropped from the table (exit 1, shows /OMISSION	tests/test_reporting_hooks.py	/)
-ok     planted: tests/test_reporting_hooks.py named by basename only (exit 1, shows /OMISSION	tests/test_reporting_hooks.py	/)
-ok     fixture clean: anchor sweep, plan mode (exit 0, shows /3 sed rows, 0 failing/)
-ok     fixture: --build before the build (exit 1, shows /A-3	.*0 changed	ANCHOR \(base line still present/)
-ok     fixture: --build after a correct build (exit 0, shows /3 sed rows, 0 failing/)
-ok     fixture clean: change list (exit 0, shows / 0 omission/)
-ok     fixture: missing anchor (exit 1, shows /A-4	.*0 changed	ANCHOR/)
-ok     fixture: duplicate anchor (exit 1, shows /A-5	.*2 changed	ANCHOR/)
-ok     fixture: anchor file missing (exit 1, shows /A-6	.*0 changed	ANCHOR/)
-ok     fixture control: near-miss name not a hit (exit 0, shows / 0 omission/)
-ok     fixture: map row with no parsable sed (I-6) (exit 1, shows /A-7	-	0 changed	ANCHOR \(no parsable sed/)
-ok     fixture: empty anchor map fails closed (exit 1, shows /# 0 sed rows/)
-ok     fixture: empty names fail closed (exit 1, shows /0 derived names/)
-ok     fixture: a list line is not a table cell (exit 1, shows /0 scope paths/)
-ok     fixture control: plain precheck passes with no files (exit 0, shows /"build": 2/)
-ok     fixture: redruns check before any save (exit 1, shows /R1	red	no saved file/)
-ok     fixture: list dedupes a cited file (exit 0, shows /^R3	red-runs/R3.txt	/)
-ok     fixture: saved runs pass (header = cell) (exit 0, shows /2 red row\(s\), 1 guard row\(s\) selected, 0 failing/)
-ok     fixture: ROWS filter selects one row (exit 0, shows /1 red row\(s\), 0 guard row\(s\) selected, 0 failing/)
-ok     planted: red row whose run exits 0 (exit 1, shows /R1	red	.*exit 0: not red/)
-ok     planted: red row that crashes (exit 1, shows /R1	red	.*is a crash/)
-ok     planted: CMD split into words (I-3) (exit 1, shows /R1	red	.*is the output of .bash -c 'echo/)
-ok     planted: green guard whose run exits 1 (exit 1, shows /R3	guard	.*must end .exit: 0./)
-# selftest: every planted failure caught, every control clean
-exit 0
-```
-
-## simulated correct build (worktree of e1513f5; every Mandated line appended, every replaced OLD line removed), --build
-```
-12 files mandated, 71 lines; 46 OLD lines removed
-# 120 sed rows, 0 failing; mode: --build (real files)
+R53	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R53.txt	guard
+R55	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R55.txt	guard
 exit 0
 ```

@@ -13,7 +13,8 @@
 #          a name with no top-level owner in the repo, such as a method or a discord.py attribute).
 # "Named" means the EXACT repo path (D-2799): a hit file counts as named only when its full repo-relative path is a
 # token in some cell of a table row under a "## Change scope" heading. No basename, stem or \bword\b credit: a token
-# `panelkit.py` or `discord/panelkit.py` does not name `yahir_reusable_bot/discord/panelkit.py`.
+# `panelkit.py` or `discord/panelkit.py` does not name `yahir_reusable_bot/discord/panelkit.py`, and
+# `yahir_reusable_bot/discord/panelkit.py.bak` does not name it either (no dot-word suffix credit, review r1 fold C2).
 # Exit 1 lists each omission (file + the names and spellings that hit it). .planning/ history is not scanned.
 # usage: change-list.sh [PLAN] [REPO]
 set -euo pipefail
@@ -26,7 +27,9 @@ plan, repo = sys.argv[1], sys.argv[2]
 PKG = "yahir_reusable_bot"
 
 # ---- the plan: derived names + every exact path token in a Change scope table cell
-PATH_TOKEN = re.compile(r"(?<![\w./-])((?:[\w.-]+/)*[\w.-]+\.(?:py|md|sh|txt|toml|json|cfg|ini|ya?ml|lock))(?![\w/-])")
+# A token ends at the extension: a following word char, `/`, `-` or a dot-word suffix (`tests/test_x.py.bak`) means the
+# cell names ANOTHER file, so no credit (review r1 fold C2, codex F5).
+PATH_TOKEN = re.compile(r"(?<![\w./-])((?:[\w.-]+/)*[\w.-]+\.(?:py|md|sh|txt|toml|json|cfg|ini|ya?ml|lock))(?![\w/-]|\.\w)")
 sec, names, scope = None, [], set()
 for line in open(plan, encoding="utf-8"):
     if line.startswith("## "):

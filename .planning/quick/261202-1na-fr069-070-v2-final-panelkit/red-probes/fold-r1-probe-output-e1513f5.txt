@@ -1,0 +1,89 @@
+# review r1 fold probe (T-6429 A, B1, B2, B5), current tree (library == e1513f5: git diff --quiet e1513f5 HEAD -- yahir_reusable_bot -> identical), discord.py 2.7.1
+# uv run --frozen pytest .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-probes/test_fold_r1_probe.py -q -rA -p no:cacheprovider
+# reasons = first E-line of each failure section, memory addresses stripped; 36 failed, 14 passed
+PASSED  test_R53_premise_finality_hooks_can_be_skipped[PanelKit-mixin]
+PASSED  test_R53_premise_finality_hooks_can_be_skipped[PanelKit-bases]
+PASSED  test_R53_premise_finality_hooks_can_be_skipped[PanelKit-class-property]
+PASSED  test_R53_premise_finality_hooks_can_be_skipped[PanelCloneView-mixin]
+PASSED  test_R53_premise_finality_hooks_can_be_skipped[PanelCloneView-bases]
+PASSED  test_R53_premise_finality_hooks_can_be_skipped[PanelCloneView-class-property]
+PASSED  test_B2_design_property_hook_on_discord_py
+PASSED  test_B1_rule_1b_flags_every_value_use[alias-call]
+PASSED  test_B1_rule_1b_flags_every_value_use[functools-partial]
+PASSED  test_B1_rule_1b_flags_every_value_use[loop-call_soon]
+PASSED  test_B1_rule_1b_flags_every_value_use[getattr-string]
+PASSED  test_B1_rule_1b_flags_every_value_use[store_view-alias]
+PASSED  test_B1_rule_1b_package_is_clean
+PASSED  test_e1513f5_fact_a_mixin_subclass_is_accepted_and_reached
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-setup_hook]
+          AssertionError: mixin PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.'
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-summon]
+          AssertionError: mixin PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.'
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-cue]
+          AssertionError: mixin PanelKit at cue: edited
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-registration]
+          AssertionError: mixin PanelKit at registration refused for another reason: "_PastFinalPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered."
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-setup_hook]
+          AssertionError: bases PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.'
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-summon]
+          AssertionError: bases PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.'
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-cue]
+          AssertionError: bases PanelKit at cue: edited
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-registration]
+          AssertionError: bases PanelKit at registration refused for another reason: "_RebasedPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered."
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelKit-class-property-setup_hook]
+          AssertionError: class-property PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.'
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelKit-class-property-summon]
+          AssertionError: class-property PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.'
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-setup_hook]
+          AssertionError: mixin PanelCloneView at setup_hook: registered
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-summon]
+          AssertionError: mixin PanelCloneView at summon: posted
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-cue]
+          AssertionError: mixin PanelCloneView at cue: edited
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-registration]
+          AssertionError: mixin PanelCloneView at registration refused for another reason: "_PastFinalClone: the panel's operator gate is replaced (interaction_check). Nothing was registered."
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-setup_hook]
+          AssertionError: bases PanelCloneView at setup_hook: registered
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-summon]
+          AssertionError: bases PanelCloneView at summon: posted
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-cue]
+          AssertionError: bases PanelCloneView at cue: edited
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-registration]
+          AssertionError: bases PanelCloneView at registration refused for another reason: "_RebasedClone: the panel's operator gate is replaced (interaction_check). Nothing was registered."
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-setup_hook]
+          AssertionError: class-property PanelCloneView at setup_hook: registered
+FAILED  test_R54_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-summon]
+          AssertionError: class-property PanelCloneView at summon: posted
+FAILED  test_R6b_bind_site_refuses_a_bad_clone_of_its_own_panel[cue-clone-with-dynamic-item]
+          AssertionError: the bad view was bound at cue: 2 edit(s)
+FAILED  test_R6b_bind_site_refuses_a_bad_clone_of_its_own_panel[cue-clone-with-instance-shadow]
+          AssertionError: the bad view was bound at cue: 2 edit(s)
+FAILED  test_R6b_bind_site_refuses_a_bad_clone_of_its_own_panel[error_message-clone-with-dynamic-item]
+          AssertionError: the bad view was bound at error_message: 1 edit(s)
+FAILED  test_R6b_bind_site_refuses_a_bad_clone_of_its_own_panel[error_message-clone-with-instance-shadow]
+          AssertionError: the bad view was bound at error_message: 1 edit(s)
+FAILED  test_R6b_bind_site_refuses_a_bad_clone_of_its_own_panel[success-clone-with-dynamic-item]
+          AssertionError: the bad view was bound at success: 1 edit(s)
+FAILED  test_R6b_bind_site_refuses_a_bad_clone_of_its_own_panel[success-clone-with-instance-shadow]
+          AssertionError: the bad view was bound at success: 1 edit(s)
+FAILED  test_R6b_bind_site_refuses_a_bad_clone_of_its_own_panel[safe_error_edit-clone-with-dynamic-item]
+          AssertionError: the bad view was bound at safe_error_edit: 1 edit(s)
+FAILED  test_R6b_bind_site_refuses_a_bad_clone_of_its_own_panel[safe_error_edit-clone-with-instance-shadow]
+          AssertionError: the bad view was bound at safe_error_edit: 1 edit(s)
+FAILED  test_R6b_bind_site_refuses_a_bad_clone_of_its_own_panel[setup_hook-clone-with-dynamic-item]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_R6b_bind_site_refuses_a_bad_clone_of_its_own_panel[setup_hook-clone-with-instance-shadow]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_R6b_bind_site_refuses_a_bad_clone_of_its_own_panel[summon-clone-with-dynamic-item]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_R6b_bind_site_refuses_a_bad_clone_of_its_own_panel[summon-clone-with-instance-shadow]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_R56_the_registration_hook_is_never_shadowed[PanelKit-vars-write]
+          AssertionError: vars-write: non-operator reached the item past the registration point: hits=[222]
+FAILED  test_R56_the_registration_hook_is_never_shadowed[PanelKit-assign]
+          AssertionError: assert 'registered' == 'refused at assignment'
+FAILED  test_R56_the_registration_hook_is_never_shadowed[PanelCloneView-vars-write]
+          AssertionError: vars-write: non-operator reached the item past the registration point: hits=[222]
+FAILED  test_R56_the_registration_hook_is_never_shadowed[PanelCloneView-assign]
+          AssertionError: assert 'registered' == 'refused at assignment'
