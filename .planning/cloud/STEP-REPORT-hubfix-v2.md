@@ -1104,3 +1104,4 @@ gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x6
 `gitleaks_8.30.1_checksums.txt`. `gitleaks detect --source . --log-opts=19dcedbdac9b6465bb36d76e8ba8bb0c168eafce..HEAD`
 ran before each push: 918260f had no leaks, and c1ed0e4 had no leaks.
 Result: see the last line of this section.
+Result: no leaks found over 19dcedb..HEAD (all review r1 fold commits, including the one carrying this line). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch, no tag, no PR, no merge. Next step (owner-gated): one small fold of R7-01..R7-03 (text only) plus a fresh check, then re-seal; the owner D-2292 answer on ruling A may change it.
