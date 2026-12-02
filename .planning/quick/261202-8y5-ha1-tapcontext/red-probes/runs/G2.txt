@@ -1,5 +1,5 @@
 $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k test_g2_walker_follows_every_named_edge_and_no_excluded_edge
 .                                                                        [100%]
-1 passed, 50 deselected in 0.23s
+1 passed, 185 deselected in 0.16s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 0

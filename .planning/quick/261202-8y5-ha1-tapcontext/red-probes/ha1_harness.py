@@ -9,7 +9,8 @@ as it catches the real objects; G1 proves it fires on each. The failure rows rai
 
 The walk (rows R1-R8; G2 proves each edge, included and excluded):
   included edges  instance ``vars()``; every ``__slots__`` slot along the MRO (name-mangled); list / tuple / set /
-                  frozenset items; dict keys and values; BaseException ``args``, ``__cause__``, ``__context__``,
+                  frozenset / collections.deque items; dict and types.MappingProxyType keys and values;
+                  functools.partial ``func``, ``args``, ``keywords``; BaseException ``args``, ``__cause__``, ``__context__``,
                   ``__traceback__``; traceback ``tb_frame`` -> that frame's ``f_locals`` and ``tb_next``; a frame
                   reached directly -> its ``f_locals``; function ``__closure__`` cells, ``__defaults__``,
                   ``__kwdefaults__``, ``vars(fn)``; bound method ``__self__`` and ``__func__``; ``weakref.ref``
@@ -17,14 +18,19 @@ The walk (rows R1-R8; G2 proves each edge, included and excluded):
                   ``dir()`` read with getattr (properties and bound methods).
   excluded edges  module objects; classes / types (class dicts, MRO, ``__subclasses__``); function
                   ``__globals__``; frame ``f_globals``, ``f_builtins``, ``f_back``, ``f_code``; coroutine /
-                  generator frames (``cr_frame``, ``cr_await``, ``gi_frame``); asyncio task introspection; ``gc``.
-  A discord object is reported and not descended into.
+                  generator frames (``cr_frame``, ``cr_await``, ``gi_frame``); asyncio task introspection; ``gc``;
+                  the items of C containers that expose neither ``__dict__`` nor ``__slots__`` and are not listed
+                  above (``array.array``, ``memoryview``, ``itertools`` objects, ``contextvars.Context``): leaves.
+  Containers are read through their base type's own iterator (``list.__iter__``, ``dict.items``), so a container
+  subclass's methods never run inside the walk. A discord object is reported and not descended into. The walk FAILS (AssertionError) when it reaches its node
+  limit, so an over-large graph never passes as "nothing reached".
 """
 
 from __future__ import annotations
 
 import asyncio
 import collections
+import functools
 import types
 import weakref
 from typing import Any
@@ -101,10 +107,17 @@ def edges(obj: object) -> list[tuple[str, object]]:
     if isinstance(obj, weakref.ref):
         ref = obj()
         return [(".()", ref)] if ref is not None else []
-    if isinstance(obj, (list, tuple, set, frozenset)):
-        return [(f"[{n}]", v) for n, v in enumerate(obj)]
+    if isinstance(obj, functools.partial):
+        return [(".func", obj.func), (".args", obj.args), (".keywords", obj.keywords)]
+    for base in (list, tuple, set, frozenset, collections.deque):
+        if isinstance(obj, base):  # the base type's own iterator: a subclass's __iter__ never runs in the walk
+            return [(f"[{n}]", v) for n, v in enumerate(base.__iter__(obj))]
+    if isinstance(obj, types.MappingProxyType):
+        obj = dict(obj)
     if isinstance(obj, dict):
-        return [(f"[key {n}]", k) for n, k in enumerate(obj)] + [(f"[{k!r}]" if isinstance(k, str) else "[value]", v) for k, v in obj.items()]
+        pairs = list(dict.items(obj))
+        return ([(f"[key {n}]", k) for n, (k, _v) in enumerate(pairs)]
+                + [(f"[{k!r}]" if type(k) is str else "[value]", v) for k, v in pairs])
     if isinstance(obj, BaseException):
         out += [(".args", obj.args), (".__cause__", obj.__cause__), (".__context__", obj.__context__),
                 (".__traceback__", obj.__traceback__)]
@@ -130,17 +143,19 @@ def edges(obj: object) -> list[tuple[str, object]]:
 
 def walk(roots: list[tuple[str, object]], limit: int = 50000) -> list[str]:
     """Every (shortest, breadth-first) path from roots to a discord object along the included edges ([] = nothing
-    reached)."""
+    reached). Raises AssertionError when the walk reaches ``limit`` nodes (never a silent partial answer)."""
     seen: set[int] = set()
     keep: list[object] = []
     hits: list[str] = []
     queue = collections.deque(roots)
-    while queue and len(keep) < limit:
+    while queue:
         path, obj = queue.popleft()
         if id(obj) in seen:
             continue
         seen.add(id(obj))
         keep.append(obj)
+        if len(keep) > limit:
+            raise AssertionError(f"walk: node limit {limit} reached; the graph was not fully walked")
         if is_discord(obj):
             hits.append(f"{path} -> {type(obj).__name__}")
             continue
@@ -218,11 +233,14 @@ class FakeResponse(discord.InteractionResponse):
 
 
 class FakeWebhook(discord.Webhook):
-    def __init__(self) -> None:  # no super().__init__: no session, no token
+    def __init__(self, fail: BaseException | None = None) -> None:  # no super().__init__: no session, no token
         self.calls: list[tuple[str, dict[str, Any]]] = []
+        self.fail = fail
 
     async def send(self, content: Any = None, **kw: Any) -> Any:  # type: ignore[override]
         self.calls.append(("followup.send", {"content": content, **kw}))
+        if self.fail is not None:
+            raise self.fail
         return _blank(discord.WebhookMessage)
 
 
@@ -238,14 +256,15 @@ class FakeInteraction(discord.Interaction):
 
     def __init__(self, store: Any, *, custom_id: str, user_id: int = OPERATOR, bot: bool = False,
                  message_id: int = MESSAGE_ID, fail: BaseException | None = None,
-                 fail_original: BaseException | None = None) -> None:
+                 fail_original: BaseException | None = None,
+                 fail_followup: BaseException | None = None) -> None:
         self.id = 1
         self.type = InteractionType.component
         self.user = types.SimpleNamespace(id=user_id, bot=bot)  # type: ignore[assignment]
         self.data = {"custom_id": custom_id, "component_type": 2}  # type: ignore[assignment]
         self.message = _message(custom_id, message_id)
         self._cs_response = FakeResponse(self, store, fail)
-        self._cs_followup = FakeWebhook()
+        self._cs_followup = FakeWebhook(fail_followup)
         self.calls: list[tuple[str, dict[str, Any]]] = []
         self.fail_original = fail_original
         self._store_fn = store

@@ -1,18 +1,22 @@
 $ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/frames_probe.py
 (1) live stack while on_tap runs (innermost first, via f_back; f_back is an EXCLUDED edge):
+2026-12-02 07:18:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     on_tap_stack           locals=['_', 'f', 'i', 'tap'] discord_locals=[]
     _run_tap               locals=['index', 'on_tap', 'tap'] discord_locals=[]
     callback               locals=['interaction', 'kit', 'self', 'tap'] discord_locals=['interaction', 'kit', 'self']
     _scheduled_task        locals=['allow', 'interaction', 'item', 'self'] discord_locals=['interaction', 'item', 'self']
 (2) traceback chain of the TapError app code catches (ack on a deleted message):
+2026-12-02 07:18:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     on_tap_ack             locals=['caught', 'i', 'tap'] discord_locals=[]
     ack                    locals=['content', 'disabled', 'embed', 'self'] discord_locals=[]
-    _surface               locals=['carried', 'content', 'embed', 'flag', 'op', 'result', 'tap', 'text'] discord_locals=[]
+    _surface               locals=['args', 'carried', 'content', 'embed', 'flag', 'op', 'result', 'tap', 'text'] discord_locals=[]
     type=TapError args=('TapContext.ack failed: NotFound: 404 Not Found (error code: 10008): Unknown Message',) vars={} cause=None context=None suppress_context=True
 (3) traceback chain of an Exception that leaves on_tap:
+2026-12-02 07:18:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     _run_tap               locals=['index', 'on_tap', 'tap'] discord_locals=[]
     on_tap_raise           locals=['i', 'stored', 'tap'] discord_locals=[]
 (4) traceback chain of an exception raised by labels:
-    _labels_result         locals=['labels', 'selection'] discord_locals=[]
+2026-12-02 07:18:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+    _labels_result         locals=['count', 'labels', 'selection'] discord_locals=[]
     labels                 locals=['lab', 'selection'] discord_locals=[]
 exit: 0

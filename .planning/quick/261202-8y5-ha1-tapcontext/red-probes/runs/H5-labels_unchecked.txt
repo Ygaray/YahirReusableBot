@@ -1,0 +1,301 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_h5_labels_shape and labels_unchecked"
+.FFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_____________ test_h5_labels_shape[labels_unchecked-wrong-length] ______________
+
+variant = 'labels_unchecked', shape = 'wrong-length'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    @pytest.mark.parametrize("variant", ["contract", "labels_none_kept", "labels_unchecked"])
+    def test_h5_labels_shape(variant: str, shape: str) -> None:
+        sk = use(variant)
+        out: dict[str, Any] = {"errors": []}
+        spec = H5_SHAPES[shape]
+    
+        def labels(selection: Any) -> Any:
+            if spec is None:
+                return [("one", False), None, ("three", True)] + [None] * (COUNT - 3)
+            return spec[0]
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            try:
+                await tap.ack(embed=EMBED, content="x", disabled=False)
+            except Exception as e:  # noqa: BLE001
+                out["errors"].append(str(e))
+    
+        async def main() -> None:
+            _kit, client = await _armed(sk, on_tap, labels=labels)
+            out["inter"] = await _tap(client)
+    
+        asyncio.run(main())
+        calls = out["inter"].response.calls
+        if spec is None:
+            bound = calls[0][1]["view"]
+            ids = [c.custom_id for c in bound.children]
+            assert ids == [h.custom_id(1), h.custom_id(3)], f"H5: a None slot rendered a button: ids={ids}"
+            assert [c.style for c in bound.children] == [discord.ButtonStyle.secondary, discord.ButtonStyle.primary]
+            assert [c.row for c in bound.children] == [0, 0]
+            return
+>       assert calls == [] and len(out["errors"]) == 1 and spec[1] in out["errors"][0], (
+            f"H5: the labels result {shape} was not refused by its rule before any edit: "
+            f"calls={[c[0] for c in calls]} errors={out['errors']}"
+        )
+E       AssertionError: H5: the labels result wrong-length was not refused by its rule before any edit: calls=['edit_message'] errors=[]
+E       assert ([('edit_messa...children=1>})] == []
+E         
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f322353f490>, 'view': <PanelCloneView timeout=None children=1>})
+E         Use -v to get more diff)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:534: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 07:17:15 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+______________ test_h5_labels_shape[labels_unchecked-not-a-list] _______________
+
+variant = 'labels_unchecked', shape = 'not-a-list'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    @pytest.mark.parametrize("variant", ["contract", "labels_none_kept", "labels_unchecked"])
+    def test_h5_labels_shape(variant: str, shape: str) -> None:
+        sk = use(variant)
+        out: dict[str, Any] = {"errors": []}
+        spec = H5_SHAPES[shape]
+    
+        def labels(selection: Any) -> Any:
+            if spec is None:
+                return [("one", False), None, ("three", True)] + [None] * (COUNT - 3)
+            return spec[0]
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            try:
+                await tap.ack(embed=EMBED, content="x", disabled=False)
+            except Exception as e:  # noqa: BLE001
+                out["errors"].append(str(e))
+    
+        async def main() -> None:
+            _kit, client = await _armed(sk, on_tap, labels=labels)
+            out["inter"] = await _tap(client)
+    
+        asyncio.run(main())
+        calls = out["inter"].response.calls
+        if spec is None:
+            bound = calls[0][1]["view"]
+            ids = [c.custom_id for c in bound.children]
+            assert ids == [h.custom_id(1), h.custom_id(3)], f"H5: a None slot rendered a button: ids={ids}"
+            assert [c.style for c in bound.children] == [discord.ButtonStyle.secondary, discord.ButtonStyle.primary]
+            assert [c.row for c in bound.children] == [0, 0]
+            return
+>       assert calls == [] and len(out["errors"]) == 1 and spec[1] in out["errors"][0], (
+            f"H5: the labels result {shape} was not refused by its rule before any edit: "
+            f"calls={[c[0] for c in calls]} errors={out['errors']}"
+        )
+E       AssertionError: H5: the labels result not-a-list was not refused by its rule before any edit: calls=[] errors=['TapContext.ack failed: TypeError: slot_contributor: labels raised; no slot was rendered']
+E       assert ([] == []
+E         
+E         Use -v to get more diff and 1 == 1 and 'labels must return a list of 9 entries' in 'TapContext.ack failed: TypeError: slot_contributor: labels raised; no slot was rendered')
+E        +  where 1 = len(['TapContext.ack failed: TypeError: slot_contributor: labels raised; no slot was rendered'])
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:534: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 07:17:15 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+____________ test_h5_labels_shape[labels_unchecked-entry-not-tuple] ____________
+
+variant = 'labels_unchecked', shape = 'entry-not-tuple'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    @pytest.mark.parametrize("variant", ["contract", "labels_none_kept", "labels_unchecked"])
+    def test_h5_labels_shape(variant: str, shape: str) -> None:
+        sk = use(variant)
+        out: dict[str, Any] = {"errors": []}
+        spec = H5_SHAPES[shape]
+    
+        def labels(selection: Any) -> Any:
+            if spec is None:
+                return [("one", False), None, ("three", True)] + [None] * (COUNT - 3)
+            return spec[0]
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            try:
+                await tap.ack(embed=EMBED, content="x", disabled=False)
+            except Exception as e:  # noqa: BLE001
+                out["errors"].append(str(e))
+    
+        async def main() -> None:
+            _kit, client = await _armed(sk, on_tap, labels=labels)
+            out["inter"] = await _tap(client)
+    
+        asyncio.run(main())
+        calls = out["inter"].response.calls
+        if spec is None:
+            bound = calls[0][1]["view"]
+            ids = [c.custom_id for c in bound.children]
+            assert ids == [h.custom_id(1), h.custom_id(3)], f"H5: a None slot rendered a button: ids={ids}"
+            assert [c.style for c in bound.children] == [discord.ButtonStyle.secondary, discord.ButtonStyle.primary]
+            assert [c.row for c in bound.children] == [0, 0]
+            return
+>       assert calls == [] and len(out["errors"]) == 1 and spec[1] in out["errors"][0], (
+            f"H5: the labels result {shape} was not refused by its rule before any edit: "
+            f"calls={[c[0] for c in calls]} errors={out['errors']}"
+        )
+E       AssertionError: H5: the labels result entry-not-tuple was not refused by its rule before any edit: calls=['edit_message'] errors=[]
+E       assert ([('edit_messa...children=1>})] == []
+E         
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f322348a5f0>, 'view': <PanelCloneView timeout=None children=1>})
+E         Use -v to get more diff)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:534: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 07:17:15 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+___________ test_h5_labels_shape[labels_unchecked-primary-not-bool] ____________
+
+variant = 'labels_unchecked', shape = 'primary-not-bool'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    @pytest.mark.parametrize("variant", ["contract", "labels_none_kept", "labels_unchecked"])
+    def test_h5_labels_shape(variant: str, shape: str) -> None:
+        sk = use(variant)
+        out: dict[str, Any] = {"errors": []}
+        spec = H5_SHAPES[shape]
+    
+        def labels(selection: Any) -> Any:
+            if spec is None:
+                return [("one", False), None, ("three", True)] + [None] * (COUNT - 3)
+            return spec[0]
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            try:
+                await tap.ack(embed=EMBED, content="x", disabled=False)
+            except Exception as e:  # noqa: BLE001
+                out["errors"].append(str(e))
+    
+        async def main() -> None:
+            _kit, client = await _armed(sk, on_tap, labels=labels)
+            out["inter"] = await _tap(client)
+    
+        asyncio.run(main())
+        calls = out["inter"].response.calls
+        if spec is None:
+            bound = calls[0][1]["view"]
+            ids = [c.custom_id for c in bound.children]
+            assert ids == [h.custom_id(1), h.custom_id(3)], f"H5: a None slot rendered a button: ids={ids}"
+            assert [c.style for c in bound.children] == [discord.ButtonStyle.secondary, discord.ButtonStyle.primary]
+            assert [c.row for c in bound.children] == [0, 0]
+            return
+>       assert calls == [] and len(out["errors"]) == 1 and spec[1] in out["errors"][0], (
+            f"H5: the labels result {shape} was not refused by its rule before any edit: "
+            f"calls={[c[0] for c in calls]} errors={out['errors']}"
+        )
+E       AssertionError: H5: the labels result primary-not-bool was not refused by its rule before any edit: calls=['edit_message'] errors=[]
+E       assert ([('edit_messa...children=1>})] == []
+E         
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f322348ac20>, 'view': <PanelCloneView timeout=None children=1>})
+E         Use -v to get more diff)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:534: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 07:17:15 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+______________ test_h5_labels_shape[labels_unchecked-empty-label] ______________
+
+variant = 'labels_unchecked', shape = 'empty-label'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    @pytest.mark.parametrize("variant", ["contract", "labels_none_kept", "labels_unchecked"])
+    def test_h5_labels_shape(variant: str, shape: str) -> None:
+        sk = use(variant)
+        out: dict[str, Any] = {"errors": []}
+        spec = H5_SHAPES[shape]
+    
+        def labels(selection: Any) -> Any:
+            if spec is None:
+                return [("one", False), None, ("three", True)] + [None] * (COUNT - 3)
+            return spec[0]
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            try:
+                await tap.ack(embed=EMBED, content="x", disabled=False)
+            except Exception as e:  # noqa: BLE001
+                out["errors"].append(str(e))
+    
+        async def main() -> None:
+            _kit, client = await _armed(sk, on_tap, labels=labels)
+            out["inter"] = await _tap(client)
+    
+        asyncio.run(main())
+        calls = out["inter"].response.calls
+        if spec is None:
+            bound = calls[0][1]["view"]
+            ids = [c.custom_id for c in bound.children]
+            assert ids == [h.custom_id(1), h.custom_id(3)], f"H5: a None slot rendered a button: ids={ids}"
+            assert [c.style for c in bound.children] == [discord.ButtonStyle.secondary, discord.ButtonStyle.primary]
+            assert [c.row for c in bound.children] == [0, 0]
+            return
+>       assert calls == [] and len(out["errors"]) == 1 and spec[1] in out["errors"][0], (
+            f"H5: the labels result {shape} was not refused by its rule before any edit: "
+            f"calls={[c[0] for c in calls]} errors={out['errors']}"
+        )
+E       AssertionError: H5: the labels result empty-label was not refused by its rule before any edit: calls=['edit_message'] errors=[]
+E       assert ([('edit_messa...children=1>})] == []
+E         
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f322348af80>, 'view': <PanelCloneView timeout=None children=1>})
+E         Use -v to get more diff)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:534: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 07:17:15 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+_____________ test_h5_labels_shape[labels_unchecked-label-over-80] _____________
+
+variant = 'labels_unchecked', shape = 'label-over-80'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    @pytest.mark.parametrize("variant", ["contract", "labels_none_kept", "labels_unchecked"])
+    def test_h5_labels_shape(variant: str, shape: str) -> None:
+        sk = use(variant)
+        out: dict[str, Any] = {"errors": []}
+        spec = H5_SHAPES[shape]
+    
+        def labels(selection: Any) -> Any:
+            if spec is None:
+                return [("one", False), None, ("three", True)] + [None] * (COUNT - 3)
+            return spec[0]
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            try:
+                await tap.ack(embed=EMBED, content="x", disabled=False)
+            except Exception as e:  # noqa: BLE001
+                out["errors"].append(str(e))
+    
+        async def main() -> None:
+            _kit, client = await _armed(sk, on_tap, labels=labels)
+            out["inter"] = await _tap(client)
+    
+        asyncio.run(main())
+        calls = out["inter"].response.calls
+        if spec is None:
+            bound = calls[0][1]["view"]
+            ids = [c.custom_id for c in bound.children]
+            assert ids == [h.custom_id(1), h.custom_id(3)], f"H5: a None slot rendered a button: ids={ids}"
+            assert [c.style for c in bound.children] == [discord.ButtonStyle.secondary, discord.ButtonStyle.primary]
+            assert [c.row for c in bound.children] == [0, 0]
+            return
+>       assert calls == [] and len(out["errors"]) == 1 and spec[1] in out["errors"][0], (
+            f"H5: the labels result {shape} was not refused by its rule before any edit: "
+            f"calls={[c[0] for c in calls]} errors={out['errors']}"
+        )
+E       AssertionError: H5: the labels result label-over-80 was not refused by its rule before any edit: calls=['edit_message'] errors=[]
+E       assert ([('edit_messa...children=1>})] == []
+E         
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f322348b2e0>, 'view': <PanelCloneView timeout=None children=1>})
+E         Use -v to get more diff)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:534: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 07:17:15 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-wrong-length]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-not-a-list]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-entry-not-tuple]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-primary-not-bool]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-empty-label]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-label-over-80]
+6 failed, 1 passed, 179 deselected in 0.24s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

@@ -5,12 +5,17 @@
 Each row is parametrized over ``contract`` (must pass) and the variant(s) that undo its guarantee (must fail, for
 the row's own reason). Rows R1-R8 are the reach channels (each a WALKER over the channel's entry edges, then the
 full walk of ha1_harness.edges); H1-H9 are the happy path; G1-G4 are guards (no variant). The build moves these
-rows into tests/test_tap_context.py against yahir_reusable_bot.discord.slots.
+rows into tests/test_tap_context.py against yahir_reusable_bot.discord.slots. R9 (r1, item R1-01) checks app-object
+methods on the tap path; H10 (r1, item R1-05) the factory's argument checks; the failure rows run over CASES (op x
+failure, r1 item R1-03).
 """
 
 from __future__ import annotations
 
 import asyncio
+import collections.abc
+import functools
+import collections
 import types
 import weakref
 from typing import Any, Callable
@@ -81,38 +86,59 @@ async def _tap(client: Any, slot: int = 1, **kw: Any) -> h.FakeInteraction:
     return inter
 
 
-def _fail_kw(failure: str) -> dict[str, Any]:
-    if failure == "deleted":
-        return {"fail": h.deleted_message_error()}
-    if failure == "http":
-        return {"fail": h.server_error()}
-    return {}
+CASES = [
+    "ack-responded", "ack-deleted", "ack-http",
+    "finish_after_ack-deleted", "finish_after_ack-http",
+    "finish_first-deleted", "finish_first-http", "finish_view-refused",
+    "reply_before-http", "reply_after-http",
+]
+OP_NAME = {"ack": "ack", "finish_after_ack": "finish", "finish_first": "finish", "finish_view": "finish",
+           "reply_before": "reply_ephemeral", "reply_after": "reply_ephemeral"}
 
 
-def _caught_tap_error(variant: str, failure: str) -> BaseException:
-    """One operator tap whose second step fails: ``responded`` = ack twice (the REAL InteractionResponded),
-    ``deleted`` = ack on a deleted message (REAL NotFound 10008), ``http`` = REAL HTTPException 500."""
+def _fail_kw(op: str, failure: str) -> dict[str, Any]:
+    make = {"deleted": h.deleted_message_error, "http": h.server_error}.get(failure)
+    if make is None:
+        return {}
+    if op == "finish_after_ack":
+        return {"fail_original": make()}  # edit_original_response fails (message deleted / server error)
+    if op == "reply_after":
+        return {"fail_followup": make()}  # followup.send fails
+    return {"fail": make()}  # the interaction's one response.* call fails
+
+
+def _caught_tap_error(variant: str, case: str) -> BaseException:
+    """One operator tap whose step under test fails. ``case`` = ``<op>-<failure>``: op ack (second ack after a first
+    one = the REAL InteractionResponded, or the first ack failing), finish_after_ack (ack, then finish's
+    edit_original_response fails), finish_first (finish as the first response fails), finish_view (finish with a view
+    other than "clone"/None: refused, nothing sent), reply_before (send_message fails), reply_after (ack, then
+    followup.send fails); failure deleted = REAL NotFound 10008, http = REAL HTTPException 500."""
     sk = use(variant)
+    op, failure = case.split("-")
     caught: list[BaseException] = []
 
     async def on_tap(tap: Any, i: int) -> None:
-        if failure == "responded":
+        if failure == "responded" or op in ("finish_after_ack", "reply_after"):
             await tap.ack(embed=EMBED, content="first", disabled=True)
         try:
-            await tap.ack(embed=EMBED, content="second", disabled=True)
+            if op == "ack":
+                await tap.ack(embed=EMBED, content="second", disabled=True)
+            elif op == "finish_view":
+                await tap.finish(embed=EMBED, content="done", view="other")
+            elif op.startswith("finish"):
+                await tap.finish(embed=EMBED, content="done", view="clone")
+            else:
+                await tap.reply_ephemeral("noted")
         except Exception as e:  # noqa: BLE001 - the app's view of a failure
             caught.append(e)
 
     async def main() -> None:
         _kit_, client = await _armed(sk, on_tap)
-        await _tap(client, **_fail_kw(failure))
+        await _tap(client, **_fail_kw(op, failure))
 
     asyncio.run(main())
-    assert len(caught) == 1, f"the failing ack raised nothing (caught={len(caught)})"
+    assert len(caught) == 1, f"the failing {OP_NAME[op]} raised nothing (caught={len(caught)})"
     return caught[0]
-
-
-FAILURES = ["responded", "deleted"]
 
 
 # ============================================================ R1-R8: the reach channels (walkers)
@@ -139,10 +165,10 @@ def test_r1_return_values(variant: str) -> None:
     )
 
 
-@pytest.mark.parametrize("failure", FAILURES)
+@pytest.mark.parametrize("case", CASES)
 @pytest.mark.parametrize("variant", ["contract", "carry_args"])
-def test_r2_exception_args_and_attributes(variant: str, failure: str) -> None:
-    e = _caught_tap_error(variant, failure)
+def test_r2_exception_args_and_attributes(variant: str, case: str) -> None:
+    e = _caught_tap_error(variant, case)
     hits = h.walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
     assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
     assert type(e).__name__ == "TapError" and len(e.args) == 1 and isinstance(e.args[0], str) and vars(e) == {}, (
@@ -150,10 +176,10 @@ def test_r2_exception_args_and_attributes(variant: str, failure: str) -> None:
     )
 
 
-@pytest.mark.parametrize("failure", FAILURES)
+@pytest.mark.parametrize("case", CASES)
 @pytest.mark.parametrize("variant", ["contract", "reach_context"])
-def test_r3_exception_context(variant: str, failure: str) -> None:
-    e = _caught_tap_error(variant, failure)
+def test_r3_exception_context(variant: str, case: str) -> None:
+    e = _caught_tap_error(variant, case)
     hits = h.walk([("e.__context__", e.__context__)])
     assert hits == [], f"R3: a discord object reached app code through __context__: {hits}"
     assert e.__context__ is None and e.__suppress_context__ is True, (
@@ -161,10 +187,10 @@ def test_r3_exception_context(variant: str, failure: str) -> None:
     )
 
 
-@pytest.mark.parametrize("failure", FAILURES)
+@pytest.mark.parametrize("case", CASES)
 @pytest.mark.parametrize("variant", ["contract", "reach_cause"])
-def test_r4_exception_cause(variant: str, failure: str) -> None:
-    e = _caught_tap_error(variant, failure)
+def test_r4_exception_cause(variant: str, case: str) -> None:
+    e = _caught_tap_error(variant, case)
     hits = h.walk([("e.__cause__", e.__cause__)])
     assert hits == [], f"R4: a discord object reached app code through __cause__: {hits}"
     assert e.__cause__ is None and e.__suppress_context__ is True, (
@@ -172,10 +198,10 @@ def test_r4_exception_cause(variant: str, failure: str) -> None:
     )
 
 
-@pytest.mark.parametrize("failure", FAILURES)
+@pytest.mark.parametrize("case", CASES)
 @pytest.mark.parametrize("variant", ["contract", "reach_frame"])
-def test_r5_traceback_frames(variant: str, failure: str) -> None:
-    e = _caught_tap_error(variant, failure)
+def test_r5_traceback_frames(variant: str, case: str) -> None:
+    e = _caught_tap_error(variant, case)
     roots = h.tb_roots(e)
     assert roots, "R5: the caught exception has no traceback frames to walk"
     hits = h.walk(roots)
@@ -260,6 +286,107 @@ def test_r8_exception_raised_by_labels(variant: str) -> None:
         f"R8: a discord object reached app code through the traceback of an exception raised by labels: {hits}"
     )
     assert texts and "labels" in texts[0], f"R8: the ack's failure text does not name labels: {texts}"
+
+
+class _AppErr(Exception):
+    """An app's own exception class (synthetic)."""
+
+
+R9_PARAMS = ["embed-mapping", "content-str-subclass", "reply-str-subclass", "labels-list-subclass",
+             "exception-str-raises"]
+
+
+@pytest.mark.parametrize("param", R9_PARAMS)
+@pytest.mark.parametrize("variant", ["contract", "no_plain", "labels_raw", "describe_str"])
+def test_r9_app_object_methods_on_the_tap_path(variant: str, param: str) -> None:
+    """App-supplied objects whose methods record their exception and re-raise it. Whatever hub frame calls such a
+    method must hold no discord object (walk the recorded exception's traceback frames), no non-exact value may reach
+    the discord.py call, the failure app code sees is exactly TapError, and _describe never runs an app __str__."""
+    sk = use(variant)
+    recorded: list[BaseException] = []
+    str_calls: list[str] = []
+    caught: list[BaseException] = []
+
+    class AppErrStr(_AppErr):
+        def __str__(self) -> str:
+            str_calls.append("__str__")
+            raise ValueError("synthetic: the app exception's __str__ raises")
+
+    def boom(cls: type = _AppErr) -> Any:
+        try:
+            raise cls("synthetic app method failure")
+        except _AppErr as e:
+            recorded.append(e)
+            raise
+
+    class AppMapping(collections.abc.Mapping):
+        def __init__(self, err: type) -> None:
+            self.err = err
+
+        def __getitem__(self, key: Any) -> Any:
+            return boom(self.err)
+
+        def __iter__(self) -> Any:
+            return boom(self.err)
+
+        def __len__(self) -> int:
+            return 1
+
+    class AppStr(str):
+        def __str__(self) -> str:
+            return boom()
+
+    class AppList(list):
+        def __iter__(self) -> Any:
+            return boom()
+
+    def labels(selection: Any) -> Any:
+        if param == "labels-list-subclass":
+            return AppList([None] * COUNT)
+        return _labels_default(selection)
+
+    async def on_tap(tap: Any, i: int) -> None:
+        try:
+            if param == "embed-mapping":
+                await tap.ack(embed=AppMapping(_AppErr), content="x", disabled=True)
+            elif param == "content-str-subclass":
+                await tap.ack(embed=None, content=AppStr("x"), disabled=True)
+            elif param == "reply-str-subclass":
+                await tap.reply_ephemeral(AppStr("x"))
+            elif param == "labels-list-subclass":
+                await tap.ack(embed=None, content="x", disabled=True)
+            else:
+                await tap.ack(embed=AppMapping(AppErrStr), content="x", disabled=True)
+        except BaseException as e:  # noqa: BLE001 - the app's view of a failure
+            caught.append(e)
+
+    async def main() -> Any:
+        _k, client = await _armed(sk, on_tap, labels=labels)
+        return await _tap(client)
+
+    inter = asyncio.run(main())
+    hits = sorted({x for e in recorded for x in h.walk(h.tb_roots(e))})
+    assert hits == [], (
+        "R9: a discord object reached app code through the traceback of an exception raised by an app object's "
+        f"method: {hits}"
+    )
+    handed = [(name, kw.get("content"), kw.get("embed"))
+              for name, kw in inter.response.calls + inter.calls + inter._cs_followup.calls]
+    odd = [(n, type(c).__name__, type(m).__name__) for n, c, m in handed
+           if not (type(c) is str or c is None) or not (type(m) is discord.Embed or m is None)]
+    assert odd == [], f"R9: a non-exact value reached the discord.py call: {odd}"
+    assert caught and all(type(e) is sk.TapError for e in caught), (
+        f"R9: the failure app code caught is not exactly TapError: {[type(e).__name__ for e in caught]}"
+    )
+    if param == "exception-str-raises":
+        str_calls.clear()
+        try:
+            text: Any = sk._describe("ack", AppErrStr("synthetic"))
+        except Exception as x:  # noqa: BLE001
+            text = x
+        assert type(text) is str and str_calls == [], (
+            f"R9: _describe ran an app exception's __str__ or raised: {type(text).__name__}, calls={str_calls}"
+        )
 
 
 # ============================================================ H1-H9: the happy path
@@ -350,47 +477,92 @@ def test_h3_reply_ephemeral_before_and_after_ack(variant: str) -> None:
     assert after._cs_followup.calls == [("followup.send", {"content": "nothing was recorded", "ephemeral": True})]
 
 
-@pytest.mark.parametrize("failure", ["responded", "deleted", "http"])
+@pytest.mark.parametrize("case", CASES)
 @pytest.mark.parametrize("variant", ["contract", "raw_errors"])
-def test_h4_failures_become_one_text_only_tap_error(variant: str, failure: str) -> None:
-    e = _caught_tap_error(variant, failure)
-    want = {"responded": "InteractionResponded", "deleted": "NotFound", "http": "HTTPException"}[failure]
-    assert type(e).__name__ == "TapError", f"H4: ack raised {type(e).__name__}, not the hub's TapError"
-    assert e.args[0].startswith("TapContext.ack failed: " + want), f"H4: unexpected text {e.args[0]!r}"
+def test_h4_failures_become_one_text_only_tap_error(variant: str, case: str) -> None:
+    e = _caught_tap_error(variant, case)
+    op, failure = case.split("-")
+    name = OP_NAME[op]
+    assert type(e) is use(variant).TapError, f"H4: {name} raised {type(e).__name__}, not the hub's TapError"
+    want = {"responded": "InteractionResponded", "deleted": "NotFound", "http": "HTTPException"}.get(failure)
+    prefix = f"TapContext.{name} failed: {want}" if want else f'TapContext.{name}: view must be "clone" or None'
+    assert e.args[0].startswith(prefix), f"H4: unexpected text {e.args[0]!r}"
 
 
-@pytest.mark.parametrize("variant", ["contract", "labels_none_kept"])
-def test_h5_labels_shape(variant: str) -> None:
+H5_SHAPES = {
+    "ok": None,
+    "wrong-length": ([("one", False)], "labels must return a list of 9 entries"),
+    "not-a-list": ({n: None for n in range(COUNT)}, "labels must return a list of 9 entries"),
+    "entry-not-tuple": ([["one", True]] + [None] * (COUNT - 1), "each labels entry is (label: str, primary: bool) or None"),
+    "primary-not-bool": ([("one", 1)] + [None] * (COUNT - 1), "each labels entry is (label: str, primary: bool) or None"),
+    "empty-label": ([("  ", True)] + [None] * (COUNT - 1), "a slot label is 1..80 characters"),
+    "label-over-80": ([("x" * 81, True)] + [None] * (COUNT - 1), "a slot label is 1..80 characters"),
+}
+
+
+@pytest.mark.parametrize("shape", list(H5_SHAPES))
+@pytest.mark.parametrize("variant", ["contract", "labels_none_kept", "labels_unchecked"])
+def test_h5_labels_shape(variant: str, shape: str) -> None:
     sk = use(variant)
-    out: dict[str, Any] = {}
-    shape = {"n": 0}
+    out: dict[str, Any] = {"errors": []}
+    spec = H5_SHAPES[shape]
 
     def labels(selection: Any) -> Any:
-        shape["n"] += 1
-        if shape["n"] == 1:
+        if spec is None:
             return [("one", False), None, ("three", True)] + [None] * (COUNT - 3)
-        return [("one", False)]  # wrong length: a TapError, nothing sent
+        return spec[0]
 
     async def on_tap(tap: Any, i: int) -> None:
         try:
             await tap.ack(embed=EMBED, content="x", disabled=False)
         except Exception as e:  # noqa: BLE001
-            out.setdefault("errors", []).append(str(e))
+            out["errors"].append(str(e))
 
     async def main() -> None:
         _kit, client = await _armed(sk, on_tap, labels=labels)
-        out["good"] = await _tap(client)
-        out["bad"] = await _tap(client, message_id=998)
+        out["inter"] = await _tap(client)
 
     asyncio.run(main())
-    bound = out["good"].response.calls[0][1]["view"]
-    ids = [c.custom_id for c in bound.children]
-    assert ids == [h.custom_id(1), h.custom_id(3)], f"H5: a None slot rendered a button: ids={ids}"
-    assert [c.style for c in bound.children] == [discord.ButtonStyle.secondary, discord.ButtonStyle.primary]
-    assert [c.row for c in bound.children] == [0, 0]
-    assert out["bad"].response.calls == [] and any("labels must return a list of 9" in t for t in out.get("errors", [])), (
-        f"H5: a wrong-length labels result was not refused before any edit: {out.get('errors')}"
+    calls = out["inter"].response.calls
+    if spec is None:
+        bound = calls[0][1]["view"]
+        ids = [c.custom_id for c in bound.children]
+        assert ids == [h.custom_id(1), h.custom_id(3)], f"H5: a None slot rendered a button: ids={ids}"
+        assert [c.style for c in bound.children] == [discord.ButtonStyle.secondary, discord.ButtonStyle.primary]
+        assert [c.row for c in bound.children] == [0, 0]
+        return
+    assert calls == [] and len(out["errors"]) == 1 and spec[1] in out["errors"][0], (
+        f"H5: the labels result {shape} was not refused by its rule before any edit: "
+        f"calls={[c[0] for c in calls]} errors={out['errors']}"
     )
+
+
+H10_CASES = {
+    "marker-empty": ({"marker": ""}, ValueError, "marker must be a non-blank str"),
+    "marker-blank": ({"marker": "  "}, ValueError, "marker must be a non-blank str"),
+    "prefix-empty": ({"prefix": ""}, ValueError, "prefix must be a non-blank str"),
+    "count-0": ({"count": 0}, ValueError, "count must be an int in 1..25"),
+    "count-26": ({"count": 26}, ValueError, "count must be an int in 1..25"),
+    "count-bool": ({"count": True}, ValueError, "count must be an int in 1..25"),
+    "custom-id-over-100": ({"marker": "m" * 98}, ValueError, "custom id is over 100 characters"),
+    "labels-not-callable": ({"labels": [None] * COUNT}, TypeError, "labels must be callable"),
+    "on-tap-sync": ({"on_tap": lambda tap, i: None}, TypeError, "on_tap must be an async def"),
+}
+
+
+@pytest.mark.parametrize("case", list(H10_CASES))
+@pytest.mark.parametrize("variant", ["contract", "factory_unchecked"])
+def test_h10_slot_contributor_refuses_bad_arguments(variant: str, case: str) -> None:
+    sk = use(variant)
+    change, want, rule = H10_CASES[case]
+    args: dict[str, Any] = {"marker": h.MARKER, "prefix": h.PREFIX, "count": COUNT, "labels": _labels_default,
+                            "on_tap": _never, **change}
+    try:
+        sk.slot_contributor(**args)
+    except Exception as e:  # noqa: BLE001
+        assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+        return
+    raise AssertionError(f"H10: slot_contributor accepted {case}")
 
 
 @pytest.mark.parametrize("variant", ["contract", "ids_zero_based"])
@@ -546,6 +718,9 @@ def test_g2_walker_follows_every_named_edge_and_no_excluded_edge() -> None:
         "dict key": {x: 1}, "exception args": RuntimeError(x), "__cause__": cause, "__context__": ctx,
         "traceback frame local": tb_err, "closure cell": closure, "function default": with_default,
         "bound method __self__": holder.m, "weakref": weakref.ref(holder),
+        "partial func": functools.partial(holder.m), "partial args": functools.partial(print, x),
+        "partial keywords": functools.partial(print, end=x), "deque": collections.deque([x]),
+        "mappingproxy": types.MappingProxyType({"k": x}),
     }
     missed = [k for k, v in included.items() if not h.walk([(k, v)])]
     assert missed == [], f"G2: the walk does not follow {missed}"
@@ -567,6 +742,12 @@ def test_g2_walker_follows_every_named_edge_and_no_excluded_edge() -> None:
     excluded = {"module": mod, "class attribute": cls_attr, "__globals__": globs_fn, "f_back": outer()}
     followed = [k for k, v in excluded.items() if h.walk([(k, v)])]
     assert followed == [], f"G2: the walk follows an excluded edge: {followed}"
+    try:
+        h.walk([("wide", list(range(20)))], limit=10)
+    except AssertionError as err:
+        assert "node limit" in str(err)
+    else:
+        raise AssertionError("G2: the walk returned at its node limit instead of failing")
 
 
 def test_g3_non_operator_tap_is_stopped_by_the_kits_gate_before_on_tap() -> None:

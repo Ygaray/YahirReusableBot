@@ -24,10 +24,16 @@ every other name changes ONE thing, so that a row turns red for its own reason:
   canonical_calls_labels  the canonical build calls ``labels`` too
   no_host_check       the button callback does not require its view to be exactly the kit or its clone
   keep_state          the tap's private state is not dropped when on_tap returns
+  no_plain            ``_surface`` skips ``_plain``: app-supplied embed/content/text reach the ops as given (r0 shape)
+  labels_raw          ``_labels_result`` returns the raw labels result and ``_slot_specs`` validates it (r0 shape)
+  describe_str        ``_describe`` formats ``str(exc)`` (runs an exception's own ``__str__``)
+  labels_unchecked    ``_label_specs`` accepts any labels result unchecked (no length, type or label rule)
+  factory_unchecked   ``slot_contributor`` checks none of its arguments
 """
 
 from __future__ import annotations
 
+import inspect
 import weakref
 from collections.abc import Mapping
 from contextvars import ContextVar
@@ -56,6 +62,9 @@ _bindable: Callable[[object, object], PanelCloneView] = getattr(_pk, "_bindable"
 
 _MAX_SLOTS = 25
 _PER_ROW = 5
+_MAX_LABEL = 80
+_MAX_CUSTOM_ID = 100
+_MAX_DEPTH = 32
 _FAILED = object()
 
 # Set only while a TapContext builds its clone: the contributor then reads ``labels`` ("rendering");
@@ -110,23 +119,30 @@ class TapContext:
 
 
 async def _surface(tap: TapContext, op: str, embed: Any, content: Any, flag: Any) -> None:
-    """The frame app code sees in a traceback: it holds tap, op, embed, content, flag and a str only."""
+    """The frame app code sees in a traceback: it holds tap, op, the app's own arguments, their plain copy and a
+    str only (no discord object). App inputs are made plain HERE (``_plain``), before any frame holds one."""
     if _v("reach_frame"):
         held = _TAP_STATE.get(tap)  # noqa: F841 - the variant keeps the tap's state in the raising frame
+    if _v("no_plain"):
+        args, text = (embed, content, flag), None
+    else:
+        args, text = _plain(op, embed, content, flag)
+    if text is not None:
+        raise TapError(text) from None
     if _v("raw_errors"):
-        await _OPS[op](_TAP_STATE[tap], embed, content, flag)
+        await _OPS[op](_TAP_STATE[tap], *args)
         return None
     if _v("reach_context") or _v("reach_cause"):
         try:
-            await _OPS[op](_TAP_STATE[tap], embed, content, flag)
+            await _OPS[op](_TAP_STATE[tap], *args)
         except Exception as exc:
             if _v("reach_cause"):
                 raise TapError(_describe(op, exc)) from exc
             raise TapError(_describe(op, exc)) from None
         return None
-    text, result, carried = await _attempt(tap, op, embed, content, flag)
+    text, result, carried = await _attempt(tap, op, args)
     if text is not None:
-        if _v("carry_args"):
+        if _v("carry_args") and carried is not None:
             err = TapError(text)
             err.args = (text, carried)
             raise err from None
@@ -136,29 +152,100 @@ async def _surface(tap: TapContext, op: str, embed: Any, content: Any, flag: Any
     return None
 
 
-async def _attempt(tap: TapContext, op: str, embed: Any, content: Any, flag: Any) -> tuple[str | None, Any, Any]:
+def _is_leaf(t: type) -> bool:
+    return t is str or t is int or t is float or t is bool or t is type(None)
+
+
+def _plain_tree(value: Any, depth: int) -> Any:
+    """An exact-builtin copy of a JSON-plain tree (dict with str keys, list/tuple, str, int, float, bool, None),
+    or _FAILED. Only ``type(x) is ...`` checks and exact-builtin operations: no app method runs."""
+    t = type(value)
+    if _is_leaf(t):
+        return value
+    if depth >= _MAX_DEPTH:
+        return _FAILED
+    if t is dict:
+        out: dict[str, Any] = {}
+        for k, v in dict.items(value):
+            if type(k) is not str:
+                return _FAILED
+            c = _plain_tree(v, depth + 1)
+            if c is _FAILED:
+                return _FAILED
+            out[k] = c
+        return out
+    if t is list or t is tuple:
+        items = []
+        for v in value:
+            c = _plain_tree(v, depth + 1)
+            if c is _FAILED:
+                return _FAILED
+            items.append(c)
+        return items
+    return _FAILED
+
+
+def _plain(op: str, embed: Any, content: Any, flag: Any) -> tuple[tuple[Any, ...], str | None]:
+    """Normalise the app's arguments to exact builtins in a frame that holds no discord object, or return the
+    refusal text. Never raises; calls no method of an app object (exact-type checks only)."""
+    try:
+        if op == "reply_ephemeral":
+            if type(content) is not str:
+                return (), "TapContext.reply_ephemeral: text must be a str; nothing was sent."
+            return (None, content, None), None
+        if embed is not None and type(embed) is not dict:
+            return (), f"TapContext.{op}: embed must be a dict or None; nothing was sent."
+        tree = None if embed is None else _plain_tree(embed, 0)
+        if tree is _FAILED:
+            return (), (f"TapContext.{op}: embed must hold str keys and dict, list, str, int, float, bool or None "
+                        "values only; nothing was sent.")
+        if content is not None and type(content) is not str:
+            return (), f"TapContext.{op}: content must be a str or None; nothing was sent."
+        if op == "ack" and type(flag) is not bool:
+            return (), "TapContext.ack: disabled must be a bool; nothing was sent."
+        if op == "finish" and not (flag is None or (type(flag) is str and flag == "clone")):
+            return (), 'TapContext.finish: view must be "clone" or None; nothing was sent.'
+        return (tree, content, flag), None
+    except Exception:  # noqa: BLE001 - defensive: exact-type code cannot raise short of MemoryError
+        return (), f"TapContext.{op}: its arguments could not be read; nothing was sent."
+
+
+async def _attempt(tap: TapContext, op: str, args: tuple[Any, ...]) -> tuple[str | None, Any, Any]:
     """Runs one operation; RETURNS its failure text (never raises), so no frame holding the interaction is
     ever on a TapError's traceback."""
     state = _TAP_STATE.get(tap)
     if state is None:
         return f"TapContext.{op}: this tap is closed (on_tap returned); nothing was sent.", None, None
     try:
-        result = await _OPS[op](state, embed, content, flag)
+        result = await _OPS[op](state, *args)
     except Exception as exc:  # noqa: BLE001 - every failure becomes text
         return _describe(op, exc), None, (exc if _v("carry_args") else None)
     return None, (result if _v("reach_return") else None), None
 
 
+def _name_of(cls: type) -> str:
+    """A class's own name, read through type's C getter (no metaclass attribute runs)."""
+    return type.__dict__["__name__"].__get__(cls)
+
+
 def _describe(op: str, exc: BaseException) -> str:
-    return f"TapContext.{op} failed: {type(exc).__name__}: {exc}"[:300]
+    """Failure text from the exception's class name and its RAW args (only when every arg is an exact str or int),
+    formatted by BaseException.__str__ (never the class's own __str__). Calls no app method; cannot raise."""
+    if _v("describe_str"):
+        return f"TapContext.{op} failed: {type(exc).__name__}: {exc}"[:300]
+    name = _name_of(type(exc))
+    raw = BaseException.args.__get__(exc)
+    detail = ""
+    if all(type(a) is str or type(a) is int for a in raw):
+        detail = BaseException.__str__(exc)
+    return (f"TapContext.{op} failed: {name}: {detail}" if detail else f"TapContext.{op} failed: {name}")[:300]
 
 
 def _embed(embed: Any) -> Any:
+    """``embed`` is already an exact dict tree (``_plain``) or None; discord.py builds the Embed from it."""
     if embed is None:
         return None
-    if isinstance(embed, Mapping):
-        return discord.Embed.from_dict(dict(embed))
-    raise TypeError(f"embed must be a dict or None; got {type(embed).__name__}")
+    return discord.Embed.from_dict(embed)
 
 
 def _render(kit: PanelKit, disabled: bool) -> PanelCloneView:
@@ -170,7 +257,7 @@ def _render(kit: PanelKit, disabled: bool) -> PanelCloneView:
 
 
 async def _op_ack(state: _TapState, embed: Any, content: Any, disabled: Any) -> Any:
-    clone = _render(state.kit, bool(disabled))
+    clone = _render(state.kit, disabled is True)
     if _v("ack_plain_view"):
         plain = discord.ui.View(timeout=None)
         for item in list(clone.children):
@@ -186,8 +273,8 @@ async def _op_ack(state: _TapState, embed: Any, content: Any, disabled: Any) -> 
 
 
 async def _op_finish(state: _TapState, embed: Any, content: Any, view: Any) -> Any:
-    if view not in ("clone", None):
-        raise TypeError(f'finish(view=...) takes "clone" or None; got {view!r}')
+    if not (view is None or (type(view) is str and view == "clone")):
+        raise TypeError('finish(view=...) takes "clone" or None')
     interaction = state.interaction
     if view is None:
         if interaction.response.is_done():
@@ -211,8 +298,8 @@ async def _op_finish(state: _TapState, embed: Any, content: Any, view: Any) -> A
 async def _op_reply(state: _TapState, _embed_unused: Any, text: Any, _flag: Any) -> Any:
     interaction = state.interaction
     if interaction.response.is_done() and not _v("reply_response_only"):
-        return await interaction.followup.send(str(text), ephemeral=True)
-    return await interaction.response.send_message(str(text), ephemeral=True)
+        return await interaction.followup.send(text, ephemeral=True)
+    return await interaction.response.send_message(text, ephemeral=True)
 
 
 _OPS = {"ack": _op_ack, "finish": _op_finish, "reply_ephemeral": _op_reply}
@@ -275,40 +362,70 @@ class _SlotButton(discord.ui.Button):
         await _run_tap(self._on_tap, tap, self._index)
 
 
-def _labels_result(labels: Callable[[Any], Any], selection: Any) -> Any:
-    """The one frame that calls app ``labels``; an exception from it stops here (its traceback holds this
-    frame and the app's own frames only)."""
-    try:
-        return labels(selection)
-    except Exception:  # noqa: BLE001
-        return _FAILED
-
-
-def _slot_specs(labels: Callable[[Any], Any], selection: Any, count: int) -> list[tuple[str, bool] | None]:
-    raw = labels(selection) if _v("labels_direct") else _labels_result(labels, selection)
-    if raw is _FAILED:
-        raise TypeError("slot_contributor: labels raised; no slot was rendered")
-    if not isinstance(raw, (list, tuple)) or len(raw) != count:
-        raise TypeError(f"slot_contributor: labels must return a list of {count} entries")
+def _label_specs(raw: Any, count: int) -> list[tuple[str, bool] | None] | str:
+    """The fixed labels shape, checked with exact types only (no app method runs); a NEW list, or the rule text."""
+    if _v("labels_unchecked"):
+        return [None if spec is None else (spec[0], spec[1]) for spec in raw]
+    if not (type(raw) is list or type(raw) is tuple) or len(raw) != count:
+        return f"slot_contributor: labels must return a list of {count} entries"
     out: list[tuple[str, bool] | None] = []
     for spec in raw:
         if spec is None:
             out.append(None)
             continue
-        if (
-            not isinstance(spec, tuple) or len(spec) != 2 or not isinstance(spec[0], str)
-            or not spec[0] or not isinstance(spec[1], bool)
-        ):
-            raise TypeError("slot_contributor: each labels entry is (label: str, primary: bool) or None")
+        if type(spec) is not tuple or len(spec) != 2 or type(spec[0]) is not str or type(spec[1]) is not bool:
+            return "slot_contributor: each labels entry is (label: str, primary: bool) or None"
+        if not spec[0].strip() or len(spec[0]) > _MAX_LABEL:
+            return f"slot_contributor: a slot label is 1..{_MAX_LABEL} characters"
         out.append((spec[0], spec[1]))
     return out
+
+
+def _labels_result(labels: Callable[[Any], Any], selection: Any, count: int) -> Any:
+    """The one frame that calls app ``labels`` and reads its result; an exception from either stops here (its
+    traceback holds this frame and the app's own frames only)."""
+    try:
+        if _v("labels_raw"):
+            return labels(selection)
+        return _label_specs(labels(selection), count)
+    except Exception:  # noqa: BLE001 - the build logs the class name only (_name_of)
+        return "slot_contributor: labels raised; no slot was rendered"
+
+
+def _slot_specs(labels: Callable[[Any], Any], selection: Any, count: int) -> list[tuple[str, bool] | None]:
+    if _v("labels_direct"):
+        got = _label_specs(labels(selection), count)
+    else:
+        got = _labels_result(labels, selection, count)
+    if _v("labels_raw") and type(got) is not str:
+        raw = got  # the r0 shape: validation (and so app methods) run here, inside the clone build
+        if not isinstance(raw, (list, tuple)) or len(raw) != count:
+            raise TypeError(f"slot_contributor: labels must return a list of {count} entries")
+        got = []
+        for spec in raw:
+            if spec is not None and not (isinstance(spec, tuple) and len(spec) == 2):
+                raise TypeError("slot_contributor: each labels entry is (label: str, primary: bool) or None")
+            got.append(spec)
+    if type(got) is str:
+        raise TypeError(got)
+    return got
 
 
 def slot_contributor(
     *, marker: str, prefix: str, count: int, labels: Callable[[Any], Any], on_tap: Callable[..., Any]
 ) -> Callable[[Any], list[discord.ui.Item]]:
-    if not (isinstance(count, int) and 1 <= count <= _MAX_SLOTS):
-        raise ValueError(f"slot_contributor: count must be 1..{_MAX_SLOTS}")
+    if not _v("factory_unchecked"):
+        for name, value in (("marker", marker), ("prefix", prefix)):
+            if type(value) is not str or not value.strip():
+                raise ValueError(f"slot_contributor: {name} must be a non-blank str")
+        if type(count) is not int or not 1 <= count <= _MAX_SLOTS:
+            raise ValueError(f"slot_contributor: count must be an int in 1..{_MAX_SLOTS}")
+        if len(f"{marker}{prefix}{count}") > _MAX_CUSTOM_ID:
+            raise ValueError(f"slot_contributor: custom id is over {_MAX_CUSTOM_ID} characters")
+        if not callable(labels):
+            raise TypeError("slot_contributor: labels must be callable")
+        if not inspect.iscoroutinefunction(on_tap):
+            raise TypeError("slot_contributor: on_tap must be an async def")
 
     def contribute(selection: Any) -> list[discord.ui.Item]:
         if _TAP_RENDER.get() or _v("canonical_calls_labels"):

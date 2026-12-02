@@ -22,9 +22,9 @@ E
 E         At index 0 diff: 'gx:s:0' != 'gx:s:1'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:406: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:578: AssertionError
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h6_custom_ids_and_five_per_row[ids_zero_based]
-1 failed, 50 deselected in 0.27s
+1 failed, 185 deselected in 0.18s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1
