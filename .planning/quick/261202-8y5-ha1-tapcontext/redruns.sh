@@ -32,7 +32,9 @@
 #     MP rows - for each listed row, at least one FAILED id of that row's tests (from that row's own run cell),
 #            within `[sub]` when given, AND (r2, R2-05) every such FAILED id has a failure section with an `E` line
 #            matching that row's reason: the `reason` patterns of every probe row (id `P...`) whose `row` column is
-#            the listed row, plus the MP marker's own `reason` patterns; a listed row with neither fails the check.
+#            the listed row, plus the MP marker's own `reason` patterns; a listed row with neither fails the check;
+#            and (r7, B1F-02) EACH of the MP marker's own `reason` patterns matches an `E` line of at least one of
+#            those FAILED sections, so an MP that names its own reason is red for it, not only for some probe reason.
 #   every selected guard row: header equal to the cell's CMD, `exit: 0`, a pytest `N passed` and no `failed`/`error`.
 # usage (env PLAN = this unit's plan, ROOT = the checkout that holds the files; both default to this checkout):
 #   redruns.sh list  [ROWS]     rows, one per distinct PATH: id TAB path TAB cmd TAB red|guard TAB build|plan
@@ -210,12 +212,14 @@ for kind, rid, cell, mk in found:
     if mm["kind"] == "rows":
         extra = re.findall(r"`([^`]+)`", mm["extra"] or "")
         secs = sections(out)
+        listed = []  # FAILED ids of the listed rows (r7: each own `reason` must match one of their sections)
         for ref in " ".join(items).split():
             r = re.match(r"^([A-Z]+[\w-]*?)(?:\[([^\]]+)\])?$", ref)
             if not r or r.group(1) not in cmd_of:
                 bad.append(f"{rid}\tred\tmarker names {ref!r}, not a row with a run cell"); continue
             names = names_of(cmd_of[r.group(1)])
             mine = [t for t in ids if named(t, names, r.group(2))]
+            listed += mine
             if not mine:
                 bad.append(f"{rid}\tred\t{m['path']}: listed row {ref} has no FAILED id "
                            f"(failed: {', '.join(ids[:4]) or 'none'}{' ...' if len(ids) > 4 else ''})"); continue
@@ -229,6 +233,9 @@ for kind, rid, cell, mk in found:
                 first = (secs.get(off[0]) or ["no E line"])[0]
                 bad.append(f"{rid}\tred\t{m['path']}: {off[0]} (row {ref}) failed for another reason than the "
                            f"row's: {first[:120]}")
+        for x in extra:
+            if listed and not any(re.search(x, "\n".join(secs.get(t, []))) for t in listed):
+                bad.append(f"{rid}\tred\t{m['path']}: the MP's own reason `{x}` matches no failure of its listed rows")
         continue
     names, pats = names_of(m["cmd"]), [re.compile(x) for x in items]
     if not ids:

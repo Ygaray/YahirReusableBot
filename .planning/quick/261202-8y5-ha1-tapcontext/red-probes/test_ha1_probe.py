@@ -13,6 +13,8 @@ removes the slot buttons (a no-slot clone); H2 covers finish(view="clone") only.
 tap keyed in a WeakKeyDictionary; the walker now follows ``__weakref__`` and a weak reference's ``__callback__``) and
 walks labels' arguments at each call on the tap's ack (Q1, ``labels_gets_kit``); G2 gains the WeakKeyDictionary-key
 plants and a ``walker`` parameter (``r5_walker`` = the r5 harness, probe-only, red; ``contract`` = the current one).
+r7 (B1F-01): H9 gains the case ``token-rewritten`` (on_tap writes the tap's ``_token`` slot) and the variant
+``pop_by_slot`` (the r6 close, which re-reads that slot).
 """
 
 from __future__ import annotations
@@ -824,27 +826,66 @@ def test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap(variant: str) -> Non
     assert hits == [], f"H8: on_tap ran for a slot hosted outside a PanelKit: hits={hits}"
 
 
-@pytest.mark.parametrize("variant", ["contract", "keep_state"])
-def test_h9_tap_context_after_the_callback_is_closed(variant: str) -> None:
+H9_CASES = ["kept", "token-rewritten"]
+
+
+@pytest.mark.parametrize("case", H9_CASES)
+@pytest.mark.parametrize("variant", ["contract", "keep_state", "pop_by_slot"])
+def test_h9_tap_context_after_the_callback_is_closed(variant: str, case: str) -> None:
+    """kept: a TapContext on_tap stored is closed once on_tap returns. token-rewritten (r7, B1F-01): on_tap writes the
+    tap's ``_token`` slot: (a) slot 1, a value whose __hash__ / __eq__ record their exception and re-raise it; (b) slot
+    2, 0, and the app restores the hub's token after on_tap returned. The close must pop by the hub's own int: nothing
+    the app recorded reaches a discord object (walk), the late ack is refused with no Discord call, no entry is left."""
     sk = use(variant)
     kept: list[Any] = []
+    saved: list[Any] = []
+    recorded: list[BaseException] = []
     late: list[str] = []
+
+    class AppToken:
+        def _fail(self) -> Any:
+            try:
+                raise RuntimeError("synthetic: a method of the app's _token value")
+            except RuntimeError as e:
+                recorded.append(e)
+                raise
+
+        def __hash__(self) -> int:
+            return self._fail()
+
+        def __eq__(self, other: object) -> bool:
+            return self._fail()
 
     async def on_tap(tap: Any, i: int) -> None:
         kept.append(tap)
+        if case == "token-rewritten" and i == 1:
+            tap._token = AppToken()
+        elif case == "token-rewritten":
+            saved.append(tap._token)
+            tap._token = 0
 
-    async def main() -> Any:
+    async def main() -> tuple[Any, list[int]]:
+        before = set(dict.keys(sk._TAP_STATE))
         _kit, client = await _armed(sk, on_tap)
         inter = await _tap(client)
+        if case == "token-rewritten":
+            inter = await _tap(client, slot=2)
+            kept[1]._token = saved[0]  # the app restores the hub's token after on_tap returned
         try:
-            await kept[0].ack(embed=EMBED, content="late", disabled=True)
+            await kept[-1].ack(embed=EMBED, content="late", disabled=True)
         except Exception as e:  # noqa: BLE001
             late.append(f"{type(e).__name__}: {e}")
-        return inter
+        return inter, [k for k in dict.keys(sk._TAP_STATE) if k not in before]
 
-    inter = asyncio.run(main())
+    inter, left = asyncio.run(main())
+    hits = sorted({x for e in recorded for x in h.walk(h.tb_roots(e))})
+    assert hits == [], (
+        "H9: closing the tap ran a method of the value on_tap wrote to _token, and a discord object reached app code "
+        f"through its exception: {hits}"
+    )
     assert inter.response.calls == [], "H9: a TapContext used after on_tap returned still edited the message"
     assert late and late[0].startswith("TapError: TapContext.ack: this tap is closed"), f"H9: {late}"
+    assert left == [], f"H9: on_tap returned but the tap's entry was left in _TAP_STATE: {len(left)} left"
 
 
 # ============================================================ G1-G4: guards

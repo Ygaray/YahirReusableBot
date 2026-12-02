@@ -1,0 +1,93 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_h9_tap_context_after_the_callback_is_closed and pop_by_slot"
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_h9_tap_context_after_the_callback_is_closed[pop_by_slot-token-rewritten] _
+
+variant = 'pop_by_slot', case = 'token-rewritten'
+
+    @pytest.mark.parametrize("case", H9_CASES)
+    @pytest.mark.parametrize("variant", ["contract", "keep_state", "pop_by_slot"])
+    def test_h9_tap_context_after_the_callback_is_closed(variant: str, case: str) -> None:
+        """kept: a TapContext on_tap stored is closed once on_tap returns. token-rewritten (r7, B1F-01): on_tap writes the
+        tap's ``_token`` slot: (a) slot 1, a value whose __hash__ / __eq__ record their exception and re-raise it; (b) slot
+        2, 0, and the app restores the hub's token after on_tap returned. The close must pop by the hub's own int: nothing
+        the app recorded reaches a discord object (walk), the late ack is refused with no Discord call, no entry is left."""
+        sk = use(variant)
+        kept: list[Any] = []
+        saved: list[Any] = []
+        recorded: list[BaseException] = []
+        late: list[str] = []
+    
+        class AppToken:
+            def _fail(self) -> Any:
+                try:
+                    raise RuntimeError("synthetic: a method of the app's _token value")
+                except RuntimeError as e:
+                    recorded.append(e)
+                    raise
+    
+            def __hash__(self) -> int:
+                return self._fail()
+    
+            def __eq__(self, other: object) -> bool:
+                return self._fail()
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            kept.append(tap)
+            if case == "token-rewritten" and i == 1:
+                tap._token = AppToken()
+            elif case == "token-rewritten":
+                saved.append(tap._token)
+                tap._token = 0
+    
+        async def main() -> tuple[Any, list[int]]:
+            before = set(dict.keys(sk._TAP_STATE))
+            _kit, client = await _armed(sk, on_tap)
+            inter = await _tap(client)
+            if case == "token-rewritten":
+                inter = await _tap(client, slot=2)
+                kept[1]._token = saved[0]  # the app restores the hub's token after on_tap returned
+            try:
+                await kept[-1].ack(embed=EMBED, content="late", disabled=True)
+            except Exception as e:  # noqa: BLE001
+                late.append(f"{type(e).__name__}: {e}")
+            return inter, [k for k in dict.keys(sk._TAP_STATE) if k not in before]
+    
+        inter, left = asyncio.run(main())
+        hits = sorted({x for e in recorded for x in h.walk(h.tb_roots(e))})
+>       assert hits == [], (
+            "H9: closing the tap ran a method of the value on_tap wrote to _token, and a discord object reached app code "
+            f"through its exception: {hits}"
+        )
+E       AssertionError: H9: closing the tap ran a method of the value on_tap wrote to _token, and a discord object reached app code through its exception: ['e.__traceback__[0:_scheduled_task].f_locals[interaction] -> FakeInteraction', 'e.__traceback__[0:_scheduled_task].f_locals[item] -> _SlotButton', 'e.__traceback__[0:_scheduled_task].f_locals[self] -> PanelKit']
+E       assert ['e.__traceba... -> PanelKit'] == []
+E         
+E         Left contains 3 more items, first extra item: 'e.__traceback__[0:_scheduled_task].f_locals[interaction] -> FakeInteraction'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:882: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 16:11:06 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:11:06 [error    ] panel view on_error backstop   custom_id=gx:s:1
+Traceback (most recent call last):
+  File "/home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py", line 598, in _scheduled_task
+    await item.callback(interaction)
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 483, in callback
+    await _run_tap(self._on_tap, tap, self._index)
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 446, in _run_tap
+    _close(tap, token)
+    ~~~~~~^^^^^^^^^^^^
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 170, in _close
+    _TAP_STATE.pop(tap._token, None)  # the r6 shape: runs the app's __hash__ / misses the entry
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py", line 854, in __hash__
+    return self._fail()
+           ~~~~~~~~~~^^
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py", line 848, in _fail
+    raise RuntimeError("synthetic: a method of the app's _token value")
+RuntimeError: synthetic: a method of the app's _token value
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[pop_by_slot-token-rewritten]
+1 failed, 1 passed, 233 deselected in 0.21s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

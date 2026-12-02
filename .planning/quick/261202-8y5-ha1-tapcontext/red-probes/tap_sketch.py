@@ -41,6 +41,8 @@ every other name changes ONE thing, so that a row turns red for its own reason:
                       token keying the plain ``_TAP_STATE`` dict
   labels_gets_kit     ``labels`` receives a holder of the selection AND the rendering kit, not the selection alone
                       (r6, Q1)
+  pop_by_slot         the r6 shape (r7, B1F-01): ``_run_tap``'s ``finally`` pops by re-reading ``tap._token`` (a slot
+                      on_tap can write) instead of the int it read before awaiting on_tap
 """
 
 from __future__ import annotations
@@ -129,10 +131,10 @@ class TapContext:
     def message_id(self) -> int:
         return self._message_id
 
-    async def ack(self, *, embed: Mapping[str, Any] | None, content: str | None, disabled: bool = True) -> None:
+    async def ack(self, *, embed: Mapping[str, Any] | None, content: str | None, disabled: bool) -> None:
         return await _surface(self, "ack", embed, content, disabled)
 
-    async def finish(self, *, embed: Mapping[str, Any] | None, content: str | None, view: str | None = "clone") -> None:
+    async def finish(self, *, embed: Mapping[str, Any] | None, content: str | None, view: str | None) -> None:
         return await _surface(self, "finish", embed, content, view)
 
     async def reply_ephemeral(self, text: str) -> None:
@@ -159,11 +161,15 @@ def _state_of(tap: TapContext) -> _TapState | None:
     return dict.get(_TAP_STATE, token) if type(token) is int else None
 
 
-def _close(tap: TapContext) -> None:
+def _close(tap: TapContext, token: int) -> None:
+    """Pops the tap's entry by ``token``, the int the hub read before any app code ran (r7, B1F-01): never by
+    re-reading ``tap._token``, which on_tap can write (a value whose __hash__ / __eq__ is app code, or another int)."""
     if _v("weak_key"):
         _TAP_WEAK.pop(tap, None)
+    elif _v("pop_by_slot"):
+        _TAP_STATE.pop(tap._token, None)  # the r6 shape: runs the app's __hash__ / misses the entry
     else:
-        _TAP_STATE.pop(tap._token, None)
+        _TAP_STATE.pop(token, None)
 
 
 async def _surface(tap: TapContext, op: str, embed: Any, content: Any, flag: Any) -> None:
@@ -427,14 +433,17 @@ def _open_tap(interaction: Any, kit: PanelKit) -> TapContext:
 
 
 async def _run_tap(on_tap: Callable[..., Any], tap: TapContext, index: int) -> None:
-    """Holds on_tap, tap and index only, and catches every Exception: one that leaves on_tap stops here."""
+    """Holds on_tap, tap, index and the tap's int token only, and catches every Exception: one that leaves on_tap
+    stops here. The token is read ONCE, before on_tap runs (the hub wrote it; no app code has run), and the close
+    pops by it (r7, B1F-01)."""
+    token = tap._token  # read once, before on_tap runs; the close pops by this int
     try:
         await on_tap(tap, index)
     except Exception:  # noqa: BLE001 - logged by the build; never reaches discord.py's frames
         pass
     finally:
         if not _v("keep_state"):
-            _close(tap)
+            _close(tap, token)
 
 
 def _kit_of(view: object) -> PanelKit | None:
@@ -465,10 +474,11 @@ class _SlotButton(discord.ui.Button):
             return
         tap = _open_tap(interaction, kit)  # type: ignore[arg-type]
         if _v("no_run_tap"):
+            token = tap._token
             try:
                 await self._on_tap(tap, self._index)
             finally:
-                _close(tap)
+                _close(tap, token)
             return
         await _run_tap(self._on_tap, tap, self._index)
 

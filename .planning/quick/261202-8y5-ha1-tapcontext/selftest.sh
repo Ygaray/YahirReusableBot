@@ -23,7 +23,8 @@
 #           another row; an MP marker listed per param group with one group not red; (r2, R2-05) an MP file whose listed
 #           row fails for another reason, and an MP marker with no reason to check; a red row with no marker; a guard
 #           that exits 1; a build-tagged row with no file; (r6, Q2) a cell that still holds a macro (`{PRUNS}`): redruns.sh
-#           expands nothing, so it is read literally and fails (no saved file).
+#           expands nothing, so it is read literally and fails (no saved file); (r7, B1F-02) an MP marker whose own
+#           `reason` matches no failure section of its listed rows (a probe reason still matches every one).
 # usage: selftest.sh [REV]     (exit 1 if any case is not as expected; the temp dir is removed on exit)
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -240,6 +241,8 @@ expect "planted: MP file, listed row red for another reason" 1 "MP1	red	.*test_o
 cp "$TMP/MP1.keep" "$RROOT/red-runs/MP1.txt"
 sed 's#rows `PR1\[p1\]` reason `R1: a discord`#rows `PR1[p1]`#' "$RP" > "$TMP/rr-noreason.md"
 expect "planted: MP marker with no reason to check"  1 "MP1	red	listed row PR1\[p1\]: no reason to check" env PLAN="$TMP/rr-noreason.md" ROOT="$RROOT" "$RR" check
+sed 's#rows `PR1\[p1\]` reason `R1: a discord`#rows `PR1[p1]` reason `R1: planted own reason`#' "$RP" > "$TMP/rr-ownreason.md"
+expect "planted: MP own reason matches no failure (r7)" 1 "MP1	red	.*the MP's own reason .R1: planted own reason. matches no failure" env PLAN="$TMP/rr-ownreason.md" ROOT="$RROOT" "$RR" check
 sed 's#rows `PR1\[p1\]`#rows `PR1[p1] PR1[p2]`#' "$RP" > "$TMP/rr-pergroup.md"
 expect "planted: MP marker per group, one group not red" 1 "MP1	red	.*listed row PR1\[p2\] has no FAILED id" env PLAN="$TMP/rr-pergroup.md" ROOT="$RROOT" "$RR" check
 sed 's#^| R5 | build row | reason [^|]*|#| R5 | build row | - |#' "$RP" > "$TMP/rr-nomarker.md"

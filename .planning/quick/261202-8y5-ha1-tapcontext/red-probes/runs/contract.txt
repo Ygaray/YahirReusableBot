@@ -1,6 +1,6 @@
 $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k contract
 ........................................................................ [ 72%]
-...........................                                              [100%]
-99 passed, 132 deselected in 0.27s
+............................                                             [100%]
+100 passed, 135 deselected in 0.34s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 0
