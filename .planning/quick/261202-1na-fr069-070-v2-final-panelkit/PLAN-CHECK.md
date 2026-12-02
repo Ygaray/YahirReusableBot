@@ -1,4 +1,4 @@
-# PLAN-CHECK — quick 261202-1na (round 5 after the §B fold: 0 BLOCKER, 2 WARNING, 6 INFO — NOT re-sealed)
+# PLAN-CHECK — quick 261202-1na (round 6 after the round 5 fold: PASSED, 0 BLOCKER, 0 WARNING, 5 INFO — re-sealed)
 
 | Round | Checker | Verdict | Open after round |
 |---|---|---|---|
@@ -6,9 +6,10 @@
 | 2 | fresh gsd-plan-checker (haiku) | ISSUES FOUND: 1 BLOCKER (R2-01), 1 WARNING (R2-02) | fixed by revision 2 |
 | 3 | fresh gsd-plan-checker (**opus**) | ISSUES FOUND: 0 BLOCKER, 1 WARNING (R3-01), 1 INFO (R3-02) | fixed by the r3 standing-order fold |
 | 4 | fresh gsd-plan-checker (**opus**), scope = the fold | 0 BLOCKER, 0 WARNING, 3 INFO (R4-01..03) | clean; sealed (seal superseded by the §B fold) |
-| 5 | fresh gsd-plan-checker (**opus**), scope = the §B fold (B1/B2, n1-n4) | ISSUES FOUND: 0 BLOCKER, 2 WARNING (W-1, W-2), 6 INFO (I-1..I-6) | **open; not sealed** |
+| 5 | fresh gsd-plan-checker (**opus**), scope = the §B fold (B1/B2, n1-n4) | ISSUES FOUND: 0 BLOCKER, 2 WARNING (W-1, W-2), 6 INFO (I-1..I-6) | fixed by the round 5 fold |
+| 6 | fresh gsd-plan-checker (**opus**), scope = the round 5 fold (40ab456..34556c0) | PASSED: 0 BLOCKER, 0 WARNING, 5 INFO (N-1..N-5) | clean; **sealed** |
 
-Full verdicts: `PLAN-CHECK-r1.md`, `PLAN-CHECK-r2.md`, `PLAN-CHECK-r3.md`, `PLAN-CHECK-r4.md`, `PLAN-CHECK-r5.md`. Round 3 was a one-step close-out ordered
+Full verdicts: `PLAN-CHECK-r1.md`, `PLAN-CHECK-r2.md`, `PLAN-CHECK-r3.md`, `PLAN-CHECK-r4.md`, `PLAN-CHECK-r5.md`, `PLAN-CHECK-r6.md`. Round 3 was a one-step close-out ordered
 by the owner (one planner revision + one fresh check). The check was not clean, so the seal was NOT forced.
 GSD gate (cloud session, files excluded from git): a new `plan-open` attempt; `plan-check-record` cycle 3 finished
 with verdict `issues` (0 blockers, 1 warning); `plan-seal` not run.
@@ -45,3 +46,15 @@ n1-n4 folded correctly. Open:
   `<yahir-rig>` placeholder and uv cache; fail on an unparsed map row.
 GSD gate (cloud session, gate files excluded from git): new `plan-open` attempt 8a580072…; `plan-check-record` cycle 1
 finished with verdict `issues` (0 blockers, 2 warnings); `plan-seal` NOT run.
+
+## Round 6 (the round 5 fold) — clean, re-sealed
+W-1, W-2 and I-1..I-6 are CLOSED (checker re-ran every script; simulated correct build 120/120; `redruns.sh check` fails on
+the unbuilt head and its plants are caught). Advisory INFO left open (not folded, so the checked plan stays the sealed plan):
+- **N-1:** R49 says "R43's 10 violations"; scoped rule 4a gives 7.
+- **N-2:** Sizing counts stale (48 R saves / 47 files; two hour ranges; 780 lines).
+- **N-3:** the red check accepts any pytest failure; the predicted-reason match stays a review step.
+- **N-4:** `$HOME/yahir-rig` default misses the clone where HOME=/root; Task 1's save loop should `export YAHIR_RIG` (fails closed).
+- **N-5:** R48 green at e1513f5 is derived, not probed (fails closed in Task 1 if wrong).
+GSD gate (cloud session, gate files excluded from git): new `plan-open` attempt 76946e0d…; `plan-check-record` cycle 1
+finished with verdict `passed` (0 blockers, 0 warnings); `plan-seal` outcome `not_required` (quick task), check
+`checked`/`passed`, wrote `.gsd-stage-plan.done.json`.

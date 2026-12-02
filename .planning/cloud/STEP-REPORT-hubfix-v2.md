@@ -1,4 +1,4 @@
-RESULT: PARTIAL (B1 and B2 closed; one fresh opus check found 0 BLOCKER, 2 WARNING (W-1 vacuous red-run check criterion / R48-R49 classification, W-2 @typing.final unpinned), 6 INFO; seal not forced)
+RESULT: DONE
 
 # Step report — hub fix FR-069/FR-070 v2 (final PanelKit, redesign-lite), quick 261202-1na
 
@@ -928,3 +928,89 @@ gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x6
 `gitleaks_8.30.1_checksums.txt`. It ran `gitleaks detect --source . --log-opts=4caed80dd1c8a46bdac7fa4691e80d724ef58083..HEAD`
 before each push. Result: see the last line of this section.
 Result: no leaks found over 4caed80..HEAD (all fold commits, including the one carrying this line). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch, no tag, no PR, no merge. Next step (owner-gated): a planner fold of W-1 and W-2 plus one more check round, then seal; execute is not chained.
+
+## Round 5 fold
+
+One planner revision for PLAN-CHECK-r5 (W-1, W-2, I-1..I-6), one fresh check round, re-sealed. Planning docs and scripts
+only: no library code or test changed. Branch `cloud/hub-fix-fr069-070-v2`, fast-forward from 40ab456. yahir-rig b3de07a
+read-only (only docs/triage/precheck-redruns.py used); yahir-gsd origin/personal, `npm ci` + `npm run build:lib` local only.
+
+### Result
+**DONE.** The round 6 checker (opus, fresh) returned **PASSED: 0 BLOCKER, 0 WARNING, 5 INFO** and confirmed W-1, W-2 and
+I-1..I-6 closed. The plan was re-sealed. Full verdict: `PLAN-CHECK-r6.md`; the round table is in `PLAN-CHECK.md`.
+
+### How W-1 closed (the red-run criterion now reads the saved files)
+- The Test rows are split into two tables:
+  - a red-first table (`red run` column): 47 rows, 29 R + 18 MP;
+  - a Green guards table (`guard run` column): 19 rows (R10, R12c, R13, R14, R19, R21, R23, R26-R28, R30-R32, R34-R36,
+    R40, R44, R48). precheck-redruns.py does not read this table, so it never calls a guard "not red".
+- New script `redruns.sh`:
+  - `list` prints one row per distinct saved file;
+  - `save ID CWD` runs the row's cell CMD as ONE argument through precheck-redruns.py save (I-3);
+  - `check [ROWS]` drops the selected rows' `build` tag in a derived copy of the plan and runs precheck-redruns.py
+    check on that copy. So each red file needs a header equal to its cell, a non-zero exit and an assertion marker.
+    Guard files need `exit: 0` and a clean pytest `N passed`.
+- The criteria: Task 1 done = `redruns.sh check '^R'`; Tasks 2 and 3 done = `redruns.sh check` (all rows). The plain
+  plan-time check is no longer the criterion. At this unbuilt head `redruns.sh check` fails (66 rows, no saved file).
+- R48 is reclassified as a green guard: rogue files are added modules, so they are reported on e1513f5 too.
+- R49 now asserts that the unmutated scratch copy is clean FIRST. At e1513f5 it is red on its claim: e1513f5 is the
+  bypassed tree. It is no longer red on the `mutant anchor drifted` precondition. The checker confirmed this is honest.
+
+### How W-2 closed
+New row R52 `F::test_both_classes_are_typing_final[PanelKit, PanelCloneView]`. It checks `__final__` and the
+`typing.final` decorator on each `ClassDef` (AST). Both params are red at e1513f5 (no `final` in panelkit.py). It is
+mapped to change 15 and named in Change scope.
+
+### Info items: all six folded
+- **I-1:** Tasks 1, 2 and 3 state that kept anchor lines stay verbatim, and name their kept rows.
+- **I-2:** the OLD-gone wording (plan and anchor-sweep.sh header) is narrowed to the whole-line equality check.
+- **I-3:** `redruns.sh save` passes CMD as one argument. A selftest plant shows a requoted header is caught.
+- **I-4:** Tasks 1 and 2 each make two commits: tests (or the fix) first, then red-runs/. R*.txt is in Task 1's
+  `<files>` and MP*.txt in Task 2's.
+- **I-5:** `<yahir-rig>` is replaced by `$YAHIR_RIG`, default `$HOME/yahir-rig`. Each worktree runs
+  `uv sync --frozen` once.
+- **I-6:** anchor-sweep.sh fails a map row with no parsable sed (`ANCHOR (no parsable sed)`). A selftest plant covers it.
+
+### Script outputs (fold head 34556c0; full text in check-inputs.txt)
+| Script | Exit | Key line |
+|---|---|---|
+| anchor-sweep.sh (plan mode) | 0 | `# 120 sed rows, 0 failing` |
+| anchor-sweep.sh --build (unbuilt head, must FAIL) | 1 | `# 120 sed rows, 76 failing` (29 new + 47 replaced) |
+| simulated correct build, --build (e1513f5 + 71 Mandated lines over 12 files, 46 OLD lines removed) | 0 | `# 120 sed rows, 0 failing` |
+| change-list.sh | 0 | `# 17 files covered, 0 omission(s)` (54 names) |
+| selftest.sh | 0 | 40 ok (was 28): new I-6 plant, plan-time Q2 control, unbuilt `redruns.sh check` fails, part 4 redruns plants (red exit 0, crash, CMD split into words, guard exit 1); worktree removed |
+| precheck-redruns.py check --json | 0 | `{"q2": [], "rows": 47, "build": 47}` |
+| redruns.sh check (unbuilt) | 1 | `# 47 red row(s), 19 guard row(s) selected, 66 failing` |
+
+### Checker verdict (round 6, **opus**, fresh): PASSED
+- 0 BLOCKER, 0 WARNING, 5 INFO. The checker re-ran every script and the simulated build itself.
+- The five INFO items are advisory. They are recorded in PLAN-CHECK.md and NOT folded, so the plan that was checked is
+  the plan that was sealed.
+  - **N-1:** R49 cites "R43's 10 violations"; under scoped rule 4a the count is 7.
+  - **N-2:** the Sizing counts are stale.
+  - **N-3:** the red check accepts any pytest failure; matching each row's predicted reason stays a review step.
+  - **N-4:** in the cloud HOME=/root, so the default `$HOME/yahir-rig` misses the clone; Task 1's save loop should
+    `export YAHIR_RIG`. redruns.sh fails closed.
+  - **N-5:** R48's green at e1513f5 is derived, not probed. If it is wrong, Task 1's check fails closed.
+- GSD gate (gate files excluded from git):
+  - `plan-open` attempt 76946e0d…;
+  - `plan-check-record` cycle 1 `--begin`, then `--finish` with verdict `passed` (0 blockers, 0 warnings);
+  - `plan-seal` outcome `not_required` (quick task), check `checked`/`passed`; it wrote `.gsd-stage-plan.done.json`.
+
+### Plan size and estimate
+- 780 lines (was 765), about 172 KB (~43k tokens), 3 tasks.
+- 66 test-table rows: 47 red-first + 19 guard (R52 added).
+- 120 anchor rows. Scripts: redruns.sh (129 lines, new), anchor-sweep.sh, change-list.sh, selftest.sh.
+- **Estimated build time: 7-9 h** (planner). This is an estimate. The checker's estimate is 7.5-10 h, mostly about 65
+  worktree `save` runs, each needing `uv sync`.
+
+### Wall time and tokens
+- Wall time: started 03:16Z; checker verdict about 03:27Z; report about 03:28Z (about 15 min).
+- Checker agent (opus, general-purpose): 106,599 tokens, 28 tool uses, 241 s.
+- No other subagent ran. The orchestrator's own count is not visible.
+
+### gitleaks
+gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x64). Its sha256 matched
+`gitleaks_8.30.1_checksums.txt`. It ran `gitleaks detect --source . --log-opts=40ab4560773306c5b423b4b1c65d6180feec77ab..HEAD`
+before each push. The first push (34556c0) scanned 2 commits: no leaks found.
+Result: see the last line of this section.
