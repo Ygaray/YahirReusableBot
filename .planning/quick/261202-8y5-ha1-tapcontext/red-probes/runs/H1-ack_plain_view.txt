@@ -1,0 +1,45 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_h1_ack_binds_the_kits_disabled_clone and ack_plain_view"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_h1_ack_binds_the_kits_disabled_clone[ack_plain_view] ___________
+
+variant = 'ack_plain_view'
+
+    @pytest.mark.parametrize("variant", ["contract", "ack_plain_view"])
+    def test_h1_ack_binds_the_kits_disabled_clone(variant: str) -> None:
+        sk = use(variant)
+        out: dict[str, Any] = {}
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            out["index"], out["user"], out["message"] = i, tap.user_id, tap.message_id
+            await tap.ack(embed=EMBED, content="answering 1", disabled=True)
+    
+        async def main() -> None:
+            kit, client = await _armed(sk, on_tap)
+            inter = await _tap(client, slot=1)
+            out["kit"], out["inter"] = kit, inter
+            out["filed"] = client._connection._view_store._synced_message_views.get(h.MESSAGE_ID)
+    
+        asyncio.run(main())
+        calls = out["inter"].response.calls
+        assert [c[0] for c in calls] == ["edit_message"], f"H1: ack made {[c[0] for c in calls]}"
+        kw = calls[0][1]
+        bound = kw.get("view")
+>       assert type(bound) is PanelCloneView and bound._owner is out["kit"], (
+            f"H1: ack did not bind the kit's own clone: got {type(bound).__name__}"
+        )
+E       AssertionError: H1: ack did not bind the kit's own clone: got View
+E       assert (<class 'discord.ui.view.View'> is PanelCloneView)
+E        +  where <class 'discord.ui.view.View'> = type(<View timeout=None children=2>)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:287: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 06:53:09 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h1_ack_binds_the_kits_disabled_clone[ack_plain_view]
+1 failed, 50 deselected in 0.25s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

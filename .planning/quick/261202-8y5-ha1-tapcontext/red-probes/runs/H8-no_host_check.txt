@@ -1,0 +1,43 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap and no_host_check"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_host_check] ____
+
+variant = 'no_host_check'
+
+    @pytest.mark.parametrize("variant", ["contract", "no_host_check"])
+    def test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap(variant: str) -> None:
+        sk = use(variant)
+        hits: list[int] = []
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            hits.append(tap.user_id)
+    
+        async def main() -> None:
+            _kit, client = await _armed(sk, on_tap)
+            plain = discord.ui.View(timeout=None)
+            for item in sk.slot_contributor(marker=h.MARKER, prefix=h.PREFIX, count=COUNT, labels=_labels_default,
+                                            on_tap=on_tap)(SelectedContext(None)):
+                plain.add_item(item)
+            client._connection.store_view(plain, h.MESSAGE_ID)
+            await _tap(client, user_id=h.OTHER)
+    
+        asyncio.run(main())
+>       assert hits == [], f"H8: on_tap ran for a slot hosted outside a PanelKit: hits={hits}"
+E       AssertionError: H8: on_tap ran for a slot hosted outside a PanelKit: hits=[222]
+E       assert [222] == []
+E         
+E         Left contains one more item: 222
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:450: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 06:53:16 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_host_check]
+1 failed, 50 deselected in 0.23s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

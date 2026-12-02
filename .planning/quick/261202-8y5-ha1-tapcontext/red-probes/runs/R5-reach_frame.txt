@@ -1,0 +1,54 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_r5_traceback_frames and reach_frame"
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_r5_traceback_frames[reach_frame-responded] ________________
+
+variant = 'reach_frame', failure = 'responded'
+
+    @pytest.mark.parametrize("failure", FAILURES)
+    @pytest.mark.parametrize("variant", ["contract", "reach_frame"])
+    def test_r5_traceback_frames(variant: str, failure: str) -> None:
+        e = _caught_tap_error(variant, failure)
+        roots = h.tb_roots(e)
+        assert roots, "R5: the caught exception has no traceback frames to walk"
+        hits = h.walk(roots)
+>       assert hits == [], f"R5: a discord object reached app code through the traceback frames' f_locals: {hits}"
+E       AssertionError: R5: a discord object reached app code through the traceback frames' f_locals: ['e.__traceback__[2:_surface].f_locals[held].clone -> PanelCloneView', 'e.__traceback__[2:_surface].f_locals[held].interaction -> FakeInteraction', 'e.__traceback__[2:_surface].f_locals[held].kit -> PanelKit']
+E       assert ['e.__traceba... -> PanelKit'] == []
+E         
+E         Left contains 3 more items, first extra item: 'e.__traceback__[2:_surface].f_locals[held].clone -> PanelCloneView'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:182: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 06:53:04 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+________________ test_r5_traceback_frames[reach_frame-deleted] _________________
+
+variant = 'reach_frame', failure = 'deleted'
+
+    @pytest.mark.parametrize("failure", FAILURES)
+    @pytest.mark.parametrize("variant", ["contract", "reach_frame"])
+    def test_r5_traceback_frames(variant: str, failure: str) -> None:
+        e = _caught_tap_error(variant, failure)
+        roots = h.tb_roots(e)
+        assert roots, "R5: the caught exception has no traceback frames to walk"
+        hits = h.walk(roots)
+>       assert hits == [], f"R5: a discord object reached app code through the traceback frames' f_locals: {hits}"
+E       AssertionError: R5: a discord object reached app code through the traceback frames' f_locals: ['e.__traceback__[2:_surface].f_locals[held].interaction -> FakeInteraction', 'e.__traceback__[2:_surface].f_locals[held].kit -> PanelKit']
+E       assert ['e.__traceba... -> PanelKit'] == []
+E         
+E         Left contains 2 more items, first extra item: 'e.__traceback__[2:_surface].f_locals[held].interaction -> FakeInteraction'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:182: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 06:53:04 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-responded]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-deleted]
+2 failed, 49 deselected in 0.23s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

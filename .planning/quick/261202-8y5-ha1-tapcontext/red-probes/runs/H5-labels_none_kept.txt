@@ -1,0 +1,52 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_h5_labels_shape and labels_none_kept"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_h5_labels_shape[labels_none_kept] ____________________
+
+variant = 'labels_none_kept'
+
+    @pytest.mark.parametrize("variant", ["contract", "labels_none_kept"])
+    def test_h5_labels_shape(variant: str) -> None:
+        sk = use(variant)
+        out: dict[str, Any] = {}
+        shape = {"n": 0}
+    
+        def labels(selection: Any) -> Any:
+            shape["n"] += 1
+            if shape["n"] == 1:
+                return [("one", False), None, ("three", True)] + [None] * (COUNT - 3)
+            return [("one", False)]  # wrong length: a TapError, nothing sent
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            try:
+                await tap.ack(embed=EMBED, content="x", disabled=False)
+            except Exception as e:  # noqa: BLE001
+                out.setdefault("errors", []).append(str(e))
+    
+        async def main() -> None:
+            _kit, client = await _armed(sk, on_tap, labels=labels)
+            out["good"] = await _tap(client)
+            out["bad"] = await _tap(client, message_id=998)
+    
+        asyncio.run(main())
+        bound = out["good"].response.calls[0][1]["view"]
+        ids = [c.custom_id for c in bound.children]
+>       assert ids == [h.custom_id(1), h.custom_id(3)], f"H5: a None slot rendered a button: ids={ids}"
+E       AssertionError: H5: a None slot rendered a button: ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+E       assert ['gx:s:1', 'g...'gx:s:6', ...] == ['gx:s:1', 'gx:s:3']
+E         
+E         At index 1 diff: 'gx:s:2' != 'gx:s:3'
+E         Left contains 7 more items, first extra item: 'gx:s:3'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:388: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 06:53:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_none_kept]
+1 failed, 50 deselected in 0.23s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

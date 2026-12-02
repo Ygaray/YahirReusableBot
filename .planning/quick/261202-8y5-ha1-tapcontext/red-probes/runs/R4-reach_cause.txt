@@ -1,0 +1,50 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_r4_exception_cause and reach_cause"
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________ test_r4_exception_cause[reach_cause-responded] ________________
+
+variant = 'reach_cause', failure = 'responded'
+
+    @pytest.mark.parametrize("failure", FAILURES)
+    @pytest.mark.parametrize("variant", ["contract", "reach_cause"])
+    def test_r4_exception_cause(variant: str, failure: str) -> None:
+        e = _caught_tap_error(variant, failure)
+        hits = h.walk([("e.__cause__", e.__cause__)])
+>       assert hits == [], f"R4: a discord object reached app code through __cause__: {hits}"
+E       AssertionError: R4: a discord object reached app code through __cause__: ['e.__cause__ -> InteractionResponded']
+E       assert ['e.__cause__...ionResponded'] == []
+E         
+E         Left contains one more item: 'e.__cause__ -> InteractionResponded'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:169: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 06:53:03 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+_________________ test_r4_exception_cause[reach_cause-deleted] _________________
+
+variant = 'reach_cause', failure = 'deleted'
+
+    @pytest.mark.parametrize("failure", FAILURES)
+    @pytest.mark.parametrize("variant", ["contract", "reach_cause"])
+    def test_r4_exception_cause(variant: str, failure: str) -> None:
+        e = _caught_tap_error(variant, failure)
+        hits = h.walk([("e.__cause__", e.__cause__)])
+>       assert hits == [], f"R4: a discord object reached app code through __cause__: {hits}"
+E       AssertionError: R4: a discord object reached app code through __cause__: ['e.__cause__ -> NotFound']
+E       assert ['e.__cause__ -> NotFound'] == []
+E         
+E         Left contains one more item: 'e.__cause__ -> NotFound'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:169: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 06:53:03 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-responded]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-deleted]
+2 failed, 49 deselected in 0.23s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

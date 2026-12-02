@@ -1,0 +1,43 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_r6_tap_attributes_and_on_tap_args and reach_closure"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_r6_tap_attributes_and_on_tap_args[reach_closure] _____________
+
+variant = 'reach_closure'
+
+    @pytest.mark.parametrize("variant", ["contract", "reach_attr", "reach_closure"])
+    def test_r6_tap_attributes_and_on_tap_args(variant: str) -> None:
+        sk = use(variant)
+        seen: dict[str, Any] = {}
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            seen["hits"] = h.walk([("on_tap.args", (tap, i))])  # walked while the tap is open
+            seen["public"] = sorted(n for n in dir(tap) if not n.startswith("_"))
+            seen["vars"] = getattr(tap, "__dict__", None)
+    
+        async def main() -> None:
+            _k, client = await _armed(sk, on_tap)
+            await _tap(client)
+    
+        asyncio.run(main())
+        assert "hits" in seen, "R6: on_tap never ran"
+>       assert seen["hits"] == [], (
+            f"R6: a discord object reached app code through the TapContext or on_tap's arguments: {seen['hits']}"
+        )
+E       AssertionError: R6: a discord object reached app code through the TapContext or on_tap's arguments: ['on_tap.args[0]._spare.__closure__[0] -> FakeInteraction']
+E       assert ['on_tap.args...eInteraction'] == []
+E         
+E         Left contains one more item: 'on_tap.args[0]._spare.__closure__[0] -> FakeInteraction'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:201: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 06:53:06 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r6_tap_attributes_and_on_tap_args[reach_closure]
+1 failed, 50 deselected in 0.22s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

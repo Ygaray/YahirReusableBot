@@ -1,0 +1,45 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_h3_reply_ephemeral_before_and_after_ack and reply_response_only"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_h3_reply_ephemeral_before_and_after_ack[reply_response_only] _______
+
+variant = 'reply_response_only'
+
+    @pytest.mark.parametrize("variant", ["contract", "reply_response_only"])
+    def test_h3_reply_ephemeral_before_and_after_ack(variant: str) -> None:
+        sk = use(variant)
+        errors: list[str] = []
+        mode = {"n": 0}
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            mode["n"] += 1
+            try:
+                if mode["n"] == 2:
+                    await tap.ack(embed=EMBED, content="answering", disabled=True)
+                await tap.reply_ephemeral("nothing was recorded")
+            except Exception as e:  # noqa: BLE001
+                errors.append(str(e))
+    
+        async def main() -> tuple[Any, Any]:
+            _kit, client = await _armed(sk, on_tap)
+            return await _tap(client), await _tap(client, message_id=998)
+    
+        before, after = asyncio.run(main())
+>       assert errors == [], f"H3: reply_ephemeral raised TapError: {errors}"
+E       AssertionError: H3: reply_ephemeral raised TapError: ['TapContext.reply_ephemeral failed: InteractionResponded: This interaction has already been responded to before']
+E       assert ['TapContext....ed to before'] == []
+E         
+E         Left contains one more item: 'TapContext.reply_ephemeral failed: InteractionResponded: This interaction has already been responded to before'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:348: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 06:53:11 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h3_reply_ephemeral_before_and_after_ack[reply_response_only]
+1 failed, 50 deselected in 0.22s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

@@ -1,0 +1,57 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_h7_canonical_mode_builds_all_slots_without_labels and canonical_calls_labels"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_h7_canonical_mode_builds_all_slots_without_labels[canonical_calls_labels] _
+
+variant = 'canonical_calls_labels'
+
+    @pytest.mark.parametrize("variant", ["contract", "canonical_calls_labels"])
+    def test_h7_canonical_mode_builds_all_slots_without_labels(variant: str) -> None:
+        sk = use(variant)
+        calls: list[str] = []
+    
+        def labels(selection: Any) -> Any:
+            calls.append("labels")
+            return [None] * COUNT
+    
+        async def main() -> list[tuple[str, str, Any]]:
+            kit, client = await _armed(sk, _never, labels=labels)
+            filed = [v for v in client._connection._view_store._views.get(None, {}).values()]
+            assert len(filed) == COUNT, f"H7: setup_hook filed {len(filed)} slot buttons, not {COUNT}"
+            return [(c.custom_id, c.label, c.style) for c in kit.children]
+    
+>       got = asyncio.run(main())
+              ^^^^^^^^^^^^^^^^^^^
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:425: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def main() -> list[tuple[str, str, Any]]:
+        kit, client = await _armed(sk, _never, labels=labels)
+        filed = [v for v in client._connection._view_store._views.get(None, {}).values()]
+>       assert len(filed) == COUNT, f"H7: setup_hook filed {len(filed)} slot buttons, not {COUNT}"
+E       AssertionError: H7: setup_hook filed 0 slot buttons, not 9
+E       assert 0 == 9
+E        +  where 0 = len([])
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:422: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 06:53:15 [info     ] persistent view registered     custom_ids=[]
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h7_canonical_mode_builds_all_slots_without_labels[canonical_calls_labels]
+1 failed, 50 deselected in 0.26s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1
