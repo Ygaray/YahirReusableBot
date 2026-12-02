@@ -43,6 +43,8 @@ every other name changes ONE thing, so that a row turns red for its own reason:
                       (r6, Q1)
   pop_by_slot         the r6 shape (r7, B1F-01): ``_run_tap``'s ``finally`` pops by re-reading ``tap._token`` (a slot
                       on_tap can write) instead of the int it read before awaiting on_tap
+  state_unguarded     the r7 shape (r8, B2-01): ``_state_of`` reads ``tap._token`` with no default, so an unset slot
+                      (``del tap._token``, ``object.__new__(TapContext)``) raises AttributeError, not the closed TapError
 """
 
 from __future__ import annotations
@@ -152,12 +154,16 @@ _TAP_WEAK: "weakref.WeakKeyDictionary[TapContext, _TapState]" = weakref.WeakKeyD
 
 def _state_of(tap: TapContext) -> _TapState | None:
     """The open tap's state, or None. Exact types only: an unbound call with another object, or a ``_token`` slot
-    the app rewrote to a non-int, runs no app method (no __hash__ / __eq__ / descriptor of an app object)."""
+    the app rewrote to a non-int, runs no app method (no __hash__ / __eq__ / descriptor of an app object). An unset
+    slot (the app deleted it, or built the tap with ``object.__new__``) reads as None (r8, B2-01): the tap is closed."""
     if _v("weak_key"):
         return _TAP_WEAK.get(tap)
     if type(tap) is not TapContext:
         return None
-    token = tap._token
+    if _v("state_unguarded"):
+        token = tap._token  # the r7 shape: an unset slot raises AttributeError
+    else:
+        token = getattr(tap, "_token", None)  # an unset slot reads as None: the tap is closed
     return dict.get(_TAP_STATE, token) if type(token) is int else None
 
 

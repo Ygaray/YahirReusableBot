@@ -17,9 +17,9 @@ E
 E         Left contains one more item: 'e.__context__ -> InteractionResponded'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:195: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:196: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:10:53 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -39,9 +39,9 @@ E
 E         Left contains one more item: 'e.__context__ -> NotFound'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:195: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:196: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:10:53 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ______________ test_r3_exception_context[reach_context-ack-http] _______________
 
 variant = 'reach_context', case = 'ack-http'
@@ -58,9 +58,9 @@ E
 E         Left contains one more item: 'e.__context__ -> HTTPException'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:195: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:196: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:10:53 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ______ test_r3_exception_context[reach_context-finish_after_ack-deleted] _______
 
 variant = 'reach_context', case = 'finish_after_ack-deleted'
@@ -77,9 +77,9 @@ E
 E         Left contains one more item: 'e.__context__ -> NotFound'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:195: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:196: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:10:53 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ________ test_r3_exception_context[reach_context-finish_after_ack-http] ________
 
 variant = 'reach_context', case = 'finish_after_ack-http'
@@ -96,9 +96,9 @@ E
 E         Left contains one more item: 'e.__context__ -> HTTPException'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:195: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:196: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:10:53 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ________ test_r3_exception_context[reach_context-finish_first-deleted] _________
 
 variant = 'reach_context', case = 'finish_first-deleted'
@@ -115,9 +115,9 @@ E
 E         Left contains one more item: 'e.__context__ -> NotFound'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:195: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:196: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:10:53 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r3_exception_context[reach_context-finish_first-http] __________
 
 variant = 'reach_context', case = 'finish_first-http'
@@ -134,9 +134,9 @@ E
 E         Left contains one more item: 'e.__context__ -> HTTPException'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:195: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:196: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:10:53 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r3_exception_context[reach_context-reply_before-http] __________
 
 variant = 'reach_context', case = 'reply_before-http'
@@ -153,9 +153,9 @@ E
 E         Left contains one more item: 'e.__context__ -> HTTPException'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:195: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:196: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:10:53 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r3_exception_context[reach_context-reply_after-http] ___________
 
 variant = 'reach_context', case = 'reply_after-http'
@@ -172,9 +172,9 @@ E
 E         Left contains one more item: 'e.__context__ -> HTTPException'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:195: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:196: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:10:53 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-ack-responded]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-ack-deleted]
@@ -185,6 +185,6 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-finish_first-http]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-reply_before-http]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-reply_after-http]
-9 failed, 2 passed, 224 deselected in 0.36s
+9 failed, 2 passed, 234 deselected in 0.36s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

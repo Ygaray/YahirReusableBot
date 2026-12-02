@@ -90,9 +90,9 @@ E
 E         Left contains one more item: ('edit_message', 'AppStr', 'NoneType')
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:397: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:398: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:11:07 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:15 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ___ test_r9_app_object_methods_on_the_tap_path[no_plain-reply-str-subclass] ____
 
 variant = 'no_plain', param = 'reply-str-subclass'
@@ -182,12 +182,12 @@ E
 E         Left contains one more item: ('send_message', 'AppStr', 'NoneType')
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:397: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:398: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:11:07 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:15 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[no_plain-content-str-subclass]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[no_plain-reply-str-subclass]
-2 failed, 3 passed, 230 deselected in 0.32s
+2 failed, 3 passed, 240 deselected in 0.22s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

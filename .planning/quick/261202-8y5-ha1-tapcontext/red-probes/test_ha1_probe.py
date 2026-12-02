@@ -14,7 +14,8 @@ tap keyed in a WeakKeyDictionary; the walker now follows ``__weakref__`` and a w
 walks labels' arguments at each call on the tap's ack (Q1, ``labels_gets_kit``); G2 gains the WeakKeyDictionary-key
 plants and a ``walker`` parameter (``r5_walker`` = the r5 harness, probe-only, red; ``contract`` = the current one).
 r7 (B1F-01): H9 gains the case ``token-rewritten`` (on_tap writes the tap's ``_token`` slot) and the variant
-``pop_by_slot`` (the r6 close, which re-reads that slot).
+``pop_by_slot`` (the r6 close, which re-reads that slot). r8: that case is split into ``token-rewritten-unhashable``
+and ``token-rewritten-restored`` (B2-02), and H9 gains ``token-deleted`` with the variant ``state_unguarded`` (B2-01).
 """
 
 from __future__ import annotations
@@ -826,21 +827,43 @@ def test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap(variant: str) -> Non
     assert hits == [], f"H8: on_tap ran for a slot hosted outside a PanelKit: hits={hits}"
 
 
-H9_CASES = ["kept", "token-rewritten"]
+H9_CASES = ["kept", "token-rewritten-unhashable", "token-rewritten-restored", "token-deleted"]
+H9_OPS = ("ack", "finish", "reply_ephemeral")
+
+
+async def _h9_calls(tap_or_blank: Any, where: str, out: list[tuple[str, str, str]], unbound: Any = None) -> None:
+    """Calls each of the three methods once (unbound through ``unbound``, the class, when given); records
+    (where, op, the outcome as "<type>: <text>")."""
+    for op in H9_OPS:
+        fn = getattr(unbound, op).__get__(tap_or_blank) if unbound is not None else getattr(tap_or_blank, op)
+        try:
+            if op == "ack":
+                await fn(embed=EMBED, content="late", disabled=True)
+            elif op == "finish":
+                await fn(embed=EMBED, content="late", view="clone")
+            else:
+                await fn("late")
+            out.append((where, op, "returned"))
+        except Exception as e:  # noqa: BLE001 - the app's view of a failure
+            out.append((where, op, f"{type(e).__name__}: {e}"))
 
 
 @pytest.mark.parametrize("case", H9_CASES)
-@pytest.mark.parametrize("variant", ["contract", "keep_state", "pop_by_slot"])
+@pytest.mark.parametrize("variant", ["contract", "keep_state", "pop_by_slot", "state_unguarded"])
 def test_h9_tap_context_after_the_callback_is_closed(variant: str, case: str) -> None:
-    """kept: a TapContext on_tap stored is closed once on_tap returns. token-rewritten (r7, B1F-01): on_tap writes the
-    tap's ``_token`` slot: (a) slot 1, a value whose __hash__ / __eq__ record their exception and re-raise it; (b) slot
-    2, 0, and the app restores the hub's token after on_tap returned. The close must pop by the hub's own int: nothing
-    the app recorded reaches a discord object (walk), the late ack is refused with no Discord call, no entry is left."""
+    """kept: a TapContext on_tap stored is closed once on_tap returns. on_tap writes the tap's ``_token`` slot (r7,
+    B1F-01; r8, B2-02: one case per value): token-rewritten-unhashable, a value whose __hash__ / __eq__ record their
+    exception and re-raise it; token-rewritten-restored, 0, then the app restores the hub's token after on_tap
+    returned. The close must pop by the hub's own int: nothing the app recorded reaches a discord object (walk), the
+    late ack is refused with no Discord call, no entry is left. token-deleted (r8, B2-01): on_tap deletes the slot
+    and calls the three methods, calls them again after on_tap returned, and calls them unbound on
+    ``object.__new__(TapContext)`` (no slot set): each raises the closed TapError, nothing is sent, no entry is left."""
     sk = use(variant)
     kept: list[Any] = []
     saved: list[Any] = []
     recorded: list[BaseException] = []
     late: list[str] = []
+    calls: list[tuple[str, str, str]] = []
 
     class AppToken:
         def _fail(self) -> Any:
@@ -858,21 +881,26 @@ def test_h9_tap_context_after_the_callback_is_closed(variant: str, case: str) ->
 
     async def on_tap(tap: Any, i: int) -> None:
         kept.append(tap)
-        if case == "token-rewritten" and i == 1:
+        if case == "token-rewritten-unhashable":
             tap._token = AppToken()
-        elif case == "token-rewritten":
+        elif case == "token-rewritten-restored":
             saved.append(tap._token)
             tap._token = 0
+        elif case == "token-deleted":
+            del tap._token
+            await _h9_calls(tap, "in on_tap", calls)
 
     async def main() -> tuple[Any, list[int]]:
         before = set(dict.keys(sk._TAP_STATE))
         _kit, client = await _armed(sk, on_tap)
         inter = await _tap(client)
-        if case == "token-rewritten":
-            inter = await _tap(client, slot=2)
-            kept[1]._token = saved[0]  # the app restores the hub's token after on_tap returned
+        if case == "token-rewritten-restored":
+            kept[0]._token = saved[0]  # the app restores the hub's token after on_tap returned
+        if case == "token-deleted":
+            await _h9_calls(kept[0], "after", calls)
+            await _h9_calls(object.__new__(sk.TapContext), "new", calls, unbound=sk.TapContext)
         try:
-            await kept[-1].ack(embed=EMBED, content="late", disabled=True)
+            await kept[0].ack(embed=EMBED, content="late", disabled=True)
         except Exception as e:  # noqa: BLE001
             late.append(f"{type(e).__name__}: {e}")
         return inter, [k for k in dict.keys(sk._TAP_STATE) if k not in before]
@@ -883,7 +911,15 @@ def test_h9_tap_context_after_the_callback_is_closed(variant: str, case: str) ->
         "H9: closing the tap ran a method of the value on_tap wrote to _token, and a discord object reached app code "
         f"through its exception: {hits}"
     )
-    assert inter.response.calls == [], "H9: a TapContext used after on_tap returned still edited the message"
+    sent = inter.response.calls + inter.calls + inter.followup.calls
+    assert sent == [], f"H9: a TapContext used after on_tap returned still edited the message (case {case})"
+    if case == "token-deleted":
+        closed = "TapError: TapContext.{}: this tap is closed (on_tap returned); nothing was sent."
+        bad = [got for _w, op, got in calls if got != closed.format(op)]
+        assert len(calls) == 9 and bad == [], (
+            f"H9: a method of a TapContext with no _token raised {sorted({b.split(':')[0] for b in bad})}, not the "
+            f"closed TapError ({len(bad)} of {len(calls)} calls)"
+        )
     assert late and late[0].startswith("TapError: TapContext.ack: this tap is closed"), f"H9: {late}"
     assert left == [], f"H9: on_tap returned but the tap's entry was left in _TAP_STATE: {len(left)} left"
 

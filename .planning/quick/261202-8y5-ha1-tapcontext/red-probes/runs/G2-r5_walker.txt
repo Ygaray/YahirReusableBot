@@ -76,9 +76,9 @@ E
 E         Left contains 3 more items, first extra item: 'WeakKeyDictionary key (__weakref__ slot)'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:997: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1033: AssertionError
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_g2_walker_follows_every_named_edge_and_no_excluded_edge[r5_walker]
-1 failed, 234 deselected in 0.18s
+1 failed, 244 deselected in 0.21s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

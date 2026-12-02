@@ -52,9 +52,9 @@ variant = 'none_keeps_view', param = 'first'
 E       AssertionError: H12: finish(view=None) sent no view, so the card keeps its slot buttons (first)
 E       assert ('view' in {'content': 'card from before a restart', 'embed': None})
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:753: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:754: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:11:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -109,9 +109,9 @@ variant = 'none_keeps_view', param = 'after-ack'
 E       AssertionError: H12: finish(view=None) sent no view, so the card keeps its slot buttons (after-ack)
 E       assert ('view' in {'content': 'card from before a restart', 'embed': None})
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:753: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:754: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:11:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 16:44:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __ test_h12_finish_none_removes_the_slot_buttons[none_keeps_view-other-items] __
 
 variant = 'none_keeps_view', param = 'other-items'
@@ -163,13 +163,13 @@ variant = 'none_keeps_view', param = 'other-items'
 E       AssertionError: H12: finish(view=None) sent no view, so the card keeps its slot buttons (other-items)
 E       assert ('view' in {'content': 'card from before a restart', 'embed': None})
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:753: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:754: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:11:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:o:1']
+2026-12-02 16:44:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:o:1']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_keeps_view-first]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_keeps_view-after-ack]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_keeps_view-other-items]
-3 failed, 232 deselected in 0.27s
+3 failed, 242 deselected in 0.23s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

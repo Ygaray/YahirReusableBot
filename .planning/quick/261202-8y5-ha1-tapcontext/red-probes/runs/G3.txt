@@ -1,5 +1,5 @@
 $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k test_g3_non_operator_tap_is_stopped_by_the_kits_gate_before_on_tap
 .                                                                        [100%]
-1 passed, 234 deselected in 0.18s
+1 passed, 244 deselected in 0.19s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 0
