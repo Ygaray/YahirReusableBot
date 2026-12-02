@@ -927,3 +927,4 @@ exit 0
 gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x64), and its sha256 matched
 `gitleaks_8.30.1_checksums.txt`. It ran `gitleaks detect --source . --log-opts=4caed80dd1c8a46bdac7fa4691e80d724ef58083..HEAD`
 before each push. Result: see the last line of this section.
+Result: no leaks found over 4caed80..HEAD (all fold commits, including the one carrying this line). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch, no tag, no PR, no merge. Next step (owner-gated): a planner fold of W-1 and W-2 plus one more check round, then seal; execute is not chained.
