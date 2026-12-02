@@ -1,0 +1,382 @@
+RESULT: PARTIAL (the plan-check loop reached GSD's 2-iteration cap with 1 BLOCKER open: R2-01, a clone's _owner can be deleted and then reassigned; the plan is not sealed and nothing is built)
+
+# Step report — hub fix FR-069/FR-070 v2 (final PanelKit, redesign-lite), quick 261202-1na
+
+## HEADs
+- YahirReusableBot-cloud: branch `cloud/hub-fix-fr069-070-v2`, created from e1513f50c970a2884e58a0912aa5e257cef9c6c6. The pushed HEAD is the commit that carries this report (`git log -1 origin/cloud/hub-fix-fr069-070-v2`).
+- yahir-rig: `origin/master` = b3de07a2c9c89f2f5b8396ff9d491c202de22597, read-only.
+- yahir-gsd: `origin/personal` = 53c2638326c3a2bdb50379b7d9667204054b9af5. `npm ci` and `npm run build:lib` were run locally only; it was not pushed.
+
+## Design (one paragraph)
+PanelKit and PanelCloneView become final. `__init_subclass__` always raises `TypeError`, and both classes carry
+`@typing.final`, so consumers compose only through contributors, dispatch, render and the maps. Since no subclass can
+exist, the method-name machinery of e1513f5 is dead and goes. One route finality does not close is an INSTANCE
+attribute shadowing a class method; the orchestrator's probes show it red on e1513f5, through `panel.walk_children = ...`
+and `panel.build_render_view = ...` on a plain PanelKit. It is closed by a rule derived from the MRO, not from a
+name list: `__setattr__` refuses the shadow, and the bind helper and the registration point re-check `vars()`.
+The PanelKit is now only the gate and owner. Both doors (`setup_hook`, `summon_panel`) validate it: type, no
+shadow, and not finished (F3: a stopped panel is refused with `ValueError` before any Discord I/O). They then bind
+`_bindable(panel.build_render_view(), panel)`. So all six hub bind sites pass through ONE helper with the ruling's
+literal predicate `isinstance(view, PanelCloneView) and view._owner is panel`, before any edit, post or
+`add_view` (V2-Q1). The clone is always built on the running loop, so FR-070 holds with no arming tasks: the
+arming helper, both armer sets and the per-summon `wait()` task go (F4 change 7). `stop()` ends the panel through
+the one gate, which rejects taps when the panel is finished; the clone stays a pure delegation (M1). The
+registration point `_start_listening_from_store` stays as a second line for binds no hub site sees. The AST
+rule accepts a view argument only when it is a direct `_bindable(...)` call, and it pins the derived site list by
+equality. A clone's `_owner` is fixed after construction (revision 1, V-02); one route to change it is still open
+(R2-01, below).
+
+## Derived bind-site list (e1513f5; pinned by AST row R41 by equality)
+| # | file:line | function | call |
+|---|---|---|---|
+| S1 | discord/panelkit.py:588 | `PanelKit.on_command` (cue) | `interaction.response.edit_message(view=...)` |
+| S2 | discord/panelkit.py:596 | `PanelKit.on_command` (error_message) | `interaction.edit_original_response(view=...)` |
+| S3 | discord/panelkit.py:606 | `PanelKit.on_command` (success) | `interaction.edit_original_response(view=...)` |
+| S4 | discord/panelkit.py:709 | `PanelKit._safe_error_edit` | `interaction.edit_original_response(view=...)` |
+| S5 | discord/gateway.py:173 | `build_client.setup_hook` | `client.add_view(panel)` |
+| S6 | discord/gateway.py:329 | `summon_panel` | `channel.send(embed=..., view=panel)` |
+I derived the list with grep and both checkers re-derived it independently with grep and AST: exactly six sites, all in `discord/`.
+There is no `message.edit`, `followup` or `send(view=)` anywhere else in the package. There are three non-literal `**` forwards outside `discord/`
+(`channels/reporting.py:52`, `scheduler/engine.py:112`, `:123`). They are handled by the scoped AST rule 4a plus the new
+package-wide `"view"`-key rule 4b; this refinement of E6 is recorded in the plan.
+
+## What of e1513f5 stays / goes / simplifies
+
+| e1513f5 mechanism | verdict | live route it still guards / why dead |
+|---|---|---|
+| `_GATE_METHODS` (forbidden-method set) | goes | a named list; subclass overrides are impossible (finality) and instance overrides are caught by the derived MRO rule, which also covers the names the list missed (`build_render_view`, `walk_children`; r3) |
+| `_replaced_gate_methods` (class-identity compare + `name in own`) | goes | class half: only meaningful for subclasses (impossible) or class patching (now out of model, stated); instance half: replaced by the derived shadow check |
+| `_PANELKIT_GATE` / `_CLONE_GATE` import-time snapshots | goes | guarded class patching of six names only; class patching is declared out of model (an honest boundary beats a six-name partial claim, S1) |
+| `_refuse_gate_override` | goes | finality makes it dead |
+| `PanelKit.__init_subclass__` | simplifies: always `TypeError` "PanelKit is final ..." | live: closes F1 / codex class routes and any future method-name gap |
+| `PanelCloneView.__init_subclass__` | simplifies: always `TypeError` | live: same, for the clone (F2 row R5) |
+| `PanelKit.add_item` / `PanelCloneView.add_item` DynamicItem refusals | stay | live: `self.view.add_item(dyn)` in a consumer callback, then the consumer's own `edit_message(view=self.view)` (refused before the HTTP edit) |
+| `_start_listening_from_store` (both) | stays, simplified -> `_assert_registrable` | live: consumer binds a clone (`self.view.owner.build_render_view()`) or the panel itself; a DynamicItem slipped with `discord.ui.View.add_item`; a dict-written shadow (E5) |
+| `_assert_registrable` | simplifies: clone -> owner `isinstance PanelKit`; shadow check on view (and owner); `_refuse_dynamic_items(list(view.walk_children()))` AFTER the shadow check | live: the second line above; class-identity half goes |
+| `_require_panelkit` | simplifies (door check only): `isinstance PanelKit` else `TypeError` (text unchanged); shadow check else `TypeError`; `is_finished()` else `ValueError` (F3); gate compare and DynamicItem walk go | live: the factory/caller hand-in at both doors; the walk is dead because the panel itself is never bound (E1); the clone is walked by `_bindable` |
+| `_refuse_dynamic_items` | stays (the one predicate) | contributors, `add_item` x2, `_bindable`, `_assert_registrable` |
+| `_arm_view_on_running_loop`, `_armers`, `_SUMMON_ARMERS`, per-summon `wait()` task | go | E1: the bound clone is built on the running loop, so it has its stop future (view.py:243-248); F4 change 7 answered by removal |
+| `PanelKit.stop` / `is_finished` override (`_stop_requested`) | stay | live: an off-loop-built panel has no stop future, so base `stop()` records nothing (view.py:655); the gate's stopped check and the F3 door depend on it |
+| `build_render_view` off-loop `RuntimeError` | stays | live: a consumer calling it off-loop (clone would drop every tap, view.py:622-624) |
+| `_build_clone_view` alias | stays (HF-Q1: deprecated docs-only alias through v0.4.x) | not a bind site; gated (returns `build_render_view()`) |
+| `PanelKit.owner`, `PanelCloneView.owner` | stay | the re-render recipe `self.view.owner.build_render_view()`; under E1 `self.view` is always a clone |
+| setup_hook CRITICAL log + re-raise | stays | live: refusal under `BotThread`; now also logs `_bindable` `TypeError` and the stopped `ValueError` |
+| AST rule 1 (gated forms: helper / `build_render_view` receiver / locals) | replaced | by "direct `_bindable(...)` call only" + pinned site list |
+| AST rule 2 (only `PanelKit`/`PanelCloneView` subclass `discord.ui.View`) | stays | a new hub view class |
+| AST rule 3 (helper shape, doors call `_require_panelkit`) | rewritten | `_bindable` is the ruling predicate (shape check) + both doors still call `_require_panelkit` |
+| AST rule 4 (unresolved base, non-literal `**`) | unresolved base stays (package-wide); non-literal `**` simplifies: scoped to discord-importing modules (derived) + new package-wide `"view"`-key rule (r0 fold) | aliasing / opaque kwargs; package-wide unscoped it would flag three generic non-discord forwards that cannot be fixed without breaking them (probe R43) |
+
+New in v2 (not in e1513f5): `PanelCloneView.__init__` refuses a non-`PanelKit` owner (`TypeError`, E5);
+`__setattr__` on both classes (the clone's also fixes `_owner` after construction, V-02); `_bindable`; the stopped check in `PanelKit.interaction_check`.
+
+
+## Red rows and their red reasons on e1513f5
+Sources:
+- `red-probes/r3-probe-output-e1513f5.txt`: the orchestrator's 7 probes, all red.
+- `red-probes/pending-probe-output-e1513f5.txt`: 466 cases. 441 failed. 25 passed, and each pass was a parameter the plan already expected to be green.
+- `red-probes/owner-swap-probe-output-e1513f5.txt`: R50, red.
+
+All were run in a throwaway worktree of e1513f5 (tests only; the library was untouched, and the worktree was clean afterwards).
+The rows are copied verbatim from the plan's `## Test rows` table:
+
+| id | route / claim | red run on e1513f5 |
+|---|---|---|
+| R1 | claude F1: subclass overrides build_render_view, hub cue bind | probe: `non-operator reached the item via the hub's cue bind of an overridden build_render_view: hits=[222]` |
+| R2 | codex r3: subclass overrides walk_children, setup_hook files a rogue View's item | probe: `non-operator reached a rogue View's item filed through an overridden walk_children: hits=[222]` |
+| R3 | instance variants of R2 (panel via setup_hook; clone via ViewStore.add_view at 999) | [panel-assign] probe: `non-operator reached a rogue item via an instance walk_children patch: hits=[222]`; [panel-dict-write]/[clone-assign]/[clone-dict-write] pp: `AssertionError: non-operator reached a rogue item via an instance walk_children patch: hits=[222]` each (all 4 params red) |
+| R4 | instance variant of R1 | [assign] probe: `non-operator reached the item via an instance build_render_view patch: hits=[222]`; [dict-write] pp: `AssertionError: non-operator reached the item via a dict-written build_render_view: hits=[222]` (the shadow is executed by the cue bind) |
+| R5 | finality (D-2794 item 1); F2: r2 forbidden-set entries incl. `_start_listening_from_store`/`add_item`, `PanelCloneView.__init_subclass__` | [PanelKit-class-stmt-empty] probe: `DID NOT RAISE TypeError`; [PanelCloneView-class-stmt-empty] probe: `DID NOT RAISE TypeError`; all 42 params red, pp: empty body (6) `Failed: DID NOT RAISE TypeError`; each r2 name (36) `Regex pattern did not match. Expected regex: 'is final'`, actual "_S may not override <name>: ..."; same for class-stmt, type() and mixin |
+| R6 | D-2794 item 2 at S1-S6 | all 12 params red, pp: S1-S4 `AssertionError: the bad view was bound at <site>: N edit(s)` (cue: 2 edits, the cue and the `_safe_error_edit` fallback; others 1); setup_hook/summon `Failed: DID NOT RAISE TypeError` (e1513f5 binds the PanelKit, never calls build_render_view at the doors) |
+| R7 | E1: every hub bind is a PanelCloneView with `_owner is panel` | [setup_hook]/[summon] pp: `AssertionError: <door> bound the PanelKit itself`; [cue]/[success] PASSED on e1513f5 (green params) |
+| R8 | F3 | [on-loop] probe: `DID NOT RAISE any of (TypeError, ValueError)`; [off-loop] pp: `Failed: DID NOT RAISE ValueError` |
+| R9 | E1 stopped gate; Lesson 12 | all 3 params red, pp: [operator] `AssertionError: a tap reached the callback after panel.stop(): hits=[111]`; [none]/[missing] `AssertionError: expected 2 'panel reject (stopped)' logs, got events ['persistent view registered', 'panel reject (no user)']` (hits == [] passes; on e1513f5 `stop()` removed the PanelKit from the None map, so the persistent tap reached nothing) |
+| R10 | F2: r2 registration-point clone branch (no row in r2) | green guard on e1513f5 (r2 `_assert_registrable` clone branch already refuses; this row pins it) |
+| R11 | E5 early refusal; "Why no route" 10 | all 3 params red, pp: `Failed: DID NOT RAISE TypeError` |
+| R12a | E4 (a) | all 111 params red (PanelKit 60 names, PanelCloneView 51), pp: `Failed: DID NOT RAISE TypeError` |
+| R12b | E4 (b) | 245 of 263 params red, 18 PASSED, pp: doors and registration `Failed: DID NOT RAISE TypeError`; [panel@on_command] (all 68 names incl. the six r2 names) `AssertionError: panel@on_command: edits not empty after a dict-written shadow of <name>`. PASSED on e1513f5 (green params): the six r2 names (`_dispatch_item`, `_scheduled_task`, `_start_listening_from_store`, `add_item`, `interaction_check`, `on_error`) on THREE targets, panel@setup_hook, panel@summon AND clone@registration (`_assert_registrable`'s `name in own` against `_CLONE_GATE`) = 18, not the 12 the first draft predicted |
+| R12c | E4: discord.py sets `view.timeout = 900.0` (interactions.py:1102-1103) | green guard on e1513f5 (no `__setattr__`; the property setter stores `_BaseView__timeout`) |
+| R13 | E4 premise | green guard on e1513f5 (premise; planner probe printed `[]` for panel, clone and off-loop panel) |
+| R14 | Lesson 2 premises (Verified facts below) | green guard on e1513f5 (premises) |
+| R15 | FR-070 at setup_hook; "Why no route" 8 | pp: `AssertionError: the None-map item's view is PanelKit` (`isinstance(..., PanelCloneView)` False; tasks == 1 and hits == [1] pass first) |
+| R16 | FR-070 at summon | pp: `AssertionError: ch.sent[0] is PanelKit` (tasks == 1 and hits == [111] pass first) |
+| R17 | F2 armer-cleanup row; F4 change 7 | pp: `AssertionError: 4 pending view-arm-* task(s)` (setup_hook + 3 summons) |
+| R18 | FR-070 foreign loop (RED-OUTPUT §6) | pp: `AssertionError: arming log present` (1 `view arming wait ended` log; tasks == 1, hits == [1], errors == [] pass first) |
+| R19 | FR-070 guards | green guard on e1513f5 (unchanged rows) |
+| R20 | F3 at setup_hook; RED-OUTPUT §4 | both params red, pp: `AssertionError: assert 'View is already finished.' == 'build_client: view must be a PanelKit that is not finished (stop() ran); ...'` |
+| R21 | RED-OUTPUT §4 | green guard on e1513f5 (red on 4ac96c5, §4) |
+| R22 | r2 item 4 + v2 refusals | [plain-view]/[stopped-panel] green guard on e1513f5 (r2); [shadowed-panel] (dict-written build_render_view) and [bad-clone] (class-patched build_render_view -> View) pp: `Failed: DID NOT RAISE any of (TypeError, ValueError)` for both |
+| R23 | "Why no route" 5, 7; RED-OUTPUT §7 | green guard on e1513f5 (red on 0bf856e, §7) |
+| R24 | "Why no route" 6 | pp: [subclass-then-patched] `assert 'refused at setup_hook' == 'refused at class definition'`; [instance-attribute] `assert 'refused at setup_hook' == 'refused at assignment'`; [class-override]/[instance-dict-write] PASSED on e1513f5 (green params) |
+| R25 | "Why no route" 2, 6; F2 summon rows | pp: [subclass-then-patched] `assert 'refused at summon' == 'refused at class definition'`; [instance-attribute] `assert 'refused at summon' == 'refused at assignment'`; [class-override]/[instance-dict-write] PASSED on e1513f5 (green params) |
+| R26 | gate not over-closed | green guard on e1513f5 (plain PanelKit was accepted and gated) |
+| R27 | contributor walk | green guard on e1513f5 |
+| R28 | E1: the panel is never bound, so a slipped item is never filed | green guard on e1513f5 (r2 door walk refused it; v2 never binds the panel) |
+| R29 | removed | n/a (removed) |
+| R30 | "Why no route" 3, 4; RED-OUTPUT §1, §2, §4; Lesson 12 (none/missing rows) | green guard on e1513f5 (red on 781a1a6 / 962911e / 4ac96c5, §1/§2/§4) |
+| R31 | RED-OUTPUT §4 | green guard on e1513f5 |
+| R32 | RED-OUTPUT §3; whole text pinned | green guard on e1513f5 |
+| R33 | summon happy path under E1 | pp: `AssertionError: sends[0]['view'] is PanelKit` |
+| R34 | scan root `yahir_reusable_bot/` | green guard on e1513f5 (tree-independent) |
+| R35 | AST rules 2, 4a (non-literal `**` in discord-importing modules, scope derived by import; changed r0 fold) | green guard on e1513f5 under the scoped rule 4a (planner AST probe: only discord/gateway.py and discord/panelkit.py import discord.py, neither has a non-literal `**`); the UNSCOPED rule over the wider root is red with the 3 pre-existing forwards (pp R43 note), which is why 4a is scoped |
+| R36 | AST rule 4b (r0 fold): no `"view"` string constant in any module except as a key of a literal `**{...}` dict | green guard on e1513f5 (planner AST probe: no `"view"` constant anywhere in yahir_reusable_bot/; proven able to fail by R48 [view-key-assembled-for-a-forward]/[view-key-subscript-store]) |
+| R40 | derived site keys == EXPECTED_BIND_SITES (6, file:function:callee) | green guard on e1513f5 (same six sites; proven by the R49 [extra-site-added] mutant) |
+| R41 | D-2794 item 3 | pp: `assert [...] == []`, 6 violations: discord/gateway.py:173 `client.add_view(panel)`, :329; discord/panelkit.py:588, 596, 606, 709 |
+| R42 | helper shape + doors | pp: `assert ['panelkit._bindable missing'] == []` (the door half passes: both doors call `_require_panelkit`) |
+| R43 | whole guard + mutant control | both params red, pp: `assert [...] == []`, 10 violations = R41's 6 + `panelkit._bindable missing` + 3 non-literal `**` (channels/reporting.py:52, scheduler/engine.py:112, :123) from the probe's UNSCOPED rule 4 over the wider root; under the scoped rule 4a of this plan the last 3 are out of scope, so the red reason is the 7 R41 + R42 violations and the row goes green after Task 2 without touching those files |
+| R44 | guard self-tests | new/changed rows: tree-independent guard self-tests, green on e1513f5 by construction (they test the guard, not the package) |
+| R48 | "Why no route" 9; RED-OUTPUT §5, §7 | red by construction: each asserts its own file:line in the violations; control = R43 scratch-copy row; violations recorded in RED-OUTPUT §3 |
+| R49 | AST rule red-proof | red by construction (mutates the v2 tree in tmp_path; meaningless on e1513f5 whose sites differ) |
+| R50 | V-02 owner swap after bind: clone of panel (operator 111) filed at 999 via ViewStore.add_view, then `clone._owner = other` where `other` is a PanelKit with operator_id 222, then 222 taps the panel's probe item | planner probe on e1513f5 (/tmp/claude-0/plannerscratch/test_owner_swap_probe.py, same steps, test-only, `uv run --frozen pytest`): `AssertionError: non-operator reached the panel's item through a clone whose _owner was swapped after bind: hits=[222]` (no `__setattr__`; the clone delegates to `other`'s gate, the item's callback is the panel's) |
+| MP1-MP14 | defence in depth | run at execute time (Task 2) |
+
+## Plan-check rounds and verdicts (GSD quick, full mode, max 2 iterations)
+| Step | Agent | Result |
+|---|---|---|
+| Plan r0 | fresh planner (gsd-planner) | 466 lines, 3 tasks, 22 PENDING-PROBE rows |
+| Probe | general-purpose probe agent | 466 cases on e1513f5. 3 predictions were wrong: R9 [none]/[missing], R12b (18 green, not 12), and R43, whose package-wide `**` rule flagged 3 existing forwards |
+| Pre-check fold r0 | fresh planner | filled every red-run cell; scoped rule 4; fixed the `scripts/new_consumer.py` omission (→ 498 lines) |
+| Check round 1 | fresh plan checker | ISSUES FOUND: 0 BLOCKER, 3 WARNING (V-01 verify exit code with the 3 known failures; V-02 owner swap after bind; V-03 overstated ordering claim), 2 INFO |
+| Revision 1 | fresh planner | V-01 deselects the 3 doc-drift ids; V-02 fixes `_owner` after construction, with new row R50 (red on e1513f5: `hits=[222]`); V-03 claim narrowed per site (→ 503 lines) |
+| Check round 2 | fresh plan checker | ISSUES FOUND: **1 BLOCKER** (R2-01: `del clone._owner` then reassign bypasses the `__setattr__` guard, and there is no `__delattr__`), 1 WARNING (R2-02: the consumer change list says `self.view` is always a clone, but a consumer's own `add_view(panel)` makes it the PanelKit) |
+| Cap | — | Not forced. Open items are in `PLAN-CHECK.md`. **Not sealed.** The GSD gate shows plan-open plus 2 recorded check cycles with verdict `issues`, and no plan-seal. |
+
+## Plan size
+- 503 lines, 3 tasks (one per wave), 47 test-table rows plus 16 mutation proofs.
+- Test functions: 20 new, 20 changed, 2 removed. About 550 parametrized cases.
+- **Estimated build time: 5.75–7.75 hours.** This is an estimate. Closing R2-01 and R2-02 would add about 0.25 h.
+
+## Standing-order artifacts
+All are in `.planning/quick/261202-1na-fr069-070-v2-final-panelkit/`: `anchor-sweep.sh` (per-file anchor map; `--build` on the
+real files writes `anchor-map.txt`), `change-list.sh` (derived grep) and `selftest.sh`. Their output from the last run on the r1 plan follows (`check-inputs.txt`):
+```
+## anchor-sweep.sh (base e1513f5)
+# anchor map — 88 anchors over 11 files, source: base e1513f50c
+CHANGELOG.md
+  C-1	line 8	1 hit	ok	Released as a minor (owner decision D-2788), not v0.3.2: the panel doo
+  C-2	line 11	1 hit	ok	### Breaking (security)
+  C-3	line 27	1 hit	ok	- **The panel gate is fixed.**
+  C-4	line 74	1 hit	ok	- **Gate overrides are forbidden** (review r2): a
+  C-5	line 80	1 hit	ok	- **FR-070 — a view built before the event loop runs dropped every tap
+  C-6	line 61	1 hit	ok	its panel is armed on the running loop before posting
+  C-7	line 91	1 hit	ok	### Added
+ECOSYSTEM.md
+  E-1	line 195	1 hit	ok	new version number. A backward-incompatible change is a **major** bump
+EXTENSION-GUIDE.md
+  X-1	line 135	1 hit	ok	**Re-rendering the panel message — use
+  X-2	line 149	1 hit	ok	**Every registration door takes a
+  X-3	line 156	1 hit	ok	WHOLE view, not only its type. **The gate is fixed:** a
+  X-4	line 169	1 hit	ok	**Building the panel before the loop runs is fine (FR-070).**
+tests/test_gateway_offloop_view.py
+  T-26	line 88	1 hit	ok	def test_offloop_panelkit_tap_is_scheduled_and_reaches_callback():
+  T-27	line 139	1 hit	ok	def test_stopped_view_fails_loudly_at_setup_hook():
+  T-28	line 177	1 hit	ok	assert asyncio.run(_main()) == "refused: View is already finished."
+  T-29	line 213	1 hit	ok	arming = [e for e in logs if e["event"] == "view arming wait ended"]
+tests/test_panel_gate_one_door.py
+  T-14	line 1	1 hit	ok	"""Review r2 — ONE DOOR, COMPLETE: no route into the panel skips the o
+  T-15	line 40	1 hit	ok	from yahir_reusable_bot.discord.panelkit import PanelKit, _require_pan
+  T-16	line 325	1 hit	ok	async def send(self, *, embed: Any = None, view: Any = None) -> Any:
+  T-17	line 252	1 hit	ok	def _gate_replaced_panel(how: str, hits: list[int]) -> Any:
+  T-18	line 278	1 hit	ok	HOWS = ["class-override", "patched-after-definition", "instance-attrib
+  T-19	line 359	1 hit	ok	def test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced(ho
+  T-20	line 387	1 hit	ok	@pytest.mark.parametrize("gate", ["on_error", "_scheduled_task", "_dis
+  T-21	line 396	1 hit	ok	def test_iii_a_mixin_that_replaces_the_gate_is_refused():
+  T-22	line 412	1 hit	ok	def test_guard_a_subclass_that_keeps_the_gate_is_accepted_and_still_ga
+  T-23	line 450	1 hit	ok	def test_guard_the_door_refuses_a_dynamic_item_whatever_route_put_it_t
+  T-24	line 462	1 hit	ok	def test_summon_arms_an_offloop_factory_panel_before_posting_it():
+  T-25	line 495	1 hit	ok	def test_setup_hook_logs_the_refusal_at_critical_then_reraises(bad: st
+tests/test_panel_view_sites.py
+  T-1	line 1	1 hit	ok	"""FR-069 fail-closed claim, pinned structurally (AST row; RESOLVED, n
+  T-2	line 61	1 hit	ok	DISCORD_PKG = Path(__file__).resolve().parents[1] / "yahir_reusable_bo
+  T-3	line 63	1 hit	ok	HELPER = f"{PKG}.panelkit._require_panelkit"
+  T-4	line 210	1 hit	ok	def _is_helper_call(m: _Module, e: ast.expr
+  T-5	line 257	1 hit	ok	def _is_gated_view(m: _Module, e: ast.expr, func: ast.AST
+  T-6	line 291	1 hit	ok	def view_site_violations(root: Path) -> list[str]:
+  T-7	line 396	1 hit	ok	def helper_violations(root: Path) -> list[str]:
+  T-8	line 440	1 hit	ok	def guard_violations(root: Path) -> list[str]:
+  T-9	line 473	1 hit	ok	def test_every_view_kwarg_is_a_gated_constructor() -> None:
+  T-10	line 483	1 hit	ok	def test_the_door_helper_is_the_isinstance_check_and_both_doors_use_it
+  T-11	line 533	1 hit	ok	def test_the_gated_forms_are_accepted(tmp_path: Path, snippet: str) ->
+  T-12	line 550	1 hit	ok	ROGUE_FILES = {
+  T-13	line 609	1 hit	ok	IN_PLACE_EDITS = {
+  T-32	line 346	1 hit	ok	def double_star_violations(root: Path) -> list[str]:
+  T-33	line 489	1 hit	ok	assert double_star_violations(DISCORD_PKG) == []
+  T-34	line 455	1 hit	ok	+ double_star_violations(root)
+tests/test_panelkit_clone_gate.py
+  T-31	line 305	1 hit	ok	after a summon or a restart the tapped item's
+tests/test_summon_panel_factory_type.py
+  T-30	line 149	1 hit	ok	assert channel.sends[0]["view"] is built[0]
+yahir_reusable_bot/discord/__init__.py
+  I-1	line 12	1 hit	ok	returns; its gate and error backstop delegate to the owning panel.
+yahir_reusable_bot/discord/gateway.py
+  G-1	line 19	1 hit	ok	then ARMS the view on the
+  G-2	line 44	1 hit	ok	from yahir_reusable_bot.discord.panelkit import PanelKit, _require_pan
+  G-3	line 107	1 hit	ok	Gated views only (review r1 A2, r2):
+  G-4	line 116	1 hit	ok	FR-070: the caller may build
+  G-5	line 146	1 hit	ok	_armers: set[asyncio.Task[bool]] = set()
+  G-6	line 171	1 hit	ok	panel = _require_panelkit(view, "build_client: view must be")
+  G-7	line 172	1 hit	ok	await _arm_view_on_running_loop(panel, _armers)
+  G-8	line 173	1 hit	ok	client.add_view(panel)  # a finished view still raises ValueError here
+  G-9	line 186	1 hit	ok	custom_ids=[getattr(c, "custom_id", None) for c in panel.children],
+  G-10	line 224	1 hit	ok	_SUMMON_ARMERS: set[asyncio.Task[bool]] = set()
+  G-11	line 227	1 hit	ok	async def _arm_view_on_running_loop(
+  G-12	line 300	1 hit	ok	**Gated views only (FR-069 follow-up, review r2):**
+  G-13	line 311	1 hit	ok	**Armed before posting (FR-070, review r2):** the factory's panel is a
+  G-14	line 315	1 hit	ok	panel = _require_panelkit(panel_factory(), "summon_panel: panel_factor
+  G-15	line 320	1 hit	ok	await _arm_view_on_running_loop(panel, _SUMMON_ARMERS)
+  G-16	line 329	1 hit	ok	msg = await channel.send(embed=idle_embed, view=panel)
+yahir_reusable_bot/discord/panelkit.py
+  A-1	line 7	1 hit	ok	the build-time child-cap asserts, the single clone path 
+  A-2	line 118	1 hit	ok	def _refuse_dynamic_items(items: list[discord.ui.Item]) -> None:
+  A-3	line 154	1 hit	ok	_GATE_METHODS: tuple[str, ...] = (
+  A-4	line 164	1 hit	ok	def _replaced_gate_methods(target: object, originals: dict[str, object
+  A-5	line 176	1 hit	ok	def _refuse_gate_override(cls: type, originals: dict[str, object]) -> 
+  A-6	line 186	1 hit	ok	def _assert_registrable(view: object) -> None:
+  A-7	line 246	1 hit	ok	class PanelCloneView(discord.ui.View):
+  A-8	line 262	1 hit	ok	def __init__(self, owner: "PanelKit") -> None:
+  A-9	line 268	1 hit	ok	_refuse_gate_override(cls, _CLONE_GATE)
+  A-10	line 278	1 hit	ok	_assert_registrable(self)  # the registration point (first call of add
+  A-11	line 300	1 hit	ok	class PanelKit(discord.ui.View):
+  A-12	line 375	1 hit	ok	def is_finished(self) -> bool:
+  A-13	line 389	1 hit	ok	"""A subclass may not replace a gate method (
+  A-14	line 391	1 hit	ok	_refuse_gate_override(cls, _PANELKIT_GATE)
+  A-15	line 401	1 hit	ok	of this view; refusing here files nothing (no pattern, no dispatch ent
+  A-16	line 521	1 hit	ok	The single operator gate — runs before EVERY child callback.
+  A-17	line 588	1 hit	ok	view=self.build_render_view(disabled=True),
+  A-18	line 594	1 hit	ok	content=outcome.error_message,
+  A-19	line 605	1 hit	ok	embed=self._render(outcome.reply, outcome.render_arg),
+  A-20	line 707	1 hit	ok	content=_ERROR_REPLY,
+  A-21	line 661	1 hit	ok	CALL IT ON THE BOT LOOP (review r1 C1): discord.py 2.7.1 gives a view 
+  A-22	line 745	1 hit	ok	def _require_panelkit(view: object, door: str) -> PanelKit:
+  A-23	line 776	1 hit	ok	_refuse_dynamic_items(list(view.walk_children()))
+  A-24	line 782	1 hit	ok	_PANELKIT_GATE: dict[str, object] = {n: getattr(PanelKit, n) for n in 
+  A-25	line 783	1 hit	ok	_CLONE_GATE: dict[str, object] = {n: getattr(PanelCloneView, n) for n 
+# 88 ok, 0 FAIL
+exit=0
+
+## anchor-sweep.sh --build (real files)
+# 88 ok, 0 FAIL
+exit=0
+
+## change-list.sh
+# change list — 51 derived names, 16 files hit, 20 files in Change scope
+PanelKit	13 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_gateway.py, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit.py, tests/test_panelkit_clone_gate.py, tests/test_panelkit_dynamic_item_refusal.py, tests/test_summon_panel_factory_type.py, yahir_reusable_bot/discord/__init__.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
+PanelCloneView	9 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit_clone_gate.py, tests/test_summon_panel_factory_type.py, yahir_reusable_bot/discord/__init__.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
+__init_subclass__	1 file(s)	yahir_reusable_bot/discord/panelkit.py
+_GATE_METHODS	1 file(s)	yahir_reusable_bot/discord/panelkit.py
+_replaced_gate_methods	1 file(s)	yahir_reusable_bot/discord/panelkit.py
+_refuse_gate_override	1 file(s)	yahir_reusable_bot/discord/panelkit.py
+_assert_registrable	1 file(s)	yahir_reusable_bot/discord/panelkit.py
+_PANELKIT_GATE	1 file(s)	yahir_reusable_bot/discord/panelkit.py
+_CLONE_GATE	1 file(s)	yahir_reusable_bot/discord/panelkit.py
+_require_panelkit	5 file(s)	CHANGELOG.md, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
+_refuse_dynamic_items	1 file(s)	yahir_reusable_bot/discord/panelkit.py
+_start_listening_from_store	5 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, yahir_reusable_bot/discord/panelkit.py
+_arm_view_on_running_loop	1 file(s)	yahir_reusable_bot/discord/gateway.py
+_SUMMON_ARMERS	1 file(s)	yahir_reusable_bot/discord/gateway.py
+_armers	1 file(s)	yahir_reusable_bot/discord/gateway.py
+build_render_view	9 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit_clone_gate.py, tests/test_panelkit_dynamic_item_refusal.py, tests/test_summon_panel_factory_type.py, yahir_reusable_bot/discord/__init__.py, yahir_reusable_bot/discord/panelkit.py
+_build_clone_view	3 file(s)	CHANGELOG.md, tests/test_panelkit_clone_gate.py, yahir_reusable_bot/discord/panelkit.py
+interaction_check	11 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit.py, tests/test_panelkit_clone_gate.py, tests/test_panelkit_dynamic_item_refusal.py, tests/test_summon_panel_factory_type.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
+is_finished	6 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
+_stop_requested	1 file(s)	yahir_reusable_bot/discord/panelkit.py
+add_item	6 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, yahir_reusable_bot/discord/panelkit.py
+walk_children	2 file(s)	CHANGELOG.md, yahir_reusable_bot/discord/panelkit.py
+_owner	1 file(s)	yahir_reusable_bot/discord/panelkit.py
+setup_hook	8 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit_dynamic_item_refusal.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
+summon_panel	11 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_discord_surface.py, tests/test_gateway.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit.py, tests/test_summon_panel_factory_type.py, yahir_reusable_bot/discord/__init__.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
+build_client	12 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, scripts/new_consumer.py, tests/test_gateway.py, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit_dynamic_item_refusal.py, tests/test_reporting_hooks.py, yahir_reusable_bot/discord/__init__.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
+on_command	3 file(s)	tests/test_panelkit.py, tests/test_panelkit_clone_gate.py, yahir_reusable_bot/discord/panelkit.py
+_safe_error_edit	2 file(s)	tests/test_panelkit_clone_gate.py, yahir_reusable_bot/discord/panelkit.py
+edit_message	6 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit_clone_gate.py, yahir_reusable_bot/discord/panelkit.py
+edit_original_response	3 file(s)	EXTENSION-GUIDE.md, tests/test_panelkit_clone_gate.py, yahir_reusable_bot/discord/panelkit.py
+add_view	9 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit_clone_gate.py, tests/test_panelkit_dynamic_item_refusal.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
+store_view	2 file(s)	tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py
+PanelFactory	2 file(s)	CHANGELOG.md, yahir_reusable_bot/discord/gateway.py
+_build_children	1 file(s)	yahir_reusable_bot/discord/panelkit.py
+guard_violations	1 file(s)	tests/test_panel_view_sites.py
+helper_violations	1 file(s)	tests/test_panel_view_sites.py
+view_site_violations	1 file(s)	tests/test_panel_view_sites.py
+view_kwarg_sites	1 file(s)	tests/test_panel_view_sites.py
+IN_PLACE_EDITS	1 file(s)	tests/test_panel_view_sites.py
+ROGUE_FILES	1 file(s)	tests/test_panel_view_sites.py
+GATED_CLASSES	1 file(s)	tests/test_panel_view_sites.py
+BIND_CALLS	1 file(s)	tests/test_panel_view_sites.py
+HELPER	1 file(s)	tests/test_panel_view_sites.py
+DISCORD_PKG	1 file(s)	tests/test_panel_view_sites.py
+_is_helper_call	1 file(s)	tests/test_panel_view_sites.py
+_is_gated_view	1 file(s)	tests/test_panel_view_sites.py
+_is_gated_call	1 file(s)	tests/test_panel_view_sites.py
+_is_panelkit_receiver	1 file(s)	tests/test_panel_view_sites.py
+_is_panelkit_self	1 file(s)	tests/test_panel_view_sites.py
+_bind_sites	1 file(s)	tests/test_panel_view_sites.py
+double_star_violations	1 file(s)	tests/test_panel_view_sites.py
+# 16 files covered, 0 omission(s)
+exit=0
+
+## selftest.sh
+ok     clean: anchor sweep at base (exit 0, shows '2 ok, 0 FAIL')
+ok     clean: anchor sweep --build (real files) (exit 0, shows '2 ok, 0 FAIL')
+ok     clean: change list (exit 0, shows '0 omission')
+ok     planted: missing anchor caught (exit 1, shows 'A-3.*0 hits.*FAIL')
+ok     planted: duplicate anchor caught (exit 1, shows 'A-4.*2 hits.*FAIL')
+ok     planted: anchor file missing caught (exit 1, shows 'A-5.*0 hits.*FAIL')
+ok     planted: --build sees real-file drift (exit 1, shows 'A-1.*0 hits.*FAIL')
+ok     planted: scope omission caught (exit 1, shows 'OMISSION	tests/test_x.py')
+ok     planted: unlisted new file caught (exit 1, shows 'OMISSION	tests/test_planted.py')
+ok     control: near-miss name not a hit (exit 0, shows '0 omission')
+ok     planted: empty anchor map fails closed (exit 1, shows 'no '## Anchor map' rows')
+ok     planted: empty names fail closed (exit 1, shows '0 derived names')
+ok     planted on REAL plan: drop 'CHANGELOG.md' (exit 1, shows 'OMISSION	CHANGELOG.md')
+# selftest: every planted failure caught, every control clean
+exit=0
+```
+
+## Test baseline
+`uv sync --frozen` then `uv run pytest -q` on e1513f5: **376 passed, 3 failed**. The 3 failures are the known mirror-only
+`tests/test_doc_drift.py` rows (paths absent from this private mirror; see HF-Q3), the same as v1's baseline.
+
+## Deviations
+1. **The model artifacts named in the order are missing.** `docs/evidence/m21-p14/anchor-sweep.sh` and `change-list.sh` exist in no
+   branch or commit of yahir-rig. `docs/evidence/yr-bl-453/anchor-sweep.sh` is not on master; it exists only in history
+   (8c9cd7f6, on origin/cloud/base-1201), and I read that one file read-only with `git show`. The scripts are modelled on
+   it and on the order's own description.
+2. **The `Self-check: v7` letter set is undefined in the sources I was allowed to read.** The trailer keeps the v7 format but
+   lists the checks actually run (the brief's lessons): `checks=S1,5,M1,12,6,1,2`.
+3. **Full mode's discuss and research steps were skipped.** The run is non-interactive and the owner's ruling plus the orchestrator's
+   E1–E6 are the locked decisions. The red probes and the planner's view.py re-verification stood in for research.
+4. **The probe results were folded in by a fresh planner before check round 1** (a pre-check fold, not a loop iteration),
+   because the triager requires a filled red-run column.
+5. **The checker ran on haiku**, as `init.quick` set `checker_model`. Planners and the probe agent ran on the session model.
+6. **The anchor-sweep parser was widened** from `A-<n>` to `<ID>-<n>`, because the planner used per-file prefixes A/G/T/D. All 88
+   anchors pass.
+7. **gitleaks 8.30.1** was used: the 8.30.3 and 8.30.2 release URLs return 404. The tarball was checked as sha256 OK against the official checksums
+   file. Every push was preceded by `gitleaks detect --log-opts=e1513f5..HEAD`, and none found a leak.
+8. **The seal was not written** (PARTIAL). The `.gsd-*` gate files are excluded from git by `.git/info/exclude`, as ordered.
+9. **The planner refined E6** by scoping the non-literal `**` rule to discord-importing modules and adding a `"view"`-key rule. Its
+   reason is in the plan. Both checkers accepted it (INFO).
+10. **New evidence beyond the order:** finality alone does not close instance-attribute shadows (red probes R3/R4) or
+    owner swaps (R50). The plan closes both, which is a scope addition beyond D-2794, inside its intent.
+
+## Questions
+1. **V2-Q1:** the two doors bind a clone, not the PanelKit. Recommendation: yes. It is in `QUESTIONS.md`.
+The planner raised other candidates, which I judged to be engineering details or covered by V2-Q1 and its consumer change list:
+- `self.view` is now a clone in callbacks.
+- Whether to delete `_build_clone_view` (it stays, under HF-Q1).
+- Narrowing "class patching is detected" to out of model.
+- What a tap on a stopped panel does.
+
+**Pre-tag item for the owner (not a question):** check that WeatherBot does not subclass PanelKit and does not use `self.view` as the PanelKit.
+
+## Wall time
+Started 2026-12-02T01:09:06Z. The report was written at 01:52Z (about 43 min). The push follows right after.
+
+## Tokens visible (subagent totals as reported by the harness; the orchestrator's own count is not visible)
+| Agent | Tokens | Tool uses |
+|---|---|---|
+| planner r0 | 267,216 | 49 |
+| probe (PENDING rows) | 197,039 | 31 |
+| planner pre-check fold r0 | 125,483 | 25 |
+| checker round 1 (haiku) | 147,403 | 27 |
+| planner revision 1 | 124,853 | 18 |
+| checker round 2 (haiku) | 152,796 | 20 |
+| total (subagents) | 1,014,790 | 170 |
