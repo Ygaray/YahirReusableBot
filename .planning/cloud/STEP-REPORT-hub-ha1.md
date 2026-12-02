@@ -1,5 +1,6 @@
-RESULT: DONE (HA-2 fold)
+RESULT: PARTIAL (pre-check B1 fold: r6 closes B1's __weakref__ channel, Q2/Q1/OOM10 done, but the one fresh check round b1 found 1 BLOCKER (B1F-01: _run_tap pops by the app-writable _token); not sealed, not forced)
 
+(Previous first line, HA-2 fold: RESULT: DONE (HA-2 fold). Superseded by the pre-check B1 fold below.)
 (Earlier first line, for the HA-1 step: RESULT: PARTIAL (round cap reached ... not sealed). Superseded by the HA-2 fold below, which re-checked and sealed the whole unit.)
 
 # Step report: hub HA-1, `slot_contributor` + `TapContext` (quick 261202-8y5): plan step
@@ -261,3 +262,100 @@ Start 2026-12-02T13:03:21Z; seal 13:51:25Z; push time is the final commit's time
 | planner r5 | opus | 220,867 | 73 | 10.6 min |
 | checker f2 | opus | 167,536 | 27 | 4.6 min |
 | total | | 918,566 | 229 | |
+
+## Pre-check B1 fold
+
+Scheduled step: one planner revision (r6) for the §B pre-check's B1 (rig-triager; lead ruling T-6448: CLOSE it), plus
+Q2, Q1 and the non-gating OOM10 / `fresh=` notes; plan scripts; ONE fresh plan-checker round; re-seal only if clean.
+Plan only: no library code, no tests under `tests/`.
+
+### Result
+PARTIAL. r6 closes the `__weakref__` channel and Q2/Q1/OOM10 are verified by the checker, but check round b1 is
+ISSUES FOUND (1 BLOCKER, 0 WARNING, 3 INFO). The BLOCKER is new in r6: `_run_tap`'s close pops by re-reading the
+app-writable `_token` slot. Not sealed and not forced; the GSD attempt was recorded `issues` and aborted. Open items
+are in `PLAN-CHECK.md` and `PLAN-CHECK-b1.md`.
+
+### HEADs
+- YahirReusableBot-cloud `cloud/hub-ha1-tapcontext`, fast-forward from 25b77ea: briefs 861c4a8 (BRIEF-B1.md,
+  CHECKER-BRIEF-B1.md); r6 4ac5f84; the check, this report and the seal-file deletion are in the next commit (the pushed
+  HEAD, `git log -1 origin/cloud/hub-ha1-tapcontext`).
+- yahir-gsd: origin/personal 53c263832 (`npm ci` + `npm run build:lib` local only). yahir-rig: b3de07a (read-only;
+  `precheck-redruns.py` only).
+
+### Items -> where held, red run (plan line numbers at 4ac5f84)
+| item | held in | red run (saved under red-probes/runs/; first failure line) |
+|---|---|---|
+| B1: `__weakref__` reach channel | Public surface :101 (`__slots__ = ("_user_id", "_message_id", "_token")`, no `__weakref__`); Private state :157-173 (`_TAP_STATE: dict[int, _TapState]`, `_TAP_TOKENS = itertools.count(1)`, `_state_of`); the :161-162 claim rewritten (the dict is reachable only through module globals; the token is an int that reaches nothing); walker included edges :272-275; Out of model 2 :709; anchors N-3 :812, N-11 :820, N-120..N-122 :922-924 | sketch variant `weak_key` (PR6c, :559) -> `R6-weak_key.txt`: `AssertionError: R6: a discord object reached app code through the TapContext or on_tap's arguments: ['on_tap.args[0].__weakref__.__callback__.__defaults__[0].().data[value].interaction -> FakeInteraction', 'on_tap.args[0].__weakref__.__callback__.__defaults__[0].().data[value].kit -> PanelKit']` |
+| B1: walker follows `__weakref__`, `getweakrefs`, a weakref's `__callback__` (-> `__defaults__`/closure, referent) | `red-probes/ha1_harness.py` (`_slot_names` skips only `__dict__`); G2 claim :698 | plant G2 on the r5 walker (PG2b, :561) -> `G2-r5_walker.txt`: `AssertionError: G2: the walk does not follow ['WeakKeyDictionary key (__weakref__ slot)', 'WeakKeyDictionary key (getweakrefs)', 'weakref callback']`; green on the r6 walker |
+| B1: MP reverting the fix | MP30 (:692): slot back + tap as the WeakKeyDictionary key -> R6 red | build-time row (not run at plan time; PR6c is its sketch analogue) |
+| Q2: macro cells | every red-run / guard / marker cell literal (131 rows, via the new `expand-cells.py`); `redruns.sh` runs exactly the cell's text; `selftest.sh` plants a leftover `{PRUNS}` cell (caught); all probe runs re-saved from their literal cells | room checker before: exit 1, 47 rows `no saved file at {PRUNS}/...`; after: exit 0 |
+| Q1: labels' `selection` | PICK: added to the channel entry set with a row (R6 extended, not Out of model): channel list :285, clause map :327, `SlotLabels` :99; extra MP31 (:693) | sketch variant `labels_gets_kit` (PR6d, :560) -> `R6-labels_gets_kit.txt`: `AssertionError: R6: a discord object reached app code through labels' arguments: ['labels.args[0].kit -> PanelKit']` |
+| OOM10 in-place handler | PICK: named in Out of model 10 (:741): a handler mutated in place (`__code__` / closure cells / defaults swapped) keeps its identity, the proof returns `[]` | no row (named) |
+| `fresh=` non-bool | PICK: named in Out of model 10 (:741): read as `fresh is True`; the method never raises (the ask), so no TypeError; any other value returns the kept result | no row (named) |
+
+### Script outputs (orchestrator re-run at 4ac5f84; the planner's full outputs are in check-inputs.txt)
+- `anchor-sweep.sh` plan mode: exit 0, `# 129 sed rows, 0 failing; mode: plan (base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)`; `--build`: exit 1, `# 129 sed rows, 119 failing` (by design).
+- `change-list.sh`: exit 0, `# 14 files covered, 0 omission(s)`.
+- `selftest.sh`: exit 0, `# selftest: every planted failure caught, every control clean`.
+- `redruns.sh check '^P'`: exit 0, `# 50 red row(s), 6 guard row(s) selected, 0 failing`; all rows: exit 1, 75 failing (build files absent, by design).
+- Room checker `python3 $YAHIR_RIG/docs/triage/precheck-redruns.py check .planning/quick/261202-8y5-ha1-tapcontext/261202-8y5-PLAN.md --json`:
+  at 25b77ea (as committed) exit 1, `{"q2": [<47 rows, each "no saved file at {PRUNS}/<file>">], "rows": 116, "build": 69}`;
+  at r6 exit 0, `{"q2": [], "rows": 121, "build": 71}`.
+- Probe totals: HA-1 231 cases (101 failed = exactly the variant cases + G2's `r5_walker`, 130 passed); HA-2 57 (21/36), unchanged.
+- S-489 grep (`bypass|rogue|hostile|attack|exploit|malicious|leak`, task dir excluding BRIEF*, CHECKER-BRIEF*, PLAN-CHECK*, which quote the rule): 0 hits.
+
+### Check round b1 (fresh, general-purpose, model opus, read agents/gsd-plan-checker.md first)
+VERDICT: ISSUES FOUND (1 BLOCKER, 0 WARNING, 3 INFO) (`PLAN-CHECK-b1.md`).
+- B1F-01 BLOCKER: `_run_tap`'s `finally: _TAP_STATE.pop(tap._token, None)` (Design :151, N-122 :950, sketch
+  tap_sketch.py:166) re-reads `_token`, which app code can write. Reproduced on the contract sketch: (1) an unhashable
+  `_token` makes the pop raise in the hub frame, and that exception's traceback reaches FakeInteraction / `_SlotButton`
+  / PanelKit (R9 channel); (2) `_token = 0` before return, then restored, leaves the tap open (a later `ack` edits; H9
+  red; the entry stays for the process). r5 popped by the tap object, so r6 introduced it. Fix for the next fold:
+  read `token = tap._token` once in `_run_tap` before awaiting on_tap and pop by that int; N-122 + Design; an H9 case
+  `token-rewritten` with a red sketch variant, saved; an MP; totals. (Orchestrator confirmed the pop line in plan :151,
+  :950 and the sketch :166.)
+- B1F-02 INFO: MP30 / MP31 rows have no own reason pattern (add `__weakref__\.__callback__` / `labels' arguments`).
+- B1F-03 INFO: sketch `ack`/`finish` keyword defaults vs the plan's no-default N-4/N-5.
+- B1F-04 INFO: plan size 179,339 bytes.
+Verified closed by the checker: B1's `__weakref__` (from on_tap and labels: `getweakrefs(tap) == []`, `tap.__weakref__`
+AttributeError, slots/methods hold ints only, contextvars clean, walker finds nothing), the walker/plant/PR6c/MP30, Q2
+(room checker exit 0, headers equal cells), Q1, OOM10, nothing else changed (macro expansion undone, the r6 diff
+touches only the fold items, totals, Sizing, scripts section, revision log).
+
+### Seal
+NOT sealed. GSD gate: plan-open attempt 58ca2902231f671a0746ed01871bc2f8 (removed the r5 seal), plan-check-record
+cycle 1 finished `issues` (1/0), plan-abort with that reason; plan-seal not run. The r5 seal file
+`.planning/quick/261202-8y5-ha1-tapcontext/.gsd-stage-plan.done.json` (sha256
+5da263f93ef2880498dc74d174f410582d107ef09ffbdbf38e762b26958b0a49, digest of the r5 plan) is DELETED in this commit:
+its digest no longer matches r6, so keeping it would claim a seal that does not hold. No new seal path / sha256.
+`.git/info/exclude` holds only `*.lock` and `.gsd-plan-check*` (the stale seal path that was there is removed); the
+gate's `.gsd-stage-plan.open.json` stays uncommitted.
+
+### Plan size and hours
+`261202-8y5-PLAN.md`: 1,194 lines, 179,339 bytes (r5: 1,147 / 153,598; ~16.8 KB is the Q2 macro expansion, ~9 KB new
+r6 content), sha256 423b68ab2b40ac56442774e58223fac9edc215aaf976a564c0ffa12b92ffda16. About 2,145 changed lines
+(HA-1 1,545); build 9.75-10.75 agent-hours (r6 +0.25 h); one more fold + check round for B1F-01 (~0.5 h planner,
+~0.1 h checker) before seal; one code-review round after Task 2 (~1.5-2 h). Rows: 75 build-table rows, 31 MPs;
+probe red runs HA-1 31, HA-2 19.
+
+### Deviations
+1. Planner extras beyond the ruling: MP31 (mutation proof for Q1), `_state_of`'s exact-type check, weakref proxies as
+   an excluded leaf (named in the walk and Out of model 2), Out of model 2 saying the token is not a secret; R6's
+   on_tap now also acks.
+2. The venv's CPython is 3.13.18 (the pre-check names 3.13.13); `weakref.py:369` is the same `remove(k, selfref=ref(self))` line.
+3. Plan size grew past the earlier ~150 KB ceiling (accepted by BRIEF-B1 for the Q2 expansion).
+
+### gitleaks
+gitleaks 8.30.1 from the official GitHub release tarball (linux x64), sha256 OK against `gitleaks_8.30.1_checksums.txt`;
+`gitleaks version` -> 8.30.1 before the fold work. `gitleaks detect --source . --log-opts=25b77ea..HEAD`: no leaks
+before the pushes of 861c4a8 and 4ac5f84; re-run on the report commit before its push: 3 commits scanned, `no leaks found` (exit 0).
+
+### Wall time
+Start 2026-12-02T15:24:42Z; check done 15:46:43Z; push time is the final commit's timestamp (~25 min).
+
+### Tokens (subagents, as reported by the harness; the orchestrator's own count is not visible)
+| agent | model | tokens | tool uses | wall |
+|---|---|---|---|---|
+| planner r6 | opus | 259,719 | 62 | 13.2 min |
+| checker b1 | opus | 168,050 | 39 | 5.5 min |
+| total | | 427,769 | 101 | |
