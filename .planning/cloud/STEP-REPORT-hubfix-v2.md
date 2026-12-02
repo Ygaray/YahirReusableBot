@@ -1,4 +1,4 @@
-RESULT: PARTIAL (the plan-check loop reached GSD's 2-iteration cap with 1 BLOCKER open: R2-01, a clone's _owner can be deleted and then reassigned; the plan is not sealed and nothing is built)
+RESULT: PARTIAL (fresh opus check after revision 2 closed R2-01 and R2-02 but found 1 WARNING, R3-01: three statements of the owner guarantee omit the __class__ route named Out of model 5; wording only; seal not forced)
 
 # Step report — hub fix FR-069/FR-070 v2 (final PanelKit, redesign-lite), quick 261202-1na
 
@@ -380,3 +380,81 @@ Started 2026-12-02T01:09:06Z. The report was written at 01:52Z (about 43 min). T
 | planner revision 1 | 124,853 | 18 |
 | checker round 2 (haiku) | 152,796 | 20 |
 | total (subagents) | 1,014,790 | 170 |
+
+## Plan-check fold
+
+One step, in the cloud, on `cloud/hub-fix-fr069-070-v2` (from 8171f3f): one fresh planner revision, one fresh
+plan-checker round. No library code or tests changed; nothing executed. yahir-gsd `origin/personal` = 53c263832
+(`npm ci` + `npm run build:lib` local only, not pushed). GSD commands are not registered here, so both agents were
+general-purpose agents told to read `agents/gsd-planner.md` / `agents/gsd-plan-checker.md` (+ `planner-revision.md`) first.
+
+### Agents and models
+| Agent | Model | Tokens | Tool uses | Wall |
+|---|---|---|---|---|
+| planner revision 2 (fresh) | opus | 165,950 | 37 | 7.3 min |
+| plan checker round 3 (fresh) | opus | 111,783 | 18 | 2.9 min |
+| total (subagents) | | 277,733 | 55 | |
+The orchestrator's own token count is not visible. Earlier checkers (rounds 1-2) ran on haiku.
+
+### How each item closed
+- **R2-01 (BLOCKER) — closed.** Plan Design paragraph "Owner holding" states the one guarantee ("a clone's owner is fixed
+  at construction for every Python-level write route the plan names") and lists routes a-g from an empty allowlist:
+  a attribute set, b delete (alone or then set), c `object.__setattr__`/`__delattr__`, d `vars()`/`__dict__` writes,
+  e class/module-state writes (Out of model 1), f re-running `__init__`, g `__class__` reassignment (Out of model 5).
+  **Design picked: a holder, not the guard.** The planner's discord.py 2.7.1 probe (`red-probes/test_owner_design_probe.py`,
+  output `owner-design-probe-output.txt`) showed a `__setattr__`+`__delattr__` guard still leaves c and d open (hits=[222]).
+  The holder keeps the owner in a module-private `_CLONE_OWNERS` WeakKeyDictionary written only by `PanelCloneView.__init__`
+  (a second run refused before `super().__init__`); `owner` and `_owner` are one read-only property whose setter and
+  deleter call one identity-free refusal `_owner_is_fixed` (TypeError). The existing MRO `__setattr__` rule forwards to the
+  property, so no name special case and no `__delattr__` are needed; dict writes cannot change the read (property wins)
+  and are refused as shadows at the next bind. Rows: R50 kept; new **R51** `test_clone_owner_is_fixed_on_every_write_route`,
+  10 params (a-assign, a-owner-assign, b-del, b-del-owner, b-del-then-assign, c-object-setattr,
+  c-object-delattr-then-setattr, d-vars-write, d-dict-update, f-reinit), all red on e1513f5
+  (`red-probes/owner-routes-probe-output-e1513f5.txt`: 7 x `hits=[222]`, 3 x wrong/no TypeError with hits=[]);
+  R12b gains a derived `_owner` param; R14 gains [view-identity-hash-and-weakref]; MP14 split into MP14a/b/c (del variant
+  in MP14b); MP5 also turns R51[d] red. R10 now uses a `_force_owner` test lever (planner self-found).
+  Checker confirmed every route refused by a row or named out of model, and the holder does not disturb discord.py's own
+  writes (`timeout`, `_cache_key`, stop/is_finished).
+- **R2-02 (WARNING) — closed by narrowing.** Change 13, Task 3's EXTENSION-GUIDE §6 text, Task 1 (f), files_modified
+  comment, stays/goes `owner` row, Questions and QUESTIONS.md V2-Q1 now say "every hub bind is a clone" and name the
+  consumer self-bind (`client.add_view(panel)` / `edit_message(view=panel)`), still gated by the panel. R23 unchanged.
+  Why narrow rather than refuse: smaller change that makes the claim true; refusing would newly break a consumer bind,
+  a consumer edit would be refused only after the HTTP edit, and it needs a second predicate where the owner is unknown.
+
+### Checker verdict (round 3, opus): ISSUES FOUND — 0 BLOCKER, 1 WARNING, 1 INFO
+- **R3-01 WARNING (open):** route g (`__class__` reassignment) is named Out of model 5, but must_haves truth 7 (line 26),
+  the threat-model sentence (59-62) and change 14's "Not claimed" (328, feeds the CHANGELOG) name only Out of model 1,
+  and Lesson W1 (527) says every claim matches. Checker probe: a filed clone with `__class__` set to a plain View subclass
+  accepts user 222's tap (hits=[222]). Wording-only fix.
+- **R3-02 INFO:** Out of model 4 "Hostile item code" -> neutral wording (S-489).
+Not clean, so per the order the seal was **not forced**. Open items are in `PLAN-CHECK.md`; full verdict in `PLAN-CHECK-r3.md`.
+GSD gate: new `plan-open` attempt, `plan-check-record` cycle 3 finished `issues` (0 blockers, 1 warning), no `plan-seal`
+(gate files excluded via `.git/info/exclude`).
+
+### Plan size
+- 549 lines (was 503), 3 tasks, 48 test-table rows + 18 mutation proofs; 21 new test functions, about 562 parametrized
+  cases (477 already probed on e1513f5: 452 red, 25 green).
+- **Estimated build time: 6.25–8.25 h** (was 5.75–7.75; Task 1 ~3 h, Task 2 ~2.5 h, Task 3 ~1 h). Estimate only.
+  Closing R3-01 is a few lines of plan text (~5 min of planning, no build-time change).
+- Lessons: new W1 ("close a write-route CLASS from an empty allowlist, not a named route"). Trailer:
+  `Self-check: v7 checks=S1,5,M1,12,6,1,2,W1 findings=8 fixed=8`.
+
+### Standing-order scripts (re-run by the orchestrator after the revision; full output in `check-inputs.txt`)
+```
+anchor-sweep.sh          # 91 ok, 0 FAIL        exit=0
+anchor-sweep.sh --build  # 91 ok, 0 FAIL        exit=0
+change-list.sh           # change list — 51 derived names, 16 files hit, 20 files in Change scope
+                         # 16 files covered, 0 omission(s)   exit=0
+selftest.sh              # selftest: every planted failure caught, every control clean   exit=0
+```
+The checker re-ran all four independently with the same results.
+
+### gitleaks
+gitleaks 8.30.1 from the official GitHub release tarball (linux x64), sha256 OK against the release checksums file.
+`gitleaks detect --source . --log-opts=8171f3fa3e269b91f0c221ae3234a0364a30373d..HEAD` before each push: no leaks found.
+
+### Wall time
+Started 01:57Z, report written about 02:11Z (about 14 min).
+
+### Next step (human-gated)
+One more planner revision for R3-01 (and optionally R3-02), then a fresh check and seal. No tag, repin or deploy is due.
