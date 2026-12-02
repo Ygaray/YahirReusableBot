@@ -103,14 +103,26 @@ def _run(channel: _Channel, factory: Any, calls: list[str]) -> None:
         pytest.param(lambda: object(), id="not-a-view"),
     ],
 )
-def test_non_panelkit_factory_is_refused_before_any_write(factory: Any) -> None:
+def test_non_panelkit_factory_is_refused_before_any_write(
+    factory: Any, request: pytest.FixtureRequest
+) -> None:
     old = _Msg()
     fresh = _Msg()
     channel = _Channel([old], fresh)
     calls: list[str] = []
 
-    with pytest.raises(TypeError, match=r"panel_factory must return a PanelKit"):
+    with pytest.raises(TypeError, match=r"panel_factory must return a PanelKit") as err:
         _run(channel, factory, calls)
+    # Review r2 item 5: pin the WHOLE refusal text. It changed in the r1 fold (r0 ended
+    # "Nothing was posted."; the shared door helper now ends "Nothing was registered or
+    # posted."), so a consumer matching on it must match this exact string.
+    got = {"plain-view": "View", "render-clone": "PanelCloneView", "not-a-view": "object"}[
+        request.node.callspec.id
+    ]
+    assert str(err.value) == (
+        "summon_panel: panel_factory must return a PanelKit (the operator-gated panel "
+        f"view); got {got}. Nothing was registered or posted."
+    )
 
     assert channel.sends == []  # nothing posted
     assert fresh.pinned is False  # nothing pinned
