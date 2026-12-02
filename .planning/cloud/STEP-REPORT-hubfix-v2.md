@@ -638,7 +638,7 @@ The plan was not edited after the check.
 
 ### gitleaks
 gitleaks 8.30.1, from the official GitHub release tarball (linux x64), sha256 OK against `gitleaks_8.30.1_checksums.txt`.
-Result of `gitleaks detect --source . --log-opts=5b817763fb8965a83d8d756054df50de95ded088..HEAD`: GITLEAKS_RESULT.
+Result of `gitleaks detect --source . --log-opts=5b817763fb8965a83d8d756054df50de95ded088..HEAD`: no leaks found (run before the push over all 5 fold commits, including the one carrying this line; the 4-commit run before it was also clean).
 
 ### Next step (human-gated)
 Execute is not chained. The plan is sealed and ready for the 3-task execute step. Tag, repin and deploy stay human-gated (ECOSYSTEM §3).
