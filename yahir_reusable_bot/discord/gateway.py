@@ -139,7 +139,7 @@ def build_client(
             _log.debug("connection observer failed")
 
     # Strong reference to the arming task (asyncio keeps only weak refs to tasks).
-    _armers: list[asyncio.Task[bool]] = []
+    _armers: set[asyncio.Task[bool]] = set()
 
     @client.event
     async def setup_hook() -> None:
@@ -203,8 +203,13 @@ def build_client(
     return client
 
 
+# Strong references to summon_panel's arming tasks (review r2 item 3); each task drops out of
+# the set when its view stops (or its loop shuts down).
+_SUMMON_ARMERS: set[asyncio.Task[bool]] = set()
+
+
 async def _arm_view_on_running_loop(
-    view: discord.ui.View, keep: list[asyncio.Task[bool]]
+    view: discord.ui.View, keep: set[asyncio.Task[bool]]
 ) -> None:
     """Ensure ``view`` can dispatch on the running loop (FR-070), using public API only.
 
@@ -218,7 +223,8 @@ async def _arm_view_on_running_loop(
     if view.is_finished():
         return  # finished (is_finished()): add_view raises ValueError — loud, not here
     task = asyncio.create_task(view.wait(), name=f"view-arm-{view.id}")
-    keep.append(task)
+    keep.add(task)
+    task.add_done_callback(keep.discard)
 
     def _consume(t: asyncio.Task[bool]) -> None:
         if not t.cancelled() and t.exception() is not None:
@@ -285,6 +291,11 @@ async def summon_panel(
     ``PanelFactory`` annotation stays ``Callable[[], View]`` until v0.4.0 narrows it.
     """
     panel = _require_panelkit(panel_factory(), "summon_panel: panel_factory must return")
+    # Review r2 item 3 (FR-070 at the summon door): arm the factory's panel on THIS (the
+    # bot's) loop with the same helper setup_hook uses, BEFORE it is posted. A PanelKit the
+    # factory built off-loop (or cached from a sync composition root) has no stop future, and
+    # discord.py 2.7.1 would bind it to the new message yet drop every tap silently.
+    await _arm_view_on_running_loop(panel, _SUMMON_ARMERS)
     try:
         # Scan owned panels FIRST. Async iterator — NOT ``await channel.pins()`` (deprecated
         # awaitable). Discord caps pins at 50, no pagination needed.
