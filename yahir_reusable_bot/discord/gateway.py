@@ -159,9 +159,21 @@ def build_client(
         # arming and add_view). A plain View armed here would answer every user's taps on
         # the pinned panel's custom ids after a restart — discord.py's default
         # interaction_check is True. The TypeError propagates like summon_panel's refusal.
-        panel = _require_panelkit(view, "build_client: view must be")
-        await _arm_view_on_running_loop(panel, _armers)
-        client.add_view(panel)  # a finished view still raises ValueError here — loud
+        #
+        # Review r2 item 4: under BotThread this raise only ends the thread, so the refusal
+        # (or add_view's ValueError for a finished view) is logged at CRITICAL first, with
+        # its identity-free text, then re-raised.
+        try:
+            panel = _require_panelkit(view, "build_client: view must be")
+            await _arm_view_on_running_loop(panel, _armers)
+            client.add_view(panel)  # a finished view still raises ValueError here — loud
+        except (TypeError, ValueError) as exc:
+            _log.critical(
+                "persistent view refused at setup_hook",
+                error=str(exc),
+                error_type=type(exc).__name__,
+            )
+            raise
         # Startup diagnostic: the exact custom_ids registered for post-restart re-bind. Compared
         # against a live interaction's custom_id, this pins any registration/matching mismatch
         # (the class of bug that only surfaces against the real gateway, never a mocked add_view).
