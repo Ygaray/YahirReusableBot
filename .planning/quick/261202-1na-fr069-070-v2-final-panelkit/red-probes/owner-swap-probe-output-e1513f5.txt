@@ -1,0 +1,4 @@
+E       AssertionError: non-operator reached the panel's item through a clone whose _owner was swapped after bind: hits=[222]
+E         Left contains one more item: 222
+E         Use -v to get more diff
+1 failed in 0.14s
