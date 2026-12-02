@@ -1,6 +1,7 @@
 # Plan check summary: quick 261202-8y5 (HA-1 slot_contributor + TapContext, with HA-2 registration proof folded in)
 
-STATUS: NOT SEALED. B1F-01 fold (r7) check round b2: ISSUES FOUND (0 BLOCKER, 1 WARNING, 1 INFO); b1's B1F-01..04 closed. No seal.
+STATUS: SEALED. B2-01 fold (r8, 4b7256e) check round b3: PASSED (0 BLOCKER, 0 WARNING, 3 INFO); B2-01, B2-02 closed. Seal `.gsd-stage-plan.done.json` committed.
+(Earlier: B1F-01 fold (r7) check round b2: ISSUES FOUND (0 BLOCKER, 1 WARNING, 1 INFO); b1's B1F-01..04 closed. No seal.)
 (Earlier: pre-check B1 fold (r6) check round b1: ISSUES FOUND (1 BLOCKER, 0 WARNING, 3 INFO).)
 (The r5 seal file `.gsd-stage-plan.done.json` is deleted in this commit: plan-open removed it and its digest no longer matches r6.)
 
@@ -59,3 +60,18 @@ STATUS: NOT SEALED. B1F-01 fold (r7) check round b2: ISSUES FOUND (0 BLOCKER, 1 
    totals, Sizing.
 2. B2-02 INFO: H9 `token-rewritten` runs both variants in one case, so PH9b / MP32's reason show only variant (a); both
    verified separately (green on contract, red on `pop_by_slot`). Optional split `token-unhashable` / `token-restored`.
+
+
+## B2-01 fold (this step; whole unit; GSD plan-open attempt 17bd2445..., cycle 1 `passed` (0/0), plan-seal exit 0)
+| round | checker (fresh, opus) | verdict | revision (fresh planner, opus) |
+|---|---|---|---|
+| fold | n/a | n/a | r8 (4b7256e): B2-01 (`_state_of` reads `getattr(tap, "_token", None)`; N-124; H9 `token-deleted`, sketch `state_unguarded`, PH9d, MP33; r7 log corrected), B2-02 (`token-rewritten-unhashable` / `-restored`, PH9b re-saved, new PH9c, MP32 per-variant reasons), entry-point sweep (`sweep_probe.py`, `sweep-contract.txt`, 12 cells) |
+| b3 | PLAN-CHECK-b3.md | PASSED (0 BLOCKER, 0 WARNING, 3 INFO); B2-01, B2-02 verified closed | none (sealed) |
+
+## Open items after b3 (INFO only, not blocking; for the build step)
+1. B3-01: no row pins `_state_of`'s order (exact-type check before the slot read); a read-first reorder runs an app
+   `__getattr__` on an unbound call yet stays green. Optional: sweep/H9 cell `unbound-getattr` + an MP.
+2. B3-02: to stay under 185,000 bytes the planner condensed text outside the fold (r5/r6 revision-log tables -> prose
+   citing 8e3481b / 4ac5f84; Design :171; script notes :1166-1173). No clause, row, MP, cell or run lost.
+3. B3-03: the H9 `token-deleted` build case does not walk its nine TapErrors (sweep shows `hits=[]` at plan time only).
+   Optional: walk them in `_h9_calls`.

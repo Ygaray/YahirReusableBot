@@ -1,5 +1,6 @@
-RESULT: PARTIAL (B1F-01 fold: r7 closes B1F-01..04 (checker-verified), but the one fresh check round b2 found 0 BLOCKER, 1 WARNING (B2-01: _state_of reads an unset _token slot unguarded -> AttributeError, not TapError; pre-existing since r6); not sealed, not forced)
+RESULT: DONE (B2-01 fold: r8 closes B2-01 and B2-02, entry-point sweep with no open gap; fresh check round b3 PASSED (0 BLOCKER, 0 WARNING, 3 INFO); plan re-sealed, seal file committed)
 
+(Previous first line, B1F-01 fold: RESULT: PARTIAL (B1F-01 fold: r7 closes B1F-01..04 (checker-verified), but the one fresh check round b2 found 0 BLOCKER, 1 WARNING (B2-01: _state_of reads an unset _token slot unguarded -> AttributeError, not TapError; pre-existing since r6); not sealed, not forced). Superseded by the B2-01 fold below.)
 (Previous first line, pre-check B1 fold: RESULT: PARTIAL (pre-check B1 fold: r6 closes B1's __weakref__ channel, Q2/Q1/OOM10 done, but the one fresh check round b1 found 1 BLOCKER (B1F-01: _run_tap pops by the app-writable _token); not sealed, not forced). Superseded by the B1F-01 fold below.)
 (Earlier first line, HA-2 fold: RESULT: DONE (HA-2 fold). Superseded by the pre-check B1 fold below.)
 (Earlier first line, for the HA-1 step: RESULT: PARTIAL (round cap reached ... not sealed). Superseded by the HA-2 fold below, which re-checked and sealed the whole unit.)
@@ -451,3 +452,106 @@ Start 2026-12-02T16:02:56Z; check b2 done ~16:18Z; push time is the final commit
 | planner r7 | opus | 207,555 | 55 | 9.3 min |
 | checker b2 | opus | 100,422 | 25 | 3.8 min |
 | total | | 307,977 | 80 | |
+
+## B2-01 fold
+
+Scheduled step: one planner revision (r8) for check round b2's B2-01 WARNING and B2-02 INFO, plus an entry-point
+sweep; plan scripts; ONE fresh plan-checker round (b3); re-seal if clean. Plan only: no library code, no tests under
+`tests/`.
+
+### Result
+DONE. r8 (4b7256e) closes B2-01 and B2-02; the sweep found two gaps (both the B2-01 shape: an unset `_token` slot) and
+r8 closes them. Round b3 PASSED (0 BLOCKER, 0 WARNING, 3 INFO), so the T-6448 pre-ruling path (naming-only edit) was
+not needed. Plan sealed through the GSD gate; seal file committed.
+
+### HEADs
+- YahirReusableBot-cloud `cloud/hub-ha1-tapcontext`, fast-forward from 52eca2e: briefs 1e4baa9 (BRIEF-B2.md,
+  CHECKER-BRIEF-B2.md); r8 4b7256e; check b3 + seal + this report in the next commit (the pushed HEAD).
+- yahir-gsd: origin/personal 53c263832 (`npm ci` + `npm run build:lib` local only). yahir-rig: read-only,
+  `precheck-redruns.py` only.
+
+### Items -> where held, red run (plan lines at 4b7256e)
+| item | held in | red run |
+|---|---|---|
+| B2-01: `_state_of` reads `token = getattr(tap, "_token", None)`; exact-type, `type(token) is int` and `dict.get` guards unchanged | Public surface :101 (an `object.__new__` TapContext raises the closed TapError); Design "Private state" :163-166; clause map :333; Out of model 2 :719-726; anchor-map text :804; new N-124 :939 + Mandated line under `def _state_of`; Task 2 (`_state_of (N-121, N-124 ...)`, MP1-MP33, N-120..N-124); T-HA1-04; revision log r7 row corrected ("`_state_of` ... no change" was wrong) and r8 section :1209-1215 | probe H9 case `token-deleted` (`del tap._token` in on_tap, calls in and after on_tap, unbound calls on `object.__new__(TapContext)`: 9 calls, each `TapError: TapContext.<op>: this tap is closed (on_tap returned); nothing was sent.`, no fake call, no entry left); green on `contract`; sketch variant `state_unguarded`; row PH9d :581 -> `red-probes/runs/H9-state_unguarded.txt`, first failure `H9: a method of a TapContext with no _token raised ['AttributeError'], not the closed TapError (9 of 9 calls)` (exit 1; b3 re-run equal) |
+| B2-01: MP | MP33 :704: `_state_of` reads `token = tap._token` (no default) -> rows `H9[token-deleted]`, reason `H9: a method of a TapContext with no _token raised` | build-time row (PH9d is its sketch analogue) |
+| B2-02: split `token-rewritten` | cases `token-rewritten-unhashable` / `token-rewritten-restored`; PH9b :579 (`-k ... pop_by_slot and unhashable`) re-saved `H9-pop_by_slot.txt` (first failure unchanged: `H9: closing the tap ran a method of the value on_tap wrote to _token, and a discord object reached app code through its exception: [...]`); new PH9c :580 -> `H9-pop_by_slot-restored.txt`, first failure `H9: a TapContext used after on_tap returned still edited the message (case token-rewritten-restored)`; MP32 :703 rows both variants, each with its own reason | PH9b, PH9c (b3 re-runs equal to saved) |
+| side effect | PH9 (`keep_state`) gains a second reason `H9: on_tap returned but the tap\x27s entry was left` (new cases fail there); its quoted text now names `(case kept)`; PC 100 -> 102 contract cases; all 39 HA-1 probe runs re-saved (probe line numbers moved), each row's quoted text equals its saved first `E` line | |
+| size | 184,647 bytes (<= 185,000); to fit, the r5/r6/r7 revision-log tables became short prose citing 8e3481b / 4ac5f84 / 3a42787 and Design :171 / script notes :1166-1173 were shortened (b3 INFO B3-02: no clause, row, MP, cell or run lost) | |
+
+### Entry-point sweep (planner probe `red-probes/sweep_probe.py`, saved `red-probes/runs/sweep-contract.txt`: 12 cells, exit 0 on `contract`; its two unset-slot cells fail on `state_unguarded`; b3 re-ran it equal)
+| entry point x app action | result on contract | status |
+|---|---|---|
+| ack/finish/reply_ephemeral x `_token` set to an unhashable value | closed TapError x3, no app method run | row H9 `token-rewritten-unhashable` (PH9b, MP32) |
+| same x an int subclass carrying the live token | closed TapError x3 (`type(token) is int`), no app method run | probed; no gap |
+| same x another int never issued (incl. 0 of an app-built TapContext) | closed TapError x3 | Public surface :101; no gap |
+| same x another open tap's live token | acts on that tap (still returns None or raises TapError) | named in Out of model 2 |
+| same x `0` then the live token restored | closed TapError | row H9 `token-rewritten-restored` (PH9c, MP32) |
+| same x `del tap._token` | was AttributeError, now closed TapError | GAP fixed here (H9 `token-deleted`, PH9d, MP33) |
+| same, unbound x `object.__new__(TapContext)` (slot never set) | was AttributeError, now closed TapError | GAP fixed here (same row) |
+| same x a subclass instance (`class Sub(TapContext): __slots__ = ()`, live token; `@typing.final` is static only) | closed TapError (exact-type guard) | probed; no gap |
+| same x `tap.__class__ = Sub` | closed TapError | probed; no gap |
+| same, unbound x a non-TapContext object (SimpleNamespace with the live token) | closed TapError | probed; no gap |
+| same x a same-layout object whose `__class__` is set to TapContext | acts on the tap its token names | named (Out of model 2, r8 sentence) |
+| `user_id` / `message_id` x `_user_id` / `_message_id` rewritten | return the app's own values | named (Out of model 2) |
+| `user_id` / `message_id` x slot deleted / never set | AttributeError; no hub state, no discord object; not one of the three methods (the one-TapError rule covers the methods) | named (Out of model 2) |
+| `_run_tap` | reads `_token` before any app code; closes by that local int | rows H9 (every case: no entry left), MP32 |
+| `_surface` / `_attempt` / `_order_refusal` | reach the tap only through `_state_of` | covered by the method cells |
+| `labels` (its arguments) | gets no TapContext (SelectedContext only; R6 walks it); the render reads no tap | R6 / PR6d |
+| `_open_tap` | writes and reads back with no app code between | no gap |
+
+### Script outputs (orchestrator re-run at r8 = 4b7256e; full outputs in check-inputs.txt)
+- `anchor-sweep.sh` plan mode: exit 0, `# 131 sed rows, 0 failing; mode: plan (base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)`; `--build`: exit 1, `# 131 sed rows, 121 failing; mode: --build (real files)` (by design).
+- `change-list.sh`: exit 0, `# 14 files covered, 0 omission(s)`.
+- `selftest.sh`: exit 0, `# selftest: every planted failure caught, every control clean`.
+- `redruns.sh check '^P'`: exit 0, `# 53 red row(s), 6 guard row(s) selected, 0 failing`; all rows exit 1, 77 failing (build files absent, by design).
+- Room checker `python3 $YAHIR_RIG/docs/triage/precheck-redruns.py check .planning/quick/261202-8y5-ha1-tapcontext/261202-8y5-PLAN.md --json`: exit 0, `{"q2": [], "rows": 126, "build": 73}`.
+- New red runs on the sketch: PH9d `state_unguarded` exit 1 (first failure above); PH9c `pop_by_slot` restored exit 1; PH9b re-saved exit 1. MP33 / MP32 are build-time rows (reasons matched against the sketch runs by `redruns.sh`).
+- Probe totals: HA-1 245 cases (137 passed, 108 failed = variant cases), PC 102 contract cases, 34 HA-1 red runs + 5 guard runs; HA-2 57 (21/36) unchanged. Unit: 33 MPs, 77 build-table rows; anchors 131 (110 new), Mandated 111.
+- S-489 grep (`bypass|rogue|hostile|attack|exploit|malicious|leak`, task dir excluding BRIEF*, CHECKER-BRIEF*, PLAN-CHECK*): 0 hits.
+
+### Check round b3 (fresh, general-purpose, model opus, read agents/gsd-plan-checker.md first; not the b1/b2 checker)
+VERDICT: PASSED (0 BLOCKER, 0 WARNING, 3 INFO) (`PLAN-CHECK-b3.md`). B2-01 and B2-02 verified closed (contract
+probe of `del` + `__new__`, PH9b/PH9c/PH9d and the sweep re-run equal to saved, totals and scripts re-run).
+- B3-01 INFO: no row pins `_state_of`'s order (exact-type check before the slot read); a read-first reorder lets an app
+  `__getattr__` run on an unbound call yet stays green (pre-existing since r6). Optional cell `unbound-getattr` + MP.
+- B3-02 INFO: text outside the fold condensed for size (revision-log tables, Design :171, script notes); nothing lost.
+- B3-03 INFO: the H9 `token-deleted` build case does not walk its nine TapErrors (sweep shows `hits=[]` at plan time).
+The T-6448 pre-ruling path was not taken (no WARNING/BLOCKER).
+
+### Seal
+SEALED. GSD gate: plan-open attempt 17bd2445555556a5c9d5cfc25b2258c4 (no prior seal to remove), plan-check-record
+cycle 1 begin (over 4b7256e's plan) / finish `passed` (0 blockers, 0 warnings), plan-seal `--exit-kind plan-phase`
+exit 0 (`check: {outcome: checked, cycle: 1, verdict: passed}`). Committed seal file:
+`.planning/quick/261202-8y5-ha1-tapcontext/.gsd-stage-plan.done.json`, sha256
+f20b7c08609b2f7e074aa45099f549e9e430b27556721c462b536168bf2398c5 (head_sha 4b7256e, plan digest bd33b26d...).
+Read before commit: stage/phase/exit kind, head sha, timestamps, plan digest, review/check outcomes; no credential,
+no host path. `.git/info/exclude` holds only `*.lock` and `.gsd-plan-check*`.
+
+### Plan size and hours
+`261202-8y5-PLAN.md`: 1,215 lines, 184,647 bytes (r7: 1,213 / 183,324), sha256
+bd33b26d2b380520a6ab428695efa96fabcf9b87970a41ce5f5809ff170b3d7c. About 2,210 changed lines; build 10-11
+agent-hours (r8 +0.2 h); one code-review round after Task 2 (~1.5-2 h).
+
+### Deviations
+1. The planner condensed revision-log tables and two passages outside the fold to stay under 185,000 bytes (B3-02,
+   INFO; content kept in the cited commits).
+2. The planner's first `uv run --frozen` created the gitignored hub `.venv` and fetched the locked wheels through the
+   proxy (needed to run the cells as written; outside the task dir, not committed).
+3. Probe properties `user_id` / `message_id` on an unset slot raise AttributeError; the planner named this in Out of
+   model 2 rather than guarding (the one-TapError truth covers the three methods). b3 did not flag it.
+
+### gitleaks
+gitleaks 8.30.1 from the official GitHub release tarball (linux x64), sha256 551f6fc8... OK against
+`gitleaks_8.30.1_checksums.txt`; `gitleaks version` -> 8.30.1 before the fold work. GITLEAKS_RESULT
+
+### Wall time
+Start 2026-12-02T16:32Z; r8 committed 16:47Z; b3 done and sealed 16:52Z; push time is the final commit's timestamp
+(~22 min).
+
+### Tokens (subagents, as reported by the harness; the orchestrator's own count is not visible)
+| agent | model | tokens | tool uses | wall |
+|---|---|---|---|---|
+| planner r8 | opus | 253,482 | 66 | 12.5 min |
+| checker b3 | opus | 110,070 | 34 | 4.1 min |
+| total | | 363,552 | 100 | |
