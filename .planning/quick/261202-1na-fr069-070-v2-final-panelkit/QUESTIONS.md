@@ -9,5 +9,6 @@
   **Recommendation: (a).** It gives one predicate at every site, as the ruling words it. Because the clone is built on
   the bot loop, FR-070 also holds with no arming tasks: the per-summon `wait()` task (r3 F4, change 7) goes away.
   `panel.stop()` still ends the panel, because the one gate rejects taps once the panel is finished.
-  The cost: inside a callback, `self.view` is always a clone, so a consumer must call
-  `self.view.owner` to reach the panel (this already works on both).
+  The cost: inside a callback on any message the hub binds, `self.view` is a clone, so a consumer must call
+  `self.view.owner` to reach the panel (this already works on both; a consumer's own bind of the PanelKit
+  still gives the PanelKit, change 13).

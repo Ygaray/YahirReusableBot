@@ -1,4 +1,4 @@
-# anchor map — 88 anchors over 11 files, source: working tree (--build)
+# anchor map — 91 anchors over 11 files, source: working tree (--build)
 CHANGELOG.md
   C-1	line 8	1 hit	ok	Released as a minor (owner decision D-2788), not v0.3.2: the panel doo
   C-2	line 11	1 hit	ok	### Breaking (security)
@@ -98,4 +98,7 @@ yahir_reusable_bot/discord/panelkit.py
   A-23	line 776	1 hit	ok	_refuse_dynamic_items(list(view.walk_children()))
   A-24	line 782	1 hit	ok	_PANELKIT_GATE: dict[str, object] = {n: getattr(PanelKit, n) for n in 
   A-25	line 783	1 hit	ok	_CLONE_GATE: dict[str, object] = {n: getattr(PanelCloneView, n) for n 
-# 88 ok, 0 FAIL
+  A-26	line 264	1 hit	ok	self._owner = owner
+  A-27	line 286	1 hit	ok	return self._owner
+  A-28	line 289	1 hit	ok	return await self._owner.interaction_check(interaction)
+# 91 ok, 0 FAIL

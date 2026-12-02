@@ -1,0 +1,23 @@
+# R2-01 design probe (pure discord.py 2.7.1, no hub code): GUARD (vars + __setattr__/__delattr__) vs HOLDER (module-private WeakKeyDictionary + one read-only property)
+# uv run --frozen pytest .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-probes/test_owner_design_probe.py -q -s -p no:cacheprovider
+Guard  a-assign                         hits=[] owner_unchanged=True outcome=refused (TypeError: PanelCloneView: the owner is fixed at co shadows_in_vars=[]
+Holder a-assign                         hits=[] owner_unchanged=True outcome=refused (TypeError: PanelCloneView: the owner is fixed at co shadows_in_vars=[]
+Guard  a-owner-assign                   hits=[] owner_unchanged=True outcome=accepted shadows_in_vars=[]
+Holder a-owner-assign                   hits=[] owner_unchanged=True outcome=refused (TypeError: PanelCloneView: the owner is fixed at co shadows_in_vars=[]
+Guard  b-del-then-assign                hits=[] owner_unchanged=True outcome=refused (TypeError: PanelCloneView: the owner is fixed at co shadows_in_vars=[]
+Holder b-del-then-assign                hits=[] owner_unchanged=True outcome=refused (TypeError: PanelCloneView: the owner is fixed at co shadows_in_vars=[]
+Guard  c-object-setattr                 hits=[222] owner_unchanged=False outcome=accepted shadows_in_vars=[]
+Holder c-object-setattr                 hits=[] owner_unchanged=True outcome=refused (TypeError: PanelCloneView: the owner is fixed at co shadows_in_vars=[]
+Guard  c-object-delattr-then-setattr    hits=[222] owner_unchanged=False outcome=accepted shadows_in_vars=[]
+Holder c-object-delattr-then-setattr    hits=[] owner_unchanged=True outcome=refused (TypeError: PanelCloneView: the owner is fixed at co shadows_in_vars=[]
+Guard  d-vars-write                     hits=[222] owner_unchanged=False outcome=accepted shadows_in_vars=[]
+Holder d-vars-write                     hits=[] owner_unchanged=True outcome=accepted shadows_in_vars=['_owner']
+Guard  d-dict-update                    hits=[222] owner_unchanged=False outcome=accepted shadows_in_vars=[]
+Holder d-dict-update                    hits=[] owner_unchanged=True outcome=accepted shadows_in_vars=['_owner', 'owner']
+Guard  f-reinit                         hits=[] owner_unchanged=True outcome=refused (TypeError: PanelCloneView: the owner is fixed at co shadows_in_vars=[]
+Holder f-reinit                         hits=[] owner_unchanged=True outcome=refused (TypeError: PanelCloneView: the owner is fixed at co shadows_in_vars=[]
+E       AssertionError: Guard c-object-setattr: owner changed (hits=[222], owner_unchanged=False)
+E       AssertionError: Guard c-object-delattr-then-setattr: owner changed (hits=[222], owner_unchanged=False)
+E       AssertionError: Guard d-vars-write: owner changed (hits=[222], owner_unchanged=False)
+E       AssertionError: Guard d-dict-update: owner changed (hits=[222], owner_unchanged=False)
+4 failed, 13 passed in 0.23s

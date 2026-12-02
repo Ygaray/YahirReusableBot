@@ -1,0 +1,14 @@
+# R2-01 owner write-route probe, current tree (library == e1513f5: git diff --quiet e1513f5 HEAD -- yahir_reusable_bot -> identical), discord.py 2.7.1
+# uv run --frozen pytest .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-probes/test_owner_routes_probe.py -q -rf -p no:cacheprovider
+# reasons (E-lines, memory addresses stripped); 10 params, 10 failed
+  AssertionError: a-assign: non-operator reached the panel's item after the owner write: hits=[222]
+  AssertionError: a-owner-assign: expected TypeError at the write, got AttributeError
+  AttributeError: 'PanelCloneView' object has no attribute '_owner'. Did you mean: 'owner'?
+  AssertionError: b-del-owner: expected TypeError at the write, got AttributeError
+  AssertionError: b-del-then-assign: non-operator reached the panel's item after the owner write: hits=[222]
+  AssertionError: c-object-setattr: non-operator reached the panel's item after the owner write: hits=[222]
+  AssertionError: c-object-delattr-then-setattr: non-operator reached the panel's item after the owner write: hits=[222]
+  AssertionError: d-vars-write: non-operator reached the panel's item after the owner write: hits=[222]
+  AssertionError: d-dict-update: non-operator reached the panel's item after the owner write: hits=[222]
+  AssertionError: f-reinit: non-operator reached the panel's item after the owner write: hits=[222]
+10 failed in 0.15s
