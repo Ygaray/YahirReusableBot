@@ -1,152 +1,304 @@
-## anchor-sweep.sh (base e1513f5)
-# anchor map — 91 anchors over 11 files, source: base e1513f50c
-CHANGELOG.md
-  C-1	line 8	1 hit	ok	Released as a minor (owner decision D-2788), not v0.3.2: the panel doo
-  C-2	line 11	1 hit	ok	### Breaking (security)
-  C-3	line 27	1 hit	ok	- **The panel gate is fixed.**
-  C-4	line 74	1 hit	ok	- **Gate overrides are forbidden** (review r2): a
-  C-5	line 80	1 hit	ok	- **FR-070 — a view built before the event loop runs dropped every tap
-  C-6	line 61	1 hit	ok	its panel is armed on the running loop before posting
-  C-7	line 91	1 hit	ok	### Added
-ECOSYSTEM.md
-  E-1	line 195	1 hit	ok	new version number. A backward-incompatible change is a **major** bump
-EXTENSION-GUIDE.md
-  X-1	line 135	1 hit	ok	**Re-rendering the panel message — use
-  X-2	line 149	1 hit	ok	**Every registration door takes a
-  X-3	line 156	1 hit	ok	WHOLE view, not only its type. **The gate is fixed:** a
-  X-4	line 169	1 hit	ok	**Building the panel before the loop runs is fine (FR-070).**
-tests/test_gateway_offloop_view.py
-  T-26	line 88	1 hit	ok	def test_offloop_panelkit_tap_is_scheduled_and_reaches_callback():
-  T-27	line 139	1 hit	ok	def test_stopped_view_fails_loudly_at_setup_hook():
-  T-28	line 177	1 hit	ok	assert asyncio.run(_main()) == "refused: View is already finished."
-  T-29	line 213	1 hit	ok	arming = [e for e in logs if e["event"] == "view arming wait ended"]
-tests/test_panel_gate_one_door.py
-  T-14	line 1	1 hit	ok	"""Review r2 — ONE DOOR, COMPLETE: no route into the panel skips the o
-  T-15	line 40	1 hit	ok	from yahir_reusable_bot.discord.panelkit import PanelKit, _require_pan
-  T-16	line 325	1 hit	ok	async def send(self, *, embed: Any = None, view: Any = None) -> Any:
-  T-17	line 252	1 hit	ok	def _gate_replaced_panel(how: str, hits: list[int]) -> Any:
-  T-18	line 278	1 hit	ok	HOWS = ["class-override", "patched-after-definition", "instance-attrib
-  T-19	line 359	1 hit	ok	def test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced(ho
-  T-20	line 387	1 hit	ok	@pytest.mark.parametrize("gate", ["on_error", "_scheduled_task", "_dis
-  T-21	line 396	1 hit	ok	def test_iii_a_mixin_that_replaces_the_gate_is_refused():
-  T-22	line 412	1 hit	ok	def test_guard_a_subclass_that_keeps_the_gate_is_accepted_and_still_ga
-  T-23	line 450	1 hit	ok	def test_guard_the_door_refuses_a_dynamic_item_whatever_route_put_it_t
-  T-24	line 462	1 hit	ok	def test_summon_arms_an_offloop_factory_panel_before_posting_it():
-  T-25	line 495	1 hit	ok	def test_setup_hook_logs_the_refusal_at_critical_then_reraises(bad: st
-tests/test_panel_view_sites.py
-  T-1	line 1	1 hit	ok	"""FR-069 fail-closed claim, pinned structurally (AST row; RESOLVED, n
-  T-2	line 61	1 hit	ok	DISCORD_PKG = Path(__file__).resolve().parents[1] / "yahir_reusable_bo
-  T-3	line 63	1 hit	ok	HELPER = f"{PKG}.panelkit._require_panelkit"
-  T-4	line 210	1 hit	ok	def _is_helper_call(m: _Module, e: ast.expr
-  T-5	line 257	1 hit	ok	def _is_gated_view(m: _Module, e: ast.expr, func: ast.AST
-  T-6	line 291	1 hit	ok	def view_site_violations(root: Path) -> list[str]:
-  T-7	line 396	1 hit	ok	def helper_violations(root: Path) -> list[str]:
-  T-8	line 440	1 hit	ok	def guard_violations(root: Path) -> list[str]:
-  T-9	line 473	1 hit	ok	def test_every_view_kwarg_is_a_gated_constructor() -> None:
-  T-10	line 483	1 hit	ok	def test_the_door_helper_is_the_isinstance_check_and_both_doors_use_it
-  T-11	line 533	1 hit	ok	def test_the_gated_forms_are_accepted(tmp_path: Path, snippet: str) ->
-  T-12	line 550	1 hit	ok	ROGUE_FILES = {
-  T-13	line 609	1 hit	ok	IN_PLACE_EDITS = {
-  T-32	line 346	1 hit	ok	def double_star_violations(root: Path) -> list[str]:
-  T-33	line 489	1 hit	ok	assert double_star_violations(DISCORD_PKG) == []
-  T-34	line 455	1 hit	ok	+ double_star_violations(root)
-tests/test_panelkit_clone_gate.py
-  T-31	line 305	1 hit	ok	after a summon or a restart the tapped item's
-tests/test_summon_panel_factory_type.py
-  T-30	line 149	1 hit	ok	assert channel.sends[0]["view"] is built[0]
-yahir_reusable_bot/discord/__init__.py
-  I-1	line 12	1 hit	ok	returns; its gate and error backstop delegate to the owning panel.
-yahir_reusable_bot/discord/gateway.py
-  G-1	line 19	1 hit	ok	then ARMS the view on the
-  G-2	line 44	1 hit	ok	from yahir_reusable_bot.discord.panelkit import PanelKit, _require_pan
-  G-3	line 107	1 hit	ok	Gated views only (review r1 A2, r2):
-  G-4	line 116	1 hit	ok	FR-070: the caller may build
-  G-5	line 146	1 hit	ok	_armers: set[asyncio.Task[bool]] = set()
-  G-6	line 171	1 hit	ok	panel = _require_panelkit(view, "build_client: view must be")
-  G-7	line 172	1 hit	ok	await _arm_view_on_running_loop(panel, _armers)
-  G-8	line 173	1 hit	ok	client.add_view(panel)  # a finished view still raises ValueError here
-  G-9	line 186	1 hit	ok	custom_ids=[getattr(c, "custom_id", None) for c in panel.children],
-  G-10	line 224	1 hit	ok	_SUMMON_ARMERS: set[asyncio.Task[bool]] = set()
-  G-11	line 227	1 hit	ok	async def _arm_view_on_running_loop(
-  G-12	line 300	1 hit	ok	**Gated views only (FR-069 follow-up, review r2):**
-  G-13	line 311	1 hit	ok	**Armed before posting (FR-070, review r2):** the factory's panel is a
-  G-14	line 315	1 hit	ok	panel = _require_panelkit(panel_factory(), "summon_panel: panel_factor
-  G-15	line 320	1 hit	ok	await _arm_view_on_running_loop(panel, _SUMMON_ARMERS)
-  G-16	line 329	1 hit	ok	msg = await channel.send(embed=idle_embed, view=panel)
-yahir_reusable_bot/discord/panelkit.py
-  A-1	line 7	1 hit	ok	the build-time child-cap asserts, the single clone path 
-  A-2	line 118	1 hit	ok	def _refuse_dynamic_items(items: list[discord.ui.Item]) -> None:
-  A-3	line 154	1 hit	ok	_GATE_METHODS: tuple[str, ...] = (
-  A-4	line 164	1 hit	ok	def _replaced_gate_methods(target: object, originals: dict[str, object
-  A-5	line 176	1 hit	ok	def _refuse_gate_override(cls: type, originals: dict[str, object]) -> 
-  A-6	line 186	1 hit	ok	def _assert_registrable(view: object) -> None:
-  A-7	line 246	1 hit	ok	class PanelCloneView(discord.ui.View):
-  A-8	line 262	1 hit	ok	def __init__(self, owner: "PanelKit") -> None:
-  A-9	line 268	1 hit	ok	_refuse_gate_override(cls, _CLONE_GATE)
-  A-10	line 278	1 hit	ok	_assert_registrable(self)  # the registration point (first call of add
-  A-11	line 300	1 hit	ok	class PanelKit(discord.ui.View):
-  A-12	line 375	1 hit	ok	def is_finished(self) -> bool:
-  A-13	line 389	1 hit	ok	"""A subclass may not replace a gate method (
-  A-14	line 391	1 hit	ok	_refuse_gate_override(cls, _PANELKIT_GATE)
-  A-15	line 401	1 hit	ok	of this view; refusing here files nothing (no pattern, no dispatch ent
-  A-16	line 521	1 hit	ok	The single operator gate — runs before EVERY child callback.
-  A-17	line 588	1 hit	ok	view=self.build_render_view(disabled=True),
-  A-18	line 594	1 hit	ok	content=outcome.error_message,
-  A-19	line 605	1 hit	ok	embed=self._render(outcome.reply, outcome.render_arg),
-  A-20	line 707	1 hit	ok	content=_ERROR_REPLY,
-  A-21	line 661	1 hit	ok	CALL IT ON THE BOT LOOP (review r1 C1): discord.py 2.7.1 gives a view 
-  A-22	line 745	1 hit	ok	def _require_panelkit(view: object, door: str) -> PanelKit:
-  A-23	line 776	1 hit	ok	_refuse_dynamic_items(list(view.walk_children()))
-  A-24	line 782	1 hit	ok	_PANELKIT_GATE: dict[str, object] = {n: getattr(PanelKit, n) for n in 
-  A-25	line 783	1 hit	ok	_CLONE_GATE: dict[str, object] = {n: getattr(PanelCloneView, n) for n 
-  A-26	line 264	1 hit	ok	self._owner = owner
-  A-27	line 286	1 hit	ok	return self._owner
-  A-28	line 289	1 hit	ok	return await self._owner.interaction_check(interaction)
-# 91 ok, 0 FAIL
-exit 0
+# check inputs — §B fold, plan head 64cbc9f (the commit before this file), base e1513f5
 
-## anchor-sweep.sh --build (real files)
-# 91 ok, 0 FAIL
+## anchor-sweep.sh (plan mode: base e1513f5 + mandated lines)
+```
+A-1	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-2	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-3	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-4	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-5	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-6	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-7	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-8	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-9	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-10	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-11	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-12	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-13	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-14	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-15	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-16	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-17	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-18	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-19	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-20	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-21	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-22	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-23	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-24	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-25	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-26	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-27	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-28	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-29	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-30	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-31	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-32	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-33	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-34	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+G-1	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-2	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-3	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-4	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-5	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-6	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-7	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-8	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-9	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-10	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-11	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-12	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-13	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-14	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-15	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-16	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+I-1	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+I-2	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+T-1	tests/test_panel_view_sites.py	1 changed	ok
+T-2	tests/test_panel_view_sites.py	1 changed	ok
+T-3	tests/test_panel_view_sites.py	1 changed	ok
+T-4	tests/test_panel_view_sites.py	1 changed	ok
+T-5	tests/test_panel_view_sites.py	1 changed	ok
+T-6	tests/test_panel_view_sites.py	1 changed	ok
+T-7	tests/test_panel_view_sites.py	1 changed	ok
+T-8	tests/test_panel_view_sites.py	1 changed	ok
+T-9	tests/test_panel_view_sites.py	1 changed	ok
+T-10	tests/test_panel_view_sites.py	1 changed	ok
+T-11	tests/test_panel_view_sites.py	1 changed	ok
+T-12	tests/test_panel_view_sites.py	1 changed	ok
+T-13	tests/test_panel_view_sites.py	1 changed	ok
+T-14	tests/test_panel_gate_one_door.py	1 changed	ok
+T-15	tests/test_panel_gate_one_door.py	1 changed	ok
+T-16	tests/test_panel_gate_one_door.py	1 changed	ok
+T-17	tests/test_panel_gate_one_door.py	1 changed	ok
+T-18	tests/test_panel_gate_one_door.py	1 changed	ok
+T-19	tests/test_panel_gate_one_door.py	1 changed	ok
+T-20	tests/test_panel_gate_one_door.py	1 changed	ok
+T-21	tests/test_panel_gate_one_door.py	1 changed	ok
+T-22	tests/test_panel_gate_one_door.py	1 changed	ok
+T-23	tests/test_panel_gate_one_door.py	1 changed	ok
+T-24	tests/test_panel_gate_one_door.py	1 changed	ok
+T-25	tests/test_panel_gate_one_door.py	1 changed	ok
+T-26	tests/test_gateway_offloop_view.py	1 changed	ok
+T-27	tests/test_gateway_offloop_view.py	1 changed	ok
+T-28	tests/test_gateway_offloop_view.py	1 changed	ok
+T-29	tests/test_gateway_offloop_view.py	1 changed	ok
+T-30	tests/test_summon_panel_factory_type.py	1 changed	ok
+T-31	tests/test_panelkit_clone_gate.py	1 changed	ok
+T-32	tests/test_panel_view_sites.py	1 changed	ok
+T-33	tests/test_panel_view_sites.py	1 changed	ok
+T-34	tests/test_panel_view_sites.py	1 changed	ok
+T-35	tests/test_panel_view_sites.py	1 changed	ok
+T-36	tests/test_panel_view_sites.py	1 changed	ok
+T-37	tests/test_panel_view_sites.py	1 changed	ok
+T-38	tests/test_panel_view_sites.py	1 changed	ok
+T-39	tests/test_panel_view_sites.py	1 changed	ok
+T-40	tests/test_panel_view_sites.py	1 changed	ok
+T-41	tests/test_panel_view_sites.py	1 changed	ok
+T-42	tests/test_panel_final_bind.py	1 changed	ok
+T-43	tests/test_panel_final_bind.py	1 changed	ok
+T-44	tests/test_panel_final_bind.py	1 changed	ok
+T-45	tests/test_panel_final_bind.py	1 changed	ok
+T-46	tests/test_gateway_offloop_view.py	1 changed	ok
+C-1	CHANGELOG.md	1 changed	ok
+C-2	CHANGELOG.md	1 changed	ok
+C-3	CHANGELOG.md	1 changed	ok
+C-4	CHANGELOG.md	1 changed	ok
+C-5	CHANGELOG.md	1 changed	ok
+C-6	CHANGELOG.md	1 changed	ok
+C-7	CHANGELOG.md	1 changed	ok
+C-8	CHANGELOG.md	1 changed	ok
+C-9	CHANGELOG.md	1 changed	ok
+X-1	EXTENSION-GUIDE.md	1 changed	ok
+X-2	EXTENSION-GUIDE.md	1 changed	ok
+X-3	EXTENSION-GUIDE.md	1 changed	ok
+X-4	EXTENSION-GUIDE.md	1 changed	ok
+X-5	EXTENSION-GUIDE.md	1 changed	ok
+X-6	EXTENSION-GUIDE.md	1 changed	ok
+X-7	EXTENSION-GUIDE.md	1 changed	ok
+X-8	EXTENSION-GUIDE.md	1 changed	ok
+X-9	EXTENSION-GUIDE.md	1 changed	ok
+X-10	EXTENSION-GUIDE.md	1 changed	ok
+X-11	EXTENSION-GUIDE.md	1 changed	ok
+E-1	ECOSYSTEM.md	1 changed	ok
+E-2	ECOSYSTEM.md	1 changed	ok
+# 120 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)
 exit 0
+```
+
+## anchor-sweep.sh --build (real files; this head is UNBUILT, so every new and replaced row fails)
+```
+A-1	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-2	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-3	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-4	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-5	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-6	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-7	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-8	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-9	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-10	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-11	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-12	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-13	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-14	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-15	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-16	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-17	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-18	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x2)
+A-19	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-20	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x2)
+A-21	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-22	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-23	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-24	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-25	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-26	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-27	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
+A-28	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-29	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-30	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-31	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-32	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-33	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+A-34	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+G-1	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
+G-2	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
+G-3	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-4	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-5	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
+G-6	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-7	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
+G-8	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
+G-9	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
+G-10	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
+G-11	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
+G-12	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-13	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
+G-14	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+G-15	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
+G-16	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
+I-1	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+I-2	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+T-1	tests/test_panel_view_sites.py	1 changed	ok
+T-2	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
+T-3	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
+T-4	tests/test_panel_view_sites.py	1 changed	ok
+T-5	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
+T-6	tests/test_panel_view_sites.py	1 changed	ok
+T-7	tests/test_panel_view_sites.py	1 changed	ok
+T-8	tests/test_panel_view_sites.py	1 changed	ok
+T-9	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
+T-10	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
+T-11	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
+T-12	tests/test_panel_view_sites.py	1 changed	ok
+T-13	tests/test_panel_view_sites.py	1 changed	ok
+T-14	tests/test_panel_gate_one_door.py	1 changed	ok
+T-15	tests/test_panel_gate_one_door.py	1 changed	ok
+T-16	tests/test_panel_gate_one_door.py	1 changed	ok
+T-17	tests/test_panel_gate_one_door.py	1 changed	ok
+T-18	tests/test_panel_gate_one_door.py	0 changed	ANCHOR (base line still present x1)
+T-19	tests/test_panel_gate_one_door.py	1 changed	ok
+T-20	tests/test_panel_gate_one_door.py	0 changed	ANCHOR (base line still present x1)
+T-21	tests/test_panel_gate_one_door.py	0 changed	ANCHOR (base line still present x1)
+T-22	tests/test_panel_gate_one_door.py	0 changed	ANCHOR (base line still present x1)
+T-23	tests/test_panel_gate_one_door.py	0 changed	ANCHOR (base line still present x1)
+T-24	tests/test_panel_gate_one_door.py	0 changed	ANCHOR (base line still present x1)
+T-25	tests/test_panel_gate_one_door.py	1 changed	ok
+T-26	tests/test_gateway_offloop_view.py	1 changed	ok
+T-27	tests/test_gateway_offloop_view.py	1 changed	ok
+T-28	tests/test_gateway_offloop_view.py	0 changed	ANCHOR (base line still present x1)
+T-29	tests/test_gateway_offloop_view.py	1 changed	ok
+T-30	tests/test_summon_panel_factory_type.py	0 changed	ANCHOR (base line still present x1)
+T-31	tests/test_panelkit_clone_gate.py	0 changed	ANCHOR (base line still present x1)
+T-32	tests/test_panel_view_sites.py	1 changed	ok
+T-33	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
+T-34	tests/test_panel_view_sites.py	1 changed	ok
+T-35	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
+T-36	tests/test_panel_view_sites.py	0 changed	ANCHOR
+T-37	tests/test_panel_view_sites.py	0 changed	ANCHOR
+T-38	tests/test_panel_view_sites.py	0 changed	ANCHOR
+T-39	tests/test_panel_view_sites.py	0 changed	ANCHOR
+T-40	tests/test_panel_view_sites.py	0 changed	ANCHOR
+T-41	tests/test_panel_view_sites.py	0 changed	ANCHOR
+T-42	tests/test_panel_final_bind.py	0 changed	ANCHOR
+T-43	tests/test_panel_final_bind.py	0 changed	ANCHOR
+T-44	tests/test_panel_final_bind.py	0 changed	ANCHOR
+T-45	tests/test_panel_final_bind.py	0 changed	ANCHOR
+T-46	tests/test_gateway_offloop_view.py	0 changed	ANCHOR
+C-1	CHANGELOG.md	1 changed	ok
+C-2	CHANGELOG.md	1 changed	ok
+C-3	CHANGELOG.md	0 changed	ANCHOR (base line still present x1)
+C-4	CHANGELOG.md	0 changed	ANCHOR (base line still present x1)
+C-5	CHANGELOG.md	1 changed	ok
+C-6	CHANGELOG.md	0 changed	ANCHOR (base line still present x1)
+C-7	CHANGELOG.md	1 changed	ok
+C-8	CHANGELOG.md	0 changed	ANCHOR
+C-9	CHANGELOG.md	0 changed	ANCHOR (base line still present x1)
+X-1	EXTENSION-GUIDE.md	1 changed	ok
+X-2	EXTENSION-GUIDE.md	1 changed	ok
+X-3	EXTENSION-GUIDE.md	0 changed	ANCHOR (base line still present x1)
+X-4	EXTENSION-GUIDE.md	1 changed	ok
+X-5	EXTENSION-GUIDE.md	0 changed	ANCHOR
+X-6	EXTENSION-GUIDE.md	0 changed	ANCHOR
+X-7	EXTENSION-GUIDE.md	0 changed	ANCHOR
+X-8	EXTENSION-GUIDE.md	0 changed	ANCHOR
+X-9	EXTENSION-GUIDE.md	0 changed	ANCHOR
+X-10	EXTENSION-GUIDE.md	0 changed	ANCHOR
+X-11	EXTENSION-GUIDE.md	0 changed	ANCHOR
+E-1	ECOSYSTEM.md	1 changed	ok
+E-2	ECOSYSTEM.md	0 changed	ANCHOR
+# 120 sed rows, 76 failing; mode: --build (real files)
+exit 1
+```
+
+## precheck-redruns.py check --json (yahir-rig b3de07a)
+```
+{"q2": [], "rows": 65, "build": 65}
+exit 0
+```
 
 ## change-list.sh
-# change list — 52 derived names, 17 files hit, 24 exact paths in Change scope cells
+```
+# change list — 54 derived names, 17 files hit, 24 exact paths in Change scope cells
 # spellings: mod = module.name, alias = alias.name, import = bare name in a file that imports it, word = whole word
-PanelKit	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.panelkit	13 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway.py[import,word], tests/test_gateway_offloop_view.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[import,word], tests/test_panelkit_clone_gate.py[import,word], tests/test_panelkit_dynamic_item_refusal.py[import,word], tests/test_summon_panel_factory_type.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[mod,import,word], yahir_reusable_bot/discord/panelkit.py[word]
-PanelCloneView	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.panelkit	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[import,word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-__init_subclass__	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
 _GATE_METHODS	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
 _replaced_gate_methods	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
 _refuse_gate_override	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
-_assert_registrable	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
 _PANELKIT_GATE	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
 _CLONE_GATE	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+PanelKit	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.panelkit	13 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway.py[import,word], tests/test_gateway_offloop_view.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[import,word], tests/test_panelkit_clone_gate.py[import,word], tests/test_panelkit_dynamic_item_refusal.py[import,word], tests/test_summon_panel_factory_type.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[mod,import,word], yahir_reusable_bot/discord/panelkit.py[word]
+PanelCloneView	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.panelkit	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[import,word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+__init_subclass__	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+__setattr__	owner: -	0 file(s)	(no hit: new or doc-only name)
 _require_panelkit	owner: yahir_reusable_bot.discord.panelkit	5 file(s)	CHANGELOG.md[alias,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[mod,alias,word], yahir_reusable_bot/discord/gateway.py[import,word], yahir_reusable_bot/discord/panelkit.py[word]
-_refuse_dynamic_items	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_assert_registrable	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
 _start_listening_from_store	owner: -	5 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-_arm_view_on_running_loop	owner: yahir_reusable_bot.discord.gateway	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
-_SUMMON_ARMERS	owner: yahir_reusable_bot.discord.gateway	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
-_armers	owner: -	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
-build_render_view	owner: -	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/__init__.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-_build_clone_view	owner: -	3 file(s)	CHANGELOG.md[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
-interaction_check	owner: -	11 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_refuse_dynamic_items	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
 is_finished	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
 _stop_requested	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
 add_item	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], yahir_reusable_bot/discord/panelkit.py[word]
 walk_children	owner: -	2 file(s)	CHANGELOG.md[word], yahir_reusable_bot/discord/panelkit.py[word]
-_owner	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_build_children	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
 owner	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], scripts/new_consumer.py[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/config/holder.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_owner	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_CLONE_OWNERS	owner: -	0 file(s)	(no hit: new or doc-only name)
 setup_hook	owner: -	8 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
 summon_panel	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.gateway	11 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_discord_surface.py[import,word], tests/test_gateway.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[word], tests/test_summon_panel_factory_type.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
 build_client	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.gateway	12 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], scripts/new_consumer.py[word], tests/test_gateway.py[import,word], tests/test_gateway_offloop_view.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit_dynamic_item_refusal.py[import,word], tests/test_reporting_hooks.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+PanelFactory	owner: yahir_reusable_bot.discord.gateway	2 file(s)	CHANGELOG.md[word], yahir_reusable_bot/discord/gateway.py[word]
+_arm_view_on_running_loop	owner: yahir_reusable_bot.discord.gateway	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
+_armers	owner: -	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
+_SUMMON_ARMERS	owner: yahir_reusable_bot.discord.gateway	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
 on_command	owner: -	3 file(s)	tests/test_panelkit.py[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
 _safe_error_edit	owner: -	2 file(s)	tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
 edit_message	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
 edit_original_response	owner: -	3 file(s)	EXTENSION-GUIDE.md[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
 add_view	owner: -	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
 store_view	owner: -	2 file(s)	tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word]
-PanelFactory	owner: yahir_reusable_bot.discord.gateway	2 file(s)	CHANGELOG.md[word], yahir_reusable_bot/discord/gateway.py[word]
-_build_children	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+build_render_view	owner: -	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/__init__.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_build_clone_view	owner: -	3 file(s)	CHANGELOG.md[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+interaction_check	owner: -	11 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
 guard_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
 helper_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
 view_site_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
@@ -166,28 +318,39 @@ _bind_sites	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_s
 double_star_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
 # 17 files covered, 0 omission(s)
 exit 0
+```
 
 ## selftest.sh
-# selftest — scripts and plan as committed at d356398b159f, detached worktree /tmp/tmp.jiuNSuvMff/wt
-ok     committed: anchor sweep at base (exit 0, shows /# [0-9]+ ok, 0 FAIL/)
-ok     committed: anchor sweep --build (exit 0, shows /# [0-9]+ ok, 0 FAIL/)
+```
+# selftest — scripts and plan as committed at 64cbc9f9d090, detached worktree /tmp/tmp.CCe8PXPUym/wt
+ok     committed: anchor sweep, plan mode (exit 0, shows /# [0-9]+ sed rows, 0 failing/)
+ok     committed: anchor sweep --build, unbuilt (exit 1, shows /A-29	.*ANCHOR/)
 ok     committed: change list (exit 0, shows / 0 omission/)
-ok     planted: drifted mandated line (A-2) (exit 1, shows /A-2.*0 hits.*ANCHOR FAIL/)
+ok     planted: drifted mandated line (A-29) (exit 1, shows /^A-29	.*0 changed	ANCHOR/)
+ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
+ok     planted: drifted kept base line (A-2) (exit 1, shows /^A-2	.*0 changed	ANCHOR/)
+ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
+ok     planted: deleted base line still present (A-3) (exit 1, shows /^A-3	.*1 changed	ANCHOR \(base line still present/)
 ok     planted: unlisted test calls module.name (exit 1, shows /OMISSION	tests/test_planted_call.py	.*_require_panelkit\[mod/)
 ok     planted: unlisted test calls alias.name (exit 1, shows /OMISSION	tests/test_planted_alias.py	.*summon_panel\[alias/)
 ok     planted: unlisted bare import + call (exit 1, shows /OMISSION	tests/test_planted_bare.py	.*_require_panelkit\[(mod,|alias,)*import/)
+ok     planted: unlisted relative bare import (n3) (exit 1, shows /OMISSION	yahir_reusable_bot/discord/planted_rel.py	.*_require_panelkit\[import/)
+ok     planted: unlisted relative module alias (n3) (exit 1, shows /OMISSION	yahir_reusable_bot/discord/planted_rel_alias.py	.*summon_panel\[alias/)
 ok     planted: basename-substring file (D-2799) (exit 1, shows /OMISSION	tests/panelkit.py	/)
 ok     planted: stem-substring doc (D-2799) (exit 1, shows /OMISSION	docs/gateway.md	/)
 ok     planted: tests/test_reporting_hooks.py dropped from the table (exit 1, shows /OMISSION	tests/test_reporting_hooks.py	/)
 ok     planted: tests/test_reporting_hooks.py named by basename only (exit 1, shows /OMISSION	tests/test_reporting_hooks.py	/)
-ok     fixture clean: anchor sweep at base (exit 0, shows /2 ok, 0 FAIL/)
+ok     fixture clean: anchor sweep, plan mode (exit 0, shows /3 sed rows, 0 failing/)
+ok     fixture: --build before the build (exit 1, shows /A-3	.*0 changed	ANCHOR \(base line still present/)
+ok     fixture: --build after a correct build (exit 0, shows /3 sed rows, 0 failing/)
 ok     fixture clean: change list (exit 0, shows / 0 omission/)
-ok     fixture: missing anchor (exit 1, shows /A-3.*0 hits.*ANCHOR FAIL/)
-ok     fixture: duplicate anchor (exit 1, shows /A-4.*2 hits.*ANCHOR FAIL/)
-ok     fixture: anchor file missing (exit 1, shows /A-5.*0 hits.*ANCHOR FAIL/)
+ok     fixture: missing anchor (exit 1, shows /A-4	.*0 changed	ANCHOR/)
+ok     fixture: duplicate anchor (exit 1, shows /A-5	.*2 changed	ANCHOR/)
+ok     fixture: anchor file missing (exit 1, shows /A-6	.*0 changed	ANCHOR/)
 ok     fixture control: near-miss name not a hit (exit 0, shows / 0 omission/)
-ok     fixture: empty anchor map fails closed (exit 1, shows /no '## Anchor map' rows/)
+ok     fixture: empty anchor map fails closed (exit 1, shows /# 0 sed rows/)
 ok     fixture: empty names fail closed (exit 1, shows /0 derived names/)
 ok     fixture: a list line is not a table cell (exit 1, shows /0 scope paths/)
 # selftest: every planted failure caught, every control clean
 exit 0
+```
