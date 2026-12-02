@@ -1,7 +1,8 @@
-# check inputs — review r1 fold b (PLAN-CHECK-r7.md R7-01..R7-05; owner ruling D-2815), plan head = 1e240be + this fold's
-# working tree (the orchestrator commits it), base e1513f5, YAHIR_RIG=/home/user/yahir-rig (yahir-rig b3de07a, read-only).
-# selftest.sh tests the scripts and plan AS COMMITTED, so it ran on a scratch commit object of this working tree
-# (`git stash create`, f3681e0aa79a, no ref moved, nothing committed in this repository).
+# check inputs — review r1 fold c (PLAN-CHECK-r8.md R8-01..R8-03), plan head = 7659472 + this fold's working tree (the
+# orchestrator commits it), base e1513f5, YAHIR_RIG=/home/user/yahir-rig (read-only). Every script output below was re-run
+# on this fold's tree; §1, §2, §3, §4, §6, §7 and the list are line-for-line identical to fold b's (only §5's rev differs).
+# selftest.sh tests the scripts and plan AS COMMITTED (default REV = HEAD), so it ran on a scratch commit object of this
+# working tree (`git stash create`, bf616a53908c, no ref moved, nothing committed in this repository).
 
 ## 1. anchor-sweep.sh (plan mode: base e1513f5 + mandated lines)
 ```
@@ -297,7 +298,7 @@ E-2	ECOSYSTEM.md	0 changed	ANCHOR
 exit 1
 ```
 
-## 3. simulated correct build (detached worktree of e1513f5 under /tmp/claude-0/planner-wt; every Mandated line appended where
+## 3. simulated correct build (detached worktree of e1513f5 under /tmp/claude-0/planner-c/wt; every Mandated line appended where
 ##    missing, every replaced OLD line removed (whole-line), then --build against it; worktree removed, `git worktree list` = main only)
 ```
 12 files mandated, 92 lines; 49 distinct OLD lines, 50 base lines removed
@@ -370,9 +371,9 @@ double_star_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_p
 exit 0
 ```
 
-## 5. selftest.sh (scratch commit object f3681e0 of this working tree; its own throwaway detached worktree)
+## 5. selftest.sh (scratch commit object bf616a5 of this working tree; its own throwaway detached worktree; 48 ok)
 ```
-# selftest — scripts and plan as committed at f3681e0aa79a, detached worktree /tmp/tmp.JpZ1nw8rhu/wt
+# selftest — scripts and plan as committed at bf616a53908c, detached worktree /tmp/tmp.aBow0zINBc/wt
 ok     committed: anchor sweep, plan mode (exit 0, shows /# [0-9]+ sed rows, 0 failing/)
 ok     committed: anchor sweep --build, unbuilt (exit 1, shows /A-29	.*ANCHOR/)
 ok     committed: change list (exit 0, shows / 0 omission/)
@@ -540,13 +541,49 @@ exit 1
 exit 0
 ```
 
-## 9. probes re-run after the S-489 renames (current tree, library == e1513f5)
+## 9. probes re-run after the S-489 rewording (review r1 fold c, R8-01; library == e1513f5)
+Reworded: test_r3_routes_probe.py l.58 test name `..._hides_an_unlisted_views_items`; l.80, l.99 and
+test_v2_pending_probe.py l.134 messages "non-operator reached an unlisted View's item ...". Each probe copied to tests/ of a
+detached e1513f5 worktree (/tmp/claude-0/planner-c/wt), run with
+`UV_PROJECT_ENVIRONMENT=/home/user/YahirReusableBot-cloud/.venv uv run --frozen --no-sync pytest -q -p no:cacheprovider`
+(pending probe with `-rA`), first with the HEAD (7659472) copy, then the reworded copy; worktree removed.
 ```
-red-probes/test_fold_r1_probe.py                    36 failed, 14 passed   (as recorded in fold-r1-probe-output-e1513f5.txt)
-red-probes/test_r3_routes_probe.py                  7 failed               (as recorded in r3-probe-output-e1513f5.txt)
-red-probes/test_v2_pending_probe.py (temp worktree of e1513f5, copied to tests/ as recorded)
-                                                    441 failed, 25 passed; every test id's outcome identical before and after the rename
+red-probes/test_r3_routes_probe.py      before: 7 failed               after: 7 failed
+red-probes/test_v2_pending_probe.py     before: 441 failed, 25 passed  after: 441 failed, 25 passed
+                                        all 466 PASSED/FAILED ids identical before and after
+red-probes/test_fold_r1_probe.py        (unchanged) 36 failed, 14 passed
 ```
+Saved extracts re-cut in the same shape:
+- r3-probe-output-e1513f5.txt (25 lines): recipe `grep -E '^E  |^[0-9-]+ [0-9:]+ \[error|^FAILED |^[0-9]+ failed' |
+  grep -vE '^E +$|^E +assert \['`; applied to the BEFORE run it reproduces the old saved file exactly (timestamps and
+  duration aside), so the re-cut differs from the old file only in lines 4/14 (log timestamp), 5 and 8 (the two reworded
+  messages), 19 (the renamed test id) and 25 (duration). Lines 5 and 8 still carry `hits=[222]`.
+- pending-probe-output-e1513f5.txt (295 lines): lines 2, 3, 5 name the re-run (date, worktree path); lines 10, 12, 14, 16 (the R3 `reason:`
+  lines) carry the new message, equal to the re-run's `E` lines joined by ` | `. Every other `reason:` line was compared
+  with the re-run: 83 equal, 2 differ only in random `view-arm-<hex>` task names (R17 block), none changed.
+
+## 10. S-489 grep over every file this unit owns (review r1 fold c)
+`grep -rniE "$WORDS" D` with WORDS = the S-489 word list of PLAN-CHECK-r8.md R8-01 plus the word for ill-intended
+(spelled there, not here, so this record does not hit itself), excluding review-r1/* and PLAN-CHECK-r*.md (saved
+verdicts, kept verbatim). Every remaining hit (file:line) is kept:
+```
+261202-1na-PLAN.md:353
+261202-1na-PLAN.md:406
+261202-1na-PLAN.md:569
+261202-1na-PLAN.md:824
+261202-1na-PLAN.md:987
+261202-1na-PLAN.md:988
+261202-1na-PLAN.md:1007
+261202-1na-PLAN.md:1008
+PLAN-CHECK.md:74
+check-inputs.txt:358
+```
+- PLAN l.353, l.406, l.569, l.824: inherited e1513f5 test identifiers in tests/test_panel_view_sites.py
+  (test names at l.642/l.649, the dict at l.550, the added module file name at l.512/539/644), cited verbatim by R48/R49,
+  T-12 and the Change scope.
+- PLAN l.987-988 (fold b log) and l.1007-1008 (fold c log): the same inherited identifiers, named as the kept exception.
+- check-inputs.txt l.358: change-list.sh output naming the inherited dict.
+- PLAN-CHECK.md l.74: the saved round 7 verdict summary quoting the old local name.
 
 ## redruns.sh list (what the build saves: 73 distinct files; R29 reuses R5's)
 ```

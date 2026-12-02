@@ -1,19 +1,19 @@
 v2 PENDING-PROBE red run on e1513f5 (scratch; quick 261202-1na)
-date: 2026-12-02 01:36:17 UTC
-code: e1513f5 (detached worktree /tmp/claude-0/wt-e1513f5, yahir_reusable_bot/ unchanged), discord.py 2.7.1
+date: 2026-12-02 05:08:24 UTC (re-run, review r1 fold c: R3 message reworded, S-489; first run 2026-12-02 01:36:17 UTC)
+code: e1513f5 (detached worktree /tmp/claude-0/planner-c/wt, yahir_reusable_bot/ unchanged), discord.py 2.7.1
 tests: red-probes/test_v2_pending_probe.py (copied to tests/ in the worktree for the run, then removed)
-command: cd /tmp/claude-0/wt-e1513f5 && UV_PROJECT_ENVIRONMENT=/home/user/YahirReusableBot-cloud/.venv uv run --frozen --no-sync pytest -q -p no:cacheprovider tests/test_v2_pending_probe.py -rA
+command: cd /tmp/claude-0/planner-c/wt && UV_PROJECT_ENVIRONMENT=/home/user/YahirReusableBot-cloud/.venv uv run --frozen --no-sync pytest -q -p no:cacheprovider tests/test_v2_pending_probe.py -rA
 memory addresses stripped. Each row asserts the plan's v2 expectation; the first failing assert is the red reason.
 
 === R3 (4 case(s): 4 FAILED, 0 PASSED)
 R3 test_R3_instance_walk_children_patch[panel-assign] FAILED
-reason: AssertionError: non-operator reached a rogue item via an instance walk_children patch: hits=[222] | assert [222] == [] | Left contains one more item: 222
+reason: AssertionError: non-operator reached an unlisted View's item via an instance walk_children patch: hits=[222] | assert [222] == [] | Left contains one more item: 222
 R3 test_R3_instance_walk_children_patch[panel-dict-write] FAILED
-reason: AssertionError: non-operator reached a rogue item via an instance walk_children patch: hits=[222] | assert [222] == [] | Left contains one more item: 222
+reason: AssertionError: non-operator reached an unlisted View's item via an instance walk_children patch: hits=[222] | assert [222] == [] | Left contains one more item: 222
 R3 test_R3_instance_walk_children_patch[clone-assign] FAILED
-reason: AssertionError: non-operator reached a rogue item via an instance walk_children patch: hits=[222] | assert [222] == [] | Left contains one more item: 222
+reason: AssertionError: non-operator reached an unlisted View's item via an instance walk_children patch: hits=[222] | assert [222] == [] | Left contains one more item: 222
 R3 test_R3_instance_walk_children_patch[clone-dict-write] FAILED
-reason: AssertionError: non-operator reached a rogue item via an instance walk_children patch: hits=[222] | assert [222] == [] | Left contains one more item: 222
+reason: AssertionError: non-operator reached an unlisted View's item via an instance walk_children patch: hits=[222] | assert [222] == [] | Left contains one more item: 222
 note: prediction holds: hits=[222] for every variant ([panel-assign] reproduces the orchestrator probe).
 
 === R4 (1 case(s): 1 FAILED, 0 PASSED)

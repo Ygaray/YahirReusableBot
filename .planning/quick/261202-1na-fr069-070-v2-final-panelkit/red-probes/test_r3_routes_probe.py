@@ -55,7 +55,7 @@ def test_r3_f1_build_render_view_override_binds_a_plain_view():
     assert other_hits == [], f"non-operator reached the item via the hub's cue bind of an overridden build_render_view: hits={other_hits}"
 
 
-def test_r3_codex_walk_children_override_hides_a_rogue_views_items():
+def test_r3_codex_walk_children_override_hides_an_unlisted_views_items():
     other_hits: list[int] = []
     holder: dict[str, Any] = {}
 
@@ -77,7 +77,7 @@ def test_r3_codex_walk_children_override_hides_a_rogue_views_items():
         await _drain()
 
     asyncio.run(_main())
-    assert other_hits == [], f"non-operator reached a rogue View's item filed through an overridden walk_children: hits={other_hits}"
+    assert other_hits == [], f"non-operator reached an unlisted View's item filed through an overridden walk_children: hits={other_hits}"
 
 
 def test_r3_instance_walk_children_patch_on_a_plain_panelkit():
@@ -96,7 +96,7 @@ def test_r3_instance_walk_children_patch_on_a_plain_panelkit():
         await _drain()
 
     asyncio.run(_main())
-    assert other_hits == [], f"non-operator reached a rogue item via an instance walk_children patch: hits={other_hits}"
+    assert other_hits == [], f"non-operator reached an unlisted View's item via an instance walk_children patch: hits={other_hits}"
 
 
 def test_r3_instance_build_render_view_patch_on_a_plain_panelkit():

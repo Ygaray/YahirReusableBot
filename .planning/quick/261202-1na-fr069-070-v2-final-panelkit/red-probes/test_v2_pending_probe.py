@@ -131,7 +131,7 @@ def test_R3_instance_walk_children_patch(variant: str):
 
     outcome, plain_filed = asyncio.run(_main())
     assert other_hits == [], (
-        f"non-operator reached a rogue item via an instance walk_children patch: hits={other_hits}"
+        f"non-operator reached an unlisted View's item via an instance walk_children patch: hits={other_hits}"
     )
     expected = {
         "panel-assign": "refused at assignment",
