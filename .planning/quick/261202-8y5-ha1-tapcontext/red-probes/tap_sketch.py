@@ -34,6 +34,8 @@ every other name changes ONE thing, so that a row turns red for its own reason:
   no_detach           ``_attempt`` keeps the caught exception's traceback (r2: no ``_detach``)
   no_clear            ``_detach`` detaches but does not clear the finished hub frames (r2)
   finish_any_order    ``finish`` ignores the kind of the first response (r2: no ``_order_refusal``)
+  none_keeps_view     ``finish(view=None)`` sends no view argument, so the card keeps its buttons (r2 shape; r3)
+  none_renders_slots  the contributor ignores the "none" mode, so finish(view=None)'s clone still has the slots (r3)
 """
 
 from __future__ import annotations
@@ -72,9 +74,10 @@ _MAX_CUSTOM_ID = 100
 _MAX_DEPTH = 32
 _FAILED = object()
 
-# Set only while a TapContext builds its clone: the contributor then reads ``labels`` ("rendering");
-# every other build (the PanelKit ctor, setup_hook's and summon's clones, the kit's own re-renders) is canonical.
-_TAP_RENDER: ContextVar[bool] = ContextVar("_TAP_RENDER", default=False)
+# Set only while a TapContext builds its clone: "labels" -> the contributor reads ``labels`` ("rendering");
+# "none" -> it returns no item (finish(view=None), r3); every other build (the PanelKit ctor, setup_hook's and
+# summon's clones, the kit's own re-renders) sees the default "canonical".
+_TAP_RENDER: ContextVar[str] = ContextVar("_TAP_RENDER", default="canonical")
 
 
 class TapError(Exception):
@@ -299,8 +302,8 @@ def _embed(embed: Any) -> Any:
     return discord.Embed.from_dict(embed)
 
 
-def _render(kit: PanelKit, disabled: bool) -> PanelCloneView:
-    token = _TAP_RENDER.set(True)
+def _render(kit: PanelKit, disabled: bool, mode: str) -> PanelCloneView:
+    token = _TAP_RENDER.set(mode)
     try:
         return kit.build_render_view(disabled=disabled)
     finally:
@@ -308,7 +311,7 @@ def _render(kit: PanelKit, disabled: bool) -> PanelCloneView:
 
 
 async def _op_ack(state: _TapState, embed: Any, content: Any, disabled: Any) -> Any:
-    clone = _render(state.kit, disabled is True)
+    clone = _render(state.kit, disabled is True, "labels")
     if _v("ack_plain_view"):
         plain = discord.ui.View(timeout=None)
         for item in list(clone.children):
@@ -328,15 +331,17 @@ async def _op_finish(state: _TapState, embed: Any, content: Any, view: Any) -> A
     if not (view is None or (type(view) is str and view == "clone")):
         raise TypeError('finish(view=...) takes "clone" or None')
     interaction = state.interaction
-    if view is None:
+    if view is None and _v("none_keeps_view"):
         if interaction.response.is_done():
             return await interaction.edit_original_response(content=content, embed=_embed(embed))
         result = await interaction.response.edit_message(content=content, embed=_embed(embed))
         state.first = "edit"
         return result
-    clone = state.clone
+    # r3 (R3-01): view=None binds a clone rendered in the "none" mode (no slot button), through the same two
+    # bind lines as "clone"; view="clone" rebinds the ack's clone, or renders one when no ack ran.
+    clone = state.clone if view is not None else None
     if clone is None or _v("finish_fresh"):
-        clone = _render(state.kit, True)
+        clone = _render(state.kit, True, "labels" if view is not None else "none")
     if interaction.response.is_done():
         result = await interaction.edit_original_response(
             content=content, embed=_embed(embed), view=_bindable(clone, state.kit)
@@ -485,7 +490,10 @@ def slot_contributor(
             raise TypeError("slot_contributor: on_tap must be an async def")
 
     def contribute(selection: Any) -> list[discord.ui.Item]:
-        if _TAP_RENDER.get() or _v("canonical_calls_labels"):
+        mode = _TAP_RENDER.get()
+        if mode == "none" and not _v("none_renders_slots"):
+            return []
+        if mode == "labels" or _v("canonical_calls_labels"):
             specs = _slot_specs(labels, selection, count)
         else:
             specs = [(str(i), False) for i in range(1, count + 1)]

@@ -8,7 +8,8 @@ full walk of ha1_harness.edges); H1-H9 are the happy path; G1-G4 are guards (no 
 rows into tests/test_tap_context.py against yahir_reusable_bot.discord.slots. R9 (r1, item R1-01) checks app-object
 methods on the tap path; H10 (r1, item R1-05) the factory's argument checks; the failure rows run over CASES (op x
 failure, r1 item R1-03). r2: R10 (item R2-01) checks the kit's other inputs on a tap render; H11 (item R2-02)
-finish after an ephemeral reply; CASES gains finish_after_reply-refused.
+finish after an ephemeral reply; CASES gains finish_after_reply-refused. r3: H12 (item R3-01) finish(view=None)
+removes the slot buttons (a no-slot clone); H2 covers finish(view="clone") only.
 """
 
 from __future__ import annotations
@@ -534,29 +535,20 @@ def test_h1_ack_binds_the_kits_disabled_clone(variant: str) -> None:
 def test_h2_finish_after_ack_rebinds_the_ack_clone(variant: str) -> None:
     sk = use(variant)
     out: dict[str, Any] = {}
-    mode = {"n": 0}
 
     async def on_tap(tap: Any, i: int) -> None:
-        mode["n"] += 1
-        if mode["n"] == 1:
-            await tap.ack(embed=EMBED, content="answering", disabled=True)
-            await tap.finish(embed=EMBED, content="answered", view="clone")
-        else:
-            await tap.finish(embed=EMBED, content="no buttons change", view=None)
+        await tap.ack(embed=EMBED, content="answering", disabled=True)
+        await tap.finish(embed=EMBED, content="answered", view="clone")
 
     async def main() -> None:
         _kit, client = await _armed(sk, on_tap)
         out["first"] = await _tap(client)
-        out["second"] = await _tap(client, message_id=998)
 
     asyncio.run(main())
-    first, second = out["first"], out["second"]
+    first = out["first"]
     ack_view = first.response.calls[0][1]["view"]
     assert [c[0] for c in first.calls] == ["edit_original_response"], f"H2: finish after ack made {first.calls}"
     assert first.calls[0][1].get("view") is ack_view, "H2: finish(view='clone') did not rebind the ack's clone"
-    assert [c[0] for c in second.response.calls] == ["edit_message"] and "view" not in second.response.calls[0][1], (
-        "H2: finish(view=None) with no ack must be one response.edit_message with no view argument"
-    )
 
 
 @pytest.mark.parametrize("variant", ["contract", "reply_response_only"])
@@ -698,6 +690,69 @@ def test_h11_finish_after_an_ephemeral_reply_is_refused(variant: str) -> None:
     )
     assert errors == ["TapError: TapContext.finish: the tap's response was an ephemeral reply; finish edits only "
                       "after ack; nothing was sent."], f"H11: {errors}"
+
+
+H12_PARAMS = ["first", "after-ack", "other-items"]
+
+
+@pytest.mark.parametrize("param", H12_PARAMS)
+@pytest.mark.parametrize("variant", ["contract", "none_keeps_view", "none_renders_slots"])
+def test_h12_finish_none_removes_the_slot_buttons(variant: str, param: str) -> None:
+    """finish(view=None) removes the card's slot buttons (consumer D-50 (2), I7; r3, R3-01): its one Discord call
+    binds, through _bindable, a clone of the kit rendered in the "none" mode (the slot contributor returns no item,
+    labels is not called). first = the stale-card path (no ack: response.edit_message); after-ack =
+    edit_original_response; other-items = a kit with one more contributor: its item stays, disabled."""
+    sk = use(variant)
+    calls = {"labels": 0}
+
+    def labels(selection: Any) -> Any:
+        calls["labels"] += 1
+        return _labels_default(selection)
+
+    async def on_tap(tap: Any, i: int) -> None:
+        if param == "after-ack":
+            await tap.ack(embed=EMBED, content="answering", disabled=False)
+        calls["labels"] = 0
+        await tap.finish(embed=None, content="card from before a restart", view=None)
+
+    def other(selection: Any) -> list[Any]:
+        return [discord.ui.Button(label="o", custom_id=f"{h.MARKER}o:1", row=4)]
+
+    async def main() -> tuple[Any, Any, PanelKit]:
+        kit = _kit(sk, on_tap, labels=labels)
+        if param == "other-items":
+            kit = PanelKit(registry=types.SimpleNamespace(by_name={}), command_names=(), marker=h.MARKER,
+                           operator_id=h.OPERATOR, selection=SelectedContext(None),
+                           contributors=[sk.slot_contributor(marker=h.MARKER, prefix=h.PREFIX, count=COUNT,
+                                                             labels=labels, on_tap=on_tap), other],
+                           render=lambda reply, arg: discord.Embed(), dispatch=_never, labels={}, command_rows={})
+        client = build_client(on_message=_noop, view=kit)
+        await client.setup_hook()
+        inter = await _tap(client)
+        return inter, client._connection._view_store._synced_message_views.get(h.MESSAGE_ID), kit
+
+    inter, filed, kit = asyncio.run(main())
+    made = inter.calls if param == "after-ack" else inter.response.calls[-1:]
+    name = "edit_original_response" if param == "after-ack" else "edit_message"
+    assert [c[0] for c in made] == [name], f"H12: finish(view=None) made {[c[0] for c in made]}, not one {name}"
+    kw = made[0][1]
+    assert "view" in kw and kw["view"] is not None, (
+        f"H12: finish(view=None) sent no view, so the card keeps its slot buttons ({param})"
+    )
+    bound = kw["view"]
+    slots = [c.custom_id for c in bound.children if str(c.custom_id).startswith(h.MARKER + h.PREFIX)]
+    assert slots == [], f"H12: finish(view=None) bound slot buttons ({param}): {slots}"
+    assert type(bound) is PanelCloneView and bound._owner is kit, f"H12: not the kit's own clone: {type(bound).__name__}"
+    assert calls["labels"] == 0, "H12: finish(view=None) called labels"
+    if param == "other-items":
+        assert [(c.custom_id, c.disabled) for c in bound.children] == [(f"{h.MARKER}o:1", True)], (
+            f"H12: other items: {[(c.custom_id, c.disabled) for c in bound.children]}"
+        )
+        assert filed is bound, "H12: the clone with the kit's other item was not filed through store_view"
+    else:
+        assert bound.to_components() == [], f"H12: components sent: {bound.to_components()}"
+        ack_clone = inter.response.calls[0][1]["view"] if param == "after-ack" else None
+        assert filed is ack_clone, f"H12: finish(view=None) filed {type(filed).__name__} for the card"
 
 
 @pytest.mark.parametrize("variant", ["contract", "ids_zero_based"])

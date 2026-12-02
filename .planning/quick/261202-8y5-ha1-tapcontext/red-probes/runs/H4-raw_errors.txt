@@ -18,9 +18,9 @@ E        +  where <class 'discord.errors.InteractionResponded'> = type(Interacti
 E        +  and   <class 'tap_sketch.TapError'> = <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'>.TapError
 E        +    where <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'> = use('raw_errors')
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:593: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:585: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 07:42:48 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:01:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -41,9 +41,9 @@ E        +  where <class 'discord.errors.NotFound'> = type(NotFound('404 Not Fou
 E        +  and   <class 'tap_sketch.TapError'> = <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'>.TapError
 E        +    where <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'> = use('raw_errors')
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:593: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:585: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 07:42:48 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:01:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _____ test_h4_failures_become_one_text_only_tap_error[raw_errors-ack-http] _____
 
 variant = 'raw_errors', case = 'ack-http'
@@ -61,9 +61,9 @@ E        +  where <class 'discord.errors.HTTPException'> = type(HTTPException('5
 E        +  and   <class 'tap_sketch.TapError'> = <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'>.TapError
 E        +    where <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'> = use('raw_errors')
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:593: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:585: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 07:42:48 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:01:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _ test_h4_failures_become_one_text_only_tap_error[raw_errors-finish_after_ack-deleted] _
 
 variant = 'raw_errors', case = 'finish_after_ack-deleted'
@@ -81,9 +81,9 @@ E        +  where <class 'discord.errors.NotFound'> = type(NotFound('404 Not Fou
 E        +  and   <class 'tap_sketch.TapError'> = <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'>.TapError
 E        +    where <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'> = use('raw_errors')
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:593: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:585: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 07:42:48 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:01:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _ test_h4_failures_become_one_text_only_tap_error[raw_errors-finish_after_ack-http] _
 
 variant = 'raw_errors', case = 'finish_after_ack-http'
@@ -101,9 +101,9 @@ E        +  where <class 'discord.errors.HTTPException'> = type(HTTPException('5
 E        +  and   <class 'tap_sketch.TapError'> = <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'>.TapError
 E        +    where <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'> = use('raw_errors')
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:593: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:585: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 07:42:48 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:01:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _ test_h4_failures_become_one_text_only_tap_error[raw_errors-finish_first-deleted] _
 
 variant = 'raw_errors', case = 'finish_first-deleted'
@@ -121,9 +121,9 @@ E        +  where <class 'discord.errors.NotFound'> = type(NotFound('404 Not Fou
 E        +  and   <class 'tap_sketch.TapError'> = <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'>.TapError
 E        +    where <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'> = use('raw_errors')
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:593: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:585: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 07:42:48 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:01:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _ test_h4_failures_become_one_text_only_tap_error[raw_errors-finish_first-http] _
 
 variant = 'raw_errors', case = 'finish_first-http'
@@ -141,9 +141,9 @@ E        +  where <class 'discord.errors.HTTPException'> = type(HTTPException('5
 E        +  and   <class 'tap_sketch.TapError'> = <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'>.TapError
 E        +    where <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'> = use('raw_errors')
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:593: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:585: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 07:42:48 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:01:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _ test_h4_failures_become_one_text_only_tap_error[raw_errors-reply_before-http] _
 
 variant = 'raw_errors', case = 'reply_before-http'
@@ -161,9 +161,9 @@ E        +  where <class 'discord.errors.HTTPException'> = type(HTTPException('5
 E        +  and   <class 'tap_sketch.TapError'> = <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'>.TapError
 E        +    where <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'> = use('raw_errors')
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:593: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:585: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 07:42:48 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:01:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _ test_h4_failures_become_one_text_only_tap_error[raw_errors-reply_after-http] _
 
 variant = 'raw_errors', case = 'reply_after-http'
@@ -181,9 +181,9 @@ E        +  where <class 'discord.errors.HTTPException'> = type(HTTPException('5
 E        +  and   <class 'tap_sketch.TapError'> = <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'>.TapError
 E        +    where <module 'tap_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py'> = use('raw_errors')
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:593: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:585: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 07:42:48 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:01:40 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-ack-responded]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-ack-deleted]
@@ -194,6 +194,6 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-finish_first-http]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-reply_before-http]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-reply_after-http]
-9 failed, 2 passed, 208 deselected in 0.31s
+9 failed, 2 passed, 217 deselected in 0.52s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

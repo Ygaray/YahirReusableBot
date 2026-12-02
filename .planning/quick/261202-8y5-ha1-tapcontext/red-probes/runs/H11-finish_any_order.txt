@@ -32,17 +32,17 @@ variant = 'finish_any_order'
 E       AssertionError: H11: finish after an ephemeral reply edited @original (message 7001): calls=['edit_original_response'] filed=PanelCloneView
 E       assert ([('edit_origi...children=2>})] == []
 E         
-E         Left contains one more item: ('edit_original_response', {'content': 'done', 'embed': <discord.embeds.Embed object at 0x7fad53633490>, 'view': <PanelCloneView timeout=None children=2>})
+E         Left contains one more item: ('edit_original_response', {'content': 'done', 'embed': <discord.embeds.Embed object at 0x7f0ee391ec20>, 'view': <PanelCloneView timeout=None children=2>})
 E         Use -v to get more diff)
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:695: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:687: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 07:42:56 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:01:50 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h11_finish_after_an_ephemeral_reply_is_refused[finish_any_order]
-1 failed, 218 deselected in 0.19s
+1 failed, 227 deselected in 0.32s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

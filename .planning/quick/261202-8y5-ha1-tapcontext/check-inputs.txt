@@ -1,6 +1,6 @@
-# check inputs — quick 261202-8y5 (HA-1) plan head r2 = 15d2c8451 + this task dir's working tree (uncommitted; the
+# check inputs — quick 261202-8y5 (HA-1) plan head r3 = 15d2c8451 + this task dir's working tree (uncommitted; the
 # orchestrator commits it). Every output below was produced by running the command shown, from the hub checkout
-# /home/user/YahirReusableBot-cloud, at 2026-12-02T07:43Z. selftest.sh tests the task dir's working copy
+# /home/user/YahirReusableBot-cloud, at 2026-12-02T08:02Z. selftest.sh tests the task dir's working copy
 # against a scratch export of HEAD (git archive; nothing written outside its temp dir).
 
 ## 1. anchor-sweep.sh (plan mode: base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)
@@ -93,7 +93,9 @@ N-70	yahir_reusable_bot/discord/slots.py	1 changed	ok
 N-71	yahir_reusable_bot/discord/slots.py	1 changed	ok
 N-72	yahir_reusable_bot/discord/slots.py	1 changed	ok
 N-73	yahir_reusable_bot/discord/slots.py	1 changed	ok
-# 87 sed rows, 0 failing; mode: plan (base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)
+N-74	tests/test_tap_context.py	1 changed	ok
+N-75	yahir_reusable_bot/discord/slots.py	1 changed	ok
+# 89 sed rows, 0 failing; mode: plan (base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)
 exit: 0
 ```
 
@@ -187,7 +189,9 @@ N-70	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
 N-71	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
 N-72	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
 N-73	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
-# 87 sed rows, 82 failing; mode: --build (real files)
+N-74	tests/test_tap_context.py	0 changed	ANCHOR
+N-75	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+# 89 sed rows, 84 failing; mode: --build (real files)
 exit: 1
 ```
 
@@ -212,7 +216,7 @@ exit: 0
 ## 3. selftest.sh
 ```
 $ bash .planning/quick/261202-8y5-ha1-tapcontext/selftest.sh
-# selftest — scripts and plan from the working copy of .planning/quick/261202-8y5-ha1-tapcontext; tree = export of HEAD in <tmp>/wt
+# selftest — scripts and plan from the working copy of .planning/quick/261202-8y5-ha1-tapcontext; tree = export of HEAD in /tmp/tmp.LDgo9JuN9b/wt
 ok     plan mode (base + v2 overlay + HA-1 mandated) (exit 0, shows /# [0-9]+ sed rows, 0 failing/)
 ok     plan mode without the v2 overlay (exit 1, shows /V-1	.*ANCHOR/)
 ok     --build at the unbuilt head (v2 rows) (exit 1, shows /V-1	.*ANCHOR/)
@@ -268,10 +272,10 @@ ok     planted: build row with no file (exit 1, shows /R5	red	no saved file at r
 exit: 0
 ```
 
-## 4. redruns.sh check '^P' (the saved probe runs: 26 red, 5 guard)
+## 4. redruns.sh check '^P' (the saved probe runs: 28 red, 5 guard)
 ```
 $ bash .planning/quick/261202-8y5-ha1-tapcontext/redruns.sh check '^P'
-# 26 red row(s), 5 guard row(s) selected, 0 failing
+# 28 red row(s), 5 guard row(s) selected, 0 failing
 exit: 0
 ```
 
@@ -299,6 +303,7 @@ H8	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H8.tx
 H9	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H9.txt
 H10	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H10.txt
 H11	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H11.txt
+H12	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H12.txt
 G3	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G3.txt
 G4	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G4.txt
 S1	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/S1.txt
@@ -325,15 +330,17 @@ MP19	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP1
 MP20	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP20.txt
 MP21	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP21.txt
 MP22	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP22.txt
+MP23	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP23.txt
+MP24	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP24.txt
 G1	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G1.txt
 G2	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G2.txt
 V41	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/V41.txt
 V36	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/V36.txt
-# 73 red row(s), 9 guard row(s) selected, 51 failing
+# 78 red row(s), 9 guard row(s) selected, 54 failing
 exit: 1
 ```
 
-## 5. the whole probe file on the sketch (every variant case listed below is red, every contract case and guard green; exit 1 by design: the 92 failures are exactly variant cases)
+## 5. the whole probe file on the sketch (every variant case listed below is red, every contract case and guard green; exit 1 by design: the 98 failures are exactly variant cases)
 ```
 $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py 2>&1 | grep -E '^(FAILED|[0-9]+ (passed|failed))'; exit ${PIPESTATUS[0]}
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r1_return_values[reach_return]
@@ -424,45 +431,50 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-labels-not-callable]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-on-tap-sync]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h11_finish_after_an_ephemeral_reply_is_refused[finish_any_order]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_keeps_view-first]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_keeps_view-after-ack]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_keeps_view-other-items]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_renders_slots-first]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_renders_slots-after-ack]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_renders_slots-other-items]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h6_custom_ids_and_five_per_row[ids_zero_based]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h7_canonical_mode_builds_all_slots_without_labels[canonical_calls_labels]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_host_check]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[keep_state]
-92 failed, 127 passed in 1.93s
+98 failed, 130 passed in 2.62s
 exit: 1
 ```
 
 ## 6. frames probe (saved as red-probes/runs/frames-contract.txt)
 ```
 $ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/frames_probe.py
-warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 (1) live stack while on_tap runs (innermost first, via f_back; f_back is an EXCLUDED edge):
-2026-12-02 07:43:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:02:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     on_tap_stack           locals=['_', 'f', 'i', 'tap'] discord_locals=[]
     _run_tap               locals=['index', 'on_tap', 'tap'] discord_locals=[]
     callback               locals=['interaction', 'kit', 'self', 'tap'] discord_locals=['interaction', 'kit', 'self']
     _scheduled_task        locals=['allow', 'interaction', 'item', 'self'] discord_locals=['interaction', 'item', 'self']
 (2) traceback chain of the TapError app code catches (ack on a deleted message):
-2026-12-02 07:43:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:02:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 Task was destroyed but it is pending!
-task: <Task pending name='view-arm-0f1597e2cc0ad2e8581410ce26effcbc' coro=<BaseView.wait() done, defined at /home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py:686> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /home/user/YahirReusableBot-cloud/yahir_reusable_bot/discord/gateway.py:245]>
+task: <Task pending name='view-arm-01d648fc3c7f90d3f41f09baca34be4d' coro=<BaseView.wait() done, defined at /home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py:686> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /home/user/YahirReusableBot-cloud/yahir_reusable_bot/discord/gateway.py:245]>
     on_tap_ack             locals=['caught', 'i', 'tap'] discord_locals=[]
     ack                    locals=['content', 'disabled', 'embed', 'self'] discord_locals=[]
     _surface               locals=['args', 'carried', 'content', 'embed', 'flag', 'op', 'result', 'tap', 'text'] discord_locals=[]
     type=TapError args=('TapContext.ack failed: NotFound: 404 Not Found (error code: 10008): Unknown Message',) vars={} cause=None context=None suppress_context=True
 (3) traceback chain of an Exception that leaves on_tap:
-2026-12-02 07:43:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:02:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     _run_tap               locals=['index', 'on_tap', 'tap'] discord_locals=[]
     on_tap_raise           locals=['i', 'stored', 'tap'] discord_locals=[]
 (4) traceback chain of an exception raised by labels:
-2026-12-02 07:43:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 08:02:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     _labels_result         locals=['count', 'labels', 'selection'] discord_locals=[]
     labels                 locals=['lab', 'selection'] discord_locals=[]
 (5) an exception the kit's registry raised on a tap render, as _attempt catches it (before / after _detach):
-2026-12-02 07:43:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-02 08:02:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
     before tb[0] hub=True  _attempt               locals=['args', 'exc', 'op', 'state', 'tap', 'text'] discord_locals=[]
     before tb[1] hub=True  _op_ack                locals=['content', 'disabled', 'embed', 'state'] discord_locals=[]
-    before tb[2] hub=True  _render                locals=['disabled', 'kit', 'token'] discord_locals=['kit']
+    before tb[2] hub=True  _render                locals=['disabled', 'kit', 'mode', 'token'] discord_locals=['kit']
     before tb[3] hub=True  build_render_view      locals=['disabled', 'self', 'view'] discord_locals=['self', 'view']
     before tb[4] hub=True  _build_children        locals=['contributor', 'items', 'self'] discord_locals=['self']
     before tb[5] hub=True  _build_command_buttons locals=['self'] discord_locals=['self']
@@ -481,4 +493,4 @@ exit: 0
 ```
 
 ## Footer
-Plan: 261202-8y5-PLAN.md, 841 lines, 118518 bytes at this head (r2). Expected exits: §1 0, §1b 1, §2 0, §3 0, §4 0, §4b 1, §5 1, §6 0 (all as observed above).
+Plan: 261202-8y5-PLAN.md, 860 lines, 119379 bytes at this head (r3). Expected exits: §1 0, §1b 1, §2 0, §3 0, §4 0, §4b 1, §5 1, §6 0 (all as observed above).
