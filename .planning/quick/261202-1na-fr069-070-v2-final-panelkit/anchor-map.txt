@@ -1,4 +1,4 @@
-# anchor map — 85 anchors over 11 files, source: working tree (--build)
+# anchor map — 88 anchors over 11 files, source: working tree (--build)
 CHANGELOG.md
   C-1	line 8	1 hit	ok	Released as a minor (owner decision D-2788), not v0.3.2: the panel doo
   C-2	line 11	1 hit	ok	### Breaking (security)
@@ -46,6 +46,9 @@ tests/test_panel_view_sites.py
   T-11	line 533	1 hit	ok	def test_the_gated_forms_are_accepted(tmp_path: Path, snippet: str) ->
   T-12	line 550	1 hit	ok	ROGUE_FILES = {
   T-13	line 609	1 hit	ok	IN_PLACE_EDITS = {
+  T-32	line 346	1 hit	ok	def double_star_violations(root: Path) -> list[str]:
+  T-33	line 489	1 hit	ok	assert double_star_violations(DISCORD_PKG) == []
+  T-34	line 455	1 hit	ok	+ double_star_violations(root)
 tests/test_panelkit_clone_gate.py
   T-31	line 305	1 hit	ok	after a summon or a restart the tapped item's
 tests/test_summon_panel_factory_type.py
@@ -95,4 +98,4 @@ yahir_reusable_bot/discord/panelkit.py
   A-23	line 776	1 hit	ok	_refuse_dynamic_items(list(view.walk_children()))
   A-24	line 782	1 hit	ok	_PANELKIT_GATE: dict[str, object] = {n: getattr(PanelKit, n) for n in 
   A-25	line 783	1 hit	ok	_CLONE_GATE: dict[str, object] = {n: getattr(PanelCloneView, n) for n 
-# 85 ok, 0 FAIL
+# 88 ok, 0 FAIL
