@@ -1,7 +1,7 @@
 ---
 quick_id: 261201-u0l
 status: complete
-commits: [2cb5e3a, 1297064, bcb08b3, e95b0c1, d647bc3, 962911e, 71c4eea, 1ab9d3f, 4ac78be, e8e50c4, 421c06f, 1543a6d, 824b1d8, fcb52dd, 3f8ace4, e14778e, 7266bc4, 8189a3e, 7b07bbb, c442f58, e55ffe3, c51dcb4, e6686e8, 0dd5418, dc93b0b, ed8fd30, 4a5bd50, 7c26566, d0d544a, 39b169c]
+commits: [2cb5e3a, 1297064, bcb08b3, e95b0c1, d647bc3, 962911e, 71c4eea, 1ab9d3f, 4ac78be, e8e50c4, 421c06f, 1543a6d, 824b1d8, fcb52dd, 3f8ace4, e14778e, 7266bc4, 8189a3e, 7b07bbb, c442f58, e55ffe3, c51dcb4, e6686e8, 0dd5418, dc93b0b, ed8fd30, 4a5bd50, 7c26566, d0d544a, 39b169c, 82fa816, 87a3538, 0c41f0a, 72e348c, 2c2f1a8, 87fb817, a55d177, 35dbd3c, 008b77f]
 ---
 
 # Quick 261201-u0l summary — FR-069 + FR-070
@@ -71,3 +71,28 @@ throwaway worktree.
 - Suite: 314 passed / 3 failed (4ac96c5) → 346 passed / 3 failed (the same doc-drift rows).
   Ruff 7 → 7, hygiene 10/10, pyright 1 NEW (`channels/reporting.py`) → the same 1.
 
+## Review r2 fold (owner ruling D-2788: narrow, one more fold; release as 0.4.0, not tagged)
+
+Root cause removed: r1 checked what gets BUILT (contributor output); r2 checks what gets
+REGISTERED OR BOUND. Red first on 0bf856e for every behaviour change (`RED-OUTPUT.txt` §7),
+one layer removed per mutant on 35dbd3c (§8, all red).
+
+- **1a/1b (red 82fa816, fix 72e348c):** `_require_panelkit` validates the whole view (PanelKit;
+  no gate method replaced on the class, a mixin, after definition or on the instance, compared
+  against import-time originals; no DynamicItem in `walk_children()`). `PanelKit` and
+  `PanelCloneView` refuse gate overrides in `__init_subclass__` (`interaction_check`,
+  `on_error`, `_scheduled_task`, `_dispatch_item`, `_start_listening_from_store`, `add_item`),
+  refuse DynamicItems in `add_item`, and re-check gate + children in
+  `_start_listening_from_store`, the first call of discord.py's `ViewStore.add_view` (the point
+  every bind converges). `_refuse_dynamic_items` stays the one predicate.
+- **2 (red 87a3538, fix 2c2f1a8):** the AST guard reports an unresolved class base and any
+  non-literal `**` as violations; the stated limits list what the static guard cannot see.
+- **3 (fix 87fb817):** `summon_panel` arms the factory's panel on the running loop before posting.
+- **4 (fix a55d177):** `setup_hook` logs a refusal / `add_view` error at CRITICAL
+  (`persistent view refused at setup_hook`), then re-raises.
+- **5 (0c41f0a, 008b77f):** the summon refusal text is pinned by equality (it changed in r1);
+  r1 counts, the D-row cause and VERIFICATION truth 1 corrected.
+- **0.4.0 (35dbd3c):** version bumped (pyproject + uv.lock, no tag), `build_client(view:
+  PanelKit)`, `PanelFactory = Callable[[], PanelKit]`, CHANGELOG "Breaking (security)".
+- Suite: 346 passed / 3 failed (0bf856e) → 376 passed / 3 failed (the same doc-drift rows).
+  Ruff 7 → 7, hygiene 10/10, pyright 13/12 (1 NEW, `channels/reporting.py`) → the same.
