@@ -494,6 +494,28 @@ ROGUE_FILES = {
     "relative-subclass-of-PanelCloneView": (
         "from .panelkit import PanelCloneView as C\n\nclass T(C):\n    pass\n"
     ),
+    # Review r2 item 2 (claude F2): an unresolved base is a violation, not skipped.
+    "assignment-alias-PanelKit-base": (
+        "from yahir_reusable_bot.discord.panelkit import PanelKit\n\nPK = PanelKit\n\n"
+        "class S(PK):\n    async def interaction_check(self, interaction):\n"
+        "        return True\n"
+    ),
+    "assignment-alias-View-base": (
+        "import discord\n\nV = discord.ui.View\n\nclass R(V):\n    pass\n"
+    ),
+    # Review r2 item 2: any non-literal ** in a call is a violation (it can carry view=).
+    "double-star-name": (
+        "import discord\n\nasync def f(ch):\n    kw = {'view': discord.ui.View()}\n"
+        "    await ch.send(**kw)\n"
+    ),
+    "double-star-computed-key": (
+        "import discord\n\nasync def f(ch):\n    key = 'view'\n"
+        "    await ch.send(**{key: discord.ui.View()})\n"
+    ),
+    "double-star-pairs-call": (
+        "import discord\n\nasync def f(r):\n"
+        "    await r.edit_message(**dict([('view', discord.ui.View())]))\n"
+    ),
 }
 
 IN_PLACE_EDITS = {
@@ -543,3 +565,23 @@ def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> 
     assert text.count(old) == 1, f"mutant anchor drifted: {old!r}"
     (pkg / fname).write_text(text.replace(old, new), encoding="utf-8")
     assert guard_violations(pkg) != [], f"guard blind to mutant {mutant!r}"
+
+
+@pytest.mark.parametrize(
+    "snippet",
+    [
+        # Generic[I] is a Subscript: its value resolves (typing.Generic), so it stays clean
+        "from typing import Generic, TypeVar\n\nI = TypeVar('I')\n\n"
+        "class Box(Generic[I]):\n    pass\n",
+        # builtins resolve too
+        "class E(Exception):\n    pass\n\nclass O(object):\n    pass\n",
+        # a literal ** with constant keys is still inspected, not refused
+        "def f(log):\n    log.info('x', **{'a': 1})\n",
+    ],
+)
+def test_resolvable_non_view_bases_and_literal_double_star_stay_clean(
+    tmp_path: Path, snippet: str
+) -> None:
+    pkg = _scratch_pkg(tmp_path)
+    (pkg / "ok_r2.py").write_text(snippet, encoding="utf-8")
+    assert guard_violations(pkg) == []
