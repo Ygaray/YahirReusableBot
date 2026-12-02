@@ -1,0 +1,26 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py -k "test_j3_dynamic_item and no_dynamic_check"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_j3_dynamic_item[no_dynamic_check] ____________________
+
+variant = 'no_dynamic_check'
+
+    @pytest.mark.parametrize("variant", ["contract", "no_dynamic_check"])
+    def test_j3_dynamic_item(variant: str) -> None:
+        sk = use(variant)
+        _c, got = _proof_after(sk, lambda c: c.add_dynamic_items(Dyn))
+>       assert "dynamic items: 1 registered (Dyn)" in got, f"J3: a registered dynamic item is not reported: {got!r}"
+E       AssertionError: J3: a registered dynamic item is not reported: []
+E       assert 'dynamic items: 1 registered (Dyn)' in []
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:189: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 13:25:12 [info     ] persistent view registered     custom_ids=['gx:go']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j3_dynamic_item[no_dynamic_check]
+1 failed, 56 deselected in 0.19s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

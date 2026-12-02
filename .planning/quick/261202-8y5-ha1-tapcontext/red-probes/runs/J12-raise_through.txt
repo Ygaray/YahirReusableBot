@@ -1,0 +1,46 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py -k "test_j12_fresh_fails_closed and raise_through"
+..F.                                                                     [100%]
+=================================== FAILURES ===================================
+______________ test_j12_fresh_fails_closed[raise_through-raises] _______________
+
+variant = 'raise_through', param = 'raises'
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7fd18038efd0>, <test_ha2_probe.LoopThread object at 0x7fd181440e10>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fd180397650>
+
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises"])
+    @pytest.mark.parametrize("variant", ["contract", "empty_on_timeout", "empty_on_stopped", "raise_through", "no_proof_guard"])
+    def test_j12_fresh_fails_closed(variant: str, param: str, bot: Any, monkeypatch: Any) -> None:
+        sk, bt, lt, _k = bot
+        use(variant)
+        _setup_on_loop(bt, lt)
+        want = {"timeout": "proof unavailable: timeout", "stopped": "proof unavailable: bot loop not running",
+                "raises": "proof unavailable: raised RuntimeError", "body-raises": "proof unavailable: raised RuntimeError"}[param]
+    
+        def boom(_c: Any) -> list[str]:
+            raise RuntimeError("synthetic")
+    
+        if param == "timeout":
+            lt.loop.call_soon_threadsafe(time.sleep, 0.6)  # the bot loop is busy past the timeout
+        elif param == "stopped":
+            lt.stop()
+        elif param == "raises":
+            monkeypatch.setattr(sk, "registration_proof", boom)
+        else:
+            monkeypatch.setattr(sk, "_prove", boom)
+        try:
+            if param == "body-raises":
+                got = lt.run(_proof_async(sk, bt))
+            else:
+                got = sk.registration_mismatches(bt, fresh=True, timeout=0.2)
+        except Exception as exc:  # noqa: BLE001 - the row's own failure
+>           raise AssertionError(f"J12: the proof raised to the caller ({param}): {type(exc).__name__}") from None
+E           AssertionError: J12: the proof raised to the caller (raises): RuntimeError
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:376: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 13:25:22 [info     ] persistent view registered     custom_ids=['gx:go']
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[raise_through-raises]
+1 failed, 3 passed, 53 deselected in 0.91s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

@@ -14,8 +14,11 @@
 # Cell macros (r2, R2-07; expanded in every CMD and PATH before anything else, so a saved header is the EXPANDED
 # command): {PROBE} = uv run --frozen pytest -q -p no:cacheprovider <task dir>/red-probes/test_ha1_probe.py,
 # {PRUNS} = <task dir>/red-probes/runs, {TAP} = uv run --frozen pytest -q tests/test_tap_context.py,
-# {SITES} = uv run --frozen pytest -q tests/test_panel_view_sites.py, {RRUNS} = <task dir>/red-runs
-# (<task dir> = .planning/quick/261202-8y5-ha1-tapcontext).
+# {SITES} = uv run --frozen pytest -q tests/test_panel_view_sites.py, {RRUNS} = <task dir>/red-runs; HA-2 fold (r4):
+# {PROBE2} = uv run --frozen pytest -q -p no:cacheprovider <task dir>/red-probes/test_ha2_probe.py (the HA-2 probes, rows
+# PJ*), {REG} = uv run --frozen pytest -q tests/test_registration_proof.py (the HA-2 build rows J1-J13, S2)
+# (<task dir> = .planning/quick/261202-8y5-ha1-tapcontext). Marker macros (r4, expanded in the `red marker` cell only):
+# {NOSLOTS} / {NOREG} = the regex `No module named 'yahir_reusable_bot\.discord\.slots'` / `...registration'`.
 # `build` marks a run the BUILD makes (red-runs/, absent at the plan head). Probe rows (ids `P...`) carry no `build`
 # tag: their files are saved at plan time under red-probes/runs/.
 #
@@ -40,7 +43,7 @@
 #   redruns.sh list  [ROWS]     rows, one per distinct PATH: id TAB path TAB cmd TAB red|guard TAB build|plan
 #   redruns.sh save  ID CWD
 #   redruns.sh check [ROWS]     exit 0 when every selected row passes, 1 with one line per failing row, 2 on usage
-# At the plan head: `check '^P'` (the probe runs) exits 0; `check` (every row) exits 1 because the build's red-runs/
+# At the plan head: `check '^P'` (the probe runs, HA-1's P* and HA-2's PJ*) exits 0; `check` (every row) exits 1 because the build's red-runs/
 # files do not exist yet (the build-time mode fails at the unbuilt head, as v2's does).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -55,7 +58,11 @@ MARK = re.compile(r"^(?P<kind>reason|rows)\s+(?P<body>(?:`[^`]+`\s*)+?)(?:\s*rea
 TASK = ".planning/quick/261202-8y5-ha1-tapcontext"
 MACROS = {"{PROBE}": f"uv run --frozen pytest -q -p no:cacheprovider {TASK}/red-probes/test_ha1_probe.py",
           "{PRUNS}": f"{TASK}/red-probes/runs", "{TAP}": "uv run --frozen pytest -q tests/test_tap_context.py",
-          "{SITES}": "uv run --frozen pytest -q tests/test_panel_view_sites.py", "{RRUNS}": f"{TASK}/red-runs"}
+          "{SITES}": "uv run --frozen pytest -q tests/test_panel_view_sites.py", "{RRUNS}": f"{TASK}/red-runs",
+          "{PROBE2}": f"uv run --frozen pytest -q -p no:cacheprovider {TASK}/red-probes/test_ha2_probe.py",
+          "{REG}": "uv run --frozen pytest -q tests/test_registration_proof.py",
+          "{NOSLOTS}": r"No module named 'yahir_reusable_bot\.discord\.slots'",
+          "{NOREG}": r"No module named 'yahir_reusable_bot\.discord\.registration'"}
 
 def expand(text):
     for k, v in MACROS.items():
@@ -181,7 +188,7 @@ for kind, rid, cell, _ in found:
         cmd_of[rid] = m["cmd"]
 probe_marks = {}
 for kind, rid, cell, mk in found:
-    pm = MARK.match(mk.strip()) if kind == "red" and rid.startswith("P") else None
+    pm = MARK.match(expand(mk.strip())) if kind == "red" and rid.startswith("P") else None
     if pm and pm["kind"] == "reason":
         probe_marks[rid] = re.findall(r"`([^`]+)`", pm["body"])
 n_red = n_guard = 0
@@ -206,7 +213,7 @@ for kind, rid, cell, mk in found:
     n_red += 1
     if not m:
         bad.append(f"{rid}\tred\tcell isn't `CMD` -> `PATH` [build]"); continue
-    mm = MARK.match(mk.strip())
+    mm = MARK.match(expand(mk.strip()))
     if not mm:
         bad.append(f"{rid}\tred\tno parsable red marker (reason `PATTERN`... or rows `ID[sub] ...`)"); continue
     got = read_saved(os.path.join(root, m["path"]), m["cmd"])

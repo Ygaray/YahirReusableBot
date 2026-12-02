@@ -1,0 +1,62 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py -k "test_j7_extra_listener and no_listener_check"
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______________ test_j7_extra_listener[no_listener_check-wait-for] ______________
+
+variant = 'no_listener_check', param = 'wait-for'
+
+    @pytest.mark.parametrize("param", ["wait-for", "extra-events"])
+    @pytest.mark.parametrize("variant", ["contract", "no_listener_check"])
+    def test_j7_extra_listener(variant: str, param: str) -> None:
+        sk = use(variant)
+    
+        def plant(client: Any) -> None:
+            if param == "wait-for":  # what client.wait_for("message") files
+                client._listeners.setdefault("message", []).append(_waiter(asyncio.get_running_loop()))
+            else:
+                client.extra_events = {"on_message": [_h]}
+    
+        want = {"wait-for": "listener message: not installed by build_client",
+                "extra-events": "extra_events listener: present, not installed by build_client"}[param]
+        _c, got = _proof_after(sk, plant)
+>       assert want in got, f"J7: an extra listener ({param}) is not reported: {got!r}"
+E       AssertionError: J7: an extra listener (wait-for) is not reported: []
+E       assert 'listener message: not installed by build_client' in []
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:247: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 13:25:14 [info     ] persistent view registered     custom_ids=['gx:go']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+____________ test_j7_extra_listener[no_listener_check-extra-events] ____________
+
+variant = 'no_listener_check', param = 'extra-events'
+
+    @pytest.mark.parametrize("param", ["wait-for", "extra-events"])
+    @pytest.mark.parametrize("variant", ["contract", "no_listener_check"])
+    def test_j7_extra_listener(variant: str, param: str) -> None:
+        sk = use(variant)
+    
+        def plant(client: Any) -> None:
+            if param == "wait-for":  # what client.wait_for("message") files
+                client._listeners.setdefault("message", []).append(_waiter(asyncio.get_running_loop()))
+            else:
+                client.extra_events = {"on_message": [_h]}
+    
+        want = {"wait-for": "listener message: not installed by build_client",
+                "extra-events": "extra_events listener: present, not installed by build_client"}[param]
+        _c, got = _proof_after(sk, plant)
+>       assert want in got, f"J7: an extra listener ({param}) is not reported: {got!r}"
+E       AssertionError: J7: an extra listener (extra-events) is not reported: []
+E       assert 'extra_events listener: present, not installed by build_client' in []
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:247: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 13:25:14 [info     ] persistent view registered     custom_ids=['gx:go']
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j7_extra_listener[no_listener_check-wait-for]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j7_extra_listener[no_listener_check-extra-events]
+2 failed, 55 deselected in 0.20s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

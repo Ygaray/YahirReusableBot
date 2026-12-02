@@ -10,7 +10,8 @@
 #           rows; change-list.sh exits 0; `redruns.sh check '^P'` (the saved probe runs) exits 0; `redruns.sh check`
 #           (every row) exits 1 (the build's red-runs/ files do not exist yet).
 #   part 2  planted failures, each exits 1 with its marker: a drifted HA-1 MANDATED line (N-9) -> N-9 ANCHOR only; a
-#           drifted v2 MANDATED line in the overlay (V-1) -> V-1 ANCHOR only; a drifted KEPT base line (K-2, committed in
+#           drifted v2 MANDATED line in the overlay (V-1) -> V-1 ANCHOR only; (r4, HA-2) a drifted HA-2 MANDATED line in
+#           gateway.py (N-95) -> N-95 ANCHOR only, and an unlisted file naming `registration_proof` -> OMISSION; a drifted KEPT base line (K-2, committed in
 #           a throwaway repository used as BASE) -> K-2 ANCHOR only; a --build tree that writes the replaced line but
 #           keeps the base line (N-32, pyproject version) -> ANCHOR (base line still present); unlisted files that use a
 #           changed name (word, module alias, bare import, relative import); a basename-substring file; a named path
@@ -81,6 +82,10 @@ L_N9='        raise TapError(text) from None'
 edit_line "$PLAN" "$TMP/p-n9.md" "$L_N9" '        raise TapError(text) from exc' || { echo "WRONG  precondition: N-9's mandated line is not exactly once in the plan"; fail=1; }
 expect "planted: drifted HA-1 mandated line (N-9)"   1 $'^N-9\t.*0 changed\tANCHOR' "$AS" "$TOP" "$PBASE" "$TMP/p-n9.md" "$OV"
 expect "planted: ... and only that row fails"        1 "sed rows, 1 failing" "$AS" "$TOP" "$PBASE" "$TMP/p-n9.md" "$OV"
+L_N95='        _keep_proof(client)  # HA-2: the setup_hook result, kept for BotThread.registration_mismatches()'
+edit_line "$PLAN" "$TMP/p-n95.md" "$L_N95" '        _keep_proof(client)' || { echo "WRONG  precondition: N-95's mandated line is not exactly once in the plan"; fail=1; }
+expect "planted: drifted HA-2 mandated line (N-95)"  1 $'^N-95\t.*0 changed\tANCHOR' "$AS" "$TOP" "$PBASE" "$TMP/p-n95.md" "$OV"
+expect "planted: ... and only that row fails"        1 "sed rows, 1 failing" "$AS" "$TOP" "$PBASE" "$TMP/p-n95.md" "$OV"
 L_V1='def _bindable(view: object, owner: object) -> PanelCloneView:'
 edit_line "$OV" "$TMP/ov-v1.md" "$L_V1" 'def _bindable(view: object, owner: object) -> object:' || { echo "WRONG  precondition: V-1's line is not exactly once in v2's plan"; fail=1; }
 expect "planted: drifted v2 mandated line (V-1)"     1 $'^V-1\t.*0 changed\tANCHOR' "$AS" "$TOP" "$PBASE" "$PLAN" "$TMP/ov-v1.md"
@@ -101,6 +106,8 @@ fresh; printf 'from yahir_reusable_bot.discord.panelkit import ItemContributor a
 expect "planted: unlisted bare import (renamed)"     1 "OMISSION	tests/test_planted_bare.py	.*ItemContributor\[(mod,|alias,)*import" "$CL" "$PLAN" "$TMP/c"
 fresh; printf 'from .panelkit import ItemContributor as IC\n\nX = IC\n' > "$TMP/c/yahir_reusable_bot/discord/planted_rel.py"
 expect "planted: unlisted relative bare import"      1 "OMISSION	yahir_reusable_bot/discord/planted_rel.py	.*ItemContributor\[import" "$CL" "$PLAN" "$TMP/c"
+fresh; printf 'def test_planted() -> None:\n    assert "registration_proof"\n' > "$TMP/c/tests/test_planted_ha2.py"
+expect "planted: unlisted test names an HA-2 name"   1 "OMISSION	tests/test_planted_ha2.py	.*registration_proof\[word" "$CL" "$PLAN" "$TMP/c"
 fresh; printf 'X = "TapContext"\n' > "$TMP/c/tests/slots.py"
 expect "planted: basename-substring file"            1 "OMISSION	tests/slots.py	" "$CL" "$PLAN" "$TMP/c"
 VICTIM=tests/test_panel_view_sites.py

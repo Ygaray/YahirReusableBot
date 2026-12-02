@@ -1,0 +1,49 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py -k "test_j9_clone_after_taps_stays_clean and kit_only"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_j9_clone_after_taps_stays_clean[kit_only] ________________
+
+variant = 'kit_only'
+
+    @pytest.mark.parametrize("variant", ["contract", "kit_only"])
+    def test_j9_clone_after_taps_stays_clean(variant: str) -> None:
+        sk = use(variant)
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            await tap.ack(embed={"title": "t"}, content="working", disabled=True)
+    
+        def labels(_s: Any) -> list[Any]:
+            return [(str(i), i == 1) for i in range(1, COUNT + 1)]
+    
+        kit = _kit([tap_sketch.slot_contributor(marker=h.MARKER, prefix=h.PREFIX, count=COUNT, labels=labels, on_tap=on_tap)])
+    
+        async def main() -> list[str]:
+            client = sk.build_client(on_message=_noop, view=kit)
+            await client.setup_hook()
+            inter = h.FakeInteraction(client._connection.store_view, custom_id=h.custom_id(1))
+            client._connection._view_store.dispatch_view(2, h.custom_id(1), inter)
+            await h.drain()
+            client._connection.store_view(kit.build_render_view(disabled=True), 998)  # a clone built after the tap
+            filed = client._connection._view_store._synced_message_views
+            assert set(filed) >= {h.MESSAGE_ID, 998}, f"J9 setup: the tap's clone was not filed: {sorted(filed)}"
+            return sk.registration_proof(client)
+    
+        got = asyncio.run(main())
+>       assert got == [], f"J9: the kit's own clones after taps are reported: {got!r}"
+E       AssertionError: J9: the kit's own clones after taps are reported: ['view store: a PanelCloneView for message 999 is not the kit build_client was given or one of its clones', 'view store: a PanelCloneView for message 998 is not the kit build_client was given or one of its clones']
+E       assert ['view store:...f its clones'] == []
+E         
+E         Left contains 2 more items, first extra item: 'view store: a PanelCloneView for message 999 is not the kit build_client was given or one of its clones'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:295: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 13:25:16 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j9_clone_after_taps_stays_clean[kit_only]
+1 failed, 56 deselected in 0.19s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

@@ -1,9 +1,10 @@
-# check inputs — quick 261202-8y5 (HA-1) plan head r3 = 15d2c8451 + this task dir's working tree (uncommitted; the
-# orchestrator commits it). Every output below was produced by running the command shown, from the hub checkout
-# /home/user/YahirReusableBot-cloud, at 2026-12-02T08:02Z. selftest.sh tests the task dir's working copy
-# against a scratch export of HEAD (git archive; nothing written outside its temp dir).
+# check inputs — quick 261202-8y5 (HA-1 + HA-2) plan head r4 (HA-2 fold) = aece478 + this task dir's working tree
+# (uncommitted; the orchestrator commits it). Every output below was produced by running the command shown, from the
+# hub checkout /home/user/YahirReusableBot-cloud, at 2026-12-02T13:25Z. selftest.sh tests the task dir's working copy against a
+# scratch export of HEAD (git archive; nothing written outside its temp dir).
 
-## 1. anchor-sweep.sh (plan mode: base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)
+## 1. anchor-sweep.sh (plan mode: base 15d2c8451 + v2 mandated lines + HA-1/HA-2 mandated lines)
+
 ```
 $ bash .planning/quick/261202-8y5-ha1-tapcontext/anchor-sweep.sh
 K-1	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
@@ -95,11 +96,49 @@ N-72	yahir_reusable_bot/discord/slots.py	1 changed	ok
 N-73	yahir_reusable_bot/discord/slots.py	1 changed	ok
 N-74	tests/test_tap_context.py	1 changed	ok
 N-75	yahir_reusable_bot/discord/slots.py	1 changed	ok
-# 89 sed rows, 0 failing; mode: plan (base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)
+K-6	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-7	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-8	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+K-9	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+K-10	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+V-10	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+N-76	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-77	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-78	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-79	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-80	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-81	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-82	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-83	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-84	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-85	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-86	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-87	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-88	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-89	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-90	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-91	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-92	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-93	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-94	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+N-95	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+N-96	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+N-97	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+N-98	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+N-99	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+N-100	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+N-101	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+N-102	tests/test_registration_proof.py	1 changed	ok
+N-116	CHANGELOG.md	1 changed	ok
+N-117	CHANGELOG.md	1 changed	ok
+N-118	EXTENSION-GUIDE.md	1 changed	ok
+N-119	EXTENSION-GUIDE.md	1 changed	ok
+# 126 sed rows, 0 failing; mode: plan (base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)
 exit: 0
 ```
 
-## 1b. anchor-sweep.sh --build at this head (v2 not built, HA-1 not built: fails by design; the v2 rows are the build gate)
+## 1b. anchor-sweep.sh --build at this head (v2, HA-1, HA-2 not built: fails by design; the v2 rows are the build gate)
+
 ```
 $ bash .planning/quick/261202-8y5-ha1-tapcontext/anchor-sweep.sh --build
 K-1	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
@@ -191,14 +230,52 @@ N-72	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
 N-73	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
 N-74	tests/test_tap_context.py	0 changed	ANCHOR
 N-75	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
-# 89 sed rows, 84 failing; mode: --build (real files)
+K-6	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-7	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-8	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+K-9	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+K-10	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+V-10	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+N-76	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-77	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-78	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-79	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-80	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-81	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-82	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-83	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-84	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-85	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-86	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-87	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-88	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-89	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-90	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-91	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-92	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-93	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-94	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+N-95	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+N-96	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+N-97	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+N-98	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+N-99	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+N-100	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+N-101	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+N-102	tests/test_registration_proof.py	0 changed	ANCHOR
+N-116	CHANGELOG.md	0 changed	ANCHOR
+N-117	CHANGELOG.md	0 changed	ANCHOR
+N-118	EXTENSION-GUIDE.md	0 changed	ANCHOR
+N-119	EXTENSION-GUIDE.md	0 changed	ANCHOR
+# 126 sed rows, 116 failing; mode: --build (real files)
 exit: 1
 ```
 
 ## 2. change-list.sh
+
 ```
 $ bash .planning/quick/261202-8y5-ha1-tapcontext/change-list.sh
-# change list — 9 derived names, 9 files hit, 15 exact paths in Change scope cells
+# change list — 17 derived names, 14 files hit, 22 exact paths in Change scope cells
 # spellings: mod = module.name, alias = alias.name, import = bare name in a file that imports it, word = whole word
 slot_contributor	owner: -	0 file(s)	(no hit: new or doc-only name)
 TapContext	owner: -	0 file(s)	(no hit: new or doc-only name)
@@ -209,14 +286,23 @@ ItemContributor	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusa
 build_render_view	owner: -	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/__init__.py[word], yahir_reusable_bot/discord/panelkit.py[word]
 _bindable	owner: -	0 file(s)	(no hit: new or doc-only name)
 EXPECTED_BIND_SITES	owner: -	0 file(s)	(no hit: new or doc-only name)
-# 9 files covered, 0 omission(s)
+registration_proof	owner: -	0 file(s)	(no hit: new or doc-only name)
+registration_mismatches	owner: -	0 file(s)	(no hit: new or doc-only name)
+_record_installed	owner: -	0 file(s)	(no hit: new or doc-only name)
+_keep_proof	owner: -	0 file(s)	(no hit: new or doc-only name)
+_mismatches	owner: -	0 file(s)	(no hit: new or doc-only name)
+build_client	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.gateway	12 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], scripts/new_consumer.py[word], tests/test_gateway.py[import,word], tests/test_gateway_offloop_view.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit_dynamic_item_refusal.py[import,word], tests/test_reporting_hooks.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+setup_hook	owner: -	8 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+BotThread	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.gateway	5 file(s)	CHANGELOG.md[word], tests/test_gateway.py[import,word], tests/test_panel_gate_one_door.py[word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word]
+# 14 files covered, 0 omission(s)
 exit: 0
 ```
 
 ## 3. selftest.sh
+
 ```
 $ bash .planning/quick/261202-8y5-ha1-tapcontext/selftest.sh
-# selftest — scripts and plan from the working copy of .planning/quick/261202-8y5-ha1-tapcontext; tree = export of HEAD in /tmp/tmp.LDgo9JuN9b/wt
+# selftest — scripts and plan from the working copy of .planning/quick/261202-8y5-ha1-tapcontext; tree = export of HEAD in /tmp/tmp.CUtH7TACYf/wt
 ok     plan mode (base + v2 overlay + HA-1 mandated) (exit 0, shows /# [0-9]+ sed rows, 0 failing/)
 ok     plan mode without the v2 overlay (exit 1, shows /V-1	.*ANCHOR/)
 ok     --build at the unbuilt head (v2 rows) (exit 1, shows /V-1	.*ANCHOR/)
@@ -225,6 +311,8 @@ ok     change list (exit 0, shows / 0 omission/)
 ok     redruns check '^P' (saved probe runs) (exit 0, shows /red row\(s\), [0-9]+ guard row\(s\) selected, 0 failing/)
 ok     redruns check (every row), unbuilt (exit 1, shows /no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs//)
 ok     planted: drifted HA-1 mandated line (N-9) (exit 1, shows /^N-9	.*0 changed	ANCHOR/)
+ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
+ok     planted: drifted HA-2 mandated line (N-95) (exit 1, shows /^N-95	.*0 changed	ANCHOR/)
 ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
 ok     planted: drifted v2 mandated line (V-1) (exit 1, shows /^V-1	.*0 changed	ANCHOR/)
 ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
@@ -235,6 +323,7 @@ ok     planted: unlisted test names a new name (word) (exit 1, shows /OMISSION	t
 ok     planted: unlisted test uses alias.name (exit 1, shows /OMISSION	tests/test_planted_alias.py	.*ItemContributor\[alias/)
 ok     planted: unlisted bare import (renamed) (exit 1, shows /OMISSION	tests/test_planted_bare.py	.*ItemContributor\[(mod,|alias,)*import/)
 ok     planted: unlisted relative bare import (exit 1, shows /OMISSION	yahir_reusable_bot/discord/planted_rel.py	.*ItemContributor\[import/)
+ok     planted: unlisted test names an HA-2 name (exit 1, shows /OMISSION	tests/test_planted_ha2.py	.*registration_proof\[word/)
 ok     planted: basename-substring file (exit 1, shows /OMISSION	tests/slots.py	/)
 ok     planted: tests/test_panel_view_sites.py dropped from the table (exit 1, shows /OMISSION	tests/test_panel_view_sites.py	/)
 ok     planted: tests/test_panel_view_sites.py named by basename only (exit 1, shows /OMISSION	tests/test_panel_view_sites.py	/)
@@ -272,14 +361,16 @@ ok     planted: build row with no file (exit 1, shows /R5	red	no saved file at r
 exit: 0
 ```
 
-## 4. redruns.sh check '^P' (the saved probe runs: 28 red, 5 guard)
+## 4. redruns.sh check '^P' (the saved probe runs: HA-1 28 red + 5 guard, HA-2 19 red + 1 guard)
+
 ```
 $ bash .planning/quick/261202-8y5-ha1-tapcontext/redruns.sh check '^P'
-# 28 red row(s), 5 guard row(s) selected, 0 failing
+# 47 red row(s), 6 guard row(s) selected, 0 failing
 exit: 0
 ```
 
 ## 4b. redruns.sh check (every row: the build rows' red-runs/ files do not exist yet, so it fails by design)
+
 ```
 $ bash .planning/quick/261202-8y5-ha1-tapcontext/redruns.sh check
 R1	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R1.txt
@@ -332,15 +423,35 @@ MP21	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP2
 MP22	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP22.txt
 MP23	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP23.txt
 MP24	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP24.txt
+J1	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J1.txt
+J2	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J2.txt
+J3	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J3.txt
+J4	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J4.txt
+J5	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J5.txt
+J6	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J6.txt
+J7	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J7.txt
+J8	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J8.txt
+J9	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J9.txt
+J10	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J10.txt
+J11	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J11.txt
+J12	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J12.txt
+J13	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J13.txt
+S2	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/S2.txt
+MP25	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP25.txt
+MP26	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP26.txt
+MP27	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP27.txt
+MP28	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP28.txt
+MP29	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP29.txt
 G1	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G1.txt
 G2	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G2.txt
 V41	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/V41.txt
 V36	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/V36.txt
-# 78 red row(s), 9 guard row(s) selected, 54 failing
+# 116 red row(s), 10 guard row(s) selected, 73 failing
 exit: 1
 ```
 
-## 5. the whole probe file on the sketch (every variant case listed below is red, every contract case and guard green; exit 1 by design: the 98 failures are exactly variant cases)
+## 5. the HA-1 probe file on the sketch (exit 1 by design: the 98 failures are exactly variant cases)
+
 ```
 $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py 2>&1 | grep -E '^(FAILED|[0-9]+ (passed|failed))'; exit ${PIPESTATUS[0]}
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r1_return_values[reach_return]
@@ -441,37 +552,68 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h7_canonical_mode_builds_all_slots_without_labels[canonical_calls_labels]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_host_check]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[keep_state]
-98 failed, 130 passed in 2.62s
+98 failed, 130 passed in 2.49s
+exit: 1
+```
+
+## 5b. the HA-2 probe file on the sketch (exit 1 by design: the 21 failures are exactly variant cases)
+
+```
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py 2>&1 | grep -E '^(FAILED|[0-9]+ (passed|failed))'; exit ${PIPESTATUS[0]}
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j1_clean_after_setup_hook_and_none_before[none_early_empty]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j2_extra_view[no_view_check-plain-view]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j2_extra_view[no_view_check-other-kit-clone]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j2_extra_view[any_clone-other-kit-clone]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j3_dynamic_item[no_dynamic_check]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j4_extra_on_attribute[record_late-before-setup]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j5_changed_on_attribute[names_only]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j6_missing_hub_on_attribute[subset]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j7_extra_listener[no_listener_check-wait-for]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j7_extra_listener[no_listener_check-extra-events]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j8_missing_listener[subset]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j8_missing_listener[no_listener_check]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j9_clone_after_taps_stays_clean[kit_only]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j10_fresh_sees_a_later_mutation[cached_fresh]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j11_fresh_reads_on_the_bot_loop[caller_thread-worker-thread]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j11_fresh_reads_on_the_bot_loop[block_on_loop-loop-thread]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[empty_on_timeout-timeout]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[empty_on_stopped-stopped]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[raise_through-raises]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[no_proof_guard-body-raises]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j13_result_is_text_only[objects_in_result]
+21 failed, 36 passed in 4.48s
 exit: 1
 ```
 
 ## 6. frames probe (saved as red-probes/runs/frames-contract.txt)
+
 ```
 $ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/frames_probe.py
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 (1) live stack while on_tap runs (innermost first, via f_back; f_back is an EXCLUDED edge):
-2026-12-02 08:02:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 13:26:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     on_tap_stack           locals=['_', 'f', 'i', 'tap'] discord_locals=[]
     _run_tap               locals=['index', 'on_tap', 'tap'] discord_locals=[]
     callback               locals=['interaction', 'kit', 'self', 'tap'] discord_locals=['interaction', 'kit', 'self']
     _scheduled_task        locals=['allow', 'interaction', 'item', 'self'] discord_locals=['interaction', 'item', 'self']
 (2) traceback chain of the TapError app code catches (ack on a deleted message):
-2026-12-02 08:02:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 13:26:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 Task was destroyed but it is pending!
-task: <Task pending name='view-arm-01d648fc3c7f90d3f41f09baca34be4d' coro=<BaseView.wait() done, defined at /home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py:686> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /home/user/YahirReusableBot-cloud/yahir_reusable_bot/discord/gateway.py:245]>
+task: <Task pending name='view-arm-9689044e6436b66b258cf2affbb740a6' coro=<BaseView.wait() done, defined at /home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py:686> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /home/user/YahirReusableBot-cloud/yahir_reusable_bot/discord/gateway.py:245]>
     on_tap_ack             locals=['caught', 'i', 'tap'] discord_locals=[]
     ack                    locals=['content', 'disabled', 'embed', 'self'] discord_locals=[]
     _surface               locals=['args', 'carried', 'content', 'embed', 'flag', 'op', 'result', 'tap', 'text'] discord_locals=[]
     type=TapError args=('TapContext.ack failed: NotFound: 404 Not Found (error code: 10008): Unknown Message',) vars={} cause=None context=None suppress_context=True
 (3) traceback chain of an Exception that leaves on_tap:
-2026-12-02 08:02:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 13:26:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     _run_tap               locals=['index', 'on_tap', 'tap'] discord_locals=[]
     on_tap_raise           locals=['i', 'stored', 'tap'] discord_locals=[]
 (4) traceback chain of an exception raised by labels:
-2026-12-02 08:02:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-02 13:26:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     _labels_result         locals=['count', 'labels', 'selection'] discord_locals=[]
     labels                 locals=['lab', 'selection'] discord_locals=[]
 (5) an exception the kit's registry raised on a tap render, as _attempt catches it (before / after _detach):
-2026-12-02 08:02:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-02 13:26:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
     before tb[0] hub=True  _attempt               locals=['args', 'exc', 'op', 'state', 'tap', 'text'] discord_locals=[]
     before tb[1] hub=True  _op_ack                locals=['content', 'disabled', 'embed', 'state'] discord_locals=[]
     before tb[2] hub=True  _render                locals=['disabled', 'kit', 'mode', 'token'] discord_locals=['kit']
@@ -493,4 +635,4 @@ exit: 0
 ```
 
 ## Footer
-Plan: 261202-8y5-PLAN.md, 860 lines, 119379 bytes at this head (r3). Expected exits: §1 0, §1b 1, §2 0, §3 0, §4 0, §4b 1, §5 1, §6 0 (all as observed above).
+Plan: 261202-8y5-PLAN.md, 1150 lines, 159071 bytes at this head (r4, HA-2 fold). Expected exits: §1 0, §1b 1, §2 0, §3 0, §4 0, §4b 1, §5 1, §5b 1, §6 0 (all as observed above).

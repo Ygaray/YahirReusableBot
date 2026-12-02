@@ -1,0 +1,37 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py -k "test_j13_result_is_text_only and objects_in_result"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_j13_result_is_text_only[objects_in_result] ________________
+
+variant = 'objects_in_result'
+
+    @pytest.mark.parametrize("variant", ["contract", "objects_in_result"])
+    def test_j13_result_is_text_only(variant: str) -> None:
+        sk = use(variant)
+    
+        def plant(client: Any) -> None:  # every kind at once
+            client.add_view(_plain_view())
+            client._connection.store_view(_kit().build_render_view(), 4242)
+            client.add_dynamic_items(Dyn)
+            client.on_interaction = _h
+            client.on_message = on_message
+            del client.on_disconnect
+            client._listeners.setdefault("message", []).append(_waiter(asyncio.get_running_loop()))
+    
+        _c, got = _proof_after(sk, plant)
+        reached = h.walk([("result", got)])
+>       assert not reached, f"J13: a discord object reached the caller through the proof's result: {reached}"
+E       AssertionError: J13: a discord object reached the caller through the proof's result: ['result[0][1] -> View', 'result[1][1] -> PanelCloneView']
+E       assert not ['result[0][1] -> View', 'result[1][1] -> PanelCloneView']
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:400: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-02 13:25:24 [info     ] persistent view registered     custom_ids=['gx:go']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j13_result_is_text_only[objects_in_result]
+1 failed, 56 deselected in 0.19s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1
