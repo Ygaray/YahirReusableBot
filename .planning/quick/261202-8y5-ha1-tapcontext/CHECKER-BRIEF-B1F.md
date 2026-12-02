@@ -10,7 +10,7 @@ Inputs: `BRIEF.md`, `BRIEF-HA2.md`, `BRIEF-B1.md`, `BRIEF-B1F.md`, `hub-ask-HA-2
 `PLAN-CHECK-r1..r3.md`, `PLAN-CHECK-f1.md`, `PLAN-CHECK-f2.md`, `PLAN-CHECK-b1.md`, the scripts, `red-probes/`,
 `check-inputs.txt`. Hub code: `yahir_reusable_bot/discord/`; v2 plan
 `.planning/quick/261202-1na-fr069-070-v2-final-panelkit/261202-1na-PLAN.md`. The r7 diff:
-`git diff HEAD -- .planning/quick/261202-8y5-ha1-tapcontext/` (uncommitted working tree vs r6 + b1 at HEAD).
+`git diff 0d24479 3a42787 -- .planning/quick/261202-8y5-ha1-tapcontext/` (r6 + b1 at 0d24479; r7 at 3a42787).
 
 ## Verify, at minimum
 B1F-01. `_run_tap` reads `token = tap._token` once before awaiting on_tap and pops by that local int; N-122, the
