@@ -1,4 +1,4 @@
-# PLAN-CHECK — quick 261202-1na (round 7 after the review r1 fold: ISSUES FOUND, 1 BLOCKER, 2 WARNING, 2 INFO — NOT sealed)
+# PLAN-CHECK — quick 261202-1na (round 8 after review r1 fold b: ISSUES FOUND, 0 BLOCKER, 1 WARNING, 2 INFO — NOT sealed)
 
 | Round | Checker | Verdict | Open after round |
 |---|---|---|---|
@@ -8,9 +8,10 @@
 | 4 | fresh gsd-plan-checker (**opus**), scope = the fold | 0 BLOCKER, 0 WARNING, 3 INFO (R4-01..03) | clean; sealed (seal superseded by the §B fold) |
 | 5 | fresh gsd-plan-checker (**opus**), scope = the §B fold (B1/B2, n1-n4) | ISSUES FOUND: 0 BLOCKER, 2 WARNING (W-1, W-2), 6 INFO (I-1..I-6) | fixed by the round 5 fold |
 | 6 | fresh gsd-plan-checker (**opus**), scope = the round 5 fold (40ab456..34556c0) | PASSED: 0 BLOCKER, 0 WARNING, 5 INFO (N-1..N-5) | clean; sealed (seal superseded by the review r1 fold) |
-| 7 | fresh gsd-plan-checker (**opus**), scope = the review r1 fold (918260f..c1ed0e4) | ISSUES FOUND: 1 BLOCKER (R7-01), 2 WARNING (R7-02, R7-03), 2 INFO (R7-04, R7-05) | **open; NOT sealed** |
+| 7 | fresh gsd-plan-checker (**opus**), scope = the review r1 fold (918260f..c1ed0e4) | ISSUES FOUND: 1 BLOCKER (R7-01), 2 WARNING (R7-02, R7-03), 2 INFO (R7-04, R7-05) | fixed by review r1 fold b (R7-03 partly; see R8-01) |
+| 8 | fresh gsd-plan-checker (**opus**), scope = review r1 fold b (1e240be..e6e88da) | ISSUES FOUND: 0 BLOCKER, 1 WARNING (R8-01), 2 INFO (R8-02, R8-03) | **open; NOT sealed** |
 
-Full verdicts: `PLAN-CHECK-r1.md`, `PLAN-CHECK-r2.md`, `PLAN-CHECK-r3.md`, `PLAN-CHECK-r4.md`, `PLAN-CHECK-r5.md`, `PLAN-CHECK-r6.md`, `PLAN-CHECK-r7.md`. Round 3 was a one-step close-out ordered
+Full verdicts: `PLAN-CHECK-r1.md`, `PLAN-CHECK-r2.md`, `PLAN-CHECK-r3.md`, `PLAN-CHECK-r4.md`, `PLAN-CHECK-r5.md`, `PLAN-CHECK-r6.md`, `PLAN-CHECK-r7.md`, `PLAN-CHECK-r8.md`. Round 3 was a one-step close-out ordered
 by the owner (one planner revision + one fresh check). The check was not clean, so the seal was NOT forced.
 GSD gate (cloud session, files excluded from git): a new `plan-open` attempt; `plan-check-record` cycle 3 finished
 with verdict `issues` (0 blockers, 1 warning); `plan-seal` not run.
@@ -77,3 +78,18 @@ build (140/140). Open:
   the pre-tag check.
 GSD gate (cloud session, gate files excluded from git): new `plan-open` attempt 974922f2…; `plan-check-record` cycle 1
 finished with verdict `issues` (1 blocker, 2 warnings); `plan-seal` NOT run.
+
+## Round 8 (review r1 fold b: R7-01..R7-05, D-2815) — open items, seal NOT forced
+Closed: R7-01 (mandated `# pyright: ignore[reportAssignmentType]` on both B2 hook lines and A-43/A-44; pyright 1.1.411
+proof by orchestrator and checker: 13 diagnostics, only the known reporting.py one new), R7-02 (registration-point claim
+narrowed to Out of model 3 everywhere), R7-04 (MP15 marker `R54[PanelKit-] R54[PanelCloneView-]` + selftest plant), R7-05
+(change 12, change 16 pre-tag consumer grep, X-14 guide line). D-2815 (Q-740 = 1, exact types) cited; ruling A stands.
+Open:
+- **R8-01 (WARNING, S-489):** the fold renamed locals on three probe lines (test_r3_routes_probe.py l.80, l.99;
+  test_v2_pending_probe.py l.134) but kept the listed word in their assertion messages and the r3 test name (l.58),
+  citing the saved outputs; those outputs can be regenerated (library == e1513f5). Fix: reword, re-run both probes,
+  re-cut both extracts, and add a neutral-wording clause to Task 1 (b).
+- **R8-02 (INFO):** l.170 and l.846 could add "(at the doors and hub binds; Out of model 3)".
+- **R8-03 (INFO):** the pre-tag spec-mock grep misses `spec_set=`; use `spec(_set)?=Panel(Kit|CloneView)` (and X-14).
+GSD gate (cloud session, gate files excluded from git): new `plan-open` attempt c4bd250e…; `plan-check-record` cycle 1
+`--begin`, then `--finish` with verdict `issues` (0 blockers, 1 warning); `plan-seal` NOT run.

@@ -1,4 +1,4 @@
-RESULT: PARTIAL (round 7 plan-check not clean: 1 BLOCKER R7-01 pyright error on the mandated B2 hook line, 2 WARNING R7-02 overclaim + R7-03 S-489 wording; plan NOT re-sealed)
+RESULT: PARTIAL (round 8 plan-check not clean: 0 BLOCKER, 1 WARNING R8-01 S-489 wording kept in three probe assertion messages and one probe test name; R7-01..R7-05 closed; plan NOT re-sealed)
 
 # Step report — hub fix FR-069/FR-070 v2 (final PanelKit, redesign-lite), quick 261202-1na
 
@@ -1019,7 +1019,7 @@ Result: no leaks found over 40ab456..HEAD (all round 5 fold commits, including t
 ## Review r1 fold
 
 One planner revision for plan review round 1 (codex RV-003407 F1-F6, claude RV-003408 F1-F6), following the lead's
-ruling T-6429 (escalated to the owner as a D-2292 call; if the owner rules differently, a later fold redoes it). Then
+ruling T-6429 (the owner has since ruled D-2815: Q-740 = 1, exact types; ruling A stands as folded). Then
 one fresh plan-checker round (round 7). Planning docs, scripts and probes only: `git diff` on `yahir_reusable_bot/` and
 `tests/` is empty. Branch `cloud/hub-fix-fr069-070-v2`, fast-forward from 19dcedb: 918260f (verdicts saved verbatim in
 `review-r1/`), c1ed0e4 (the fold), then the commit carrying this report. yahir-rig b3de07a read-only (only
@@ -1104,4 +1104,87 @@ gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x6
 `gitleaks_8.30.1_checksums.txt`. `gitleaks detect --source . --log-opts=19dcedbdac9b6465bb36d76e8ba8bb0c168eafce..HEAD`
 ran before each push: 918260f had no leaks, and c1ed0e4 had no leaks.
 Result: see the last line of this section.
-Result: no leaks found over 19dcedb..HEAD (all review r1 fold commits, including the one carrying this line). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch, no tag, no PR, no merge. Next step (owner-gated): one small fold of R7-01..R7-03 (text only) plus a fresh check, then re-seal; the owner D-2292 answer on ruling A may change it.
+Result: no leaks found over 19dcedb..HEAD (all review r1 fold commits, including the one carrying this line). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch, no tag, no PR, no merge. Next step (owner-gated): one small fold of R7-01..R7-03 (text only) plus a fresh check, then re-seal; ruling A stands per the owner's ruling D-2815 (Q-740 = 1, exact types).
+
+## Review r1 fold b
+
+One small planner revision for the round 7 findings R7-01..R7-05, then one fresh plan-checker round (round 8). The
+owner's ruling D-2815 (Q-740 = 1, exact types) is in: ruling A stands as folded, and the earlier "the owner D-2292 answer
+may change it" caveat is replaced by the D-2815 citation. Planning docs, scripts and probes only: `git diff 1e240be..HEAD`
+on `yahir_reusable_bot/` and `tests/` is empty. Branch `cloud/hub-fix-fr069-070-v2`, fast-forward from 1e240be: e6e88da
+(the fold), then the commit carrying this report. yahir-rig b3de07a read-only (only docs/triage/precheck-redruns.py).
+yahir-gsd origin/personal 53c2638, `npm ci` + `npm run build:lib` local only.
+
+### Result
+**PARTIAL.** R7-01 (BLOCKER), R7-02, R7-04 and R7-05 are CLOSED; R7-03 is partly closed. The round 8 checker (opus,
+fresh) returned **ISSUES FOUND: 0 BLOCKER, 1 WARNING, 2 INFO**, so the plan was NOT re-sealed and nothing was forced:
+- **R8-01 WARNING (S-489):** the fold renamed `rogue_hits` -> `other_hits` on three probe lines
+  (red-probes/test_r3_routes_probe.py l.80, l.99; red-probes/test_v2_pending_probe.py l.134) but kept the listed word
+  in their assertion messages and in the r3 test name (l.58), because the saved outputs quote them. The checker found the
+  outputs can be regenerated (library == e1513f5; markers depend only on `hits=\[222\]`). Fix: reword the four strings,
+  re-run both probes, re-cut both saved extracts in the same shape, and add a neutral-wording clause to Task 1 (b).
+- **R8-02 INFO:** plan l.170 and l.846 could add "(at the doors and hub binds; Out of model 3)".
+- **R8-03 INFO:** the pre-tag spec-mock grep misses `spec_set=`; use `spec(_set)?=Panel(Kit|CloneView)` (and in X-14).
+Recorded in `PLAN-CHECK.md` (round 8 section); full verdict in `PLAN-CHECK-r8.md`. All open items are text-only, about
+0.25-0.5 h.
+
+### R7 finding -> where it is held
+| Finding | Where (plan e6e88da) | Round 8 |
+|---|---|---|
+| R7-01 BLOCKER (pyright on the B2 hook line) | Mandated block l.672-673 and anchors A-43/A-44 (l.536-537) now end `# pyright: ignore[reportAssignmentType]  # clone (B2)` / `# panel (B2)`; Design l.122-128 (narrow ignore: one rule, two lines; the `: Any` annotation considered and rejected); Task 2 action l.276 and done l.278 (no new diagnostic; `grep -c 'pyright: ignore'` = 2) | CLOSED |
+| R7-02 WARNING (registration-point overclaim) | truth 1 (l.30), Design (l.86-90), change 12 (l.463), Task 3 guide sentence (l.284), Lesson 5 (l.883), Out of model 3 and 6 (both copies): refused at both doors and every hub bind; at the registration point only when the class keeps the hub's hook (mixin, bases); a `__class__`-property object or a hook-replacing class runs View's own hook (Out of model 3) | CLOSED (R8-02 INFO leftovers) |
+| R7-03 WARNING (S-489) | rows R1-R3 (l.328-330, R2 test renamed `..._never_files_an_unlisted_view`), round 5 log ("the unwired tree"), RED-OUTPUT map line, Lesson 1, legend; probe locals `other_hits`, `plain`, `plain_filed`, label "added.py" in three probes (behaviour re-run unchanged). Kept: inherited e1513f5 test identifiers (`ROGUE_FILES`, `test_a_rogue_file_makes_the_guard_red`, `test_an_in_place_bypass_makes_the_guard_red`), saved verdicts and outputs | PARTLY CLOSED -> R8-01 |
+| R7-04 INFO (MP15 per class) | MP15 row l.377: `rows \`R54[PanelKit-] R54[PanelCloneView-]\``; new selftest plant "MP marker per group, one group not red (R7-04)" | CLOSED |
+| R7-05 INFO (spec-mocks) | change 12 names `MagicMock(spec=...)` / `create_autospec(...)`; change 16 + Task 3: pre-tag consumer grep; new anchor X-14 (l.632) + Mandated EXTENSION-GUIDE `**Test doubles:**` line | CLOSED (R8-03 INFO: add `spec_set=`) |
+| D-2815 | frontmatter `decisions` (l.6), Design ruling cite (l.79); revision-log entry "review r1 fold b" (l.966) | cited |
+
+### pyright proof for R7-01 (orchestrator)
+The repo's pyright 1.1.411 (from uv.lock via `uv sync --frozen`; no other download) in `basic` mode, via
+`uv run --frozen python scripts/pyright_baseline.py` on scratch copies (`git archive HEAD`, library == e1513f5) of the
+repo with the B2 shape applied to panelkit.py: `NoReturn` import, module-level `_hook_is_fixed(*_args: object) -> NoReturn`
+and `_registration_hook(self: discord.ui.View) -> Callable[[Any], None]` before `CmdButton`, and both
+`_start_listening_from_store` methods replaced by the mandated line.
+| variant | diagnostics | NEW vs baseline |
+|---|---|---|
+| unmodified HEAD | 13 | 1: the known `channels/reporting.py [reportArgumentType]` |
+| bare line `... = property(_registration_hook, _hook_is_fixed, _hook_is_fixed)  # clone (B2)` | 15 | 2: reporting.py + `panelkit.py [reportAssignmentType]: Type "property" is not assignable to declared type "(self: Self@BaseView, store: ViewStore) -> None"` |
+| **mandated** `...  # pyright: ignore[reportAssignmentType]  # clone (B2)` / `# panel (B2)` | 13 | 1: only the known reporting.py one -> **zero new** |
+| typed form `_start_listening_from_store: Any = property(...)` (no ignore) | 13 | 1 (reporting.py only) |
+Chosen: the ignore form. The `: Any` form passes only because `basic` does not enable reportIncompatibleVariableOverride;
+it erases the declared type and would fail under `standard`. The round 8 checker reproduced 13/15/13 independently
+(also: A-43/A-44 regexes match once each; `ruff check` clean).
+
+### Script outputs (fold head e6e88da; YAHIR_RIG=/home/user/yahir-rig; re-run by planner, orchestrator and checker)
+| Script | Exit | Key line |
+|---|---|---|
+| anchor-sweep.sh (plan mode) | 0 | `# 141 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)` |
+| anchor-sweep.sh --build (unbuilt head, must FAIL) | 1 | `# 141 sed rows, 97 failing; mode: --build (real files)` (47 new + 50 replaced) |
+| simulated correct build (e1513f5 worktree + 92 Mandated lines over 12 files, 50 replaced OLD lines removed), --build | 0 | `# 141 sed rows, 0 failing` (planner and checker independently; worktrees removed) |
+| change-list.sh | 0 | `# 17 files covered, 0 omission(s)` |
+| selftest.sh | 0 | 48 ok (was 47; new R7-04 plant); `# selftest: every planted failure caught, every control clean` |
+| precheck-redruns.py check <plan> --json | 0 | `{"q2": [], "rows": 53, "build": 53}` |
+| redruns.sh check (unbuilt, must FAIL) | 1 | `# 53 red row(s), 21 guard row(s) selected, 74 failing` |
+| redruns.sh check, YAHIR_RIG unset | 2 | fails loudly (checker) |
+
+### Checker verdict (round 8, **opus**, fresh): ISSUES FOUND
+0 BLOCKER, 1 WARNING (R8-01), 2 INFO (R8-02, R8-03). GSD gate (gate files excluded from git): new `plan-open` attempt
+c4bd250e…; `plan-check-record` cycle 1 `--begin`, then `--finish` with verdict `issues` (0 blockers, 1 warning).
+**`plan-seal` NOT run.**
+
+### Plan size and estimate
+- 995 lines (was 954), 226,060 bytes, 3 tasks.
+- 74 table rows (53 red-first: 31 R + 22 MP; 21 guards); 73 saved run files; 141 anchor rows (44 kept, 47 new, 50
+  replaced); 92 Mandated lines over 12 files.
+- **Estimated build time: 10-12.5 h** (planner). Checker: 10.5-13 h, plus about 0.25-0.5 h to fold R8-01..R8-03.
+
+### Wall time and tokens
+- Wall time: started about 04:40Z; planner returned about 04:53Z; checker verdict about 04:59Z; report about 05:02Z
+  (about 22 min).
+- Planner agent (opus, general-purpose, fresh): 170,998 tokens, 51 tool uses, 455 s.
+- Checker agent (opus, general-purpose, fresh): 122,987 tokens, 39 tool uses, 271 s.
+- The orchestrator's own count is not visible.
+
+### gitleaks
+gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x64); its sha256 matched
+`gitleaks_8.30.1_checksums.txt`. `gitleaks detect --source . --log-opts=1e240be..HEAD` ran before each push: e6e88da had
+no leaks (pushed as a fast-forward).
