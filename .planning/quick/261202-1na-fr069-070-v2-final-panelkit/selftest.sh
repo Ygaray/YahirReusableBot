@@ -13,7 +13,12 @@
 #           file whose basename (or stem) is a substring of a path the table names (D-2799); a named path dropped from
 #           the table, or written as a basename only (D-2799). There is no schema chain: no tail-pin plant.
 #   part 3  fixture rows (kept / new / replaced rows clean in plan mode, red then green in --build; missing, duplicate
-#           and missing-file anchors; empty inputs; a near-miss control).
+#           and missing-file anchors; a map row with no parsable sed (round 5 I-6); empty inputs; a near-miss control).
+#   part 4  redruns.sh (round 5 W-1, I-3): at the committed unbuilt head `redruns.sh check` FAILS (it reads the files,
+#           so the criterion is not vacuous); on a fixture plan, saved runs pass, and each plant fails with its marker:
+#           a red row whose run exits 0, a red row that crashes, a green guard whose run exits non-zero, and a run
+#           saved with its CMD split into words (precheck-redruns.py requotes `"a or b"` as `'a or b'`, I-3).
+#           precheck-redruns.py comes from ${YAHIR_RIG:-$HOME/yahir-rig} (read-only).
 # The worktree is removed on exit. usage: selftest.sh [REV]     (exit 1 if any case is not as expected)
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -23,7 +28,8 @@ PBASE=e1513f50c970a2884e58a0912aa5e257cef9c6c6
 TMP=$(mktemp -d); WT="$TMP/wt"
 git -C "$TOP" worktree add -q --detach "$WT" "$REV" || { echo "WRONG  cannot create worktree of $REV"; exit 1; }
 trap 'git -C "$TOP" worktree remove --force "$WT" >/dev/null 2>&1; git -C "$TOP" worktree prune; rm -rf "$TMP"' EXIT
-D="$WT/$REL"; AS="$D/anchor-sweep.sh"; CL="$D/change-list.sh"; PLAN="$D/261202-1na-PLAN.md"
+D="$WT/$REL"; AS="$D/anchor-sweep.sh"; CL="$D/change-list.sh"; RR="$D/redruns.sh"; PLAN="$D/261202-1na-PLAN.md"
+PRE="${YAHIR_RIG:-$HOME/yahir-rig}/docs/triage/precheck-redruns.py"
 echo "# selftest — scripts and plan as committed at ${REV:0:12}, detached worktree $WT"
 fail=0
 expect() {  # name, want_rc, marker (ERE), cmd...
@@ -51,6 +57,8 @@ PY
 expect "committed: anchor sweep, plan mode"       0 "# [0-9]+ sed rows, 0 failing" "$AS" "$WT" "$PBASE" "$PLAN"
 expect "committed: anchor sweep --build, unbuilt" 1 $'A-29\t.*ANCHOR' "$AS" --build "$WT" "$PBASE" "$PLAN"
 expect "committed: change list"                   0 " 0 omission"          "$CL" "$PLAN" "$WT"
+expect "committed: plan-time Q2 (all build)"      0 '"q2": \[\]'            python3 "$PRE" check "$PLAN" --json
+expect "committed: redruns.sh check, unbuilt"     1 "red row\(s\), [0-9]+ guard row\(s\) selected, [1-9][0-9]* failing" env PLAN="$PLAN" ROOT="$WT" "$RR" check
 reset_wt
 
 # ---- part 2: planted failures on the committed plan / tree
@@ -206,11 +214,46 @@ P3="$TMP/f3.md"; mkplan "$P3"; addrow "$P3" "| A-6 | \`tests/test_gone.py\` | \`
 expect "fixture: anchor file missing"             1 $'A-6\t.*0 changed\tANCHOR' "$AS" "$R" "$BASE" "$P3"
 cp -a "$R" "$TMP/r7"; echo "x = _require_panelkit_v2" > "$TMP/r7/tests/test_near.py"
 expect "fixture control: near-miss name not a hit" 0 " 0 omission" "$CL" "$P" "$TMP/r7"
+P10="$TMP/f10.md"; mkplan "$P10"; addrow "$P10" "| A-7 | \`yahir_reusable_bot/discord/panelkit.py\` | \`sed -e '/^x\$/d' yahir_reusable_bot/discord/panelkit.py\` | kept | x |"
+expect "fixture: map row with no parsable sed (I-6)" 1 $'A-7\t-\t0 changed\tANCHOR \\(no parsable sed' "$AS" "$R" "$BASE" "$P10"
 P8="$TMP/f8.md"; printf '# empty\n## Change scope\n| `a.py` | b | c |\n' > "$P8"
 expect "fixture: empty anchor map fails closed"   1 "# 0 sed rows" "$AS" "$R" "$BASE" "$P8"
 expect "fixture: empty names fail closed"         1 "0 derived names" "$CL" "$P8" "$R"
 P9="$TMP/f9.md"; mkplan "$P9"; sed -i '/^| thing changed/,$d' "$P9"; printf -- '- `tests/test_x.py`\n' >> "$P9"
 expect "fixture: a list line is not a table cell" 1 "0 scope paths" "$CL" "$P9" "$R"
+
+# ---- part 4: redruns.sh on a fixture plan (round 5 W-1, I-3)
+RP="$TMP/rr.md"; RROOT="$TMP/rr"; mkdir -p "$RROOT"
+cat > "$RP" <<'MD'
+# fixture plan
+## Test rows
+| id | claim | red run |
+|---|---|---|
+| R1 | quoted -k style | `bash -c "echo AssertionError: x or y; exit 1"` -> `red-runs/R1.txt` build |
+| R2 | cites R1 | `bash -c "echo AssertionError: x or y; exit 1"` -> `red-runs/R1.txt` build |
+
+| id | claim | guard run |
+|---|---|---|
+| R3 | a green guard | `bash -c "echo 3 passed in 0.01s"` -> `red-runs/R3.txt` build |
+MD
+rr() { env PLAN="$RP" ROOT="$RROOT" "$RR" "$@"; }
+expect "fixture control: plain precheck passes with no files" 0 '"build": 2' python3 "$PRE" check "$RP" --json
+expect "fixture: redruns check before any save"   1 "R1	red	no saved file" rr check
+expect "fixture: list dedupes a cited file"       0 "^R3	red-runs/R3.txt	" rr list
+[ "$(rr list | wc -l)" = 2 ] || { echo "WRONG  fixture: list should print 2 distinct files"; fail=1; }
+rr save R1 "$TMP" >/dev/null; rr save R3 "$TMP" >/dev/null
+expect "fixture: saved runs pass (header = cell)" 0 "2 red row\(s\), 1 guard row\(s\) selected, 0 failing" rr check
+expect "fixture: ROWS filter selects one row"     0 "1 red row\(s\), 0 guard row\(s\) selected, 0 failing" rr check '^R2$'
+cp "$RROOT/red-runs/R1.txt" "$TMP/R1.keep"
+sed -i 's/^exit: 1$/exit: 0/' "$RROOT/red-runs/R1.txt"
+expect "planted: red row whose run exits 0"       1 "R1	red	.*exit 0: not red" rr check
+printf '$ %s\nImportError: no module\nexit: 1\n' 'bash -c "echo AssertionError: x or y; exit 1"' > "$RROOT/red-runs/R1.txt"
+expect "planted: red row that crashes"            1 "R1	red	.*is a crash" rr check
+python3 "$PRE" save --out "$RROOT/red-runs/R1.txt" -- bash -c "echo AssertionError: x or y; exit 1" >/dev/null
+expect "planted: CMD split into words (I-3)"      1 "R1	red	.*is the output of .bash -c 'echo" rr check
+cp "$TMP/R1.keep" "$RROOT/red-runs/R1.txt"
+sed -i 's/^exit: 0$/exit: 1/' "$RROOT/red-runs/R3.txt"
+expect "planted: green guard whose run exits 1"   1 "R3	guard	.*must end .exit: 0." rr check
 
 [ $fail = 0 ] && echo "# selftest: every planted failure caught, every control clean" || echo "# selftest: FAILED"
 exit $fail

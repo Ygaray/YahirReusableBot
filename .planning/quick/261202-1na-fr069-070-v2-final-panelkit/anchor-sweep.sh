@@ -10,8 +10,11 @@
 # --build (the unit's own verify after the build): nothing is appended; each sed runs on the REAL file in REPO's working
 #   tree alone, so a mandated line the build left out, or a file not built, fails as ANCHOR.
 # Base-line check (a row whose sed is `s/NEW/OLD/`, i.e. the build REPLACES the base line OLD by NEW): OLD, decoded from
-#   the sed, must be a whole line of the file at BASE in plan mode, and must be GONE from the real file in --build; either
-#   failure reports the row as ANCHOR. So a name the build deletes that is still present fails too.
+#   the sed, must be a whole line of the file at BASE in plan mode, and no line of the real file may be EQUAL to it in
+#   --build; either failure reports the row as ANCHOR. The check is whole-line only: a deleted base line left in place
+#   fails, but a deleted NAME surviving inside another line (a docstring) does not (change-list.sh and the R rows cover
+#   names; plan-check round 5 I-2).
+# A map row (`| X-n |`) with no parsable sed cell fails as ANCHOR (no parsable sed); it is never skipped (round 5 I-6).
 # usage: anchor-sweep.sh [--build] [REPO] [BASE] [PLAN]
 #   (defaults: this checkout, e1513f5 (the plan base), this unit's plan). Plan heads run `anchor-sweep.sh`; the build's
 #   verify runs `anchor-sweep.sh --build`.
@@ -51,6 +54,11 @@ with tempfile.TemporaryDirectory() as tmp:
         if not in_map or not re.match(r"^\| [A-Z]-\d+ \|", line):
             continue
         rid = line.split("|")[1].strip()
+        if not SED.search(line):
+            rows += 1
+            bad += 1
+            print(f"{rid}\t-\t0 changed\tANCHOR (no parsable sed)")
+            continue
         for m in SED.finditer(line):
             cmd, script, path = m.group(1), m.group(2), m.group(3)
             src = source(path)
