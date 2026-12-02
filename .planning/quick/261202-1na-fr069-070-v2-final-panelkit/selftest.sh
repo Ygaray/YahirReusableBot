@@ -1,18 +1,25 @@
 #!/bin/bash
-# quick 261202-1na selftest for anchor-sweep.sh and change-list.sh (standing order T-6278; D-2795, D-2799).
-# Works in a THROWAWAY DETACHED WORKTREE of REV (default HEAD), so it tests the scripts and the plan AS COMMITTED:
-#   part 1  each script exits 0 on the committed plan and tree;
-#   part 2  each planted failure in the worktree (or in a copy of the committed plan) exits 1 with its marker:
-#           a drifted mandated line (ANCHOR); an unlisted test that calls a changed name (module.name and alias.name);
-#           an unlisted test that imports a changed name BARE and calls it (D-2795); an unlisted file whose basename
-#           (or stem) is a substring of a path the table names (D-2799); a named path dropped from the table, or
-#           written as a basename only (D-2799: no basename credit). There is no schema chain: no tail-pin plant.
-#   part 3  the fixture rows kept from r2 (missing / duplicate / missing-file anchors, empty inputs, a near-miss control).
+# quick 261202-1na selftest for anchor-sweep.sh and change-list.sh (standing order T-6278; D-2795, D-2799; pre-check
+# §B B1 + n3). Works in a THROWAWAY DETACHED WORKTREE of REV (default HEAD), so it tests the scripts and the plan AS
+# COMMITTED:
+#   part 1  anchor-sweep.sh exits 0 in plan mode and change-list.sh exits 0; anchor-sweep.sh --build exits 1 at an
+#           unbuilt head and lists the rows the build has not made yet (A-29, the `_bindable` predicate, among them);
+#   part 2  each planted failure exits 1 with its marker: (a) a drifted MANDATED line (A-29's line rewritten in its
+#           Mandated block, not in the row) -> A-29 ANCHOR and nothing else; a drifted KEPT base line (A-2 rewritten in
+#           a commit used as BASE) -> A-2 ANCHOR; a build that writes A-3's replacement but keeps the deleted
+#           `_GATE_METHODS` line -> A-3 ANCHOR (base line still present); an unlisted test that calls a changed name
+#           (module.name and alias.name); an unlisted test that imports a changed name BARE and calls it (D-2795); an
+#           unlisted package module that imports a changed name RELATIVELY, bare or as a module alias (n3); an unlisted
+#           file whose basename (or stem) is a substring of a path the table names (D-2799); a named path dropped from
+#           the table, or written as a basename only (D-2799). There is no schema chain: no tail-pin plant.
+#   part 3  fixture rows (kept / new / replaced rows clean in plan mode, red then green in --build; missing, duplicate
+#           and missing-file anchors; empty inputs; a near-miss control).
 # The worktree is removed on exit. usage: selftest.sh [REV]     (exit 1 if any case is not as expected)
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 TOP=$(git -C "$HERE" rev-parse --show-toplevel); REL=${HERE#"$TOP"/}
 REV=$(git -C "$TOP" rev-parse "${1:-HEAD}")
+PBASE=e1513f50c970a2884e58a0912aa5e257cef9c6c6
 TMP=$(mktemp -d); WT="$TMP/wt"
 git -C "$TOP" worktree add -q --detach "$WT" "$REV" || { echo "WRONG  cannot create worktree of $REV"; exit 1; }
 trap 'git -C "$TOP" worktree remove --force "$WT" >/dev/null 2>&1; git -C "$TOP" worktree prune; rm -rf "$TMP"' EXIT
@@ -41,16 +48,43 @@ PY
 }
 
 # ---- part 1: as committed
-expect "committed: anchor sweep at base"          0 "# [0-9]+ ok, 0 FAIL" "$AS" "$PLAN" "$WT"
-expect "committed: anchor sweep --build"          0 "# [0-9]+ ok, 0 FAIL" "$AS" --build "$PLAN" "$WT"
+expect "committed: anchor sweep, plan mode"       0 "# [0-9]+ sed rows, 0 failing" "$AS" "$WT" "$PBASE" "$PLAN"
+expect "committed: anchor sweep --build, unbuilt" 1 $'A-29\t.*ANCHOR' "$AS" --build "$WT" "$PBASE" "$PLAN"
 expect "committed: change list"                   0 " 0 omission"          "$CL" "$PLAN" "$WT"
 reset_wt
 
 # ---- part 2: planted failures on the committed plan / tree
-# 2a drifted mandated line: anchor A-2's line edited in the real file
+# 2a' (B1 model case (a)) a drifted MANDATED line: A-29's predicate rewritten in its Mandated block, not in the row
+/usr/bin/python3 -I - "$PLAN" "$TMP/p2a.md" <<'PY'
+import sys
+s = open(sys.argv[1], encoding="utf-8").read().split("\n")
+old = "    if not (isinstance(view, PanelCloneView) and view._owner is owner and isinstance(owner, PanelKit)):"
+n = 0
+for i, l in enumerate(s):
+    if l == old:
+        s[i] = l.replace("view._owner is owner", "view.owner is owner"); n += 1
+open(sys.argv[2], "w", encoding="utf-8").write("\n".join(s))
+sys.exit(0 if n == 1 else 3)
+PY
+[ $? -eq 0 ] || { echo "WRONG  precondition: A-29's mandated line is not exactly once in the plan"; fail=1; }
+expect "planted: drifted mandated line (A-29)"    1 $'^A-29\t.*0 changed\tANCHOR' "$AS" "$WT" "$PBASE" "$TMP/p2a.md"
+expect "planted: ... and only that row fails"     1 "sed rows, 1 failing" "$AS" "$WT" "$PBASE" "$TMP/p2a.md"
+# 2a  a drifted KEPT base line: A-2's line edited and committed in the worktree, that commit used as BASE
 sed -i 's/^def _refuse_dynamic_items(items: list\[discord.ui.Item\]) -> None:/def _refuse_dynamic_items(items: list) -> None:/' \
   "$WT/yahir_reusable_bot/discord/panelkit.py"
-expect "planted: drifted mandated line (A-2)"     1 "A-2.*0 hits.*ANCHOR FAIL" "$AS" --build "$PLAN" "$WT"
+git -C "$WT" -c user.email=selftest@invalid -c user.name=selftest commit -qam "selftest: drifted A-2" \
+  || { echo "WRONG  precondition: cannot commit the drift"; fail=1; }
+DRIFT=$(git -C "$WT" rev-parse HEAD)
+expect "planted: drifted kept base line (A-2)"    1 $'^A-2\t.*0 changed\tANCHOR' "$AS" "$WT" "$DRIFT" "$PLAN"
+expect "planted: ... and only that row fails"     1 "sed rows, 1 failing" "$AS" "$WT" "$DRIFT" "$PLAN"
+git -C "$WT" checkout -q --detach "$REV"; reset_wt
+# 2r  a build that writes A-3's replacement line but keeps the deleted `_GATE_METHODS` line (--build)
+/usr/bin/python3 -I - "$WT/yahir_reusable_bot/discord/panelkit.py" <<'PY'
+import sys
+p = sys.argv[1]
+open(p, "a", encoding="utf-8").write("\n\ndef _descriptor_names(obj: object) -> list[str]:\n    return []\n")
+PY
+expect "planted: deleted base line still present (A-3)" 1 $'^A-3\t.*1 changed\tANCHOR \\(base line still present' "$AS" --build "$WT" "$PBASE" "$PLAN"
 reset_wt
 # 2b unlisted test calls a changed name: module.name spelling
 cat > "$WT/tests/test_planted_call.py" <<'PY'
@@ -82,6 +116,26 @@ def test_planted() -> None:
 PY
 expect "planted: unlisted bare import + call"     1 "OMISSION	tests/test_planted_bare.py	.*_require_panelkit\[(mod,|alias,)*import" "$CL" "$PLAN" "$WT"
 reset_wt
+# 2d' (n3) unlisted package module that imports a changed name RELATIVELY (bare, renamed) and calls it
+cat > "$WT/yahir_reusable_bot/discord/planted_rel.py" <<'PY'
+from .panelkit import _require_panelkit as door_check
+
+
+def planted() -> None:
+    door_check(object(), "door")
+PY
+expect "planted: unlisted relative bare import (n3)" 1 "OMISSION	yahir_reusable_bot/discord/planted_rel.py	.*_require_panelkit\[import" "$CL" "$PLAN" "$WT"
+reset_wt
+# 2d'' (n3) unlisted package module that imports the MODULE relatively under an alias and calls alias.name
+cat > "$WT/yahir_reusable_bot/discord/planted_rel_alias.py" <<'PY'
+from . import gateway as gw
+
+
+def planted() -> object:
+    return gw.summon_panel
+PY
+expect "planted: unlisted relative module alias (n3)" 1 "OMISSION	yahir_reusable_bot/discord/planted_rel_alias.py	.*summon_panel\[alias" "$CL" "$PLAN" "$WT"
+reset_wt
 # 2e unlisted file whose basename is a substring of a named path (D-2799)
 grep -qF '`yahir_reusable_bot/discord/panelkit.py`' "$PLAN" || { echo "WRONG  precondition: the plan no longer names yahir_reusable_bot/discord/panelkit.py"; fail=1; }
 printf 'from yahir_reusable_bot.discord.panelkit import PanelKit\n\nP = PanelKit\n' > "$WT/tests/panelkit.py"
@@ -99,7 +153,7 @@ expect "planted: $VICTIM dropped from the table" 1 "OMISSION	$VICTIM	" "$CL" "$T
 scope_edit "$TMP/p2h.md" "sec.replace('\`$VICTIM\`', '\`${VICTIM##*/}\`')"
 expect "planted: $VICTIM named by basename only" 1 "OMISSION	$VICTIM	" "$CL" "$TMP/p2h.md" "$WT"
 
-# ---- part 3: fixture rows kept from r2
+# ---- part 3: fixture rows (kept from r2, translated to the overlay format)
 R="$TMP/repo"; mkdir -p "$R/yahir_reusable_bot/discord" "$R/tests"
 cat > "$R/yahir_reusable_bot/discord/panelkit.py" <<'PY'
 def _require_panelkit(view, door):
@@ -115,11 +169,14 @@ mkplan() {
 cat > "$1" <<'MD'
 # fixture plan
 ## Anchor map
-| A-1 | yahir_reusable_bot/discord/panelkit.py | `def _require_panelkit(view, door):` |
-| A-2 | tests/test_x.py | `import _require_panelkit` |
-## Derived names
-- `_require_panelkit`
-- `build_render_view`
+| A-1 | `yahir_reusable_bot/discord/panelkit.py` | `sed -i '/^def _require_panelkit(view, door):$/d' yahir_reusable_bot/discord/panelkit.py` | kept | x |
+| A-2 | `tests/test_x.py` | `sed -i '/^from yahir_reusable_bot\.discord\.panelkit import _require_panelkit$/d' tests/test_x.py` | kept | x |
+| A-3 | `yahir_reusable_bot/discord/panelkit.py` | `sed -i 's/^def _bindable(view, owner):$/def build_render_view():/' yahir_reusable_bot/discord/panelkit.py` | replaced | x |
+
+Mandated in `yahir_reusable_bot/discord/panelkit.py`:
+```python
+def _bindable(view, owner):
+```
 ## Change scope
 | thing changed | users | handled how |
 |---|---|---|
@@ -127,19 +184,30 @@ cat > "$1" <<'MD'
 | `build_render_view` | `EXTENSION-GUIDE.md`:1 | unchanged because a doc mention |
 MD
 }
+addrow() {  # $1 plan, $2 row line: inserted before the Mandated block
+  /usr/bin/python3 -I - "$1" "$2" <<'PY'
+import sys
+p, row = sys.argv[1], sys.argv[2]
+s = open(p, encoding="utf-8").read()
+open(p, "w", encoding="utf-8").write(s.replace("\n\nMandated in", "\n" + row + "\n\nMandated in", 1))
+PY
+}
 P="$TMP/plan.md"; mkplan "$P"
-expect "fixture clean: anchor sweep at base"      0 "2 ok, 0 FAIL" "$AS" "$P" "$R" "$BASE"
+expect "fixture clean: anchor sweep, plan mode"   0 "3 sed rows, 0 failing" "$AS" "$R" "$BASE" "$P"
+expect "fixture: --build before the build"        1 $'A-3\t.*0 changed\tANCHOR \\(base line still present' "$AS" --build "$R" "$BASE" "$P"
+cp -a "$R" "$TMP/rb"; sed -i 's/^def build_render_view():$/def _bindable(view, owner):/' "$TMP/rb/yahir_reusable_bot/discord/panelkit.py"
+expect "fixture: --build after a correct build"   0 "3 sed rows, 0 failing" "$AS" --build "$TMP/rb" "$BASE" "$P"
 expect "fixture clean: change list"               0 " 0 omission"  "$CL" "$P" "$R"
-P1="$TMP/f1.md"; mkplan "$P1"; sed -i 's/^## Derived names/| A-3 | yahir_reusable_bot\/discord\/panelkit.py | `def no_such_anchor():` |\n## Derived names/' "$P1"
-expect "fixture: missing anchor"                  1 "A-3.*0 hits.*ANCHOR FAIL" "$AS" "$P1" "$R" "$BASE"
-P2="$TMP/f2.md"; mkplan "$P2"; sed -i 's/^## Derived names/| A-4 | yahir_reusable_bot\/discord\/panelkit.py | `    return` |\n## Derived names/' "$P2"
-expect "fixture: duplicate anchor"                1 "A-4.*2 hits.*ANCHOR FAIL" "$AS" "$P2" "$R" "$BASE"
-P3="$TMP/f3.md"; mkplan "$P3"; sed -i 's/^## Derived names/| A-5 | tests\/test_gone.py | `x = 1` |\n## Derived names/' "$P3"
-expect "fixture: anchor file missing"             1 "A-5.*0 hits.*ANCHOR FAIL" "$AS" "$P3" "$R" "$BASE"
+P1="$TMP/f1.md"; mkplan "$P1"; addrow "$P1" "| A-4 | \`yahir_reusable_bot/discord/panelkit.py\` | \`sed -i '/^def no_such_anchor():\$/d' yahir_reusable_bot/discord/panelkit.py\` | kept | x |"
+expect "fixture: missing anchor"                  1 $'A-4\t.*0 changed\tANCHOR' "$AS" "$R" "$BASE" "$P1"
+P2="$TMP/f2.md"; mkplan "$P2"; addrow "$P2" "| A-5 | \`yahir_reusable_bot/discord/panelkit.py\` | \`sed -i '/^    return/d' yahir_reusable_bot/discord/panelkit.py\` | kept | x |"
+expect "fixture: duplicate anchor"                1 $'A-5\t.*2 changed\tANCHOR' "$AS" "$R" "$BASE" "$P2"
+P3="$TMP/f3.md"; mkplan "$P3"; addrow "$P3" "| A-6 | \`tests/test_gone.py\` | \`sed -i '/^x = 1\$/d' tests/test_gone.py\` | kept | x |"
+expect "fixture: anchor file missing"             1 $'A-6\t.*0 changed\tANCHOR' "$AS" "$R" "$BASE" "$P3"
 cp -a "$R" "$TMP/r7"; echo "x = _require_panelkit_v2" > "$TMP/r7/tests/test_near.py"
 expect "fixture control: near-miss name not a hit" 0 " 0 omission" "$CL" "$P" "$TMP/r7"
 P8="$TMP/f8.md"; printf '# empty\n## Change scope\n| `a.py` | b | c |\n' > "$P8"
-expect "fixture: empty anchor map fails closed"   1 "no '## Anchor map' rows" "$AS" "$P8" "$R" "$BASE"
+expect "fixture: empty anchor map fails closed"   1 "# 0 sed rows" "$AS" "$R" "$BASE" "$P8"
 expect "fixture: empty names fail closed"         1 "0 derived names" "$CL" "$P8" "$R"
 P9="$TMP/f9.md"; mkplan "$P9"; sed -i '/^| thing changed/,$d' "$P9"; printf -- '- `tests/test_x.py`\n' >> "$P9"
 expect "fixture: a list line is not a table cell" 1 "0 scope paths" "$CL" "$P9" "$R"

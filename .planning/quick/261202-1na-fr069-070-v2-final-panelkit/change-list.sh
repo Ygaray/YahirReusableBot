@@ -1,13 +1,14 @@
 #!/bin/bash
 # quick 261202-1na DERIVED change-list grep (standing order T-6278; D-2795 three spellings; D-2799 exact paths).
-# Every name under the plan's "## Derived names" (`- `name`` lines: each identifier the plan changes, removes or calls
-# into) is grepped over REPO/yahir_reusable_bot, REPO/tests, REPO/docs (absent in this repo), REPO/scripts and every
+# Every name the plan changes, removes or calls into is DERIVED from the plan (n2): each backticked identifier in the
+# FIRST cell ("thing changed") of a table row under "## Change scope" (nothing typed into a separate list). Each is grepped over REPO/yahir_reusable_bot, REPO/tests, REPO/docs (absent in this repo), REPO/scripts and every
 # top-level REPO/*.md, in these spellings:
 #   mod    `module.name`  — the full dotted module that defines the name at top level (derived by AST, re-exports in a
 #                           package __init__ included), e.g. `yahir_reusable_bot.discord.panelkit._require_panelkit`;
 #   alias  `alias.name`   — every module alias the repo uses for that module (derived by AST from `import m as a`,
 #                           `from pkg import mod [as a]`), plus the module's last component (`panelkit.name`);
-#   import the BARE name (and any `as` rename) in every file that imports it (`from module import name`, by AST);
+#   import the BARE name (and any `as` rename) in every file that imports it (`from module import name`, by AST),
+#          relative imports included (`from .panelkit import name`, `from . import panelkit as pk`; n3);
 #   word   the bare name as a whole word anywhere (docstrings, docs, attribute calls `obj.name`; the only spelling for
 #          a name with no top-level owner in the repo, such as a method or a discord.py attribute).
 # "Named" means the EXACT repo path (D-2799): a hit file counts as named only when its full repo-relative path is a
@@ -30,18 +31,19 @@ sec, names, scope = None, [], set()
 for line in open(plan, encoding="utf-8"):
     if line.startswith("## "):
         h = line.strip().lower()
-        sec = "names" if h.startswith("## derived names") else "scope" if h.startswith("## change scope") else None
+        sec = "scope" if h.startswith("## change scope") else None
         continue
-    if sec == "names":
-        m = re.match(r"^\s*-\s*`([^`]+)`", line)
-        if m:
-            names.append(m.group(1))
-    elif sec == "scope" and line.lstrip().startswith("|") and not re.match(r"^\s*\|[\s|:-]+\|\s*$", line):
-        for cell in line.strip().strip("|").split("|"):
+    if sec == "scope" and line.lstrip().startswith("|") and not re.match(r"^\s*\|[\s|:-]+\|\s*$", line):
+        cells = line.strip().strip("|").split("|")
+        if cells[0].strip().lower() != "thing changed":
+            for tok in re.findall(r"`([^`]+)`", cells[0]):
+                if re.fullmatch(r"[A-Za-z_]\w*", tok) and tok not in names:
+                    names.append(tok)
+        for cell in cells:
             scope.update(PATH_TOKEN.findall(cell))
 if not names or not scope:
-    print(f"FAIL: plan lists {len(names)} derived names and {len(scope)} scope paths in Change scope table cells "
-          "(both must be non-empty)"); sys.exit(1)
+    print(f"FAIL: plan gives {len(names)} derived names (first Change scope cells) and {len(scope)} scope paths in "
+          "Change scope table cells (both must be non-empty)"); sys.exit(1)
 
 # ---- the files scanned
 files = []
@@ -59,6 +61,15 @@ for p in files:
 def modname(rel):
     parts = rel[:-3].split("/")
     return ".".join(parts[:-1] if parts[-1] == "__init__" else parts)
+
+def absmod(rel, n):  # the absolute module an ImportFrom names (relative imports resolved against rel's package, n3)
+    if not n.level:
+        return n.module
+    pkg = modname(rel).split(".") if rel.endswith("__init__.py") else modname(rel).split(".")[:-1]
+    if n.level - 1 > len(pkg):
+        return None
+    head = pkg[: len(pkg) - (n.level - 1)]
+    return ".".join(head + ([n.module] if n.module else [])) or None
 trees = {}
 for rel, s in src.items():
     if rel.endswith(".py"):
@@ -79,8 +90,8 @@ for rel, t in trees.items():
             d.update(x.id for x in n.targets if isinstance(x, ast.Name))
         elif isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name):
             d.add(n.target.id)
-        elif isinstance(n, ast.ImportFrom) and n.module and n.level == 0 and rel.endswith("__init__.py"):
-            d.update(a.asname or a.name for a in n.names)  # a package re-export
+        elif isinstance(n, ast.ImportFrom) and absmod(rel, n) and rel.endswith("__init__.py"):
+            d.update(a.asname or a.name for a in n.names)  # a package re-export (absolute or relative)
     defs[modname(rel)] = d
 
 # imports per file: module aliases (alias -> module) and bare imports (local name -> (module, name))
@@ -91,12 +102,13 @@ for rel, t in trees.items():
             for a in n.names:
                 if a.asname and a.name in modules:
                     aliases.setdefault(a.name, set()).add(a.asname)
-        elif isinstance(n, ast.ImportFrom) and n.module and n.level == 0:
+        elif isinstance(n, ast.ImportFrom) and absmod(rel, n):
+            mod = absmod(rel, n)
             for a in n.names:
-                full = f"{n.module}.{a.name}"
+                full = f"{mod}.{a.name}"
                 if full in modules:
                     aliases.setdefault(full, set()).add(a.asname or a.name)
-                elif n.module in modules:
+                elif mod in modules:
                     bare.setdefault(rel, {}).setdefault(a.name, set()).add(a.asname or a.name)
 
 def rx(s):
