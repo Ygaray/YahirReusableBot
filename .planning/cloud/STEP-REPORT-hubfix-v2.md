@@ -1,4 +1,4 @@
-RESULT: PARTIAL (round 8 plan-check not clean: 0 BLOCKER, 1 WARNING R8-01 S-489 wording kept in three probe assertion messages and one probe test name; R7-01..R7-05 closed; plan NOT re-sealed)
+RESULT: DONE
 
 # Step report — hub fix FR-069/FR-070 v2 (final PanelKit, redesign-lite), quick 261202-1na
 
@@ -1189,3 +1189,91 @@ gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x6
 `gitleaks_8.30.1_checksums.txt`. `gitleaks detect --source . --log-opts=1e240be..HEAD` ran before each push: e6e88da had
 no leaks (pushed as a fast-forward).
 Result: no leaks found over 1e240be..HEAD (e6e88da and the round 8 report commit). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch, no tag, no PR, no merge. Next step (owner-gated): one small fold of R8-01 (plus R8-02/R8-03 INFO), a fresh check, then re-seal.
+
+## Review r1 fold c
+
+One small planner revision for the round 8 findings R8-01..R8-03, then one fresh plan-checker round (round 9). Planning
+docs and probes only: `git diff 7659472..HEAD` on `yahir_reusable_bot/` and `tests/` is empty. Branch
+`cloud/hub-fix-fr069-070-v2`, fast-forward from 7659472: b6fe1d5 (the fold; pushed after a clean gitleaks), then the
+commit carrying this report. yahir-rig b3de07a read-only (only docs/triage/precheck-redruns.py). yahir-gsd
+origin/personal 53c2638, `npm ci` + `npm run build:lib` local only.
+
+### Result
+**DONE.** The round 9 checker (opus, fresh) returned **PASSED: 0 BLOCKER, 0 WARNING, 2 INFO**. The plan is re-sealed.
+The two INFO items (R9-01, R9-02) stay open as advisories, so the checked plan is the sealed plan.
+
+### R8 finding -> where it is held
+| Finding | Where (plan b6fe1d5) | Round 9 |
+|---|---|---|
+| R8-01 WARNING (S-489) | Probes: `red-probes/test_r3_routes_probe.py` l.58 renamed `test_r3_codex_walk_children_override_hides_an_unlisted_views_items`; messages l.80, l.99 and `red-probes/test_v2_pending_probe.py` l.134 now "non-operator reached an unlisted View's item ...". Both probes re-run on e1513f5 code (detached worktree, probe copied into its tests/): r3 7 failed -> 7 failed; pending 441 failed / 25 passed -> 441 failed / 25 passed (all 466 ids same outcome). Extracts re-cut in the same shape: `r3-probe-output-e1513f5.txt` 25 lines (lines 5 and 8 are the reworded messages), `pending-probe-output-e1513f5.txt` 295 lines (lines 2, 3, 5 header and the four R3 `reason:` lines). Plan: R2/R3 cells (l.329-330) quote the saved lines word for word; Task 1 (b) (l.267) neutral-wording clause; revision log "review r1 fold c" (l.994-1012); check-inputs.txt §9 (re-runs, extract recipe) and §10 (word grep) | CLOSED |
+| R8-02 INFO | l.170 (owner-holding paragraph) and l.846 (threat-model `__class__`-property row): "(at the doors and hub binds; Out of model 3)" | CLOSED (R9-02 INFO leftover) |
+| R8-03 INFO | `spec(_set)?=Panel(Kit\|CloneView)\|create_autospec\(Panel(Kit\|CloneView)` in change 16 (l.467) and Task 3 (l.284); `MagicMock(spec_set=PanelKit)` in change 12 (l.463) and the X-14 Mandated `**Test doubles:**` line (l.772); the X-14 anchor still matches | CLOSED (R9-01 INFO leftover) |
+
+### Script outputs (fold head b6fe1d5; YAHIR_RIG=/home/user/yahir-rig; run by planner, orchestrator and checker)
+| Script | Exit | Key line |
+|---|---|---|
+| anchor-sweep.sh (plan mode) | 0 | `# 141 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)` |
+| anchor-sweep.sh --build (unbuilt head, must FAIL) | 1 | `# 141 sed rows, 97 failing; mode: --build (real files)` (47 new + 50 replaced) |
+| simulated correct build (e1513f5 worktree + 92 Mandated lines over 12 files, 50 replaced OLD lines removed), --build | 0 | `# 141 sed rows, 0 failing` (planner and checker independently; worktrees removed) |
+| change-list.sh | 0 | `# 17 files covered, 0 omission(s)` |
+| selftest.sh (HEAD b6fe1d5) | 0 | 48 ok; `# selftest: every planted failure caught, every control clean` |
+| precheck-redruns.py check <plan> --json | 0 | `{"q2": [], "rows": 53, "build": 53}` |
+| redruns.sh check (unbuilt, must FAIL) | 1 | `# 53 red row(s), 21 guard row(s) selected, 74 failing` |
+| redruns.sh check, YAHIR_RIG unset | 2 | fails loudly (planner and checker) |
+| probes on e1513f5 code | — | r3: 7 failed (before and after); pending: 441 failed, 25 passed (before and after) |
+
+### S-489 grep (final)
+`grep -rniE 'bypass|rogue|hostile|attack|exploit|malicious'` over the task dir (all scripts, probes, saved outputs,
+check-inputs.txt, the plan, PLAN-CHECK.md and PLAN-CHECK-r9.md), leaving out the saved verdicts:
+```
+261202-1na-PLAN.md:353
+261202-1na-PLAN.md:406
+261202-1na-PLAN.md:569
+261202-1na-PLAN.md:824
+261202-1na-PLAN.md:987
+261202-1na-PLAN.md:988
+261202-1na-PLAN.md:1007
+261202-1na-PLAN.md:1008
+check-inputs.txt:358
+PLAN-CHECK.md:75
+```
+Kept on purpose:
+- **Inherited e1513f5 test identifiers** (library code and tests stay untouched in a plan step): plan l.353 (R49), l.406
+  (R48), l.569 (T-12), l.824 (Change scope) and check-inputs.txt l.358 (change-list output) cite `ROGUE_FILES`,
+  `test_a_rogue_file_makes_the_guard_red`, `test_an_in_place_bypass_makes_the_guard_red` and the `rogue.py` file those
+  tests write (tests/test_panel_view_sites.py). Plan l.987-988 (fold b log) and l.1007-1008 (fold c log) name that
+  same exception.
+- **Verbatim saved review verdicts:** PLAN-CHECK.md l.75 (round 7 summary quoting the then-current local name), and the
+  excluded `review-r1/*` and `PLAN-CHECK-r1..r8.md`.
+- No hit under red-probes/, in any script or in PLAN-CHECK-r9.md.
+
+### Checker verdict (round 9, **opus**, fresh): PASSED
+0 BLOCKER, 0 WARNING, 2 INFO (full text in `PLAN-CHECK-r9.md`; summary in `PLAN-CHECK.md`):
+- **R9-01 INFO:** the pre-tag consumer grep misses module-qualified (`spec=panelkit.PanelKit`) and spaced
+  (`spec = PanelKit`) spellings. A missed double fails loudly with TypeError in the repin's test run.
+- **R9-02 INFO:** the l.846 qualifier leaves out the registration point, which the row's own mitigation list includes.
+  The row claims less than the plan delivers.
+
+### Seal
+GSD gate (gate files excluded from git via .git/info/exclude): new `plan-open` attempt 3752297d…; `plan-check-record`
+cycle 1 `--begin`, then `--finish` with verdict `passed` (0 blockers, 0 warnings); `plan-seal --exit-kind plan-phase`
+outcome `not_required` (quick task), check `checked`/`passed`; it wrote `.gsd-stage-plan.done.json`. A first seal call
+with `--exit-kind converged` was refused (`bad_exit_kind`, owner plan-phase) and changed nothing.
+
+### Plan size and estimate
+- 1014 lines (was 995), 228,998 bytes, 3 tasks.
+- 74 table rows (53 red-first: 31 R + 22 MP; 21 guards); 73 saved run files; 141 anchor rows (44 kept, 47 new, 50
+  replaced); 92 Mandated lines over 12 files.
+- **Estimated build time: 10-12.5 h** (planner; unchanged because the fold adds no build work). Checker: 10.5-13 h.
+
+### Wall time and tokens
+- Wall time: started 05:06Z; planner returned about 05:14Z; checker verdict about 05:19Z; report about 05:22Z (about
+  16 min).
+- Planner agent (opus, general-purpose, fresh): 146,818 tokens, 55 tool uses, 414 s.
+- Checker agent (opus, general-purpose, fresh): 90,431 tokens, 25 tool uses, 189 s.
+- The orchestrator's own count is not visible.
+
+### gitleaks
+gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x64); its sha256 matched
+`gitleaks_8.30.1_checksums.txt`. `gitleaks detect --source . --log-opts=7659472..HEAD` ran before each push: b6fe1d5 had
+no leaks (pushed as a fast-forward).

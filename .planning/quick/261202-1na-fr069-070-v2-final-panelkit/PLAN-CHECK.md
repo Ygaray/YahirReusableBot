@@ -1,4 +1,4 @@
-# PLAN-CHECK — quick 261202-1na (round 8 after review r1 fold b: ISSUES FOUND, 0 BLOCKER, 1 WARNING, 2 INFO — NOT sealed)
+# PLAN-CHECK — quick 261202-1na (round 9 after review r1 fold c: PASSED, 0 BLOCKER, 0 WARNING, 2 INFO — sealed)
 
 | Round | Checker | Verdict | Open after round |
 |---|---|---|---|
@@ -9,9 +9,10 @@
 | 5 | fresh gsd-plan-checker (**opus**), scope = the §B fold (B1/B2, n1-n4) | ISSUES FOUND: 0 BLOCKER, 2 WARNING (W-1, W-2), 6 INFO (I-1..I-6) | fixed by the round 5 fold |
 | 6 | fresh gsd-plan-checker (**opus**), scope = the round 5 fold (40ab456..34556c0) | PASSED: 0 BLOCKER, 0 WARNING, 5 INFO (N-1..N-5) | clean; sealed (seal superseded by the review r1 fold) |
 | 7 | fresh gsd-plan-checker (**opus**), scope = the review r1 fold (918260f..c1ed0e4) | ISSUES FOUND: 1 BLOCKER (R7-01), 2 WARNING (R7-02, R7-03), 2 INFO (R7-04, R7-05) | fixed by review r1 fold b (R7-03 partly; see R8-01) |
-| 8 | fresh gsd-plan-checker (**opus**), scope = review r1 fold b (1e240be..e6e88da) | ISSUES FOUND: 0 BLOCKER, 1 WARNING (R8-01), 2 INFO (R8-02, R8-03) | **open; NOT sealed** |
+| 8 | fresh gsd-plan-checker (**opus**), scope = review r1 fold b (1e240be..e6e88da) | ISSUES FOUND: 0 BLOCKER, 1 WARNING (R8-01), 2 INFO (R8-02, R8-03) | fixed by review r1 fold c |
+| 9 | fresh gsd-plan-checker (**opus**), scope = review r1 fold c (7659472..b6fe1d5) | PASSED: 0 BLOCKER, 0 WARNING, 2 INFO (R9-01, R9-02) | **clean; sealed** |
 
-Full verdicts: `PLAN-CHECK-r1.md`, `PLAN-CHECK-r2.md`, `PLAN-CHECK-r3.md`, `PLAN-CHECK-r4.md`, `PLAN-CHECK-r5.md`, `PLAN-CHECK-r6.md`, `PLAN-CHECK-r7.md`, `PLAN-CHECK-r8.md`. Round 3 was a one-step close-out ordered
+Full verdicts: `PLAN-CHECK-r1.md`, `PLAN-CHECK-r2.md`, `PLAN-CHECK-r3.md`, `PLAN-CHECK-r4.md`, `PLAN-CHECK-r5.md`, `PLAN-CHECK-r6.md`, `PLAN-CHECK-r7.md`, `PLAN-CHECK-r8.md`, `PLAN-CHECK-r9.md`. Round 3 was a one-step close-out ordered
 by the owner (one planner revision + one fresh check). The check was not clean, so the seal was NOT forced.
 GSD gate (cloud session, files excluded from git): a new `plan-open` attempt; `plan-check-record` cycle 3 finished
 with verdict `issues` (0 blockers, 1 warning); `plan-seal` not run.
@@ -93,3 +94,18 @@ Open:
 - **R8-03 (INFO):** the pre-tag spec-mock grep misses `spec_set=`; use `spec(_set)?=Panel(Kit|CloneView)` (and X-14).
 GSD gate (cloud session, gate files excluded from git): new `plan-open` attempt c4bd250e…; `plan-check-record` cycle 1
 `--begin`, then `--finish` with verdict `issues` (0 blockers, 1 warning); `plan-seal` NOT run.
+
+## Round 9 (review r1 fold c: R8-01..R8-03) — clean, re-sealed
+Closed: R8-01 (probe messages and the r3 test name reworded to neutral wording; both probes re-run on e1513f5 with
+unchanged counts, r3 7 failed, pending 441 failed / 25 passed; both extracts re-cut in the same shape, R2 "line 5" and
+R3 "line 8" quoted word for word; Task 1 (b) neutral-wording clause), R8-02 (qualifier at l.170 and l.846), R8-03
+(`spec(_set)?=Panel(Kit|CloneView)` in change 16 and Task 3; `spec_set=` in change 12 and the X-14 line). The checker
+re-ran every script, its own simulated build (141/141) and both probes. Advisory INFO left open (not folded, so the
+checked plan stays the sealed plan):
+- **R9-01:** the pre-tag consumer grep misses module-qualified (`spec=panelkit.PanelKit`) and spaced (`spec = PanelKit`)
+  spellings; a missed double fails loudly with TypeError in the repin's test run.
+- **R9-02:** the l.846 qualifier leaves out the registration point that the row's own mitigation list includes
+  (claims less than delivered).
+GSD gate (cloud session, gate files excluded from git): new `plan-open` attempt 3752297d…; `plan-check-record` cycle 1
+`--begin`, then `--finish` with verdict `passed` (0 blockers, 0 warnings); `plan-seal` outcome `not_required` (quick
+task), check `checked`/`passed`, wrote `.gsd-stage-plan.done.json`.
