@@ -103,81 +103,91 @@ yahir_reusable_bot/discord/panelkit.py
   A-27	line 286	1 hit	ok	return self._owner
   A-28	line 289	1 hit	ok	return await self._owner.interaction_check(interaction)
 # 91 ok, 0 FAIL
-exit=0
+exit 0
 
 ## anchor-sweep.sh --build (real files)
 # 91 ok, 0 FAIL
-exit=0
+exit 0
 
 ## change-list.sh
-# change list — 51 derived names, 16 files hit, 20 files in Change scope
-PanelKit	13 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_gateway.py, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit.py, tests/test_panelkit_clone_gate.py, tests/test_panelkit_dynamic_item_refusal.py, tests/test_summon_panel_factory_type.py, yahir_reusable_bot/discord/__init__.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
-PanelCloneView	9 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit_clone_gate.py, tests/test_summon_panel_factory_type.py, yahir_reusable_bot/discord/__init__.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
-__init_subclass__	1 file(s)	yahir_reusable_bot/discord/panelkit.py
-_GATE_METHODS	1 file(s)	yahir_reusable_bot/discord/panelkit.py
-_replaced_gate_methods	1 file(s)	yahir_reusable_bot/discord/panelkit.py
-_refuse_gate_override	1 file(s)	yahir_reusable_bot/discord/panelkit.py
-_assert_registrable	1 file(s)	yahir_reusable_bot/discord/panelkit.py
-_PANELKIT_GATE	1 file(s)	yahir_reusable_bot/discord/panelkit.py
-_CLONE_GATE	1 file(s)	yahir_reusable_bot/discord/panelkit.py
-_require_panelkit	5 file(s)	CHANGELOG.md, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
-_refuse_dynamic_items	1 file(s)	yahir_reusable_bot/discord/panelkit.py
-_start_listening_from_store	5 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, yahir_reusable_bot/discord/panelkit.py
-_arm_view_on_running_loop	1 file(s)	yahir_reusable_bot/discord/gateway.py
-_SUMMON_ARMERS	1 file(s)	yahir_reusable_bot/discord/gateway.py
-_armers	1 file(s)	yahir_reusable_bot/discord/gateway.py
-build_render_view	9 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit_clone_gate.py, tests/test_panelkit_dynamic_item_refusal.py, tests/test_summon_panel_factory_type.py, yahir_reusable_bot/discord/__init__.py, yahir_reusable_bot/discord/panelkit.py
-_build_clone_view	3 file(s)	CHANGELOG.md, tests/test_panelkit_clone_gate.py, yahir_reusable_bot/discord/panelkit.py
-interaction_check	11 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit.py, tests/test_panelkit_clone_gate.py, tests/test_panelkit_dynamic_item_refusal.py, tests/test_summon_panel_factory_type.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
-is_finished	6 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
-_stop_requested	1 file(s)	yahir_reusable_bot/discord/panelkit.py
-add_item	6 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, yahir_reusable_bot/discord/panelkit.py
-walk_children	2 file(s)	CHANGELOG.md, yahir_reusable_bot/discord/panelkit.py
-_owner	1 file(s)	yahir_reusable_bot/discord/panelkit.py
-setup_hook	8 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit_dynamic_item_refusal.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
-summon_panel	11 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_discord_surface.py, tests/test_gateway.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit.py, tests/test_summon_panel_factory_type.py, yahir_reusable_bot/discord/__init__.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
-build_client	12 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, scripts/new_consumer.py, tests/test_gateway.py, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit_dynamic_item_refusal.py, tests/test_reporting_hooks.py, yahir_reusable_bot/discord/__init__.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
-on_command	3 file(s)	tests/test_panelkit.py, tests/test_panelkit_clone_gate.py, yahir_reusable_bot/discord/panelkit.py
-_safe_error_edit	2 file(s)	tests/test_panelkit_clone_gate.py, yahir_reusable_bot/discord/panelkit.py
-edit_message	6 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit_clone_gate.py, yahir_reusable_bot/discord/panelkit.py
-edit_original_response	3 file(s)	EXTENSION-GUIDE.md, tests/test_panelkit_clone_gate.py, yahir_reusable_bot/discord/panelkit.py
-add_view	9 file(s)	CHANGELOG.md, EXTENSION-GUIDE.md, tests/test_gateway_offloop_view.py, tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py, tests/test_panelkit_clone_gate.py, tests/test_panelkit_dynamic_item_refusal.py, yahir_reusable_bot/discord/gateway.py, yahir_reusable_bot/discord/panelkit.py
-store_view	2 file(s)	tests/test_panel_gate_one_door.py, tests/test_panel_view_sites.py
-PanelFactory	2 file(s)	CHANGELOG.md, yahir_reusable_bot/discord/gateway.py
-_build_children	1 file(s)	yahir_reusable_bot/discord/panelkit.py
-guard_violations	1 file(s)	tests/test_panel_view_sites.py
-helper_violations	1 file(s)	tests/test_panel_view_sites.py
-view_site_violations	1 file(s)	tests/test_panel_view_sites.py
-view_kwarg_sites	1 file(s)	tests/test_panel_view_sites.py
-IN_PLACE_EDITS	1 file(s)	tests/test_panel_view_sites.py
-ROGUE_FILES	1 file(s)	tests/test_panel_view_sites.py
-GATED_CLASSES	1 file(s)	tests/test_panel_view_sites.py
-BIND_CALLS	1 file(s)	tests/test_panel_view_sites.py
-HELPER	1 file(s)	tests/test_panel_view_sites.py
-DISCORD_PKG	1 file(s)	tests/test_panel_view_sites.py
-_is_helper_call	1 file(s)	tests/test_panel_view_sites.py
-_is_gated_view	1 file(s)	tests/test_panel_view_sites.py
-_is_gated_call	1 file(s)	tests/test_panel_view_sites.py
-_is_panelkit_receiver	1 file(s)	tests/test_panel_view_sites.py
-_is_panelkit_self	1 file(s)	tests/test_panel_view_sites.py
-_bind_sites	1 file(s)	tests/test_panel_view_sites.py
-double_star_violations	1 file(s)	tests/test_panel_view_sites.py
-# 16 files covered, 0 omission(s)
-exit=0
+# change list — 52 derived names, 17 files hit, 24 exact paths in Change scope cells
+# spellings: mod = module.name, alias = alias.name, import = bare name in a file that imports it, word = whole word
+PanelKit	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.panelkit	13 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway.py[import,word], tests/test_gateway_offloop_view.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[import,word], tests/test_panelkit_clone_gate.py[import,word], tests/test_panelkit_dynamic_item_refusal.py[import,word], tests/test_summon_panel_factory_type.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[mod,import,word], yahir_reusable_bot/discord/panelkit.py[word]
+PanelCloneView	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.panelkit	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[import,word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+__init_subclass__	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_GATE_METHODS	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_replaced_gate_methods	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_refuse_gate_override	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_assert_registrable	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_PANELKIT_GATE	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_CLONE_GATE	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_require_panelkit	owner: yahir_reusable_bot.discord.panelkit	5 file(s)	CHANGELOG.md[alias,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[mod,alias,word], yahir_reusable_bot/discord/gateway.py[import,word], yahir_reusable_bot/discord/panelkit.py[word]
+_refuse_dynamic_items	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+_start_listening_from_store	owner: -	5 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_arm_view_on_running_loop	owner: yahir_reusable_bot.discord.gateway	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
+_SUMMON_ARMERS	owner: yahir_reusable_bot.discord.gateway	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
+_armers	owner: -	1 file(s)	yahir_reusable_bot/discord/gateway.py[word]
+build_render_view	owner: -	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/__init__.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_build_clone_view	owner: -	3 file(s)	CHANGELOG.md[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+interaction_check	owner: -	11 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+is_finished	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_stop_requested	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+add_item	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+walk_children	owner: -	2 file(s)	CHANGELOG.md[word], yahir_reusable_bot/discord/panelkit.py[word]
+_owner	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+owner	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], scripts/new_consumer.py[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/config/holder.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+setup_hook	owner: -	8 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+summon_panel	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.gateway	11 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_discord_surface.py[import,word], tests/test_gateway.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit.py[word], tests/test_summon_panel_factory_type.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+build_client	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.gateway	12 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], scripts/new_consumer.py[word], tests/test_gateway.py[import,word], tests/test_gateway_offloop_view.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit_dynamic_item_refusal.py[import,word], tests/test_reporting_hooks.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+on_command	owner: -	3 file(s)	tests/test_panelkit.py[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_safe_error_edit	owner: -	2 file(s)	tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+edit_message	owner: -	6 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+edit_original_response	owner: -	3 file(s)	EXTENSION-GUIDE.md[word], tests/test_panelkit_clone_gate.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+add_view	owner: -	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+store_view	owner: -	2 file(s)	tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word]
+PanelFactory	owner: yahir_reusable_bot.discord.gateway	2 file(s)	CHANGELOG.md[word], yahir_reusable_bot/discord/gateway.py[word]
+_build_children	owner: -	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+guard_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+helper_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+view_site_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+view_kwarg_sites	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+IN_PLACE_EDITS	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+ROGUE_FILES	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+GATED_CLASSES	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+BIND_CALLS	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+HELPER	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+DISCORD_PKG	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+_is_helper_call	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+_is_gated_view	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+_is_gated_call	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+_is_panelkit_receiver	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+_is_panelkit_self	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+_bind_sites	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+double_star_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_panel_view_sites.py[word]
+# 17 files covered, 0 omission(s)
+exit 0
 
 ## selftest.sh
-ok     clean: anchor sweep at base (exit 0, shows '2 ok, 0 FAIL')
-ok     clean: anchor sweep --build (real files) (exit 0, shows '2 ok, 0 FAIL')
-ok     clean: change list (exit 0, shows '0 omission')
-ok     planted: missing anchor caught (exit 1, shows 'A-3.*0 hits.*FAIL')
-ok     planted: duplicate anchor caught (exit 1, shows 'A-4.*2 hits.*FAIL')
-ok     planted: anchor file missing caught (exit 1, shows 'A-5.*0 hits.*FAIL')
-ok     planted: --build sees real-file drift (exit 1, shows 'A-1.*0 hits.*FAIL')
-ok     planted: scope omission caught (exit 1, shows 'OMISSION	tests/test_x.py')
-ok     planted: unlisted new file caught (exit 1, shows 'OMISSION	tests/test_planted.py')
-ok     control: near-miss name not a hit (exit 0, shows '0 omission')
-ok     planted: empty anchor map fails closed (exit 1, shows 'no '## Anchor map' rows')
-ok     planted: empty names fail closed (exit 1, shows '0 derived names')
-ok     planted on REAL plan: drop 'CHANGELOG.md' (exit 1, shows 'OMISSION	CHANGELOG.md')
+# selftest — scripts and plan as committed at d356398b159f, detached worktree /tmp/tmp.jiuNSuvMff/wt
+ok     committed: anchor sweep at base (exit 0, shows /# [0-9]+ ok, 0 FAIL/)
+ok     committed: anchor sweep --build (exit 0, shows /# [0-9]+ ok, 0 FAIL/)
+ok     committed: change list (exit 0, shows / 0 omission/)
+ok     planted: drifted mandated line (A-2) (exit 1, shows /A-2.*0 hits.*ANCHOR FAIL/)
+ok     planted: unlisted test calls module.name (exit 1, shows /OMISSION	tests/test_planted_call.py	.*_require_panelkit\[mod/)
+ok     planted: unlisted test calls alias.name (exit 1, shows /OMISSION	tests/test_planted_alias.py	.*summon_panel\[alias/)
+ok     planted: unlisted bare import + call (exit 1, shows /OMISSION	tests/test_planted_bare.py	.*_require_panelkit\[(mod,|alias,)*import/)
+ok     planted: basename-substring file (D-2799) (exit 1, shows /OMISSION	tests/panelkit.py	/)
+ok     planted: stem-substring doc (D-2799) (exit 1, shows /OMISSION	docs/gateway.md	/)
+ok     planted: tests/test_reporting_hooks.py dropped from the table (exit 1, shows /OMISSION	tests/test_reporting_hooks.py	/)
+ok     planted: tests/test_reporting_hooks.py named by basename only (exit 1, shows /OMISSION	tests/test_reporting_hooks.py	/)
+ok     fixture clean: anchor sweep at base (exit 0, shows /2 ok, 0 FAIL/)
+ok     fixture clean: change list (exit 0, shows / 0 omission/)
+ok     fixture: missing anchor (exit 1, shows /A-3.*0 hits.*ANCHOR FAIL/)
+ok     fixture: duplicate anchor (exit 1, shows /A-4.*2 hits.*ANCHOR FAIL/)
+ok     fixture: anchor file missing (exit 1, shows /A-5.*0 hits.*ANCHOR FAIL/)
+ok     fixture control: near-miss name not a hit (exit 0, shows / 0 omission/)
+ok     fixture: empty anchor map fails closed (exit 1, shows /no '## Anchor map' rows/)
+ok     fixture: empty names fail closed (exit 1, shows /0 derived names/)
+ok     fixture: a list line is not a table cell (exit 1, shows /0 scope paths/)
 # selftest: every planted failure caught, every control clean
-exit=0
+exit 0
