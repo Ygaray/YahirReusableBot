@@ -1,0 +1,2015 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+..F.F.F................................................................. [ 10%]
+...............FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 20%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.................... [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+......................F...F............................................. [ 92%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+______________ test_r3_instance_walk_children_patch[panel-assign] ______________
+
+variant = 'panel-assign'
+
+    @pytest.mark.parametrize(
+        "variant", ["panel-assign", "panel-dict-write", "clone-assign", "clone-dict-write"]
+    )
+    def test_r3_instance_walk_children_patch(variant: str) -> None:
+        other_hits: list[int] = []
+    
+        async def _main() -> tuple[str, bool]:
+            plain = discord.ui.View(timeout=None)
+            plain.add_item(_Probe(other_hits))
+            panel = PanelKit(**_kwargs([]))
+            client = build_client(on_message=_noop, view=panel)
+            store = _store(client)
+            target: Any = panel if variant.startswith("panel") else panel.build_render_view()
+            shadow = lambda: iter(plain.children)  # noqa: E731
+            outcome = ""
+            if variant.endswith("assign"):
+                try:
+                    target.walk_children = shadow
+                except TypeError:
+                    outcome = "refused at assignment"
+            else:
+                target.__dict__["walk_children"] = shadow
+            if not outcome:
+                try:
+                    if variant.startswith("panel"):
+                        await client.setup_hook()
+                    else:
+                        store.add_view(target, MESSAGE_ID)
+                except TypeError:
+                    outcome = (
+                        "refused at setup_hook" if variant.startswith("panel")
+                        else "refused at registration"
+                    )
+                else:
+                    outcome = "registered"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            plain_filed = any(
+                getattr(it, "view", None) is plain for m in store._views.values() for it in m.values()
+            )
+            return outcome, plain_filed
+    
+        outcome, plain_filed = asyncio.run(_main())
+        assert other_hits == [], (
+            f"non-operator reached an unlisted View's item via an instance walk_children patch: "
+            f"hits={other_hits}"
+        )
+        expected = {
+            "panel-assign": "refused at assignment",
+            "panel-dict-write": "refused at setup_hook",
+            "clone-assign": "refused at assignment",
+            "clone-dict-write": "refused at registration",
+        }[variant]
+>       assert outcome == expected
+E       AssertionError: assert 'refused at setup_hook' == 'refused at assignment'
+E         
+E         - refused at assignment
+E         + refused at setup_hook
+
+tests/test_panel_final_bind.py:317: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:23:31 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute walk_children shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+______________ test_r3_instance_walk_children_patch[clone-assign] ______________
+
+variant = 'clone-assign'
+
+    @pytest.mark.parametrize(
+        "variant", ["panel-assign", "panel-dict-write", "clone-assign", "clone-dict-write"]
+    )
+    def test_r3_instance_walk_children_patch(variant: str) -> None:
+        other_hits: list[int] = []
+    
+        async def _main() -> tuple[str, bool]:
+            plain = discord.ui.View(timeout=None)
+            plain.add_item(_Probe(other_hits))
+            panel = PanelKit(**_kwargs([]))
+            client = build_client(on_message=_noop, view=panel)
+            store = _store(client)
+            target: Any = panel if variant.startswith("panel") else panel.build_render_view()
+            shadow = lambda: iter(plain.children)  # noqa: E731
+            outcome = ""
+            if variant.endswith("assign"):
+                try:
+                    target.walk_children = shadow
+                except TypeError:
+                    outcome = "refused at assignment"
+            else:
+                target.__dict__["walk_children"] = shadow
+            if not outcome:
+                try:
+                    if variant.startswith("panel"):
+                        await client.setup_hook()
+                    else:
+                        store.add_view(target, MESSAGE_ID)
+                except TypeError:
+                    outcome = (
+                        "refused at setup_hook" if variant.startswith("panel")
+                        else "refused at registration"
+                    )
+                else:
+                    outcome = "registered"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            plain_filed = any(
+                getattr(it, "view", None) is plain for m in store._views.values() for it in m.values()
+            )
+            return outcome, plain_filed
+    
+        outcome, plain_filed = asyncio.run(_main())
+        assert other_hits == [], (
+            f"non-operator reached an unlisted View's item via an instance walk_children patch: "
+            f"hits={other_hits}"
+        )
+        expected = {
+            "panel-assign": "refused at assignment",
+            "panel-dict-write": "refused at setup_hook",
+            "clone-assign": "refused at assignment",
+            "clone-dict-write": "refused at registration",
+        }[variant]
+>       assert outcome == expected
+E       AssertionError: assert 'refused at registration' == 'refused at assignment'
+E         
+E         - refused at assignment
+E         + refused at registration
+
+tests/test_panel_final_bind.py:317: AssertionError
+_______________ test_r3_instance_build_render_view_patch[assign] _______________
+
+route = 'assign'
+
+    @pytest.mark.parametrize("route", ["assign", "dict-write"])
+    def test_r3_instance_build_render_view_patch(route: str) -> None:
+        other_hits: list[int] = []
+        executed: list[int] = []
+    
+        async def _main() -> str:
+            panel = PanelKit(**_panel_kwargs([]))
+    
+            def _plain(*, disabled: bool = False) -> Any:
+                executed.append(1)
+                v = discord.ui.View(timeout=None)
+                v.add_item(_Probe(other_hits))
+                return v
+    
+            if route == "assign":
+                try:
+                    panel.build_render_view = _plain  # type: ignore[method-assign]
+                except TypeError:
+                    return "refused at assignment"
+            else:
+                panel.__dict__["build_render_view"] = _plain
+            client = build_client(on_message=_noop, view=panel)
+            store = _store(client)
+            try:
+                await client.setup_hook()
+            except TypeError:
+                return "refused at setup_hook"
+            tap = _CmdInteraction(_User(OPERATOR_ID))
+            await panel.on_command(tap, "status")  # the hub's cue bind site
+            for edit in tap.response.edits:
+                store.add_view(edit["view"], MESSAGE_ID)
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return "registered"
+    
+        outcome = asyncio.run(_main())
+        how = {"assign": "an instance build_render_view patch",
+               "dict-write": "a dict-written build_render_view"}[route]
+        assert other_hits == [], f"non-operator reached the item via {how}: hits={other_hits}"
+>       assert outcome == {"assign": "refused at assignment", "dict-write": "refused at setup_hook"}[route]
+E       AssertionError: assert 'refused at setup_hook' == 'refused at assignment'
+E         
+E         - refused at assignment
+E         + refused at setup_hook
+
+tests/test_panel_final_bind.py:360: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:23:31 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute build_render_view shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_BaseView__timeout_task_impl] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_BaseView__timeout_task_impl'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__delattr__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '__delattr__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__dir__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__dir__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__eq__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__eq__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__format__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '__format__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__ge__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__ge__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__getattribute__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '__getattribute__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__getstate__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '__getstate__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__gt__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__gt__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__hash__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__hash__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__init__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__init__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__init_subclass__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '__init_subclass__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__le__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__le__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__lt__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__lt__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__ne__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__ne__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__reduce__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '__reduce__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__reduce_ex__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '__reduce_ex__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__repr__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__repr__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__setattr__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '__setattr__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__sizeof__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '__sizeof__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__str__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__str__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__subclasshook__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '__subclasshook__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_add_count] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_add_count'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_assert_layout] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_assert_layout'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_assert_layout_children] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_assert_layout_children'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_build_children] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_build_children'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_build_clone_view] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_build_clone_view'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_build_command_buttons] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_build_command_buttons'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_dispatch_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_dispatch_item'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_dispatch_timeout] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_dispatch_timeout'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_get_snapshot] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_get_snapshot'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_get_snapshot_diff] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_get_snapshot_diff'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_init_children] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_init_children'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_is_layout] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_is_layout'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_refresh] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '_refresh'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_refresh_timeout] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_refresh_timeout'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_safe_error_edit] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_safe_error_edit'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_scheduled_task] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_scheduled_task'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_swap_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = '_swap_item'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-add_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'add_item'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-build_render_view] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'build_render_view'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-clear_items] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'clear_items'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-find_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'find_item'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-from_message] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'from_message'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-has_components_v2] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'has_components_v2'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-interaction_check] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'interaction_check'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_dispatchable] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'is_dispatchable'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_dispatching] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'is_dispatching'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_finished] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'is_finished'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_owned_panel] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'is_owned_panel'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_persistent] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'is_persistent'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-on_command] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'on_command'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-on_error] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'on_error'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-on_timeout] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'on_timeout'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-remove_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'remove_item'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-stop] __
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'stop'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-to_components] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'to_components'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-wait] __
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'wait'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-walk_children] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+name = 'walk_children'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_BaseView__timeout_task_impl] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '_BaseView__timeout_task_impl'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__delattr__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__delattr__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__dir__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__dir__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__eq__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__eq__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__format__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__format__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__ge__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__ge__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__getattribute__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__getattribute__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__getstate__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__getstate__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__gt__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__gt__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__hash__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__hash__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__init__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__init__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__init_subclass__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__init_subclass__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__le__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__le__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__lt__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__lt__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__ne__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__ne__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__reduce__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__reduce__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__reduce_ex__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__reduce_ex__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__repr__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__repr__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__setattr__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__setattr__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__sizeof__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__sizeof__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__str__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__str__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__subclasshook__] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '__subclasshook__'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_add_count] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '_add_count'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_dispatch_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '_dispatch_item'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_dispatch_timeout] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '_dispatch_timeout'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_get_snapshot] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '_get_snapshot'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_get_snapshot_diff] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '_get_snapshot_diff'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_init_children] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '_init_children'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_is_layout] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '_is_layout'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_refresh] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '_refresh'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_refresh_timeout] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '_refresh_timeout'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_scheduled_task] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '_scheduled_task'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_swap_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = '_swap_item'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-add_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'add_item'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-clear_items] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'clear_items'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-find_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'find_item'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-from_message] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'from_message'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-has_components_v2] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'has_components_v2'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-interaction_check] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'interaction_check'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-is_dispatchable] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'is_dispatchable'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-is_dispatching] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'is_dispatching'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-is_finished] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'is_finished'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-is_persistent] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'is_persistent'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-on_error] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'on_error'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-on_timeout] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'on_timeout'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-remove_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'remove_item'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-stop] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'stop'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-to_components] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'to_components'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-wait] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'wait'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-walk_children] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+name = 'walk_children'
+
+    @pytest.mark.parametrize("cls,name", _R12A)
+    def test_assigning_a_class_method_name_on_an_instance_is_refused(cls: type, name: str) -> None:
+        panel = PanelKit(**_kwargs([]))
+        obj: Any = panel if cls is PanelKit else PanelCloneView(panel)
+        value = getattr(obj, name)
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:665: Failed
+_ test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute] _
+
+how = 'instance-attribute'
+
+    @pytest.mark.parametrize("how", HOWS)
+    def test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced(how: str):
+        hits: list[int] = []
+    
+        async def _main() -> str:
+            panel = _gate_replaced_panel(how, hits)
+            if isinstance(panel, str):
+                return panel
+            client = build_client(on_message=_noop, view=panel)
+            store = client._connection._view_store
+            try:
+                await client.setup_hook()
+            except TypeError as exc:
+                _no_identity(str(exc))
+                outcome = "refused at setup_hook"
+            else:
+                outcome = "registered"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return outcome
+    
+        outcome = asyncio.run(_main())
+        assert hits == [], f"non-operator reached the probe through a replaced gate: {hits}"
+        expected = {
+            "class-override": "refused at class definition",
+            "subclass-then-patched": "refused at class definition",
+            "instance-attribute": "refused at assignment",
+            "instance-dict-write": "refused at setup_hook",
+        }[how]
+>       assert outcome == expected
+E       AssertionError: assert 'refused at setup_hook' == 'refused at assignment'
+E         
+E         - refused at assignment
+E         + refused at setup_hook
+
+tests/test_panel_gate_one_door.py:325: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:23:34 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute interaction_check shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
+_ test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute] _
+
+how = 'instance-attribute'
+
+    @pytest.mark.parametrize("how", HOWS)
+    def test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced(how: str):
+        hits: list[int] = []
+    
+        async def _main() -> tuple[str, list[Any]]:
+            client = build_client(on_message=_noop, view=_panel())
+            ch = _channel(client)
+            panel = _gate_replaced_panel(how, hits)
+            if isinstance(panel, str):
+                return panel, ch.sent
+            try:
+                await _summon(ch, lambda: panel)
+            except TypeError as exc:
+                _no_identity(str(exc))
+                outcome = "refused at summon"
+            else:
+                outcome = f"posted {len(ch.sent)}"
+            client._connection._view_store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return outcome, ch.sent
+    
+        outcome, sent = asyncio.run(_main())
+        assert hits == [], f"non-operator reached the probe on the summoned panel: {hits}"
+        expected = {
+            "class-override": "refused at class definition",
+            "subclass-then-patched": "refused at class definition",
+            "instance-attribute": "refused at assignment",
+            "instance-dict-write": "refused at summon",
+        }[how]
+>       assert outcome == expected
+E       AssertionError: assert 'refused at summon' == 'refused at assignment'
+E         
+E         - refused at assignment
+E         + refused at summon
+
+tests/test_panel_gate_one_door.py:406: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_r3_instance_walk_children_patch[panel-assign]
+FAILED tests/test_panel_final_bind.py::test_r3_instance_walk_children_patch[clone-assign]
+FAILED tests/test_panel_final_bind.py::test_r3_instance_build_render_view_patch[assign]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_BaseView__timeout_task_impl]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__delattr__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__dir__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__eq__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__format__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__ge__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__getattribute__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__getstate__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__gt__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__hash__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__init__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__init_subclass__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__le__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__lt__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__ne__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__reduce__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__reduce_ex__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__repr__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__setattr__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__sizeof__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__str__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__subclasshook__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_add_count]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_assert_layout]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_assert_layout_children]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_build_children]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_build_clone_view]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_build_command_buttons]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_dispatch_item]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_dispatch_timeout]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_get_snapshot]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_get_snapshot_diff]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_init_children]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_is_layout]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_refresh]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_refresh_timeout]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_safe_error_edit]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_scheduled_task]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_swap_item]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-add_item]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-build_render_view]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-clear_items]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-find_item]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-from_message]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-has_components_v2]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-interaction_check]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_dispatchable]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_dispatching]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_finished]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_owned_panel]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_persistent]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-on_command]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-on_error]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-on_timeout]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-remove_item]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-stop]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-to_components]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-wait]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-walk_children]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_BaseView__timeout_task_impl]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__delattr__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__dir__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__eq__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__format__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__ge__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__getattribute__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__getstate__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__gt__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__hash__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__init__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__init_subclass__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__le__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__lt__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__ne__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__reduce__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__reduce_ex__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__repr__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__setattr__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__sizeof__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__str__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__subclasshook__]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_add_count]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_dispatch_item]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_dispatch_timeout]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_get_snapshot]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_get_snapshot_diff]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_init_children]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_is_layout]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_refresh]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_refresh_timeout]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_scheduled_task]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_swap_item]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-add_item]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-clear_items]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-find_item]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-from_message]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-has_components_v2]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-interaction_check]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-is_dispatchable]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-is_dispatching]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-is_finished]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-is_persistent]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-on_error]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-on_timeout]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-remove_item]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-stop]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-to_components]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-wait]
+FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-walk_children]
+FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
+FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
+114 failed, 583 passed in 32.46s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

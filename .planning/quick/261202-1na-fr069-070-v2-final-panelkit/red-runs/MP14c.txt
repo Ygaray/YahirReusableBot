@@ -1,0 +1,71 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+.................................................F...................... [ 82%]
+........................................................................ [ 92%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+___________ test_clone_owner_is_fixed_on_every_write_route[f-reinit] ___________
+
+route = 'f-reinit'
+
+    @pytest.mark.parametrize("route", list(_OWNER_ROUTES))
+    def test_clone_owner_is_fixed_on_every_write_route(route: str) -> None:
+        write, kind = _OWNER_ROUTES[route]
+        hits: list[int] = []
+        outcome = "accepted"
+        refiled = "not tried"
+        state: dict = {}
+    
+        async def _main() -> None:
+            nonlocal outcome, refiled
+            panel = PanelKit(**_kwargs([lambda sel: [_Probe(hits)]]))  # operator 111
+            other = PanelKit(**{**_kwargs([]), "operator_id": NON_OPERATOR_ID})  # operator 222
+            clone = panel.build_render_view()
+            store = discord.ui.view.ViewStore.__new__(discord.ui.view.ViewStore)
+            store.__init__(None)
+            store.add_view(clone, MESSAGE_ID)
+            try:
+                write(clone, other)
+            except Exception as exc:  # recorded, asserted below
+                outcome = type(exc).__name__
+            dispatched: list[asyncio.Task[None]] = []
+            add_task = store.add_task
+    
+            def _keep(task: asyncio.Task[None]) -> None:
+                dispatched.append(task)
+                add_task(task)
+    
+            store.add_task = _keep
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            for task in dispatched:  # retrieve a tap that failed closed (no unretrieved-task log)
+                if task.done() and not task.cancelled():
+                    task.exception()
+            state.update(panel=panel, clone=clone)
+            if kind == "dict":
+                try:
+                    store.add_view(clone, MESSAGE_ID + 1)
+                    refiled = "registered"
+                except TypeError:
+                    refiled = "refused at registration"
+    
+        asyncio.run(_main())
+>       assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
+E       AssertionError: f-reinit: non-operator reached the panel's item after the owner write: hits=[222]
+E       assert [222] == []
+E         
+E         Left contains one more item: 222
+E         Use -v to get more diff
+
+tests/test_panel_final_bind.py:1075: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[f-reinit]
+1 failed, 696 passed in 27.59s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

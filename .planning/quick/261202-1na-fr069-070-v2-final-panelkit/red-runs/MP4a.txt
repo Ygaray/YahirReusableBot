@@ -1,0 +1,72 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+.......F................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+........................................................................ [ 92%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+_____________ test_r3_instance_build_render_view_patch[dict-write] _____________
+
+route = 'dict-write'
+
+    @pytest.mark.parametrize("route", ["assign", "dict-write"])
+    def test_r3_instance_build_render_view_patch(route: str) -> None:
+        other_hits: list[int] = []
+        executed: list[int] = []
+    
+        async def _main() -> str:
+            panel = PanelKit(**_panel_kwargs([]))
+    
+            def _plain(*, disabled: bool = False) -> Any:
+                executed.append(1)
+                v = discord.ui.View(timeout=None)
+                v.add_item(_Probe(other_hits))
+                return v
+    
+            if route == "assign":
+                try:
+                    panel.build_render_view = _plain  # type: ignore[method-assign]
+                except TypeError:
+                    return "refused at assignment"
+            else:
+                panel.__dict__["build_render_view"] = _plain
+            client = build_client(on_message=_noop, view=panel)
+            store = _store(client)
+            try:
+                await client.setup_hook()
+            except TypeError:
+                return "refused at setup_hook"
+            tap = _CmdInteraction(_User(OPERATOR_ID))
+            await panel.on_command(tap, "status")  # the hub's cue bind site
+            for edit in tap.response.edits:
+                store.add_view(edit["view"], MESSAGE_ID)
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return "registered"
+    
+        outcome = asyncio.run(_main())
+        how = {"assign": "an instance build_render_view patch",
+               "dict-write": "a dict-written build_render_view"}[route]
+        assert other_hits == [], f"non-operator reached the item via {how}: hits={other_hits}"
+        assert outcome == {"assign": "refused at assignment", "dict-write": "refused at setup_hook"}[route]
+        if route == "dict-write":
+>           assert executed == [], "the door executed the shadow before refusing it"
+E           AssertionError: the door executed the shadow before refusing it
+E           assert [1] == []
+E             
+E             Left contains one more item: 1
+E             Use -v to get more diff
+
+tests/test_panel_final_bind.py:362: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:24:06 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute build_render_view shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_r3_instance_build_render_view_patch[dict-write]
+1 failed, 696 passed in 30.41s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

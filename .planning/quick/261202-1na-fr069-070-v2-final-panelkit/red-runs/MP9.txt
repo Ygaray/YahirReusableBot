@@ -1,0 +1,205 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+........................................................................ [ 10%]
+......FF................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+...................................F......FF............................ [ 92%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+____ test_f3_summon_refuses_a_stopped_factory_panel_before_any_io[on-loop] _____
+
+built = 'on-loop'
+
+    @pytest.mark.parametrize("built", ["on-loop", "off-loop"])
+    def test_f3_summon_refuses_a_stopped_factory_panel_before_any_io(built: str) -> None:
+        calls: list[str] = []
+        pre: Any = None
+        if built == "off-loop":
+            pre = PanelKit(**_kwargs([]))  # built with NO running loop
+            pre.stop()  # stopped off-loop
+    
+        async def _main() -> None:
+            panel = pre
+            if panel is None:
+                panel = PanelKit(**_kwargs([]))  # built ON the loop
+                panel.stop()
+            client = build_client(on_message=_noop, view=_panel())
+            await _summon_on(_RecChan(_store(client), calls), lambda: panel)
+    
+>       with pytest.raises(ValueError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_panel_final_bind.py:565: Failed
+____ test_f3_summon_refuses_a_stopped_factory_panel_before_any_io[off-loop] ____
+
+built = 'off-loop'
+
+    @pytest.mark.parametrize("built", ["on-loop", "off-loop"])
+    def test_f3_summon_refuses_a_stopped_factory_panel_before_any_io(built: str) -> None:
+        calls: list[str] = []
+        pre: Any = None
+        if built == "off-loop":
+            pre = PanelKit(**_kwargs([]))  # built with NO running loop
+            pre.stop()  # stopped off-loop
+    
+        async def _main() -> None:
+            panel = pre
+            if panel is None:
+                panel = PanelKit(**_kwargs([]))  # built ON the loop
+                panel.stop()
+            client = build_client(on_message=_noop, view=_panel())
+            await _summon_on(_RecChan(_store(client), calls), lambda: panel)
+    
+>       with pytest.raises(ValueError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_panel_final_bind.py:565: Failed
+__ test_setup_hook_logs_the_refusal_at_critical_then_reraises[stopped-panel] ___
+
+bad = 'stopped-panel'
+
+    @pytest.mark.parametrize("bad", ["plain-view", "stopped-panel", "shadowed-panel", "bad-clone"])
+    def test_setup_hook_logs_the_refusal_at_critical_then_reraises(bad: str):
+        """[shadowed-panel]: a dict-written ``build_render_view`` on the panel (refused by the door
+        check); [bad-clone]: ``PanelKit.build_render_view`` class-patched to return a plain View
+        (the test lever, Out of model 1; refused by the bind check)."""
+    
+        async def _main() -> tuple[BaseException, list[dict[str, Any]]]:
+            if bad == "plain-view":
+                view: Any = discord.ui.View(timeout=None)
+            else:
+                view = _panel()
+            if bad == "stopped-panel":
+                view.stop()
+            if bad == "shadowed-panel":
+                view.__dict__["build_render_view"] = view.build_render_view
+            client = build_client(on_message=_noop, view=view)
+            with capture_logs() as logs:
+                with pytest.raises((TypeError, ValueError)) as err:
+                    await client.setup_hook()
+            return err.value, logs
+    
+        with pytest.MonkeyPatch.context() as mp:
+            if bad == "bad-clone":
+                mp.setattr(
+                    PanelKit, "build_render_view",
+                    lambda self, *, disabled=False: discord.ui.View(timeout=None),
+                )
+>           exc, logs = asyncio.run(_main())
+                        ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_panel_gate_one_door.py:552: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def _main() -> tuple[BaseException, list[dict[str, Any]]]:
+        if bad == "plain-view":
+            view: Any = discord.ui.View(timeout=None)
+        else:
+            view = _panel()
+        if bad == "stopped-panel":
+            view.stop()
+        if bad == "shadowed-panel":
+            view.__dict__["build_render_view"] = view.build_render_view
+        client = build_client(on_message=_noop, view=view)
+        with capture_logs() as logs:
+>           with pytest.raises((TypeError, ValueError)) as err:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE any of (TypeError, ValueError)
+
+tests/test_panel_gate_one_door.py:542: Failed
+_________________ test_stopped_view_fails_loudly_at_setup_hook _________________
+
+    def test_stopped_view_fails_loudly_at_setup_hook():
+        """Edge (plan-check finding 1; F3 in v2): a view already stopped can never dispatch. The
+        door refuses it with ``ValueError`` and its own text (no longer discord.py's
+        ``'View is already finished.'``): nothing is registered, a tap does nothing."""
+        hits: list[int] = []
+    
+        async def _main() -> tuple[str, int]:
+            panel = _panel(hits)  # built ON the loop so stop() actually finishes it
+            panel.stop()
+            client = build_client(on_message=_noop, view=panel)
+            store = client._connection._view_store
+            try:
+                await client.setup_hook()
+            except ValueError as exc:
+                store.dispatch_view(2, PROBE_ID, _Interaction())
+                for _ in range(5):
+                    await asyncio.sleep(0)
+                return str(exc), len(store._views)
+            return "registered", len(store._views)
+    
+        text, filed = asyncio.run(_main())
+>       assert text == (
+            "build_client: view must be a PanelKit that is not finished (stop() ran); "
+            "got a finished PanelKit. Nothing was registered or posted."
+        )
+E       AssertionError: assert 'registered' == 'build_client...ed or posted.'
+E         
+E         - build_client: view must be a PanelKit that is not finished (stop() ran); got a finished PanelKit. Nothing was registered or posted.
+E         + registered
+
+tests/test_gateway_offloop_view.py:175: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:27:49 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+_______ test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived ________
+
+    def test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived():
+        """Review r1 C2: ``stop()`` on a view built off-loop cannot resolve its (absent) stop
+        future, so discord.py's ``is_finished()`` stays False. The decision: refuse it. A stopped
+        ``PanelKit`` reports ``is_finished()`` True however it was stopped, so the door (F3)
+        raises ``ValueError`` with its own text; nothing is registered, a tap does nothing."""
+        hits: list[int] = []
+        panel = _panel(hits)  # built with NO running loop
+        panel.stop()  # also off-loop
+        client = build_client(on_message=_noop, view=panel)
+        store = client._connection._view_store
+    
+        async def _main() -> str:
+            try:
+                await _setup_and_tap(client)
+            except ValueError as exc:
+                store.dispatch_view(2, PROBE_ID, _Interaction())
+                for _ in range(5):
+                    await asyncio.sleep(0)
+                return f"refused: {exc}"
+            return "armed (revived)"
+    
+>       assert asyncio.run(_main()) == (
+            "refused: build_client: view must be a PanelKit that is not finished (stop() ran); "
+            "got a finished PanelKit. Nothing was registered or posted."
+        )
+E       AssertionError: assert 'armed (revived)' == 'refused: bui...ed or posted.'
+E         
+E         - refused: build_client: view must be a PanelKit that is not finished (stop() ran); got a finished PanelKit. Nothing was registered or posted.
+E         + armed (revived)
+
+tests/test_gateway_offloop_view.py:204: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:27:49 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 17:27:49 [info     ] panel reject (stopped)         custom_id=mk:probe
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_f3_summon_refuses_a_stopped_factory_panel_before_any_io[on-loop]
+FAILED tests/test_panel_final_bind.py::test_f3_summon_refuses_a_stopped_factory_panel_before_any_io[off-loop]
+FAILED tests/test_panel_gate_one_door.py::test_setup_hook_logs_the_refusal_at_critical_then_reraises[stopped-panel]
+FAILED tests/test_gateway_offloop_view.py::test_stopped_view_fails_loudly_at_setup_hook
+FAILED tests/test_gateway_offloop_view.py::test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived
+5 failed, 692 passed in 28.93s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

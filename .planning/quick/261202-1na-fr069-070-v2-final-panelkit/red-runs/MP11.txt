@@ -1,0 +1,420 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+........................................................................ [ 10%]
+...F.................................................................... [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+.................................F...............F.F......F............. [ 92%]
+.....F............................FFFFFFFFFFFF...                        [100%]
+=================================== FAILURES ===================================
+____________ test_hub_binds_only_clones_owned_by_the_panel[summon] _____________
+
+site = 'summon'
+
+    @pytest.mark.parametrize("site", ["setup_hook", "summon", "cue", "success"])
+    def test_hub_binds_only_clones_owned_by_the_panel(site: str) -> None:
+        async def _main() -> tuple[Any, Any]:
+            if site == "setup_hook":
+                panel = _panel()
+                client = build_client(on_message=_noop, view=panel)
+                await client.setup_hook()
+                item = _filed(_store(client)).get((2, PROBE_ID))
+                return panel, getattr(item, "view", None)
+            if site == "summon":
+                panel = _panel()
+                client = build_client(on_message=_noop, view=_panel())
+                ch = _Channel(client)
+                await _summon(ch, lambda: panel)
+                return panel, ch.sent[0]
+            panel = _cmd_panel(hits=[])
+            tap = _CmdInteraction(_User(OPERATOR_ID))
+            await panel.on_command(tap, "status")
+            bound = tap.response.edits[0]["view"] if site == "cue" else tap.original_edits[-1]["view"]
+            return panel, bound
+    
+        panel, bound = asyncio.run(_main())
+>       assert bound is not panel, f"{site} bound the PanelKit itself"
+E       AssertionError: summon bound the PanelKit itself
+E       assert <PanelKit timeout=None children=2> is not <PanelKit timeout=None children=2>
+
+tests/test_panel_final_bind.py:540: AssertionError
+_______ test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel _______
+
+    def test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel():
+        """A PanelKit built off-loop (no stop future) and returned by the factory: summon posts a
+        clone of it built on the running loop (E1), so a tap under the new message id is
+        scheduled, not silently dropped, and the posted view is a PanelCloneView it owns."""
+        hits: list[int] = []
+        offloop = _panel(hits)  # built with NO running loop
+    
+        async def _main() -> tuple[int, Any]:
+            client = build_client(on_message=_noop, view=_panel())
+            ch = _channel(client)
+            await _summon(ch, lambda: offloop)
+            store = client._connection._view_store
+            scheduled: list[Any] = []
+            original = store.add_task
+    
+            def _count(task: Any) -> None:
+                scheduled.append(task)
+                original(task)
+    
+            store.add_task = _count
+            store.dispatch_view(2, PROBE_ID, _tap(OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return len(scheduled), ch.sent[0]
+    
+>       tasks, sent = asyncio.run(_main())
+                      ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_panel_gate_one_door.py:514: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_panel_gate_one_door.py:500: in _main
+    await _summon(ch, lambda: offloop)
+tests/test_panel_gate_one_door.py:365: in _summon
+    await summon_panel(
+yahir_reusable_bot/discord/gateway.py:295: in summon_panel
+    msg = await channel.send(embed=idle_embed, view=panel)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_panel_gate_one_door.py:348: in send
+    self._client._connection.store_view(view, self._message_id)
+.venv/lib/python3.13/site-packages/discord/state.py:416: in store_view
+    self._view_store.add_view(view, message_id)
+.venv/lib/python3.13/site-packages/discord/ui/view.py:941: in add_view
+    view._start_listening_from_store(self)
+yahir_reusable_bot/discord/panelkit.py:254: in start_listening
+    _assert_registrable(self)  # the registration point (first call of add_view)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+view = <PanelKit timeout=None children=2>
+
+    def _assert_registrable(view: object) -> None:
+        """The registration-point check (review r2, D-2794): run by ``_start_listening_from_store``,
+        the first call of discord.py 2.7.1 ``ViewStore.add_view`` — the one place every bind
+        converges (``Client.add_view``, ``send(view=)``, ``edit_message(view=)``,
+        ``edit_original_response(view=)``). Refuses, before anything is filed: an object that is
+        not exactly a ``PanelKit`` or a ``PanelCloneView`` (both classes are final); a clone whose
+        owner is not exactly a ``PanelKit`` or carries an instance shadow; an instance shadow on
+        the view; any DynamicItem among the children; and, last, a view built off the event loop
+        (D-2827: discord.py gave it no stop future, so it would drop every tap)."""
+        if type(view) is PanelCloneView:
+            owner = view._owner
+            if type(owner) is not PanelKit:
+                raise TypeError(
+                    "PanelCloneView: its owner must be a PanelKit (the operator-gated panel "
+                    f"view); got {type(owner).__name__}. Nothing was registered."
+                )
+            _refuse_shadows(owner)  # owner@registration (R12b, MP20)
+        elif type(view) is not PanelKit:
+            raise TypeError(
+                f"{type(view).__name__}: only an exact PanelKit or PanelCloneView registers "
+                "(both classes are final). Nothing was registered."
+            )
+        _refuse_shadows(view)
+        _refuse_dynamic_items(list(view.walk_children()))
+        if getattr(view, "_BaseView__stopped", None) is None:  # built off the event loop (D-2827)
+>           raise ValueError(
+                "PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). "
+                "Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. "
+                "Nothing was registered."
+            )
+E           ValueError: PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.
+
+yahir_reusable_bot/discord/panelkit.py:230: ValueError
+____ test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before _____
+
+    def test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before() -> None:
+        """v2 (E1): the posted view is a PanelCloneView owned by the factory's panel, built on the
+        running loop; pin, delete and operator feedback are unchanged."""
+        old = _Msg()
+        fresh = _Msg()
+        channel = _Channel([old], fresh)
+        calls: list[str] = []
+        built: list[PanelKit] = []
+    
+        def factory() -> PanelKit:
+            built.append(make_panel())
+            return built[-1]
+    
+        _run(channel, factory, calls)
+    
+        assert len(built) == 1
+        assert len(channel.sends) == 1
+        sent = channel.sends[0]["view"]
+>       assert type(sent) is PanelCloneView, f"sends[0]['view'] is {type(sent).__name__}"
+E       AssertionError: sends[0]['view'] is PanelKit
+E       assert <class 'yahir_reusable_bot.discord.panelkit.PanelKit'> is PanelCloneView
+E        +  where <class 'yahir_reusable_bot.discord.panelkit.PanelKit'> = type(<PanelKit timeout=None children=1>)
+
+tests/test_summon_panel_factory_type.py:152: AssertionError
+________________ test_every_bind_site_is_a_direct_bindable_call ________________
+
+    def test_every_bind_site_is_a_direct_bindable_call() -> None:
+>       assert view_site_violations(PKG_ROOT) == []
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:603: AssertionError
+_________________ test_the_whole_guard_is_clean_on_the_package _________________
+
+    def test_the_whole_guard_is_clean_on_the_package() -> None:
+>       assert guard_violations(PKG_ROOT) == []
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:634: AssertionError
+________________ test_the_scratch_copy_of_the_package_is_clean _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_the_scratch_copy_of_the_p0')
+
+    def test_the_scratch_copy_of_the_package_is_clean(tmp_path: Path) -> None:
+>       assert guard_violations(_scratch_pkg(tmp_path)) == []
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:887: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S1-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_0')
+mutant = 'S1-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S2-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_1')
+mutant = 'S2-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S3-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_2')
+mutant = 'S3-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S4-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_3')
+mutant = 'S4-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S5-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_4')
+mutant = 'S5-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S6-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_5')
+mutant = 'S6-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+________ test_an_in_place_bypass_makes_the_guard_red[extra-site-added] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_6')
+mutant = 'extra-site-added'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+_ test_an_in_place_bypass_makes_the_guard_red[helper-clone-type-clause-removed] _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_7')
+mutant = 'helper-clone-type-clause-removed'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+___ test_an_in_place_bypass_makes_the_guard_red[helper-exact-type-reverted] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_8')
+mutant = 'helper-exact-type-reverted'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+___ test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed] ___
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_9')
+mutant = 'helper-owner-clause-removed'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+_____ test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_10')
+mutant = 'setup_hook-door-removed'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+_______ test_an_in_place_bypass_makes_the_guard_red[summon-door-removed] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_11')
+mutant = 'summon-door-removed'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat... view=panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:295: channel.send(embed=idle_embed, view=panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_hub_binds_only_clones_owned_by_the_panel[summon]
+FAILED tests/test_panel_gate_one_door.py::test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel
+FAILED tests/test_summon_panel_factory_type.py::test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before
+FAILED tests/test_panel_view_sites.py::test_every_bind_site_is_a_direct_bindable_call
+FAILED tests/test_panel_view_sites.py::test_the_whole_guard_is_clean_on_the_package
+FAILED tests/test_panel_view_sites.py::test_the_scratch_copy_of_the_package_is_clean
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S1-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S2-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S3-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S4-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S5-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S6-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[extra-site-added]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-clone-type-clause-removed]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-exact-type-reverted]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[summon-door-removed]
+18 failed, 679 passed in 21.39s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

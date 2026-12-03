@@ -1,0 +1,680 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+........................................................................ [ 10%]
+..F.....FFF............................................................. [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+.........................F.............................................. [ 82%]
+......................................F..F.........F......F............. [ 92%]
+.....F............................FFFFFFFFFFFF...                        [100%]
+=================================== FAILURES ===================================
+__________ test_hub_binds_only_clones_owned_by_the_panel[setup_hook] ___________
+
+site = 'setup_hook'
+
+    @pytest.mark.parametrize("site", ["setup_hook", "summon", "cue", "success"])
+    def test_hub_binds_only_clones_owned_by_the_panel(site: str) -> None:
+        async def _main() -> tuple[Any, Any]:
+            if site == "setup_hook":
+                panel = _panel()
+                client = build_client(on_message=_noop, view=panel)
+                await client.setup_hook()
+                item = _filed(_store(client)).get((2, PROBE_ID))
+                return panel, getattr(item, "view", None)
+            if site == "summon":
+                panel = _panel()
+                client = build_client(on_message=_noop, view=_panel())
+                ch = _Channel(client)
+                await _summon(ch, lambda: panel)
+                return panel, ch.sent[0]
+            panel = _cmd_panel(hits=[])
+            tap = _CmdInteraction(_User(OPERATOR_ID))
+            await panel.on_command(tap, "status")
+            bound = tap.response.edits[0]["view"] if site == "cue" else tap.original_edits[-1]["view"]
+            return panel, bound
+    
+        panel, bound = asyncio.run(_main())
+>       assert bound is not panel, f"{site} bound the PanelKit itself"
+E       AssertionError: setup_hook bound the PanelKit itself
+E       assert <PanelKit timeout=None children=2> is not <PanelKit timeout=None children=2>
+
+tests/test_panel_final_bind.py:540: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:28:20 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+___________ test_stop_ends_the_panel_on_every_bound_clone[operator] ____________
+
+user = 'operator'
+
+    @pytest.mark.parametrize("user", ["operator", "none", "missing"])
+    def test_stop_ends_the_panel_on_every_bound_clone(user: str) -> None:
+        hits: list[int] = []
+        who: Any = {
+            "operator": types.SimpleNamespace(id=OPERATOR_ID, bot=False),
+            "none": None,
+            "missing": discord.utils.MISSING,
+        }[user]
+    
+        async def _main() -> None:
+            panel = _panel(hits)
+            client = build_client(on_message=_noop, view=panel)
+            await client.setup_hook()
+            store = _store(client)
+            store.add_view(panel.build_render_view(), MESSAGE_ID)  # the clone bound at 999
+            panel.stop()
+            at_msg = _tap(OPERATOR_ID, PROBE_ID)
+            at_msg.user = who
+            persistent = _persistent_tap(OPERATOR_ID)
+            persistent.user = who
+            store.dispatch_view(2, PROBE_ID, at_msg)
+            store.dispatch_view(2, PROBE_ID, persistent)
+            await _drain()
+    
+        with capture_logs() as logs:
+            asyncio.run(_main())
+        assert hits == [], f"a tap reached the callback after panel.stop(): hits={hits}"
+        stopped = [e for e in logs if e.get("event") == "panel reject (stopped)"]
+>       assert len(stopped) == 2, (
+            f"expected 2 'panel reject (stopped)' logs, got events {[e.get('event') for e in logs]}"
+        )
+E       AssertionError: expected 2 'panel reject (stopped)' logs, got events ['persistent view registered', 'panel reject (stopped)']
+E       assert 1 == 2
+E        +  where 1 = len([{'custom_id': 'mk:probe', 'event': 'panel reject (stopped)', 'log_level': 'info'}])
+
+tests/test_panel_final_bind.py:603: AssertionError
+_____________ test_stop_ends_the_panel_on_every_bound_clone[none] ______________
+
+user = 'none'
+
+    @pytest.mark.parametrize("user", ["operator", "none", "missing"])
+    def test_stop_ends_the_panel_on_every_bound_clone(user: str) -> None:
+        hits: list[int] = []
+        who: Any = {
+            "operator": types.SimpleNamespace(id=OPERATOR_ID, bot=False),
+            "none": None,
+            "missing": discord.utils.MISSING,
+        }[user]
+    
+        async def _main() -> None:
+            panel = _panel(hits)
+            client = build_client(on_message=_noop, view=panel)
+            await client.setup_hook()
+            store = _store(client)
+            store.add_view(panel.build_render_view(), MESSAGE_ID)  # the clone bound at 999
+            panel.stop()
+            at_msg = _tap(OPERATOR_ID, PROBE_ID)
+            at_msg.user = who
+            persistent = _persistent_tap(OPERATOR_ID)
+            persistent.user = who
+            store.dispatch_view(2, PROBE_ID, at_msg)
+            store.dispatch_view(2, PROBE_ID, persistent)
+            await _drain()
+    
+        with capture_logs() as logs:
+            asyncio.run(_main())
+        assert hits == [], f"a tap reached the callback after panel.stop(): hits={hits}"
+        stopped = [e for e in logs if e.get("event") == "panel reject (stopped)"]
+>       assert len(stopped) == 2, (
+            f"expected 2 'panel reject (stopped)' logs, got events {[e.get('event') for e in logs]}"
+        )
+E       AssertionError: expected 2 'panel reject (stopped)' logs, got events ['persistent view registered', 'panel reject (stopped)']
+E       assert 1 == 2
+E        +  where 1 = len([{'custom_id': 'mk:probe', 'event': 'panel reject (stopped)', 'log_level': 'info'}])
+
+tests/test_panel_final_bind.py:603: AssertionError
+____________ test_stop_ends_the_panel_on_every_bound_clone[missing] ____________
+
+user = 'missing'
+
+    @pytest.mark.parametrize("user", ["operator", "none", "missing"])
+    def test_stop_ends_the_panel_on_every_bound_clone(user: str) -> None:
+        hits: list[int] = []
+        who: Any = {
+            "operator": types.SimpleNamespace(id=OPERATOR_ID, bot=False),
+            "none": None,
+            "missing": discord.utils.MISSING,
+        }[user]
+    
+        async def _main() -> None:
+            panel = _panel(hits)
+            client = build_client(on_message=_noop, view=panel)
+            await client.setup_hook()
+            store = _store(client)
+            store.add_view(panel.build_render_view(), MESSAGE_ID)  # the clone bound at 999
+            panel.stop()
+            at_msg = _tap(OPERATOR_ID, PROBE_ID)
+            at_msg.user = who
+            persistent = _persistent_tap(OPERATOR_ID)
+            persistent.user = who
+            store.dispatch_view(2, PROBE_ID, at_msg)
+            store.dispatch_view(2, PROBE_ID, persistent)
+            await _drain()
+    
+        with capture_logs() as logs:
+            asyncio.run(_main())
+        assert hits == [], f"a tap reached the callback after panel.stop(): hits={hits}"
+        stopped = [e for e in logs if e.get("event") == "panel reject (stopped)"]
+>       assert len(stopped) == 2, (
+            f"expected 2 'panel reject (stopped)' logs, got events {[e.get('event') for e in logs]}"
+        )
+E       AssertionError: expected 2 'panel reject (stopped)' logs, got events ['persistent view registered', 'panel reject (stopped)']
+E       assert 1 == 2
+E        +  where 1 = len([{'custom_id': 'mk:probe', 'event': 'panel reject (stopped)', 'log_level': 'info'}])
+
+tests/test_panel_final_bind.py:603: AssertionError
+______ test_premise_normal_operation_sets_no_shadowing_instance_attribute ______
+
+    def test_premise_normal_operation_sets_no_shadowing_instance_attribute() -> None:
+        """E4 premise: normal operation (off/on-loop builds, setup_hook, taps, the three
+        on_command binds, summon, stop) leaves no descriptor name in ``vars`` of a panel or of
+        any view the hub bound."""
+        seen: list[Any] = []
+    
+        offloop = _panel()  # built with NO running loop
+    
+        async def _main() -> None:
+            client = build_client(on_message=_noop, view=offloop)
+            await client.setup_hook()
+            store = _store(client)
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(OPERATOR_ID))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            seen.extend(it.view for m in store._views.values() for it in m.values())
+            for kw in ({}, {"outcome": DispatchOutcome(error_message="bad pick")},
+                       {"dispatch_raises": True}):
+                panel = _cmd_panel(hits=[], **kw)
+                tap = _CmdInteraction(_User(OPERATOR_ID))
+                await panel.on_command(tap, "status")
+                seen.append(panel)
+                seen.extend(e["view"] for e in tap.response.edits + tap.original_edits)
+            onloop = _panel()
+            ch = _Channel(client)
+            await _summon(ch, lambda: onloop)
+            seen.extend([onloop, *ch.sent])
+            offloop.stop()
+            onloop.stop()
+    
+>       asyncio.run(_main())
+
+tests/test_panel_final_bind.py:778: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_panel_final_bind.py:758: in _main
+    await client.setup_hook()
+yahir_reusable_bot/discord/gateway.py:168: in setup_hook
+    client.add_view(panel)
+.venv/lib/python3.13/site-packages/discord/client.py:3201: in add_view
+    self._connection.store_view(view, message_id)
+.venv/lib/python3.13/site-packages/discord/state.py:416: in store_view
+    self._view_store.add_view(view, message_id)
+.venv/lib/python3.13/site-packages/discord/ui/view.py:941: in add_view
+    view._start_listening_from_store(self)
+yahir_reusable_bot/discord/panelkit.py:254: in start_listening
+    _assert_registrable(self)  # the registration point (first call of add_view)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+view = <PanelKit timeout=None children=2>
+
+    def _assert_registrable(view: object) -> None:
+        """The registration-point check (review r2, D-2794): run by ``_start_listening_from_store``,
+        the first call of discord.py 2.7.1 ``ViewStore.add_view`` — the one place every bind
+        converges (``Client.add_view``, ``send(view=)``, ``edit_message(view=)``,
+        ``edit_original_response(view=)``). Refuses, before anything is filed: an object that is
+        not exactly a ``PanelKit`` or a ``PanelCloneView`` (both classes are final); a clone whose
+        owner is not exactly a ``PanelKit`` or carries an instance shadow; an instance shadow on
+        the view; any DynamicItem among the children; and, last, a view built off the event loop
+        (D-2827: discord.py gave it no stop future, so it would drop every tap)."""
+        if type(view) is PanelCloneView:
+            owner = view._owner
+            if type(owner) is not PanelKit:
+                raise TypeError(
+                    "PanelCloneView: its owner must be a PanelKit (the operator-gated panel "
+                    f"view); got {type(owner).__name__}. Nothing was registered."
+                )
+            _refuse_shadows(owner)  # owner@registration (R12b, MP20)
+        elif type(view) is not PanelKit:
+            raise TypeError(
+                f"{type(view).__name__}: only an exact PanelKit or PanelCloneView registers "
+                "(both classes are final). Nothing was registered."
+            )
+        _refuse_shadows(view)
+        _refuse_dynamic_items(list(view.walk_children()))
+        if getattr(view, "_BaseView__stopped", None) is None:  # built off the event loop (D-2827)
+>           raise ValueError(
+                "PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). "
+                "Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. "
+                "Nothing was registered."
+            )
+E           ValueError: PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.
+
+yahir_reusable_bot/discord/panelkit.py:230: ValueError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:28:20 [critical ] persistent view refused at setup_hook error='PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.' error_type=ValueError
+_________ test_offloop_panelkit_tap_is_scheduled_and_reaches_callback __________
+
+    def test_offloop_panelkit_tap_is_scheduled_and_reaches_callback():
+        """v2 (E1): the None-map item belongs to a clone of the panel built on the running loop,
+        and no ``view-arm-*`` task is left behind."""
+        hits: list[int] = []
+        panel = _panel(hits)  # built with NO running loop (sync composition root)
+        client = build_client(on_message=_noop, view=panel)
+    
+        async def _main() -> tuple[int, Any, list[str]]:
+            tasks = await _setup_and_tap(client)
+            item = client._connection._view_store._views.get(None, {}).get((2, PROBE_ID))
+            arm = [t.get_name() for t in asyncio.all_tasks() if t.get_name().startswith("view-arm-")]
+            return tasks, getattr(item, "view", None), arm
+    
+>       tasks, view, arm = asyncio.run(_main())
+                           ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gateway_offloop_view.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_gateway_offloop_view.py:99: in _main
+    tasks = await _setup_and_tap(client)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_gateway_offloop_view.py:75: in _setup_and_tap
+    await client.setup_hook()
+yahir_reusable_bot/discord/gateway.py:168: in setup_hook
+    client.add_view(panel)
+.venv/lib/python3.13/site-packages/discord/client.py:3201: in add_view
+    self._connection.store_view(view, message_id)
+.venv/lib/python3.13/site-packages/discord/state.py:416: in store_view
+    self._view_store.add_view(view, message_id)
+.venv/lib/python3.13/site-packages/discord/ui/view.py:941: in add_view
+    view._start_listening_from_store(self)
+yahir_reusable_bot/discord/panelkit.py:254: in start_listening
+    _assert_registrable(self)  # the registration point (first call of add_view)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+view = <PanelKit timeout=None children=2>
+
+    def _assert_registrable(view: object) -> None:
+        """The registration-point check (review r2, D-2794): run by ``_start_listening_from_store``,
+        the first call of discord.py 2.7.1 ``ViewStore.add_view`` — the one place every bind
+        converges (``Client.add_view``, ``send(view=)``, ``edit_message(view=)``,
+        ``edit_original_response(view=)``). Refuses, before anything is filed: an object that is
+        not exactly a ``PanelKit`` or a ``PanelCloneView`` (both classes are final); a clone whose
+        owner is not exactly a ``PanelKit`` or carries an instance shadow; an instance shadow on
+        the view; any DynamicItem among the children; and, last, a view built off the event loop
+        (D-2827: discord.py gave it no stop future, so it would drop every tap)."""
+        if type(view) is PanelCloneView:
+            owner = view._owner
+            if type(owner) is not PanelKit:
+                raise TypeError(
+                    "PanelCloneView: its owner must be a PanelKit (the operator-gated panel "
+                    f"view); got {type(owner).__name__}. Nothing was registered."
+                )
+            _refuse_shadows(owner)  # owner@registration (R12b, MP20)
+        elif type(view) is not PanelKit:
+            raise TypeError(
+                f"{type(view).__name__}: only an exact PanelKit or PanelCloneView registers "
+                "(both classes are final). Nothing was registered."
+            )
+        _refuse_shadows(view)
+        _refuse_dynamic_items(list(view.walk_children()))
+        if getattr(view, "_BaseView__stopped", None) is None:  # built off the event loop (D-2827)
+>           raise ValueError(
+                "PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). "
+                "Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. "
+                "Nothing was registered."
+            )
+E           ValueError: PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.
+
+yahir_reusable_bot/discord/panelkit.py:230: ValueError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:28:21 [critical ] persistent view refused at setup_hook error='PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.' error_type=ValueError
+_ test_offloop_panelkit_tap_through_build_client_still_dispatches_after_refusal_rule _
+
+    def test_offloop_panelkit_tap_through_build_client_still_dispatches_after_refusal_rule():
+        """Guard for A2: the refusal never touches a PanelKit (off-loop built, armed, dispatched)."""
+        hits: list[int] = []
+        client = build_client(on_message=_noop, view=_panel(hits))
+>       assert asyncio.run(_setup_and_tap(client)) == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gateway_offloop_view.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_gateway_offloop_view.py:75: in _setup_and_tap
+    await client.setup_hook()
+yahir_reusable_bot/discord/gateway.py:168: in setup_hook
+    client.add_view(panel)
+.venv/lib/python3.13/site-packages/discord/client.py:3201: in add_view
+    self._connection.store_view(view, message_id)
+.venv/lib/python3.13/site-packages/discord/state.py:416: in store_view
+    self._view_store.add_view(view, message_id)
+.venv/lib/python3.13/site-packages/discord/ui/view.py:941: in add_view
+    view._start_listening_from_store(self)
+yahir_reusable_bot/discord/panelkit.py:254: in start_listening
+    _assert_registrable(self)  # the registration point (first call of add_view)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+view = <PanelKit timeout=None children=2>
+
+    def _assert_registrable(view: object) -> None:
+        """The registration-point check (review r2, D-2794): run by ``_start_listening_from_store``,
+        the first call of discord.py 2.7.1 ``ViewStore.add_view`` — the one place every bind
+        converges (``Client.add_view``, ``send(view=)``, ``edit_message(view=)``,
+        ``edit_original_response(view=)``). Refuses, before anything is filed: an object that is
+        not exactly a ``PanelKit`` or a ``PanelCloneView`` (both classes are final); a clone whose
+        owner is not exactly a ``PanelKit`` or carries an instance shadow; an instance shadow on
+        the view; any DynamicItem among the children; and, last, a view built off the event loop
+        (D-2827: discord.py gave it no stop future, so it would drop every tap)."""
+        if type(view) is PanelCloneView:
+            owner = view._owner
+            if type(owner) is not PanelKit:
+                raise TypeError(
+                    "PanelCloneView: its owner must be a PanelKit (the operator-gated panel "
+                    f"view); got {type(owner).__name__}. Nothing was registered."
+                )
+            _refuse_shadows(owner)  # owner@registration (R12b, MP20)
+        elif type(view) is not PanelKit:
+            raise TypeError(
+                f"{type(view).__name__}: only an exact PanelKit or PanelCloneView registers "
+                "(both classes are final). Nothing was registered."
+            )
+        _refuse_shadows(view)
+        _refuse_dynamic_items(list(view.walk_children()))
+        if getattr(view, "_BaseView__stopped", None) is None:  # built off the event loop (D-2827)
+>           raise ValueError(
+                "PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). "
+                "Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. "
+                "Nothing was registered."
+            )
+E           ValueError: PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.
+
+yahir_reusable_bot/discord/panelkit.py:230: ValueError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:28:21 [critical ] persistent view refused at setup_hook error='PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.' error_type=ValueError
+________________ test_every_bind_site_is_a_direct_bindable_call ________________
+
+    def test_every_bind_site_is_a_direct_bindable_call() -> None:
+>       assert view_site_violations(PKG_ROOT) == []
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:603: AssertionError
+_________________ test_the_whole_guard_is_clean_on_the_package _________________
+
+    def test_the_whole_guard_is_clean_on_the_package() -> None:
+>       assert guard_violations(PKG_ROOT) == []
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:634: AssertionError
+________________ test_the_scratch_copy_of_the_package_is_clean _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_the_scratch_copy_of_the_p0')
+
+    def test_the_scratch_copy_of_the_package_is_clean(tmp_path: Path) -> None:
+>       assert guard_violations(_scratch_pkg(tmp_path)) == []
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:887: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S1-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_an_in_place_bypass_makes_0')
+mutant = 'S1-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S2-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_an_in_place_bypass_makes_1')
+mutant = 'S2-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S3-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_an_in_place_bypass_makes_2')
+mutant = 'S3-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S4-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_an_in_place_bypass_makes_3')
+mutant = 'S4-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S5-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_an_in_place_bypass_makes_4')
+mutant = 'S5-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S6-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_an_in_place_bypass_makes_5')
+mutant = 'S6-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+________ test_an_in_place_bypass_makes_the_guard_red[extra-site-added] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_an_in_place_bypass_makes_6')
+mutant = 'extra-site-added'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+_ test_an_in_place_bypass_makes_the_guard_red[helper-clone-type-clause-removed] _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_an_in_place_bypass_makes_7')
+mutant = 'helper-clone-type-clause-removed'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+___ test_an_in_place_bypass_makes_the_guard_red[helper-exact-type-reverted] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_an_in_place_bypass_makes_8')
+mutant = 'helper-exact-type-reverted'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+___ test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed] ___
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_an_in_place_bypass_makes_9')
+mutant = 'helper-owner-clause-removed'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+_____ test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_an_in_place_bypass_makes_10')
+mutant = 'setup_hook-door-removed'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+_______ test_an_in_place_bypass_makes_the_guard_red[summon-door-removed] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-27/test_an_in_place_bypass_makes_11')
+mutant = 'summon-door-removed'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat..._view(panel)'] == []
+E         
+E         Left contains one more item: 'discord/gateway.py:168: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_hub_binds_only_clones_owned_by_the_panel[setup_hook]
+FAILED tests/test_panel_final_bind.py::test_stop_ends_the_panel_on_every_bound_clone[operator]
+FAILED tests/test_panel_final_bind.py::test_stop_ends_the_panel_on_every_bound_clone[none]
+FAILED tests/test_panel_final_bind.py::test_stop_ends_the_panel_on_every_bound_clone[missing]
+FAILED tests/test_panel_final_bind.py::test_premise_normal_operation_sets_no_shadowing_instance_attribute
+FAILED tests/test_gateway_offloop_view.py::test_offloop_panelkit_tap_is_scheduled_and_reaches_callback
+FAILED tests/test_gateway_offloop_view.py::test_offloop_panelkit_tap_through_build_client_still_dispatches_after_refusal_rule
+FAILED tests/test_panel_view_sites.py::test_every_bind_site_is_a_direct_bindable_call
+FAILED tests/test_panel_view_sites.py::test_the_whole_guard_is_clean_on_the_package
+FAILED tests/test_panel_view_sites.py::test_the_scratch_copy_of_the_package_is_clean
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S1-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S2-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S3-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S4-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S5-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S6-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[extra-site-added]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-clone-type-clause-removed]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-exact-type-reverted]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[summon-door-removed]
+22 failed, 675 passed in 22.96s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

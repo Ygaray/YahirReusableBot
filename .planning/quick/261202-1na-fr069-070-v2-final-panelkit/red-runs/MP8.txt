@@ -1,0 +1,137 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+........................................................................ [ 10%]
+........FFF............................................................. [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+........................................................................ [ 92%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+___________ test_stop_ends_the_panel_on_every_bound_clone[operator] ____________
+
+user = 'operator'
+
+    @pytest.mark.parametrize("user", ["operator", "none", "missing"])
+    def test_stop_ends_the_panel_on_every_bound_clone(user: str) -> None:
+        hits: list[int] = []
+        who: Any = {
+            "operator": types.SimpleNamespace(id=OPERATOR_ID, bot=False),
+            "none": None,
+            "missing": discord.utils.MISSING,
+        }[user]
+    
+        async def _main() -> None:
+            panel = _panel(hits)
+            client = build_client(on_message=_noop, view=panel)
+            await client.setup_hook()
+            store = _store(client)
+            store.add_view(panel.build_render_view(), MESSAGE_ID)  # the clone bound at 999
+            panel.stop()
+            at_msg = _tap(OPERATOR_ID, PROBE_ID)
+            at_msg.user = who
+            persistent = _persistent_tap(OPERATOR_ID)
+            persistent.user = who
+            store.dispatch_view(2, PROBE_ID, at_msg)
+            store.dispatch_view(2, PROBE_ID, persistent)
+            await _drain()
+    
+        with capture_logs() as logs:
+            asyncio.run(_main())
+>       assert hits == [], f"a tap reached the callback after panel.stop(): hits={hits}"
+E       AssertionError: a tap reached the callback after panel.stop(): hits=[111, 111]
+E       assert [111, 111] == []
+E         
+E         Left contains 2 more items, first extra item: 111
+E         Use -v to get more diff
+
+tests/test_panel_final_bind.py:601: AssertionError
+_____________ test_stop_ends_the_panel_on_every_bound_clone[none] ______________
+
+user = 'none'
+
+    @pytest.mark.parametrize("user", ["operator", "none", "missing"])
+    def test_stop_ends_the_panel_on_every_bound_clone(user: str) -> None:
+        hits: list[int] = []
+        who: Any = {
+            "operator": types.SimpleNamespace(id=OPERATOR_ID, bot=False),
+            "none": None,
+            "missing": discord.utils.MISSING,
+        }[user]
+    
+        async def _main() -> None:
+            panel = _panel(hits)
+            client = build_client(on_message=_noop, view=panel)
+            await client.setup_hook()
+            store = _store(client)
+            store.add_view(panel.build_render_view(), MESSAGE_ID)  # the clone bound at 999
+            panel.stop()
+            at_msg = _tap(OPERATOR_ID, PROBE_ID)
+            at_msg.user = who
+            persistent = _persistent_tap(OPERATOR_ID)
+            persistent.user = who
+            store.dispatch_view(2, PROBE_ID, at_msg)
+            store.dispatch_view(2, PROBE_ID, persistent)
+            await _drain()
+    
+        with capture_logs() as logs:
+            asyncio.run(_main())
+        assert hits == [], f"a tap reached the callback after panel.stop(): hits={hits}"
+        stopped = [e for e in logs if e.get("event") == "panel reject (stopped)"]
+>       assert len(stopped) == 2, (
+            f"expected 2 'panel reject (stopped)' logs, got events {[e.get('event') for e in logs]}"
+        )
+E       AssertionError: expected 2 'panel reject (stopped)' logs, got events ['persistent view registered', 'panel reject (no user)', 'panel reject (no user)']
+E       assert 0 == 2
+E        +  where 0 = len([])
+
+tests/test_panel_final_bind.py:603: AssertionError
+____________ test_stop_ends_the_panel_on_every_bound_clone[missing] ____________
+
+user = 'missing'
+
+    @pytest.mark.parametrize("user", ["operator", "none", "missing"])
+    def test_stop_ends_the_panel_on_every_bound_clone(user: str) -> None:
+        hits: list[int] = []
+        who: Any = {
+            "operator": types.SimpleNamespace(id=OPERATOR_ID, bot=False),
+            "none": None,
+            "missing": discord.utils.MISSING,
+        }[user]
+    
+        async def _main() -> None:
+            panel = _panel(hits)
+            client = build_client(on_message=_noop, view=panel)
+            await client.setup_hook()
+            store = _store(client)
+            store.add_view(panel.build_render_view(), MESSAGE_ID)  # the clone bound at 999
+            panel.stop()
+            at_msg = _tap(OPERATOR_ID, PROBE_ID)
+            at_msg.user = who
+            persistent = _persistent_tap(OPERATOR_ID)
+            persistent.user = who
+            store.dispatch_view(2, PROBE_ID, at_msg)
+            store.dispatch_view(2, PROBE_ID, persistent)
+            await _drain()
+    
+        with capture_logs() as logs:
+            asyncio.run(_main())
+        assert hits == [], f"a tap reached the callback after panel.stop(): hits={hits}"
+        stopped = [e for e in logs if e.get("event") == "panel reject (stopped)"]
+>       assert len(stopped) == 2, (
+            f"expected 2 'panel reject (stopped)' logs, got events {[e.get('event') for e in logs]}"
+        )
+E       AssertionError: expected 2 'panel reject (stopped)' logs, got events ['persistent view registered', 'panel reject (no user)', 'panel reject (no user)']
+E       assert 0 == 2
+E        +  where 0 = len([])
+
+tests/test_panel_final_bind.py:603: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_stop_ends_the_panel_on_every_bound_clone[operator]
+FAILED tests/test_panel_final_bind.py::test_stop_ends_the_panel_on_every_bound_clone[none]
+FAILED tests/test_panel_final_bind.py::test_stop_ends_the_panel_on_every_bound_clone[missing]
+3 failed, 694 passed in 28.56s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

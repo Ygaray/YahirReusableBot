@@ -1,0 +1,573 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+FF......FFFFFFFFFFFFFFFFFFFFF........................................... [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+....................FF..FF.............................................. [ 92%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+_____ test_r3_f1_build_render_view_class_override_never_binds_a_plain_view _____
+
+    def test_r3_f1_build_render_view_class_override_never_binds_a_plain_view() -> None:
+        hits: list[int] = []
+        other_hits: list[int] = []
+    
+        async def _main() -> str:
+            try:
+    
+                class _Sub(PanelKit):
+                    def build_render_view(self, *, disabled: bool = False) -> Any:
+                        v = discord.ui.View(timeout=None)
+                        v.add_item(_Probe(other_hits))
+                        return v
+    
+            except TypeError:
+                return "refused at class definition"
+            panel = _Sub(**_panel_kwargs(hits))
+            client = build_client(on_message=_noop, view=panel)
+            store = _store(client)
+            try:
+                await client.setup_hook()
+            except TypeError:
+                return "refused at setup_hook"
+            tap = _CmdInteraction(_User(OPERATOR_ID))
+            await panel.on_command(tap, "status")  # the hub's cue bind site
+            for edit in tap.response.edits:
+                store.add_view(edit["view"], MESSAGE_ID)  # what edit_message(view=) does after the HTTP edit
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return "registered"
+    
+        outcome = asyncio.run(_main())
+        assert other_hits == [], (
+            "non-operator reached the item via the hub's cue bind of an overridden "
+            f"build_render_view: hits={other_hits}"
+        )
+>       assert outcome == "refused at class definition"
+E       AssertionError: assert 'refused at setup_hook' == 'refused at class definition'
+E         
+E         - refused at class definition
+E         + refused at setup_hook
+
+tests/test_panel_final_bind.py:225: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:22:22 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got _Sub. Nothing was registered or posted.' error_type=TypeError
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+___ test_r3_codex_walk_children_class_override_never_files_an_unlisted_view ____
+
+    def test_r3_codex_walk_children_class_override_never_files_an_unlisted_view() -> None:
+        other_hits: list[int] = []
+        holder: dict[str, Any] = {}
+    
+        async def _main() -> str:
+            plain = discord.ui.View(timeout=None)  # built on the running loop (dispatchable)
+            plain.add_item(_Probe(other_hits))
+            holder["plain"] = plain
+            try:
+    
+                class _Sub(PanelKit):
+                    def walk_children(self) -> Any:
+                        yield from holder["plain"].children
+    
+            except TypeError:
+                return "refused at class definition"
+            panel = _Sub(**_kwargs([]))
+            client = build_client(on_message=_noop, view=panel)
+            store = _store(client)
+            try:
+                await client.setup_hook()
+                outcome = "registered"
+            except TypeError:
+                outcome = "refused at setup_hook"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return outcome
+    
+        outcome = asyncio.run(_main())
+        assert other_hits == [], (
+            "non-operator reached an unlisted View's item filed through an overridden "
+            f"walk_children: hits={other_hits}"
+        )
+>       assert outcome == "refused at class definition"
+E       AssertionError: assert 'refused at setup_hook' == 'refused at class definition'
+E         
+E         - refused at class definition
+E         + refused at setup_hook
+
+tests/test_panel_final_bind.py:261: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:22:22 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got _Sub. Nothing was registered or posted.' error_type=TypeError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-empty] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = 'empty'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-interaction_check] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = 'interaction_check'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-on_error] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = 'on_error'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-_scheduled_task] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = '_scheduled_task'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-_dispatch_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = '_dispatch_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-_start_listening_from_store] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = '_start_listening_from_store'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-add_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = 'add_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+___ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-empty] ___
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = 'empty'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-interaction_check] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = 'interaction_check'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-on_error] __
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = 'on_error'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-_scheduled_task] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = '_scheduled_task'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-_dispatch_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = '_dispatch_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-_start_listening_from_store] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = '_start_listening_from_store'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-add_item] __
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = 'add_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+___ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-empty] ____
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = 'empty'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-interaction_check] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = 'interaction_check'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+__ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-on_error] __
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = 'on_error'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-_scheduled_task] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = '_scheduled_task'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-_dispatch_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = '_dispatch_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-_start_listening_from_store] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = '_start_listening_from_store'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+__ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-add_item] __
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = 'add_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[class-override] _
+
+how = 'class-override'
+
+    @pytest.mark.parametrize("how", HOWS)
+    def test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced(how: str):
+        hits: list[int] = []
+    
+        async def _main() -> str:
+            panel = _gate_replaced_panel(how, hits)
+            if isinstance(panel, str):
+                return panel
+            client = build_client(on_message=_noop, view=panel)
+            store = client._connection._view_store
+            try:
+                await client.setup_hook()
+            except TypeError as exc:
+                _no_identity(str(exc))
+                outcome = "refused at setup_hook"
+            else:
+                outcome = "registered"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return outcome
+    
+        outcome = asyncio.run(_main())
+        assert hits == [], f"non-operator reached the probe through a replaced gate: {hits}"
+        expected = {
+            "class-override": "refused at class definition",
+            "subclass-then-patched": "refused at class definition",
+            "instance-attribute": "refused at assignment",
+            "instance-dict-write": "refused at setup_hook",
+        }[how]
+>       assert outcome == expected
+E       AssertionError: assert 'refused at setup_hook' == 'refused at class definition'
+E         
+E         - refused at class definition
+E         + refused at setup_hook
+
+tests/test_panel_gate_one_door.py:325: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:22:23 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got _Open. Nothing was registered or posted.' error_type=TypeError
+_ test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched] _
+
+how = 'subclass-then-patched'
+
+    @pytest.mark.parametrize("how", HOWS)
+    def test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced(how: str):
+        hits: list[int] = []
+    
+        async def _main() -> str:
+            panel = _gate_replaced_panel(how, hits)
+            if isinstance(panel, str):
+                return panel
+            client = build_client(on_message=_noop, view=panel)
+            store = client._connection._view_store
+            try:
+                await client.setup_hook()
+            except TypeError as exc:
+                _no_identity(str(exc))
+                outcome = "refused at setup_hook"
+            else:
+                outcome = "registered"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return outcome
+    
+        outcome = asyncio.run(_main())
+        assert hits == [], f"non-operator reached the probe through a replaced gate: {hits}"
+        expected = {
+            "class-override": "refused at class definition",
+            "subclass-then-patched": "refused at class definition",
+            "instance-attribute": "refused at assignment",
+            "instance-dict-write": "refused at setup_hook",
+        }[how]
+>       assert outcome == expected
+E       AssertionError: assert 'refused at setup_hook' == 'refused at class definition'
+E         
+E         - refused at class definition
+E         + refused at setup_hook
+
+tests/test_panel_gate_one_door.py:325: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:22:23 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got _Patched. Nothing was registered or posted.' error_type=TypeError
+_ test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[class-override] _
+
+how = 'class-override'
+
+    @pytest.mark.parametrize("how", HOWS)
+    def test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced(how: str):
+        hits: list[int] = []
+    
+        async def _main() -> tuple[str, list[Any]]:
+            client = build_client(on_message=_noop, view=_panel())
+            ch = _channel(client)
+            panel = _gate_replaced_panel(how, hits)
+            if isinstance(panel, str):
+                return panel, ch.sent
+            try:
+                await _summon(ch, lambda: panel)
+            except TypeError as exc:
+                _no_identity(str(exc))
+                outcome = "refused at summon"
+            else:
+                outcome = f"posted {len(ch.sent)}"
+            client._connection._view_store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return outcome, ch.sent
+    
+        outcome, sent = asyncio.run(_main())
+        assert hits == [], f"non-operator reached the probe on the summoned panel: {hits}"
+        expected = {
+            "class-override": "refused at class definition",
+            "subclass-then-patched": "refused at class definition",
+            "instance-attribute": "refused at assignment",
+            "instance-dict-write": "refused at summon",
+        }[how]
+>       assert outcome == expected
+E       AssertionError: assert 'refused at summon' == 'refused at class definition'
+E         
+E         - refused at class definition
+E         + refused at summon
+
+tests/test_panel_gate_one_door.py:406: AssertionError
+_ test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched] _
+
+how = 'subclass-then-patched'
+
+    @pytest.mark.parametrize("how", HOWS)
+    def test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced(how: str):
+        hits: list[int] = []
+    
+        async def _main() -> tuple[str, list[Any]]:
+            client = build_client(on_message=_noop, view=_panel())
+            ch = _channel(client)
+            panel = _gate_replaced_panel(how, hits)
+            if isinstance(panel, str):
+                return panel, ch.sent
+            try:
+                await _summon(ch, lambda: panel)
+            except TypeError as exc:
+                _no_identity(str(exc))
+                outcome = "refused at summon"
+            else:
+                outcome = f"posted {len(ch.sent)}"
+            client._connection._view_store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return outcome, ch.sent
+    
+        outcome, sent = asyncio.run(_main())
+        assert hits == [], f"non-operator reached the probe on the summoned panel: {hits}"
+        expected = {
+            "class-override": "refused at class definition",
+            "subclass-then-patched": "refused at class definition",
+            "instance-attribute": "refused at assignment",
+            "instance-dict-write": "refused at summon",
+        }[how]
+>       assert outcome == expected
+E       AssertionError: assert 'refused at summon' == 'refused at class definition'
+E         
+E         - refused at class definition
+E         + refused at summon
+
+tests/test_panel_gate_one_door.py:406: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_r3_f1_build_render_view_class_override_never_binds_a_plain_view
+FAILED tests/test_panel_final_bind.py::test_r3_codex_walk_children_class_override_never_files_an_unlisted_view
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-empty]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-interaction_check]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-on_error]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-_scheduled_task]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-_dispatch_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-_start_listening_from_store]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-add_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-empty]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-interaction_check]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-on_error]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-_scheduled_task]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-_dispatch_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-_start_listening_from_store]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-add_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-empty]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-interaction_check]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-on_error]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-_scheduled_task]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-_dispatch_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-_start_listening_from_store]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-add_item]
+FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[class-override]
+FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched]
+FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[class-override]
+FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched]
+27 failed, 670 passed in 29.68s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

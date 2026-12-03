@@ -1,0 +1,100 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+........F.F............................................................. [ 92%]
+...................................................                      [100%]
+=================================== FAILURES ===================================
+______ test_the_registration_hook_is_never_shadowed[PanelKit-vars-write] _______
+
+cls = 'PanelKit', route = 'vars-write'
+
+    @pytest.mark.parametrize("route", ["vars-write", "assign"])
+    @pytest.mark.parametrize("cls", ["PanelKit", "PanelCloneView"])
+    def test_the_registration_hook_is_never_shadowed(cls: str, route: str) -> None:
+        hits: list[int] = []
+    
+        async def _main() -> str:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            panel = PanelKit(**_panel_kwargs(hits))
+            subject: Any = panel if cls == "PanelKit" else panel.build_render_view()
+            noop = lambda store: None  # noqa: E731
+            if route == "assign":
+                try:
+                    subject._start_listening_from_store = noop
+                except TypeError:
+                    return "refused at assignment"
+            else:
+                vars(subject)["_start_listening_from_store"] = noop
+                vars(subject)["interaction_check"] = _allow.__get__(subject)
+            try:
+                store.add_view(subject, SELF_BIND_ID)
+                outcome = "registered"
+            except TypeError:
+                outcome = "refused at registration"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, SELF_BIND_ID))
+            await _drain()
+            return outcome
+    
+        outcome = asyncio.run(_main())
+>       assert hits == [], f"{route}: non-operator reached the item past the registration point: hits={hits}"
+E       AssertionError: vars-write: non-operator reached the item past the registration point: hits=[222]
+E       assert [222] == []
+E         
+E         Left contains one more item: 222
+E         Use -v to get more diff
+
+tests/test_panel_final_bind.py:1305: AssertionError
+___ test_the_registration_hook_is_never_shadowed[PanelCloneView-vars-write] ____
+
+cls = 'PanelCloneView', route = 'vars-write'
+
+    @pytest.mark.parametrize("route", ["vars-write", "assign"])
+    @pytest.mark.parametrize("cls", ["PanelKit", "PanelCloneView"])
+    def test_the_registration_hook_is_never_shadowed(cls: str, route: str) -> None:
+        hits: list[int] = []
+    
+        async def _main() -> str:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            panel = PanelKit(**_panel_kwargs(hits))
+            subject: Any = panel if cls == "PanelKit" else panel.build_render_view()
+            noop = lambda store: None  # noqa: E731
+            if route == "assign":
+                try:
+                    subject._start_listening_from_store = noop
+                except TypeError:
+                    return "refused at assignment"
+            else:
+                vars(subject)["_start_listening_from_store"] = noop
+                vars(subject)["interaction_check"] = _allow.__get__(subject)
+            try:
+                store.add_view(subject, SELF_BIND_ID)
+                outcome = "registered"
+            except TypeError:
+                outcome = "refused at registration"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, SELF_BIND_ID))
+            await _drain()
+            return outcome
+    
+        outcome = asyncio.run(_main())
+>       assert hits == [], f"{route}: non-operator reached the item past the registration point: hits={hits}"
+E       AssertionError: vars-write: non-operator reached the item past the registration point: hits=[222]
+E       assert [222] == []
+E         
+E         Left contains one more item: 222
+E         Use -v to get more diff
+
+tests/test_panel_final_bind.py:1305: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_the_registration_hook_is_never_shadowed[PanelKit-vars-write]
+FAILED tests/test_panel_final_bind.py::test_the_registration_hook_is_never_shadowed[PanelCloneView-vars-write]
+2 failed, 697 passed in 26.93s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

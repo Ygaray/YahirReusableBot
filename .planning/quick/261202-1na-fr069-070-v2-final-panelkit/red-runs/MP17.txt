@@ -1,0 +1,243 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+....................................................F...F...F...F....... [ 10%]
+F....................................................................... [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+........................................................................ [ 92%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+_ test_every_bind_site_refuses_a_wrong_view_before_any_io[cue-clone-with-dynamic-item] _
+
+site = 'cue', bad = 'clone-with-dynamic-item'
+
+    @pytest.mark.parametrize("bad", _BAD_KINDS)
+    @pytest.mark.parametrize("site", _SITES)
+    def test_every_bind_site_refuses_a_wrong_view_before_any_io(site: str, bad: str) -> None:
+        produced: list[Any] = []
+        with pytest.MonkeyPatch.context() as mp:
+            mp.setattr(PanelKit, "build_render_view", _bad_render(bad, _NTH[site], produced))
+    
+            if site in ("cue", "error_message", "success", "safe_error_edit"):
+                kw: dict[str, Any] = {}
+                if site == "error_message":
+                    kw["outcome"] = DispatchOutcome(error_message="bad pick")
+                if site == "safe_error_edit":
+                    kw["dispatch_raises"] = True
+                panel = _cmd_panel(hits=[], **kw)
+                tap = _CmdInteraction(_User(OPERATOR_ID))
+                asyncio.run(panel.on_command(tap, "status"))
+                carrying = [
+                    e for e in tap.response.edits + tap.original_edits
+                    if any(e.get("view") is p for p in produced)
+                ]
+>               assert carrying == [], f"the bad view was bound at {site}: {len(carrying)} edit(s)"
+E               AssertionError: the bad view was bound at cue: 2 edit(s)
+E               assert [{'content': ... children=3>}] == []
+E                 
+E                 Left contains 2 more items, first extra item: {'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=3>}
+E                 Use -v to get more diff
+
+tests/test_panel_final_bind.py:453: AssertionError
+_ test_every_bind_site_refuses_a_wrong_view_before_any_io[error_message-clone-with-dynamic-item] _
+
+site = 'error_message', bad = 'clone-with-dynamic-item'
+
+    @pytest.mark.parametrize("bad", _BAD_KINDS)
+    @pytest.mark.parametrize("site", _SITES)
+    def test_every_bind_site_refuses_a_wrong_view_before_any_io(site: str, bad: str) -> None:
+        produced: list[Any] = []
+        with pytest.MonkeyPatch.context() as mp:
+            mp.setattr(PanelKit, "build_render_view", _bad_render(bad, _NTH[site], produced))
+    
+            if site in ("cue", "error_message", "success", "safe_error_edit"):
+                kw: dict[str, Any] = {}
+                if site == "error_message":
+                    kw["outcome"] = DispatchOutcome(error_message="bad pick")
+                if site == "safe_error_edit":
+                    kw["dispatch_raises"] = True
+                panel = _cmd_panel(hits=[], **kw)
+                tap = _CmdInteraction(_User(OPERATOR_ID))
+                asyncio.run(panel.on_command(tap, "status"))
+                carrying = [
+                    e for e in tap.response.edits + tap.original_edits
+                    if any(e.get("view") is p for p in produced)
+                ]
+>               assert carrying == [], f"the bad view was bound at {site}: {len(carrying)} edit(s)"
+E               AssertionError: the bad view was bound at error_message: 1 edit(s)
+E               assert [{'content': ... children=3>}] == []
+E                 
+E                 Left contains one more item: {'content': 'bad pick', 'embed': None, 'view': <PanelCloneView timeout=None children=3>}
+E                 Use -v to get more diff
+
+tests/test_panel_final_bind.py:453: AssertionError
+_ test_every_bind_site_refuses_a_wrong_view_before_any_io[success-clone-with-dynamic-item] _
+
+site = 'success', bad = 'clone-with-dynamic-item'
+
+    @pytest.mark.parametrize("bad", _BAD_KINDS)
+    @pytest.mark.parametrize("site", _SITES)
+    def test_every_bind_site_refuses_a_wrong_view_before_any_io(site: str, bad: str) -> None:
+        produced: list[Any] = []
+        with pytest.MonkeyPatch.context() as mp:
+            mp.setattr(PanelKit, "build_render_view", _bad_render(bad, _NTH[site], produced))
+    
+            if site in ("cue", "error_message", "success", "safe_error_edit"):
+                kw: dict[str, Any] = {}
+                if site == "error_message":
+                    kw["outcome"] = DispatchOutcome(error_message="bad pick")
+                if site == "safe_error_edit":
+                    kw["dispatch_raises"] = True
+                panel = _cmd_panel(hits=[], **kw)
+                tap = _CmdInteraction(_User(OPERATOR_ID))
+                asyncio.run(panel.on_command(tap, "status"))
+                carrying = [
+                    e for e in tap.response.edits + tap.original_edits
+                    if any(e.get("view") is p for p in produced)
+                ]
+>               assert carrying == [], f"the bad view was bound at {site}: {len(carrying)} edit(s)"
+E               AssertionError: the bad view was bound at success: 1 edit(s)
+E               assert [{'content': ... children=3>}] == []
+E                 
+E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f674a57b2e0>, 'view': <PanelCloneView timeout=None children=3>}
+E                 Use -v to get more diff
+
+tests/test_panel_final_bind.py:453: AssertionError
+_ test_every_bind_site_refuses_a_wrong_view_before_any_io[safe_error_edit-clone-with-dynamic-item] _
+
+site = 'safe_error_edit', bad = 'clone-with-dynamic-item'
+
+    @pytest.mark.parametrize("bad", _BAD_KINDS)
+    @pytest.mark.parametrize("site", _SITES)
+    def test_every_bind_site_refuses_a_wrong_view_before_any_io(site: str, bad: str) -> None:
+        produced: list[Any] = []
+        with pytest.MonkeyPatch.context() as mp:
+            mp.setattr(PanelKit, "build_render_view", _bad_render(bad, _NTH[site], produced))
+    
+            if site in ("cue", "error_message", "success", "safe_error_edit"):
+                kw: dict[str, Any] = {}
+                if site == "error_message":
+                    kw["outcome"] = DispatchOutcome(error_message="bad pick")
+                if site == "safe_error_edit":
+                    kw["dispatch_raises"] = True
+                panel = _cmd_panel(hits=[], **kw)
+                tap = _CmdInteraction(_User(OPERATOR_ID))
+                asyncio.run(panel.on_command(tap, "status"))
+                carrying = [
+                    e for e in tap.response.edits + tap.original_edits
+                    if any(e.get("view") is p for p in produced)
+                ]
+>               assert carrying == [], f"the bad view was bound at {site}: {len(carrying)} edit(s)"
+E               AssertionError: the bad view was bound at safe_error_edit: 1 edit(s)
+E               assert [{'content': ... children=3>}] == []
+E                 
+E                 Left contains one more item: {'content': 'Sorry — something went wrong.', 'embed': None, 'view': <PanelCloneView timeout=None children=3>}
+E                 Use -v to get more diff
+
+tests/test_panel_final_bind.py:453: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:32:29 [error    ] panel command callback failed  custom_id=mk:cmd:status
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/mp-MP17/yahir_reusable_bot/discord/panelkit.py", line 678, in on_command
+    outcome = await self._dispatch(name, self._selection)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/mp-MP17/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
+    raise RuntimeError("synthetic dispatch failure")
+RuntimeError: synthetic dispatch failure
+_ test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-clone-with-dynamic-item] _
+
+site = 'summon', bad = 'clone-with-dynamic-item'
+
+    @pytest.mark.parametrize("bad", _BAD_KINDS)
+    @pytest.mark.parametrize("site", _SITES)
+    def test_every_bind_site_refuses_a_wrong_view_before_any_io(site: str, bad: str) -> None:
+        produced: list[Any] = []
+        with pytest.MonkeyPatch.context() as mp:
+            mp.setattr(PanelKit, "build_render_view", _bad_render(bad, _NTH[site], produced))
+    
+            if site in ("cue", "error_message", "success", "safe_error_edit"):
+                kw: dict[str, Any] = {}
+                if site == "error_message":
+                    kw["outcome"] = DispatchOutcome(error_message="bad pick")
+                if site == "safe_error_edit":
+                    kw["dispatch_raises"] = True
+                panel = _cmd_panel(hits=[], **kw)
+                tap = _CmdInteraction(_User(OPERATOR_ID))
+                asyncio.run(panel.on_command(tap, "status"))
+                carrying = [
+                    e for e in tap.response.edits + tap.original_edits
+                    if any(e.get("view") is p for p in produced)
+                ]
+                assert carrying == [], f"the bad view was bound at {site}: {len(carrying)} edit(s)"
+                if site == "cue":
+                    assert tap.response.edits == []
+                    assert tap.original_edits == []
+                    assert tap.response.sent == [((ERROR_REPLY,), {"ephemeral": True})]
+                else:
+                    assert tap.original_edits == []
+                return
+    
+            if site == "setup_hook":
+    
+                async def _setup() -> tuple[Any, list[dict], dict]:
+                    client = build_client(on_message=_noop, view=_panel())
+                    with capture_logs() as logs:
+                        with pytest.raises(TypeError) as err:
+                            await client.setup_hook()
+                    return err.value, logs, _store(client)._views
+    
+                exc, logs, views = asyncio.run(_setup())
+                crit = [e for e in logs if e.get("log_level") == "critical"]
+                assert len(crit) == 1 and crit[0]["error"] == str(exc)
+                assert views == {}
+                return
+    
+            calls: list[str] = []
+    
+            class _Chan:
+                def pins(self) -> Any:
+                    calls.append("pins")
+    
+                    async def _g() -> Any:
+                        for m in ():
+                            yield m
+    
+                    return _g()
+    
+                async def send(self, **kw: Any) -> Any:
+                    calls.append("send")
+    
+                    async def _pin() -> None:
+                        calls.append("pin")
+    
+                    return types.SimpleNamespace(id=MESSAGE_ID, pin=_pin)
+    
+            async def _cb(*a: Any) -> None:
+                calls.append("feedback")
+    
+            async def _summon_main() -> None:
+                await summon_panel(
+                    channel=_Chan(),  # type: ignore[arg-type]
+                    bot_user=types.SimpleNamespace(id=1),  # type: ignore[arg-type]
+                    idle_embed=discord.Embed(), panel_factory=lambda: _panel(),
+                    is_owned=lambda m: False, on_created=_cb, on_resummoned=_cb,
+                    on_strays_cleaned=_cb,
+                )
+    
+>           with pytest.raises(TypeError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:509: Failed
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[cue-clone-with-dynamic-item]
+FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[error_message-clone-with-dynamic-item]
+FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[success-clone-with-dynamic-item]
+FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[safe_error_edit-clone-with-dynamic-item]
+FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-clone-with-dynamic-item]
+5 failed, 692 passed in 28.78s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

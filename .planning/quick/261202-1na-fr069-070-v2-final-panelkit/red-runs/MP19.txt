@@ -1,0 +1,48 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+..........FF............................................................ [ 92%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+_____ test_panelclone_init_refuses_a_type_made_past_finality[clone-mixin] ______
+
+kind = 'clone-mixin'
+
+    @pytest.mark.parametrize("kind", _R57_KINDS)
+    def test_panelclone_init_refuses_a_type_made_past_finality(kind: str) -> None:
+        outcome = _construct(kind)
+>       assert outcome == "refused at construction", f"{kind} at construction: {outcome}"
+E       AssertionError: clone-mixin at construction: constructed
+E       assert 'constructed' == 'refused at construction'
+E         
+E         - refused at construction
+E         + constructed
+
+tests/test_panel_final_bind.py:1340: AssertionError
+_____ test_panelclone_init_refuses_a_type_made_past_finality[owner-mixin] ______
+
+kind = 'owner-mixin'
+
+    @pytest.mark.parametrize("kind", _R57_KINDS)
+    def test_panelclone_init_refuses_a_type_made_past_finality(kind: str) -> None:
+        outcome = _construct(kind)
+>       assert outcome == "refused at construction", f"{kind} at construction: {outcome}"
+E       AssertionError: owner-mixin at construction: constructed
+E       assert 'constructed' == 'refused at construction'
+E         
+E         - refused at construction
+E         + constructed
+
+tests/test_panel_final_bind.py:1340: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_panelclone_init_refuses_a_type_made_past_finality[clone-mixin]
+FAILED tests/test_panel_final_bind.py::test_panelclone_init_refuses_a_type_made_past_finality[owner-mixin]
+2 failed, 695 passed in 28.04s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

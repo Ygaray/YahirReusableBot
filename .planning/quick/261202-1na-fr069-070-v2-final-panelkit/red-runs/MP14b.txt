@@ -1,0 +1,491 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+.......................................FFFFFFFF......................... [ 82%]
+........................................................................ [ 92%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+_________________ test_clone_owner_is_fixed_after_construction _________________
+
+    def test_clone_owner_is_fixed_after_construction() -> None:
+        hits: list[int] = []
+        state: dict[str, Any] = {}
+    
+        async def _main() -> str:
+            panel = PanelKit(**_kwargs([lambda sel: [_Probe(hits)]]))  # operator 111
+            other = PanelKit(**{**_kwargs([]), "operator_id": NON_OPERATOR_ID})  # operator 222
+            clone = panel.build_render_view()
+            store = discord.ui.view.ViewStore.__new__(discord.ui.view.ViewStore)
+            store.__init__(None)
+            store.add_view(clone, MESSAGE_ID)
+            outcome = "accepted"
+            try:
+                clone._owner = other
+            except TypeError:
+                outcome = "refused at assignment"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            state.update(panel=panel, clone=clone)
+            return outcome
+    
+>       outcome = asyncio.run(_main())
+                  ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_panel_final_bind.py:1000: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_panel_final_bind.py:992: in _main
+    clone._owner = other
+    ^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <PanelCloneView timeout=None children=2>, name = '_owner'
+value = <PanelKit timeout=None children=1>
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        """An instance attribute may not replace a method of the class (D-2794, E4); a data
+        descriptor (``timeout``, ``owner`` / ``_owner``, the registration hook) is passed to
+        its own setter."""
+        _refuse_method_assignment(self, name)
+>       super().__setattr__(name, value)
+E       AttributeError: property '_owner' of 'PanelCloneView' object has no setter
+
+yahir_reusable_bot/discord/panelkit.py:338: AttributeError
+___________ test_clone_owner_is_fixed_on_every_write_route[a-assign] ___________
+
+route = 'a-assign'
+
+    @pytest.mark.parametrize("route", list(_OWNER_ROUTES))
+    def test_clone_owner_is_fixed_on_every_write_route(route: str) -> None:
+        write, kind = _OWNER_ROUTES[route]
+        hits: list[int] = []
+        outcome = "accepted"
+        refiled = "not tried"
+        state: dict = {}
+    
+        async def _main() -> None:
+            nonlocal outcome, refiled
+            panel = PanelKit(**_kwargs([lambda sel: [_Probe(hits)]]))  # operator 111
+            other = PanelKit(**{**_kwargs([]), "operator_id": NON_OPERATOR_ID})  # operator 222
+            clone = panel.build_render_view()
+            store = discord.ui.view.ViewStore.__new__(discord.ui.view.ViewStore)
+            store.__init__(None)
+            store.add_view(clone, MESSAGE_ID)
+            try:
+                write(clone, other)
+            except Exception as exc:  # recorded, asserted below
+                outcome = type(exc).__name__
+            dispatched: list[asyncio.Task[None]] = []
+            add_task = store.add_task
+    
+            def _keep(task: asyncio.Task[None]) -> None:
+                dispatched.append(task)
+                add_task(task)
+    
+            store.add_task = _keep
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            for task in dispatched:  # retrieve a tap that failed closed (no unretrieved-task log)
+                if task.done() and not task.cancelled():
+                    task.exception()
+            state.update(panel=panel, clone=clone)
+            if kind == "dict":
+                try:
+                    store.add_view(clone, MESSAGE_ID + 1)
+                    refiled = "registered"
+                except TypeError:
+                    refiled = "refused at registration"
+    
+        asyncio.run(_main())
+        assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
+        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        if kind == "raise":
+>           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
+E           AssertionError: a-assign: expected TypeError at the write, got AttributeError
+E           assert 'AttributeError' == 'TypeError'
+E             
+E             - TypeError
+E             + AttributeError
+
+tests/test_panel_final_bind.py:1078: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+________ test_clone_owner_is_fixed_on_every_write_route[a-owner-assign] ________
+
+route = 'a-owner-assign'
+
+    @pytest.mark.parametrize("route", list(_OWNER_ROUTES))
+    def test_clone_owner_is_fixed_on_every_write_route(route: str) -> None:
+        write, kind = _OWNER_ROUTES[route]
+        hits: list[int] = []
+        outcome = "accepted"
+        refiled = "not tried"
+        state: dict = {}
+    
+        async def _main() -> None:
+            nonlocal outcome, refiled
+            panel = PanelKit(**_kwargs([lambda sel: [_Probe(hits)]]))  # operator 111
+            other = PanelKit(**{**_kwargs([]), "operator_id": NON_OPERATOR_ID})  # operator 222
+            clone = panel.build_render_view()
+            store = discord.ui.view.ViewStore.__new__(discord.ui.view.ViewStore)
+            store.__init__(None)
+            store.add_view(clone, MESSAGE_ID)
+            try:
+                write(clone, other)
+            except Exception as exc:  # recorded, asserted below
+                outcome = type(exc).__name__
+            dispatched: list[asyncio.Task[None]] = []
+            add_task = store.add_task
+    
+            def _keep(task: asyncio.Task[None]) -> None:
+                dispatched.append(task)
+                add_task(task)
+    
+            store.add_task = _keep
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            for task in dispatched:  # retrieve a tap that failed closed (no unretrieved-task log)
+                if task.done() and not task.cancelled():
+                    task.exception()
+            state.update(panel=panel, clone=clone)
+            if kind == "dict":
+                try:
+                    store.add_view(clone, MESSAGE_ID + 1)
+                    refiled = "registered"
+                except TypeError:
+                    refiled = "refused at registration"
+    
+        asyncio.run(_main())
+        assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
+        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        if kind == "raise":
+>           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
+E           AssertionError: a-owner-assign: expected TypeError at the write, got AttributeError
+E           assert 'AttributeError' == 'TypeError'
+E             
+E             - TypeError
+E             + AttributeError
+
+tests/test_panel_final_bind.py:1078: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+____________ test_clone_owner_is_fixed_on_every_write_route[b-del] _____________
+
+route = 'b-del'
+
+    @pytest.mark.parametrize("route", list(_OWNER_ROUTES))
+    def test_clone_owner_is_fixed_on_every_write_route(route: str) -> None:
+        write, kind = _OWNER_ROUTES[route]
+        hits: list[int] = []
+        outcome = "accepted"
+        refiled = "not tried"
+        state: dict = {}
+    
+        async def _main() -> None:
+            nonlocal outcome, refiled
+            panel = PanelKit(**_kwargs([lambda sel: [_Probe(hits)]]))  # operator 111
+            other = PanelKit(**{**_kwargs([]), "operator_id": NON_OPERATOR_ID})  # operator 222
+            clone = panel.build_render_view()
+            store = discord.ui.view.ViewStore.__new__(discord.ui.view.ViewStore)
+            store.__init__(None)
+            store.add_view(clone, MESSAGE_ID)
+            try:
+                write(clone, other)
+            except Exception as exc:  # recorded, asserted below
+                outcome = type(exc).__name__
+            dispatched: list[asyncio.Task[None]] = []
+            add_task = store.add_task
+    
+            def _keep(task: asyncio.Task[None]) -> None:
+                dispatched.append(task)
+                add_task(task)
+    
+            store.add_task = _keep
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            for task in dispatched:  # retrieve a tap that failed closed (no unretrieved-task log)
+                if task.done() and not task.cancelled():
+                    task.exception()
+            state.update(panel=panel, clone=clone)
+            if kind == "dict":
+                try:
+                    store.add_view(clone, MESSAGE_ID + 1)
+                    refiled = "registered"
+                except TypeError:
+                    refiled = "refused at registration"
+    
+        asyncio.run(_main())
+        assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
+        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        if kind == "raise":
+>           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
+E           AssertionError: b-del: expected TypeError at the write, got AttributeError
+E           assert 'AttributeError' == 'TypeError'
+E             
+E             - TypeError
+E             + AttributeError
+
+tests/test_panel_final_bind.py:1078: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+_________ test_clone_owner_is_fixed_on_every_write_route[b-del-owner] __________
+
+route = 'b-del-owner'
+
+    @pytest.mark.parametrize("route", list(_OWNER_ROUTES))
+    def test_clone_owner_is_fixed_on_every_write_route(route: str) -> None:
+        write, kind = _OWNER_ROUTES[route]
+        hits: list[int] = []
+        outcome = "accepted"
+        refiled = "not tried"
+        state: dict = {}
+    
+        async def _main() -> None:
+            nonlocal outcome, refiled
+            panel = PanelKit(**_kwargs([lambda sel: [_Probe(hits)]]))  # operator 111
+            other = PanelKit(**{**_kwargs([]), "operator_id": NON_OPERATOR_ID})  # operator 222
+            clone = panel.build_render_view()
+            store = discord.ui.view.ViewStore.__new__(discord.ui.view.ViewStore)
+            store.__init__(None)
+            store.add_view(clone, MESSAGE_ID)
+            try:
+                write(clone, other)
+            except Exception as exc:  # recorded, asserted below
+                outcome = type(exc).__name__
+            dispatched: list[asyncio.Task[None]] = []
+            add_task = store.add_task
+    
+            def _keep(task: asyncio.Task[None]) -> None:
+                dispatched.append(task)
+                add_task(task)
+    
+            store.add_task = _keep
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            for task in dispatched:  # retrieve a tap that failed closed (no unretrieved-task log)
+                if task.done() and not task.cancelled():
+                    task.exception()
+            state.update(panel=panel, clone=clone)
+            if kind == "dict":
+                try:
+                    store.add_view(clone, MESSAGE_ID + 1)
+                    refiled = "registered"
+                except TypeError:
+                    refiled = "refused at registration"
+    
+        asyncio.run(_main())
+        assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
+        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        if kind == "raise":
+>           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
+E           AssertionError: b-del-owner: expected TypeError at the write, got AttributeError
+E           assert 'AttributeError' == 'TypeError'
+E             
+E             - TypeError
+E             + AttributeError
+
+tests/test_panel_final_bind.py:1078: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+______ test_clone_owner_is_fixed_on_every_write_route[b-del-then-assign] _______
+
+route = 'b-del-then-assign'
+
+    @pytest.mark.parametrize("route", list(_OWNER_ROUTES))
+    def test_clone_owner_is_fixed_on_every_write_route(route: str) -> None:
+        write, kind = _OWNER_ROUTES[route]
+        hits: list[int] = []
+        outcome = "accepted"
+        refiled = "not tried"
+        state: dict = {}
+    
+        async def _main() -> None:
+            nonlocal outcome, refiled
+            panel = PanelKit(**_kwargs([lambda sel: [_Probe(hits)]]))  # operator 111
+            other = PanelKit(**{**_kwargs([]), "operator_id": NON_OPERATOR_ID})  # operator 222
+            clone = panel.build_render_view()
+            store = discord.ui.view.ViewStore.__new__(discord.ui.view.ViewStore)
+            store.__init__(None)
+            store.add_view(clone, MESSAGE_ID)
+            try:
+                write(clone, other)
+            except Exception as exc:  # recorded, asserted below
+                outcome = type(exc).__name__
+            dispatched: list[asyncio.Task[None]] = []
+            add_task = store.add_task
+    
+            def _keep(task: asyncio.Task[None]) -> None:
+                dispatched.append(task)
+                add_task(task)
+    
+            store.add_task = _keep
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            for task in dispatched:  # retrieve a tap that failed closed (no unretrieved-task log)
+                if task.done() and not task.cancelled():
+                    task.exception()
+            state.update(panel=panel, clone=clone)
+            if kind == "dict":
+                try:
+                    store.add_view(clone, MESSAGE_ID + 1)
+                    refiled = "registered"
+                except TypeError:
+                    refiled = "refused at registration"
+    
+        asyncio.run(_main())
+        assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
+        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        if kind == "raise":
+>           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
+E           AssertionError: b-del-then-assign: expected TypeError at the write, got AttributeError
+E           assert 'AttributeError' == 'TypeError'
+E             
+E             - TypeError
+E             + AttributeError
+
+tests/test_panel_final_bind.py:1078: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+_______ test_clone_owner_is_fixed_on_every_write_route[c-object-setattr] _______
+
+route = 'c-object-setattr'
+
+    @pytest.mark.parametrize("route", list(_OWNER_ROUTES))
+    def test_clone_owner_is_fixed_on_every_write_route(route: str) -> None:
+        write, kind = _OWNER_ROUTES[route]
+        hits: list[int] = []
+        outcome = "accepted"
+        refiled = "not tried"
+        state: dict = {}
+    
+        async def _main() -> None:
+            nonlocal outcome, refiled
+            panel = PanelKit(**_kwargs([lambda sel: [_Probe(hits)]]))  # operator 111
+            other = PanelKit(**{**_kwargs([]), "operator_id": NON_OPERATOR_ID})  # operator 222
+            clone = panel.build_render_view()
+            store = discord.ui.view.ViewStore.__new__(discord.ui.view.ViewStore)
+            store.__init__(None)
+            store.add_view(clone, MESSAGE_ID)
+            try:
+                write(clone, other)
+            except Exception as exc:  # recorded, asserted below
+                outcome = type(exc).__name__
+            dispatched: list[asyncio.Task[None]] = []
+            add_task = store.add_task
+    
+            def _keep(task: asyncio.Task[None]) -> None:
+                dispatched.append(task)
+                add_task(task)
+    
+            store.add_task = _keep
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            for task in dispatched:  # retrieve a tap that failed closed (no unretrieved-task log)
+                if task.done() and not task.cancelled():
+                    task.exception()
+            state.update(panel=panel, clone=clone)
+            if kind == "dict":
+                try:
+                    store.add_view(clone, MESSAGE_ID + 1)
+                    refiled = "registered"
+                except TypeError:
+                    refiled = "refused at registration"
+    
+        asyncio.run(_main())
+        assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
+        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        if kind == "raise":
+>           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
+E           AssertionError: c-object-setattr: expected TypeError at the write, got AttributeError
+E           assert 'AttributeError' == 'TypeError'
+E             
+E             - TypeError
+E             + AttributeError
+
+tests/test_panel_final_bind.py:1078: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+_ test_clone_owner_is_fixed_on_every_write_route[c-object-delattr-then-setattr] _
+
+route = 'c-object-delattr-then-setattr'
+
+    @pytest.mark.parametrize("route", list(_OWNER_ROUTES))
+    def test_clone_owner_is_fixed_on_every_write_route(route: str) -> None:
+        write, kind = _OWNER_ROUTES[route]
+        hits: list[int] = []
+        outcome = "accepted"
+        refiled = "not tried"
+        state: dict = {}
+    
+        async def _main() -> None:
+            nonlocal outcome, refiled
+            panel = PanelKit(**_kwargs([lambda sel: [_Probe(hits)]]))  # operator 111
+            other = PanelKit(**{**_kwargs([]), "operator_id": NON_OPERATOR_ID})  # operator 222
+            clone = panel.build_render_view()
+            store = discord.ui.view.ViewStore.__new__(discord.ui.view.ViewStore)
+            store.__init__(None)
+            store.add_view(clone, MESSAGE_ID)
+            try:
+                write(clone, other)
+            except Exception as exc:  # recorded, asserted below
+                outcome = type(exc).__name__
+            dispatched: list[asyncio.Task[None]] = []
+            add_task = store.add_task
+    
+            def _keep(task: asyncio.Task[None]) -> None:
+                dispatched.append(task)
+                add_task(task)
+    
+            store.add_task = _keep
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            for task in dispatched:  # retrieve a tap that failed closed (no unretrieved-task log)
+                if task.done() and not task.cancelled():
+                    task.exception()
+            state.update(panel=panel, clone=clone)
+            if kind == "dict":
+                try:
+                    store.add_view(clone, MESSAGE_ID + 1)
+                    refiled = "registered"
+                except TypeError:
+                    refiled = "refused at registration"
+    
+        asyncio.run(_main())
+        assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
+        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        if kind == "raise":
+>           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
+E           AssertionError: c-object-delattr-then-setattr: expected TypeError at the write, got AttributeError
+E           assert 'AttributeError' == 'TypeError'
+E             
+E             - TypeError
+E             + AttributeError
+
+tests/test_panel_final_bind.py:1078: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_after_construction
+FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[a-assign]
+FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[a-owner-assign]
+FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[b-del]
+FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[b-del-owner]
+FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[b-del-then-assign]
+FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[c-object-setattr]
+FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[c-object-delattr-then-setattr]
+8 failed, 689 passed in 28.07s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

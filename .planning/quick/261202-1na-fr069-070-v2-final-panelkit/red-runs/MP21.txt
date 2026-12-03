@@ -1,0 +1,45 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 61%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+............F........................................................... [ 92%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+_ test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality _
+
+    def test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality() -> None:
+        async def _main() -> tuple[str, str, dict]:
+            hits: list[int] = []
+            good = PanelKit(**_panel_kwargs(hits))
+            client = build_client(on_message=_noop, view=good)
+            store = _store(client)
+            clone = good.build_render_view()  # an exact clone of an exact PanelKit
+            past = type("_P", (_Swallow, PanelKit), {})(**_panel_kwargs(hits))  # methods unchanged
+            _force_owner(clone, past)
+            text = ""
+            try:
+                store.add_view(clone, SELF_BIND_ID)
+                outcome = "registered"
+            except TypeError as exc:
+                outcome, text = "refused at registration", str(exc)
+            return outcome, text, _filed(store, SELF_BIND_ID)
+    
+        outcome, text, filed = asyncio.run(_main())
+>       assert outcome == "refused at registration", f"owner-mixin at registration: {outcome}"
+E       AssertionError: owner-mixin at registration: registered
+E       assert 'registered' == 'refused at registration'
+E         
+E         - refused at registration
+E         + registered
+
+tests/test_panel_final_bind.py:1366: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality
+1 failed, 696 passed in 27.76s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1
