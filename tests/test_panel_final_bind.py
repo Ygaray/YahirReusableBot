@@ -992,6 +992,8 @@ def test_clone_owner_is_fixed_after_construction() -> None:
             clone._owner = other
         except TypeError:
             outcome = "refused at assignment"
+        except Exception as exc:  # another refusal type: the row fails by assertion naming it, below
+            state["wrong_type"] = type(exc).__name__
         store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
         await _drain()
         state.update(panel=panel, clone=clone)
@@ -1002,6 +1004,8 @@ def test_clone_owner_is_fixed_after_construction() -> None:
         "non-operator reached the panel's item through a clone whose _owner was swapped after "
         f"bind: hits={hits}"
     )
+    if "wrong_type" in state:
+        pytest.fail(f"expected TypeError at the assignment, got {state['wrong_type']}")
     assert outcome == "refused at assignment"
     assert state["clone"]._owner is state["panel"]
 
@@ -1073,7 +1077,9 @@ def test_clone_owner_is_fixed_on_every_write_route(route: str) -> None:
 
     asyncio.run(_main())
     assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
-    assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+    assert getattr(state["clone"], "_owner", None) is state["panel"], f"{route}: the clone's owner changed" + (
+        "" if hasattr(state["clone"], "_owner") else ": the clone has no attribute '_owner'"
+    )
     if kind == "raise":
         assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
     else:

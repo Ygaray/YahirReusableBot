@@ -101,7 +101,10 @@ def test_offloop_panelkit_tap_is_scheduled_and_reaches_callback():
         arm = [t.get_name() for t in asyncio.all_tasks() if t.get_name().startswith("view-arm-")]
         return tasks, getattr(item, "view", None), arm
 
-    tasks, view, arm = asyncio.run(_main())
+    try:
+        tasks, view, arm = asyncio.run(_main())
+    except Exception as exc:  # the door raised instead of binding a clone: fail by assertion naming the type
+        pytest.fail(f"setup_hook raised {type(exc).__name__} for the off-loop panel: {exc}")
     assert tasks == 1, "ViewStore dropped the tap: the off-loop view cannot dispatch"
     assert hits == [1]
     assert type(view) is PanelCloneView, f"the None-map item's view is {type(view).__name__}"

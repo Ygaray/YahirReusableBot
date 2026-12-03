@@ -511,7 +511,10 @@ def test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel():
         await _drain()
         return len(scheduled), ch.sent[0]
 
-    tasks, sent = asyncio.run(_main())
+    try:
+        tasks, sent = asyncio.run(_main())
+    except Exception as exc:  # the door raised instead of posting a clone: fail by assertion naming the type
+        pytest.fail(f"summon raised {type(exc).__name__} for the off-loop factory panel: {exc}")
     assert tasks == 1, "ViewStore dropped the tap: the summoned view cannot dispatch"
     assert hits == [OPERATOR_ID]
     assert type(sent) is PanelCloneView, f"ch.sent[0] is {type(sent).__name__}"
