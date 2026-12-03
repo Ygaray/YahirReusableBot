@@ -1,0 +1,91 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h2_finish_after_ack_rebinds_the_ack_clone
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________ test_h2_finish_after_ack_rebinds_the_ack_clone[after-ack] ___________
+
+param = 'after-ack'
+
+    @pytest.mark.parametrize("param", ["after-ack", "after-finish-none"])
+    def test_h2_finish_after_ack_rebinds_the_ack_clone(param: str) -> None:
+        """after-finish-none (r9, F3): ack, finish(view=None), then finish(view="clone") rebinds the ACK's clone (with
+        its slot buttons), never the no-slot clone finish(view=None) bound."""
+        sk = _slots()
+        out: dict[str, Any] = {}
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            await tap.ack(embed=EMBED, content="answering", disabled=True)
+            if param == "after-finish-none":
+                await tap.finish(embed=EMBED, content="cleared", view=None)
+            await tap.finish(embed=EMBED, content="answered", view="clone")
+    
+        async def main() -> None:
+            _kit, client = await _armed(sk, on_tap)
+            out["first"] = await _tap(client)
+    
+        asyncio.run(main())
+        first = out["first"]
+        ack_view = first.response.calls[0][1]["view"]
+        n = 2 if param == "after-finish-none" else 1
+        assert [c[0] for c in first.calls] == ["edit_original_response"] * n, f"H2: finish after ack made {first.calls}"
+        bound = first.calls[-1][1].get("view")
+>       assert bound is ack_view, (
+            f"H2: finish(view='clone') did not rebind the ack's clone ({param}: it bound one with "
+            f"{len(bound.children) if bound is not None else 'no'} item(s), the ack's has {len(ack_view.children)})"
+        )
+E       AssertionError: H2: finish(view='clone') did not rebind the ack's clone (after-ack: it bound one with 2 item(s), the ack's has 2)
+E       assert <PanelCloneView timeout=None children=2> is <PanelCloneView timeout=None children=2>
+
+tests/test_tap_context.py:1041: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:40:05 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+______ test_h2_finish_after_ack_rebinds_the_ack_clone[after-finish-none] _______
+
+param = 'after-finish-none'
+
+    @pytest.mark.parametrize("param", ["after-ack", "after-finish-none"])
+    def test_h2_finish_after_ack_rebinds_the_ack_clone(param: str) -> None:
+        """after-finish-none (r9, F3): ack, finish(view=None), then finish(view="clone") rebinds the ACK's clone (with
+        its slot buttons), never the no-slot clone finish(view=None) bound."""
+        sk = _slots()
+        out: dict[str, Any] = {}
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            await tap.ack(embed=EMBED, content="answering", disabled=True)
+            if param == "after-finish-none":
+                await tap.finish(embed=EMBED, content="cleared", view=None)
+            await tap.finish(embed=EMBED, content="answered", view="clone")
+    
+        async def main() -> None:
+            _kit, client = await _armed(sk, on_tap)
+            out["first"] = await _tap(client)
+    
+        asyncio.run(main())
+        first = out["first"]
+        ack_view = first.response.calls[0][1]["view"]
+        n = 2 if param == "after-finish-none" else 1
+        assert [c[0] for c in first.calls] == ["edit_original_response"] * n, f"H2: finish after ack made {first.calls}"
+        bound = first.calls[-1][1].get("view")
+>       assert bound is ack_view, (
+            f"H2: finish(view='clone') did not rebind the ack's clone ({param}: it bound one with "
+            f"{len(bound.children) if bound is not None else 'no'} item(s), the ack's has {len(ack_view.children)})"
+        )
+E       AssertionError: H2: finish(view='clone') did not rebind the ack's clone (after-finish-none: it bound one with 2 item(s), the ack's has 2)
+E       assert <PanelCloneView timeout=None children=2> is <PanelCloneView timeout=None children=2>
+
+tests/test_tap_context.py:1041: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:40:05 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h2_finish_after_ack_rebinds_the_ack_clone[after-ack]
+FAILED tests/test_tap_context.py::test_h2_finish_after_ack_rebinds_the_ack_clone[after-finish-none]
+2 failed, 158 deselected in 0.68s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP13
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP13
+Installed 31 packages in 224ms
+exit: 1

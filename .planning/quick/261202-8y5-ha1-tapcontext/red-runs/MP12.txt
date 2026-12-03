@@ -1,0 +1,67 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_____ test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[plain-view] ______
+
+param = 'plain-view'
+
+    @pytest.mark.parametrize("param", ["plain-view", "message-none", "user-none"])
+    def test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap(param: str) -> None:
+        """plain-view: a slot hosted in a plain View. r9 (F5): message-none (dispatched by the kit, interaction.message is
+        None) and user-none (the kit's slot button's callback called with no user; the kit's gate stops such a tap first
+        when dispatched): the callback returns before on_tap, makes no Discord call and raises nothing."""
+        sk = _slots()
+        hits: list[int] = []
+        left: list[str] = []
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            hits.append(tap.user_id)
+    
+        async def main() -> Any:
+            kit, client = await _armed(sk, on_tap)
+            if param == "message-none":
+                store = client._connection._view_store
+                inter = FakeInteraction(client._connection.store_view, custom_id=custom_id(1))
+                inter.message = None
+                store.dispatch_view(2, custom_id(1), inter)
+                await drain()
+                return inter
+            if param == "user-none":
+                inter = FakeInteraction(client._connection.store_view, custom_id=custom_id(1))
+                inter.user = None  # type: ignore[assignment]
+                try:
+                    await kit.children[0].callback(inter)
+                except Exception as e:  # noqa: BLE001
+                    left.append(type(e).__name__)
+                return inter
+            plain = discord.ui.View(timeout=None)
+            for item in sk.slot_contributor(marker=MARKER, prefix=PREFIX, count=COUNT, labels=_labels_default,
+                                            on_tap=on_tap)(SelectedContext(None)):
+                plain.add_item(item)
+            client._connection.store_view(plain, MESSAGE_ID)
+            return await _tap(client, user_id=OTHER)
+    
+        inter = asyncio.run(main())
+>       assert hits == [], f"H8: on_tap ran for a slot hosted outside a PanelKit: hits={hits}"
+E       AssertionError: H8: on_tap ran for a slot hosted outside a PanelKit: hits=[222]
+E       assert [222] == []
+E         
+E         Left contains one more item: 222
+E         Use -v to get more diff
+
+tests/test_tap_context.py:1319: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:40:02 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[plain-view]
+1 failed, 2 passed, 157 deselected in 0.65s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP12
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP12
+Installed 31 packages in 220ms
+exit: 1

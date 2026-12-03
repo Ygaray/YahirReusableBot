@@ -1,0 +1,195 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h12_finish_none_removes_the_slot_buttons
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_____________ test_h12_finish_none_removes_the_slot_buttons[first] _____________
+
+param = 'first'
+
+    @pytest.mark.parametrize("param", H12_PARAMS)
+    def test_h12_finish_none_removes_the_slot_buttons(param: str) -> None:
+        """finish(view=None) removes the card's slot buttons (consumer D-50 (2), I7; r3, R3-01): its one Discord call
+        binds, through _bindable, a clone of the kit rendered in the "none" mode (the slot contributor returns no item,
+        labels is not called). first = the stale-card path (no ack: response.edit_message); after-ack =
+        edit_original_response; other-items = a kit with one more contributor: its item stays, disabled."""
+        sk = _slots()
+        calls = {"labels": 0}
+    
+        def labels(selection: Any) -> Any:
+            calls["labels"] += 1
+            return _labels_default(selection)
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            if param == "after-ack":
+                await tap.ack(embed=EMBED, content="answering", disabled=False)
+            calls["labels"] = 0
+            await tap.finish(embed=None, content="card from before a restart", view=None)
+    
+        def other(selection: Any) -> list[Any]:
+            return [discord.ui.Button(label="o", custom_id=f"{MARKER}o:1", row=4)]
+    
+        async def main() -> tuple[Any, Any, PanelKit]:
+            kit = _kit(sk, on_tap, labels=labels)
+            if param == "other-items":
+                kit = PanelKit(registry=types.SimpleNamespace(by_name={}), command_names=(), marker=MARKER,
+                               operator_id=OPERATOR, selection=SelectedContext(None),
+                               contributors=[sk.slot_contributor(marker=MARKER, prefix=PREFIX, count=COUNT,
+                                                                 labels=labels, on_tap=on_tap), other],
+                               render=lambda reply, arg: discord.Embed(), dispatch=_never, labels={}, command_rows={})
+            client = build_client(on_message=_noop, view=kit)
+            await client.setup_hook()
+            inter = await _tap(client)
+            return inter, client._connection._view_store._synced_message_views.get(MESSAGE_ID), kit
+    
+        inter, filed, kit = asyncio.run(main())
+        made = inter.calls if param == "after-ack" else inter.response.calls[-1:]
+        name = "edit_original_response" if param == "after-ack" else "edit_message"
+        assert [c[0] for c in made] == [name], f"H12: finish(view=None) made {[c[0] for c in made]}, not one {name}"
+        kw = made[0][1]
+        assert "view" in kw and kw["view"] is not None, (
+            f"H12: finish(view=None) sent no view, so the card keeps its slot buttons ({param})"
+        )
+        bound = kw["view"]
+        slots = [c.custom_id for c in bound.children if str(c.custom_id).startswith(MARKER + PREFIX)]
+>       assert slots == [], f"H12: finish(view=None) bound slot buttons ({param}): {slots}"
+E       AssertionError: H12: finish(view=None) bound slot buttons (first): ['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+E       assert ['gx:s:1', 'g...'gx:s:6', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'gx:s:1'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:1234: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:40:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+___________ test_h12_finish_none_removes_the_slot_buttons[after-ack] ___________
+
+param = 'after-ack'
+
+    @pytest.mark.parametrize("param", H12_PARAMS)
+    def test_h12_finish_none_removes_the_slot_buttons(param: str) -> None:
+        """finish(view=None) removes the card's slot buttons (consumer D-50 (2), I7; r3, R3-01): its one Discord call
+        binds, through _bindable, a clone of the kit rendered in the "none" mode (the slot contributor returns no item,
+        labels is not called). first = the stale-card path (no ack: response.edit_message); after-ack =
+        edit_original_response; other-items = a kit with one more contributor: its item stays, disabled."""
+        sk = _slots()
+        calls = {"labels": 0}
+    
+        def labels(selection: Any) -> Any:
+            calls["labels"] += 1
+            return _labels_default(selection)
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            if param == "after-ack":
+                await tap.ack(embed=EMBED, content="answering", disabled=False)
+            calls["labels"] = 0
+            await tap.finish(embed=None, content="card from before a restart", view=None)
+    
+        def other(selection: Any) -> list[Any]:
+            return [discord.ui.Button(label="o", custom_id=f"{MARKER}o:1", row=4)]
+    
+        async def main() -> tuple[Any, Any, PanelKit]:
+            kit = _kit(sk, on_tap, labels=labels)
+            if param == "other-items":
+                kit = PanelKit(registry=types.SimpleNamespace(by_name={}), command_names=(), marker=MARKER,
+                               operator_id=OPERATOR, selection=SelectedContext(None),
+                               contributors=[sk.slot_contributor(marker=MARKER, prefix=PREFIX, count=COUNT,
+                                                                 labels=labels, on_tap=on_tap), other],
+                               render=lambda reply, arg: discord.Embed(), dispatch=_never, labels={}, command_rows={})
+            client = build_client(on_message=_noop, view=kit)
+            await client.setup_hook()
+            inter = await _tap(client)
+            return inter, client._connection._view_store._synced_message_views.get(MESSAGE_ID), kit
+    
+        inter, filed, kit = asyncio.run(main())
+        made = inter.calls if param == "after-ack" else inter.response.calls[-1:]
+        name = "edit_original_response" if param == "after-ack" else "edit_message"
+        assert [c[0] for c in made] == [name], f"H12: finish(view=None) made {[c[0] for c in made]}, not one {name}"
+        kw = made[0][1]
+        assert "view" in kw and kw["view"] is not None, (
+            f"H12: finish(view=None) sent no view, so the card keeps its slot buttons ({param})"
+        )
+        bound = kw["view"]
+        slots = [c.custom_id for c in bound.children if str(c.custom_id).startswith(MARKER + PREFIX)]
+>       assert slots == [], f"H12: finish(view=None) bound slot buttons ({param}): {slots}"
+E       AssertionError: H12: finish(view=None) bound slot buttons (after-ack): ['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+E       assert ['gx:s:1', 'g...'gx:s:6', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'gx:s:1'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:1234: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:40:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+__________ test_h12_finish_none_removes_the_slot_buttons[other-items] __________
+
+param = 'other-items'
+
+    @pytest.mark.parametrize("param", H12_PARAMS)
+    def test_h12_finish_none_removes_the_slot_buttons(param: str) -> None:
+        """finish(view=None) removes the card's slot buttons (consumer D-50 (2), I7; r3, R3-01): its one Discord call
+        binds, through _bindable, a clone of the kit rendered in the "none" mode (the slot contributor returns no item,
+        labels is not called). first = the stale-card path (no ack: response.edit_message); after-ack =
+        edit_original_response; other-items = a kit with one more contributor: its item stays, disabled."""
+        sk = _slots()
+        calls = {"labels": 0}
+    
+        def labels(selection: Any) -> Any:
+            calls["labels"] += 1
+            return _labels_default(selection)
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            if param == "after-ack":
+                await tap.ack(embed=EMBED, content="answering", disabled=False)
+            calls["labels"] = 0
+            await tap.finish(embed=None, content="card from before a restart", view=None)
+    
+        def other(selection: Any) -> list[Any]:
+            return [discord.ui.Button(label="o", custom_id=f"{MARKER}o:1", row=4)]
+    
+        async def main() -> tuple[Any, Any, PanelKit]:
+            kit = _kit(sk, on_tap, labels=labels)
+            if param == "other-items":
+                kit = PanelKit(registry=types.SimpleNamespace(by_name={}), command_names=(), marker=MARKER,
+                               operator_id=OPERATOR, selection=SelectedContext(None),
+                               contributors=[sk.slot_contributor(marker=MARKER, prefix=PREFIX, count=COUNT,
+                                                                 labels=labels, on_tap=on_tap), other],
+                               render=lambda reply, arg: discord.Embed(), dispatch=_never, labels={}, command_rows={})
+            client = build_client(on_message=_noop, view=kit)
+            await client.setup_hook()
+            inter = await _tap(client)
+            return inter, client._connection._view_store._synced_message_views.get(MESSAGE_ID), kit
+    
+        inter, filed, kit = asyncio.run(main())
+        made = inter.calls if param == "after-ack" else inter.response.calls[-1:]
+        name = "edit_original_response" if param == "after-ack" else "edit_message"
+        assert [c[0] for c in made] == [name], f"H12: finish(view=None) made {[c[0] for c in made]}, not one {name}"
+        kw = made[0][1]
+        assert "view" in kw and kw["view"] is not None, (
+            f"H12: finish(view=None) sent no view, so the card keeps its slot buttons ({param})"
+        )
+        bound = kw["view"]
+        slots = [c.custom_id for c in bound.children if str(c.custom_id).startswith(MARKER + PREFIX)]
+>       assert slots == [], f"H12: finish(view=None) bound slot buttons ({param}): {slots}"
+E       AssertionError: H12: finish(view=None) bound slot buttons (other-items): ['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+E       assert ['gx:s:1', 'g...'gx:s:6', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'gx:s:1'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:1234: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:40:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:o:1']
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h12_finish_none_removes_the_slot_buttons[first]
+FAILED tests/test_tap_context.py::test_h12_finish_none_removes_the_slot_buttons[after-ack]
+FAILED tests/test_tap_context.py::test_h12_finish_none_removes_the_slot_buttons[other-items]
+3 failed, 157 deselected in 0.65s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP24
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP24
+Installed 31 packages in 252ms
+exit: 1

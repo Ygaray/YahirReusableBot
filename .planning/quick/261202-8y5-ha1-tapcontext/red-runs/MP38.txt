@@ -1,0 +1,83 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h4_failures_become_one_text_only_tap_error
+.................F..                                                     [100%]
+=================================== FAILURES ===================================
+____ test_h4_failures_become_one_text_only_tap_error[ack_embedkey-refused] _____
+
+case = 'ack_embedkey-refused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_h4_failures_become_one_text_only_tap_error(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:1073: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case = 'ack_embedkey-refused'
+
+    def _caught_tap_error(case: str) -> BaseException:
+        """One operator tap whose step under test fails. ``case`` = ``<op>-<failure>``: op ack (second ack after a first
+        one = the REAL InteractionResponded, or the first ack failing), finish_after_ack (ack, then finish's
+        edit_original_response fails), finish_first (finish as the first response fails), finish_view (finish with a view
+        other than "clone"/None: refused, nothing sent), reply_before (send_message fails), reply_after (ack, then
+        followup.send fails), finish_after_reply (reply_ephemeral, then finish: refused, nothing sent); failure deleted = REAL NotFound 10008, http = REAL HTTPException 500."""
+        sk = _slots()
+        op, failure = case.split("-")
+        caught: list[BaseException] = []
+        binds = {"n": 0, "refuse": 2 if op == "finish_after_ack" else 1}
+        real_bindable = sk._bindable
+    
+        def refusing_bindable(view: Any, owner: Any) -> Any:  # r9: v2's _bindable refusing the Nth bind (S7 / S8 / S9)
+            binds["n"] += 1
+            if binds["n"] == binds["refuse"]:
+                raise TypeError("a panel bind takes only a PanelCloneView owned by this exact PanelKit")
+            return real_bindable(view, owner)
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            if failure == "responded" or op in ("finish_after_ack", "reply_after"):
+                await tap.ack(embed=EMBED, content="first", disabled=True)
+            if op == "finish_after_reply":
+                await tap.reply_ephemeral("noted")
+            try:
+                if op in ARGS:
+                    await tap.ack(**ARGS[op])
+                elif op == "ack":
+                    await tap.ack(embed=EMBED, content="second", disabled=True)
+                elif op == "finish_view":
+                    await tap.finish(embed=EMBED, content="done", view="other")
+                elif op.startswith("finish"):
+                    await tap.finish(embed=EMBED, content="done", view="clone")
+                else:
+                    await tap.reply_ephemeral("noted")
+            except Exception as e:  # noqa: BLE001 - the app's view of a failure
+                caught.append(e)
+    
+        async def main() -> Any:
+            _kit_, client = await _armed(sk, on_tap)
+            return await _tap(client, **_fail_kw(op, failure))
+    
+        if failure == "bindrefused":
+            sk._bindable = refusing_bindable
+        try:
+            inter = asyncio.run(main())
+        finally:
+            sk._bindable = real_bindable
+        LAST["sent"] = [n for n, _kw in inter.response.calls + inter.calls + inter._cs_followup.calls]
+>       assert len(caught) == 1, f"the failing {OP_NAME[op]} raised nothing (caught={len(caught)})"
+E       AssertionError: the failing ack raised nothing (caught=0)
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/test_tap_context.py:506: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:41:10 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h4_failures_become_one_text_only_tap_error[ack_embedkey-refused]
+1 failed, 19 passed, 140 deselected in 0.69s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP38
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP38
+Installed 31 packages in 244ms
+exit: 1

@@ -1,0 +1,37 @@
+$ uv run --frozen pytest -q tests/test_registration_proof.py -k test_j2_extra_view
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________ test_j2_extra_view[other-kit-clone] ______________________
+
+param = 'other-kit-clone'
+
+    @pytest.mark.parametrize("param", J2_PARAMS)
+    def test_j2_extra_view(param: str) -> None:
+        reg = _reg()
+    
+        def plant(client: Any) -> None:
+            if param == "plain-view":
+                client.add_view(_plain_view())
+            else:  # an exact PanelCloneView whose owner is ANOTHER PanelKit
+                client._connection.store_view(_kit().build_render_view(), 4242)
+    
+        _c, got = _proof_after(reg, plant)
+>       assert any(e.startswith("view store: a ") for e in got if type(e) is str), (
+            f"J2: an extra view ({param}) is not reported: {got!r}")
+E       AssertionError: J2: an extra view (other-kit-clone) is not reported: []
+E       assert False
+E        +  where False = any(<generator object test_j2_extra_view.<locals>.<genexpr> at 0x7f18e905a400>)
+
+tests/test_registration_proof.py:205: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:40:48 [info     ] persistent view registered     custom_ids=['gx:go']
+=========================== short test summary info ============================
+FAILED tests/test_registration_proof.py::test_j2_extra_view[other-kit-clone]
+1 failed, 1 passed, 22 deselected in 0.62s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP29
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP29
+Installed 31 packages in 236ms
+exit: 1

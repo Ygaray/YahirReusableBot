@@ -1,0 +1,59 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h7_canonical_mode_builds_all_slots_without_labels
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_h7_canonical_mode_builds_all_slots_without_labels ____________
+
+    def test_h7_canonical_mode_builds_all_slots_without_labels() -> None:
+        sk = _slots()
+        calls: list[str] = []
+    
+        def labels(selection: Any) -> Any:
+            calls.append("labels")
+            return [None] * COUNT
+    
+        async def main() -> list[tuple[str, str, Any]]:
+            kit, client = await _armed(sk, _never, labels=labels)
+            filed = [v for v in client._connection._view_store._views.get(None, {}).values()]
+            assert len(filed) == COUNT, f"H7: setup_hook filed {len(filed)} slot buttons, not {COUNT}"
+            return [(c.custom_id, c.label, c.style) for c in kit.children]
+    
+>       got = asyncio.run(main())
+              ^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:1275: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def main() -> list[tuple[str, str, Any]]:
+        kit, client = await _armed(sk, _never, labels=labels)
+        filed = [v for v in client._connection._view_store._views.get(None, {}).values()]
+>       assert len(filed) == COUNT, f"H7: setup_hook filed {len(filed)} slot buttons, not {COUNT}"
+E       AssertionError: H7: setup_hook filed 0 slot buttons, not 9
+E       assert 0 == 9
+E        +  where 0 = len([])
+
+tests/test_tap_context.py:1272: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:40:00 [info     ] persistent view registered     custom_ids=[]
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h7_canonical_mode_builds_all_slots_without_labels
+1 failed, 159 deselected in 0.67s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP11
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP11
+Installed 31 packages in 283ms
+exit: 1

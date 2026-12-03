@@ -1,0 +1,123 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_r7_exception_leaving_on_tap
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_r7_exception_leaving_on_tap[on-tap-raises] ________________
+
+param = 'on-tap-raises'
+
+    @pytest.mark.parametrize("param", ["on-tap-raises", "log-raises"])
+    def test_r7_exception_leaving_on_tap(param: str) -> None:
+        """An Exception that leaves on_tap stops in _run_tap; log-raises (r9, sweep): _run_tap's log call then raises
+        (an app-configured processor that records its exception), and that exception stops in _run_tap too."""
+        sk = _slots()
+        stored: list[BaseException] = []
+        logged: list[BaseException] = []
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            try:
+                raise ValueError("synthetic app failure")
+            except ValueError as e:
+                stored.append(e)
+                raise
+    
+        async def main() -> None:
+            _k, client = await _armed(sk, on_tap)
+            await _tap(client)
+    
+        real_log = sk._log
+        if param == "log-raises":
+            sk._log = _AppLog(logged)
+        try:
+            asyncio.run(main())
+        finally:
+            sk._log = real_log
+        assert stored, "R7: on_tap never ran"
+        hits = walk(tb_roots(stored[0]))
+>       assert hits == [], (
+            f"R7: a discord object reached app code through the traceback of an exception that left on_tap: {hits}"
+        )
+E       AssertionError: R7: a discord object reached app code through the traceback of an exception that left on_tap: ['e.__traceback__[0:_scheduled_task].f_locals[interaction] -> FakeInteraction', 'e.__traceback__[0:_scheduled_task].f_locals[item] -> _SlotButton', 'e.__traceback__[0:_scheduled_task].f_locals[self] -> PanelCloneView', 'e.__traceback__[1:callback].f_locals[kit] -> PanelKit']
+E       assert ['e.__traceba... -> PanelKit'] == []
+E         
+E         Left contains 4 more items, first extra item: 'e.__traceback__[0:_scheduled_task].f_locals[interaction] -> FakeInteraction'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:646: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 20:39:52 [error    ] panel view on_error backstop   custom_id=gx:s:1
+Traceback (most recent call last):
+  File "/tmp/ha1-MP7/.venv/lib/python3.13/site-packages/discord/ui/view.py", line 598, in _scheduled_task
+    await item.callback(interaction)
+  File "/tmp/ha1-MP7/yahir_reusable_bot/discord/slots.py", line 427, in callback
+    await self._on_tap(tap, self._index)
+  File "/tmp/ha1-MP7/tests/test_tap_context.py", line 628, in on_tap
+    raise ValueError("synthetic app failure")
+ValueError: synthetic app failure
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+_________________ test_r7_exception_leaving_on_tap[log-raises] _________________
+
+param = 'log-raises'
+
+    @pytest.mark.parametrize("param", ["on-tap-raises", "log-raises"])
+    def test_r7_exception_leaving_on_tap(param: str) -> None:
+        """An Exception that leaves on_tap stops in _run_tap; log-raises (r9, sweep): _run_tap's log call then raises
+        (an app-configured processor that records its exception), and that exception stops in _run_tap too."""
+        sk = _slots()
+        stored: list[BaseException] = []
+        logged: list[BaseException] = []
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            try:
+                raise ValueError("synthetic app failure")
+            except ValueError as e:
+                stored.append(e)
+                raise
+    
+        async def main() -> None:
+            _k, client = await _armed(sk, on_tap)
+            await _tap(client)
+    
+        real_log = sk._log
+        if param == "log-raises":
+            sk._log = _AppLog(logged)
+        try:
+            asyncio.run(main())
+        finally:
+            sk._log = real_log
+        assert stored, "R7: on_tap never ran"
+        hits = walk(tb_roots(stored[0]))
+>       assert hits == [], (
+            f"R7: a discord object reached app code through the traceback of an exception that left on_tap: {hits}"
+        )
+E       AssertionError: R7: a discord object reached app code through the traceback of an exception that left on_tap: ['e.__traceback__[0:_scheduled_task].f_locals[interaction] -> FakeInteraction', 'e.__traceback__[0:_scheduled_task].f_locals[item] -> _SlotButton', 'e.__traceback__[0:_scheduled_task].f_locals[self] -> PanelCloneView', 'e.__traceback__[1:callback].f_locals[kit] -> PanelKit']
+E       assert ['e.__traceba... -> PanelKit'] == []
+E         
+E         Left contains 4 more items, first extra item: 'e.__traceback__[0:_scheduled_task].f_locals[interaction] -> FakeInteraction'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:646: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 20:39:52 [error    ] panel view on_error backstop   custom_id=gx:s:1
+Traceback (most recent call last):
+  File "/tmp/ha1-MP7/.venv/lib/python3.13/site-packages/discord/ui/view.py", line 598, in _scheduled_task
+    await item.callback(interaction)
+  File "/tmp/ha1-MP7/yahir_reusable_bot/discord/slots.py", line 427, in callback
+    await self._on_tap(tap, self._index)
+  File "/tmp/ha1-MP7/tests/test_tap_context.py", line 628, in on_tap
+    raise ValueError("synthetic app failure")
+ValueError: synthetic app failure
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_r7_exception_leaving_on_tap[on-tap-raises]
+FAILED tests/test_tap_context.py::test_r7_exception_leaving_on_tap[log-raises]
+2 failed, 158 deselected in 0.66s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP7
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP7
+Installed 31 packages in 228ms
+exit: 1

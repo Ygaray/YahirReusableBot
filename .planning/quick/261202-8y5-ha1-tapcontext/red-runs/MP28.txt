@@ -1,0 +1,29 @@
+$ uv run --frozen pytest -q tests/test_registration_proof.py -k test_j5_changed_on_attribute
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_j5_changed_on_attribute _________________________
+
+    def test_j5_changed_on_attribute() -> None:
+        reg = _reg()
+        _c, got = _proof_after(reg, lambda c: setattr(c, "on_message", on_message))  # same name, another function
+>       assert "event attribute on_message: not the one build_client installed" in got, (
+            f"J5: a changed on_* attribute is not reported: {got!r}")
+E       AssertionError: J5: a changed on_* attribute is not reported: []
+E       assert 'event attribute on_message: not the one build_client installed' in []
+
+tests/test_registration_proof.py:238: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:40:44 [info     ] persistent view registered     custom_ids=['gx:go']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED tests/test_registration_proof.py::test_j5_changed_on_attribute - Asser...
+1 failed, 23 deselected in 0.60s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP28
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP28
+Installed 31 packages in 356ms
+exit: 1

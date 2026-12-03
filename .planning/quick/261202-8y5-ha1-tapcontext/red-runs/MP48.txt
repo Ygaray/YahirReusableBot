@@ -1,0 +1,140 @@
+$ uv run --frozen pytest -q tests/test_registration_proof.py -k test_j12_fresh_fails_closed
+....FF                                                                   [100%]
+=================================== FAILURES ===================================
+____________________ test_j12_fresh_fails_closed[str-names] ____________________
+
+param = 'str-names'
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f21fa25f360>, <test_registration_proof.LoopThread object at 0x7f21fa25de00>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f21fa240d10>
+
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
+    def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
+        """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
+        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs.
+        (r13) ``str-sorted``: two dynamic item classes named by ``_RecName`` and no named view, so ``sorted`` compares
+        str-subclass names; the one entry lists both and no method of a name runs."""
+        reg = _reg()
+        bt, lt, _k = bot
+        NAME_RAN.clear()
+        _setup_on_loop(bt, lt)
+        want = {"timeout": "proof unavailable: timeout", "stopped": "proof unavailable: bot loop not running",
+                "raises": "proof unavailable: raised RuntimeError", "body-raises": "proof unavailable: raised RuntimeError",
+                "str-names": "view store: a NamedView for message 4242 is not the kit build_client was given or one of its "
+                             "clones", "str-sorted": "dynamic items: 2 registered (RecDynA, RecDynB)"}[param]
+    
+        def boom(_c: Any) -> list[str]:
+            raise RuntimeError("synthetic")
+    
+        if param == "timeout":
+            lt.loop.call_soon_threadsafe(time.sleep, 0.6)  # the bot loop is busy past the timeout
+        elif param == "stopped":
+            lt.stop()
+        elif param == "raises":
+            monkeypatch.setattr(reg, "registration_proof", boom)
+        elif param == "str-names":
+            lt.run(_file_named_view(bt._client))
+        elif param == "str-sorted":
+            bt._client.add_dynamic_items(_RecDynB, _RecDynA)
+        else:
+            monkeypatch.setattr(reg, "_prove", boom)
+        try:
+            if param == "body-raises":
+                got = lt.run(_proof_async(bt))
+            else:
+                got = bt.registration_mismatches(fresh=True, timeout=0.2)
+        except Exception as exc:  # noqa: BLE001 - the row's own failure
+            if not NAME_RAN:  # r12: a str-subclass name ran: reported below, outside this block, unformatted
+                raise AssertionError(f"J12: the proof raised to the caller ({param}): {type(exc).__name__}") from None
+            got = None
+        finally:
+            if param == "timeout":
+                time.sleep(0.5)
+>       _no_name_method_ran(param)
+
+tests/test_registration_proof.py:475: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+param = 'str-names'
+
+    def _no_name_method_ran(param: str) -> None:
+>       assert not NAME_RAN, f"J12: building the proof's text ran a method of a class name ({param}): {NAME_RAN}"
+E       AssertionError: J12: building the proof's text ran a method of a class name (str-names): ['__format__', '__format__', '__format__', '__format__']
+E       assert not ['__format__', '__format__', '__format__', '__format__']
+
+tests/test_registration_proof.py:430: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:41:35 [info     ] persistent view registered     custom_ids=['gx:go']
+___________________ test_j12_fresh_fails_closed[str-sorted] ____________________
+
+param = 'str-sorted'
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f21fa1dccb0>, <test_registration_proof.LoopThread object at 0x7f21fa30f890>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f21fa2e7850>
+
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
+    def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
+        """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
+        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs.
+        (r13) ``str-sorted``: two dynamic item classes named by ``_RecName`` and no named view, so ``sorted`` compares
+        str-subclass names; the one entry lists both and no method of a name runs."""
+        reg = _reg()
+        bt, lt, _k = bot
+        NAME_RAN.clear()
+        _setup_on_loop(bt, lt)
+        want = {"timeout": "proof unavailable: timeout", "stopped": "proof unavailable: bot loop not running",
+                "raises": "proof unavailable: raised RuntimeError", "body-raises": "proof unavailable: raised RuntimeError",
+                "str-names": "view store: a NamedView for message 4242 is not the kit build_client was given or one of its "
+                             "clones", "str-sorted": "dynamic items: 2 registered (RecDynA, RecDynB)"}[param]
+    
+        def boom(_c: Any) -> list[str]:
+            raise RuntimeError("synthetic")
+    
+        if param == "timeout":
+            lt.loop.call_soon_threadsafe(time.sleep, 0.6)  # the bot loop is busy past the timeout
+        elif param == "stopped":
+            lt.stop()
+        elif param == "raises":
+            monkeypatch.setattr(reg, "registration_proof", boom)
+        elif param == "str-names":
+            lt.run(_file_named_view(bt._client))
+        elif param == "str-sorted":
+            bt._client.add_dynamic_items(_RecDynB, _RecDynA)
+        else:
+            monkeypatch.setattr(reg, "_prove", boom)
+        try:
+            if param == "body-raises":
+                got = lt.run(_proof_async(bt))
+            else:
+                got = bt.registration_mismatches(fresh=True, timeout=0.2)
+        except Exception as exc:  # noqa: BLE001 - the row's own failure
+            if not NAME_RAN:  # r12: a str-subclass name ran: reported below, outside this block, unformatted
+                raise AssertionError(f"J12: the proof raised to the caller ({param}): {type(exc).__name__}") from None
+            got = None
+        finally:
+            if param == "timeout":
+                time.sleep(0.5)
+>       _no_name_method_ran(param)
+
+tests/test_registration_proof.py:475: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+param = 'str-sorted'
+
+    def _no_name_method_ran(param: str) -> None:
+>       assert not NAME_RAN, f"J12: building the proof's text ran a method of a class name ({param}): {NAME_RAN}"
+E       AssertionError: J12: building the proof's text ran a method of a class name (str-sorted): ['__lt__', '__format__', '__format__', '__format__']
+E       assert not ['__lt__', '__format__', '__format__', '__format__']
+
+tests/test_registration_proof.py:430: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:41:35 [info     ] persistent view registered     custom_ids=['gx:go']
+=========================== short test summary info ============================
+FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[str-names]
+FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[str-sorted]
+2 failed, 4 passed, 18 deselected in 1.31s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP48
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP48
+Installed 31 packages in 306ms
+exit: 1

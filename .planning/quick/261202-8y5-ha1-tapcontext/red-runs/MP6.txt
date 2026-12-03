@@ -1,0 +1,51 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_r6_tap_attributes_and_on_tap_args
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_r6_tap_attributes_and_on_tap_args ____________________
+
+    def test_r6_tap_attributes_and_on_tap_args() -> None:
+        sk = _slots()
+        seen: dict[str, Any] = {"labels": []}
+    
+        def labels(*args: Any, **kwargs: Any) -> list[Any]:
+            # r6 (Q1): labels' arguments are a channel entry too, walked at each call (the tap's ack renders its clone)
+            seen["labels"].append(walk([("labels.args", args), ("labels.kwargs", kwargs)]))
+            return _labels_default(None)
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            seen["hits"] = walk([("on_tap.args", (tap, i))])  # walked while the tap is open
+            seen["public"] = sorted(n for n in dir(tap) if not n.startswith("_"))
+            seen["vars"] = getattr(tap, "__dict__", None)
+            await tap.ack(embed=EMBED, content="r6", disabled=True)
+    
+        async def main() -> None:
+            _k, client = await _armed(sk, on_tap, labels=labels)
+            await _tap(client)
+    
+        asyncio.run(main())
+        assert "hits" in seen, "R6: on_tap never ran"
+>       assert seen["hits"] == [], (
+            f"R6: a discord object reached app code through the TapContext or on_tap's arguments: {seen['hits']}"
+        )
+E       AssertionError: R6: a discord object reached app code through the TapContext or on_tap's arguments: ['on_tap.args[0]._interaction -> FakeInteraction']
+E       assert ['on_tap.args...eInteraction'] == []
+E         
+E         Left contains one more item: 'on_tap.args[0]._interaction -> FakeInteraction'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:593: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:49 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_r6_tap_attributes_and_on_tap_args - As...
+1 failed, 159 deselected in 0.65s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP6
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP6
+Installed 31 packages in 234ms
+exit: 1

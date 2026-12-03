@@ -1,0 +1,38 @@
+$ uv run --frozen pytest -q tests/test_registration_proof.py -k test_j1_clean_after_setup_hook_and_none_before
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+________ test_j1_clean_after_setup_hook_and_none_before[refused-setup] _________
+
+param = 'refused-setup'
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f66550afd90>, <test_registration_proof.LoopThread object at 0x7f665632b4d0>, <PanelKit timeout=None children=1>)
+
+    @pytest.mark.parametrize("param", ["setup-ok", "refused-setup"])
+    def test_j1_clean_after_setup_hook_and_none_before(param: str, bot: Bot) -> None:
+        """refused-setup (r9, F2): a stopped kit and a plain View, each refused by setup_hook's base checks: setup_hook
+        raises and keeps nothing, so both calls return None (``_keep_proof`` is setup_hook's LAST step)."""
+        _reg()
+        bt, lt, _kit_ = bot
+        if param == "refused-setup":
+            stopped = _kit()
+            stopped.stop()
+            got = [_refused(lt, stopped), _refused(lt, _plain_view())]
+            assert [g[0] for g in got] != ["nothing", "nothing"], f"J1: setup_hook refused neither view: {got!r}"
+>           assert all(g[1] is None and g[2] is None for g in got), f"J1: a refused setup_hook kept a result: {got!r}"
+E           AssertionError: J1: a refused setup_hook kept a result: [('ValueError', [], []), ('TypeError', [], [])]
+E           assert False
+E            +  where False = all(<generator object test_j1_clean_after_setup_hook_and_none_before.<locals>.<genexpr> at 0x7f66550e1220>)
+
+tests/test_registration_proof.py:175: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:41:02 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit that is not finished (stop() ran); got a finished PanelKit. Nothing was registered or posted.' error_type=ValueError
+2026-12-03 20:41:02 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got View. Nothing was registered or posted.' error_type=TypeError
+=========================== short test summary info ============================
+FAILED tests/test_registration_proof.py::test_j1_clean_after_setup_hook_and_none_before[refused-setup]
+1 failed, 1 passed, 22 deselected in 0.80s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP35
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP35
+Installed 31 packages in 278ms
+exit: 1

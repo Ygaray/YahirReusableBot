@@ -1,0 +1,192 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h10_slot_contributor_refuses_bad_arguments
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+________ test_h10_slot_contributor_refuses_bad_arguments[marker-empty] _________
+
+case = 'marker-empty'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+        sk = _slots()
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": MARKER, "prefix": PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted marker-empty
+
+tests/test_tap_context.py:1156: AssertionError
+________ test_h10_slot_contributor_refuses_bad_arguments[marker-blank] _________
+
+case = 'marker-blank'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+        sk = _slots()
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": MARKER, "prefix": PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted marker-blank
+
+tests/test_tap_context.py:1156: AssertionError
+________ test_h10_slot_contributor_refuses_bad_arguments[prefix-empty] _________
+
+case = 'prefix-empty'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+        sk = _slots()
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": MARKER, "prefix": PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted prefix-empty
+
+tests/test_tap_context.py:1156: AssertionError
+___________ test_h10_slot_contributor_refuses_bad_arguments[count-0] ___________
+
+case = 'count-0'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+        sk = _slots()
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": MARKER, "prefix": PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted count-0
+
+tests/test_tap_context.py:1156: AssertionError
+__________ test_h10_slot_contributor_refuses_bad_arguments[count-26] ___________
+
+case = 'count-26'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+        sk = _slots()
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": MARKER, "prefix": PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted count-26
+
+tests/test_tap_context.py:1156: AssertionError
+_________ test_h10_slot_contributor_refuses_bad_arguments[count-bool] __________
+
+case = 'count-bool'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+        sk = _slots()
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": MARKER, "prefix": PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted count-bool
+
+tests/test_tap_context.py:1156: AssertionError
+_____ test_h10_slot_contributor_refuses_bad_arguments[custom-id-over-100] ______
+
+case = 'custom-id-over-100'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+        sk = _slots()
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": MARKER, "prefix": PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted custom-id-over-100
+
+tests/test_tap_context.py:1156: AssertionError
+_____ test_h10_slot_contributor_refuses_bad_arguments[labels-not-callable] _____
+
+case = 'labels-not-callable'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+        sk = _slots()
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": MARKER, "prefix": PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted labels-not-callable
+
+tests/test_tap_context.py:1156: AssertionError
+_________ test_h10_slot_contributor_refuses_bad_arguments[on-tap-sync] _________
+
+case = 'on-tap-sync'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+        sk = _slots()
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": MARKER, "prefix": PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted on-tap-sync
+
+tests/test_tap_context.py:1156: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[marker-empty]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[marker-blank]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[prefix-empty]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[count-0]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[count-26]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[count-bool]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[custom-id-over-100]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[labels-not-callable]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[on-tap-sync]
+9 failed, 151 deselected in 0.78s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP18
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP18
+Installed 31 packages in 309ms
+exit: 1

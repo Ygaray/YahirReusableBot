@@ -1,0 +1,54 @@
+$ uv run --frozen pytest -q tests/test_registration_proof.py -k "test_j6_missing_hub_on_attribute or test_j8_missing_listener"
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________ test_j6_missing_hub_on_attribute _______________________
+
+    def test_j6_missing_hub_on_attribute() -> None:
+        reg = _reg()
+        _c, got = _proof_after(reg, lambda c: delattr(c, "on_disconnect"))
+>       assert "event attribute on_disconnect: installed by build_client, now missing" in got, (
+            f"J6: a missing hub on_* attribute is not reported: {got!r}")
+E       AssertionError: J6: a missing hub on_* attribute is not reported: []
+E       assert 'event attribute on_disconnect: installed by build_client, now missing' in []
+
+tests/test_registration_proof.py:245: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:40:36 [info     ] persistent view registered     custom_ids=['gx:go']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+___________________________ test_j8_missing_listener ___________________________
+
+    def test_j8_missing_listener() -> None:
+        """A client recorded WITH one wait_for listener (the same record call build_client makes), then it goes."""
+        reg = _reg()
+        loop = asyncio.new_event_loop()
+        try:
+            client = discord.Client(intents=discord.Intents.none())
+            client._listeners["message"] = [_waiter(loop)]
+            reg._record_installed(client, _kit())
+            clean = reg.registration_proof(client)
+            client._listeners.pop("message")
+            got = reg.registration_proof(client)
+        finally:
+            loop.close()
+        assert clean == [], f"J8: the recorded client is not clean before the change: {clean!r}"
+>       assert "listener message: installed by build_client, now missing" in got, (
+            f"J8: a missing listener is not reported: {got!r}")
+E       AssertionError: J8: a missing listener is not reported: []
+E       assert 'listener message: installed by build_client, now missing' in []
+
+tests/test_registration_proof.py:283: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  discord.state:state.py:238 Guilds intent seems to be disabled. This may cause state related issues.
+=========================== short test summary info ============================
+FAILED tests/test_registration_proof.py::test_j6_missing_hub_on_attribute - A...
+FAILED tests/test_registration_proof.py::test_j8_missing_listener - Assertion...
+2 failed, 22 deselected in 0.58s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP25
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP25
+Installed 31 packages in 410ms
+exit: 1

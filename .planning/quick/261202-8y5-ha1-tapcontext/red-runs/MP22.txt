@@ -1,0 +1,50 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h11_finish_after_an_ephemeral_reply_is_refused
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_h11_finish_after_an_ephemeral_reply_is_refused ______________
+
+    def test_h11_finish_after_an_ephemeral_reply_is_refused() -> None:
+        """After a reply-only response, @original is the ephemeral reply: finish must not edit it (nor file the clone
+        under its id); it raises the refusal TapError and sends nothing (r2, R2-02)."""
+        sk = _slots()
+        errors: list[str] = []
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            await tap.reply_ephemeral("noted")
+            try:
+                await tap.finish(embed=EMBED, content="done", view="clone")
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{type(e).__name__}: {e}")
+    
+        async def main() -> tuple[Any, Any]:
+            _kit, client = await _armed(sk, on_tap)
+            inter = await _tap(client)
+            return inter, client._connection._view_store._synced_message_views.get(REPLY_ID)
+    
+        inter, filed = asyncio.run(main())
+>       assert inter.calls == [] and filed is None, (
+            f"H11: finish after an ephemeral reply edited @original (message {REPLY_ID}): "
+            f"calls={[c[0] for c in inter.calls]} filed={type(filed).__name__}"
+        )
+E       AssertionError: H11: finish after an ephemeral reply edited @original (message 7001): calls=['edit_original_response'] filed=PanelCloneView
+E       assert ([('edit_origi...children=2>})] == []
+E         
+E         Left contains one more item: ('edit_original_response', {'content': 'done', 'embed': <discord.embeds.Embed object at 0x7f20169df2e0>, 'view': <PanelCloneView timeout=None children=2>})
+E         Use -v to get more diff)
+
+tests/test_tap_context.py:1178: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:40:30 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h11_finish_after_an_ephemeral_reply_is_refused
+1 failed, 159 deselected in 0.62s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP22
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP22
+Installed 31 packages in 300ms
+exit: 1

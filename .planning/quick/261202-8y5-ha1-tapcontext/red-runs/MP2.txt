@@ -1,0 +1,293 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_r2_exception_args_and_attributes
+FFFFFFF.FF.FFFFF....                                                     [100%]
+=================================== FAILURES ===================================
+_____________ test_r2_exception_args_and_attributes[ack-responded] _____________
+
+case = 'ack-responded'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+>       assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+E       AssertionError: R2: a discord object reached app code through the exception's args or attributes: ['e.args[1] -> InteractionResponded']
+E       assert ['e.args[1] -...ionResponded'] == []
+E         
+E         Left contains one more item: 'e.args[1] -> InteractionResponded'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:537: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+______________ test_r2_exception_args_and_attributes[ack-deleted] ______________
+
+case = 'ack-deleted'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+>       assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+E       AssertionError: R2: a discord object reached app code through the exception's args or attributes: ['e.args[1] -> NotFound']
+E       assert ['e.args[1] -> NotFound'] == []
+E         
+E         Left contains one more item: 'e.args[1] -> NotFound'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:537: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+_______________ test_r2_exception_args_and_attributes[ack-http] ________________
+
+case = 'ack-http'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+>       assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+E       AssertionError: R2: a discord object reached app code through the exception's args or attributes: ['e.args[1] -> HTTPException']
+E       assert ['e.args[1] -> HTTPException'] == []
+E         
+E         Left contains one more item: 'e.args[1] -> HTTPException'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:537: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+_______ test_r2_exception_args_and_attributes[finish_after_ack-deleted] ________
+
+case = 'finish_after_ack-deleted'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+>       assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+E       AssertionError: R2: a discord object reached app code through the exception's args or attributes: ['e.args[1] -> NotFound']
+E       assert ['e.args[1] -> NotFound'] == []
+E         
+E         Left contains one more item: 'e.args[1] -> NotFound'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:537: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+_________ test_r2_exception_args_and_attributes[finish_after_ack-http] _________
+
+case = 'finish_after_ack-http'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+>       assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+E       AssertionError: R2: a discord object reached app code through the exception's args or attributes: ['e.args[1] -> HTTPException']
+E       assert ['e.args[1] -> HTTPException'] == []
+E         
+E         Left contains one more item: 'e.args[1] -> HTTPException'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:537: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+_________ test_r2_exception_args_and_attributes[finish_first-deleted] __________
+
+case = 'finish_first-deleted'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+>       assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+E       AssertionError: R2: a discord object reached app code through the exception's args or attributes: ['e.args[1] -> NotFound']
+E       assert ['e.args[1] -> NotFound'] == []
+E         
+E         Left contains one more item: 'e.args[1] -> NotFound'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:537: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+___________ test_r2_exception_args_and_attributes[finish_first-http] ___________
+
+case = 'finish_first-http'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+>       assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+E       AssertionError: R2: a discord object reached app code through the exception's args or attributes: ['e.args[1] -> HTTPException']
+E       assert ['e.args[1] -> HTTPException'] == []
+E         
+E         Left contains one more item: 'e.args[1] -> HTTPException'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:537: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+___________ test_r2_exception_args_and_attributes[reply_before-http] ___________
+
+case = 'reply_before-http'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+>       assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+E       AssertionError: R2: a discord object reached app code through the exception's args or attributes: ['e.args[1] -> HTTPException']
+E       assert ['e.args[1] -> HTTPException'] == []
+E         
+E         Left contains one more item: 'e.args[1] -> HTTPException'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:537: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+___________ test_r2_exception_args_and_attributes[reply_after-http] ____________
+
+case = 'reply_after-http'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+>       assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+E       AssertionError: R2: a discord object reached app code through the exception's args or attributes: ['e.args[1] -> HTTPException']
+E       assert ['e.args[1] -> HTTPException'] == []
+E         
+E         Left contains one more item: 'e.args[1] -> HTTPException'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:537: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+____________ test_r2_exception_args_and_attributes[ack-bindrefused] ____________
+
+case = 'ack-bindrefused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+        assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+>       assert type(e).__name__ == "TapError" and len(e.args) == 1 and isinstance(e.args[0], str) and vars(e) == {}, (
+            f"R2: the failure is not one text-only TapError: {type(e).__name__} args={[type(a).__name__ for a in e.args]}"
+        )
+E       AssertionError: R2: the failure is not one text-only TapError: TapError args=['str', 'TypeError']
+E       assert ('TapError' == 'TapError'
+E         
+E           TapError and 2 == 1)
+E        +  where 2 = len(('TapContext.ack failed: TypeError: a panel bind takes only a PanelCloneView owned by this exact PanelKit', TypeError('a panel bind takes only a PanelCloneView owned by this exact PanelKit')))
+E        +    where ('TapContext.ack failed: TypeError: a panel bind takes only a PanelCloneView owned by this exact PanelKit', TypeError('a panel bind takes only a PanelCloneView owned by this exact PanelKit')) = TapError('TapContext.ack failed: TypeError: a panel bind takes only a PanelCloneView owned by this exact PanelKit', TypeError('a panel bind takes only a PanelCloneView owned by this exact PanelKit')).args
+
+tests/test_tap_context.py:538: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+_____ test_r2_exception_args_and_attributes[finish_after_ack-bindrefused] ______
+
+case = 'finish_after_ack-bindrefused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+        assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+>       assert type(e).__name__ == "TapError" and len(e.args) == 1 and isinstance(e.args[0], str) and vars(e) == {}, (
+            f"R2: the failure is not one text-only TapError: {type(e).__name__} args={[type(a).__name__ for a in e.args]}"
+        )
+E       AssertionError: R2: the failure is not one text-only TapError: TapError args=['str', 'TypeError']
+E       assert ('TapError' == 'TapError'
+E         
+E           TapError and 2 == 1)
+E        +  where 2 = len(('TapContext.finish failed: TypeError: a panel bind takes only a PanelCloneView owned by this exact PanelKit', TypeError('a panel bind takes only a PanelCloneView owned by this exact PanelKit')))
+E        +    where ('TapContext.finish failed: TypeError: a panel bind takes only a PanelCloneView owned by this exact PanelKit', TypeError('a panel bind takes only a PanelCloneView owned by this exact PanelKit')) = TapError('TapContext.finish failed: TypeError: a panel bind takes only a PanelCloneView owned by this exact PanelKit', TypeError('a panel bind takes only a PanelCloneView owned by this exact PanelKit')).args
+
+tests/test_tap_context.py:538: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+_______ test_r2_exception_args_and_attributes[finish_first-bindrefused] ________
+
+case = 'finish_first-bindrefused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+        assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+>       assert type(e).__name__ == "TapError" and len(e.args) == 1 and isinstance(e.args[0], str) and vars(e) == {}, (
+            f"R2: the failure is not one text-only TapError: {type(e).__name__} args={[type(a).__name__ for a in e.args]}"
+        )
+E       AssertionError: R2: the failure is not one text-only TapError: TapError args=['str', 'TypeError']
+E       assert ('TapError' == 'TapError'
+E         
+E           TapError and 2 == 1)
+E        +  where 2 = len(('TapContext.finish failed: TypeError: a panel bind takes only a PanelCloneView owned by this exact PanelKit', TypeError('a panel bind takes only a PanelCloneView owned by this exact PanelKit')))
+E        +    where ('TapContext.finish failed: TypeError: a panel bind takes only a PanelCloneView owned by this exact PanelKit', TypeError('a panel bind takes only a PanelCloneView owned by this exact PanelKit')) = TapError('TapContext.finish failed: TypeError: a panel bind takes only a PanelCloneView owned by this exact PanelKit', TypeError('a panel bind takes only a PanelCloneView owned by this exact PanelKit')).args
+
+tests/test_tap_context.py:538: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+_________ test_r2_exception_args_and_attributes[reply_before-deleted] __________
+
+case = 'reply_before-deleted'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+>       assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+E       AssertionError: R2: a discord object reached app code through the exception's args or attributes: ['e.args[1] -> NotFound']
+E       assert ['e.args[1] -> NotFound'] == []
+E         
+E         Left contains one more item: 'e.args[1] -> NotFound'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:537: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+__________ test_r2_exception_args_and_attributes[reply_after-deleted] __________
+
+case = 'reply_after-deleted'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r2_exception_args_and_attributes(case: str) -> None:
+        e = _caught_tap_error(case)
+        hits = walk([("e.args", e.args)] + [(f"e.{k}", v) for k, v in vars(e).items()])
+>       assert hits == [], f"R2: a discord object reached app code through the exception's args or attributes: {hits}"
+E       AssertionError: R2: a discord object reached app code through the exception's args or attributes: ['e.args[1] -> NotFound']
+E       assert ['e.args[1] -> NotFound'] == []
+E         
+E         Left contains one more item: 'e.args[1] -> NotFound'
+E         Use -v to get more diff
+
+tests/test_tap_context.py:537: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 20:39:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[ack-responded]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[ack-deleted]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[ack-http]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[finish_after_ack-deleted]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[finish_after_ack-http]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[finish_first-deleted]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[finish_first-http]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[reply_before-http]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[reply_after-http]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[ack-bindrefused]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[finish_after_ack-bindrefused]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[finish_first-bindrefused]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[reply_before-deleted]
+FAILED tests/test_tap_context.py::test_r2_exception_args_and_attributes[reply_after-deleted]
+14 failed, 6 passed, 140 deselected in 0.83s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/ha1-MP2
+      Built yahir-reusable-bot @ file:///tmp/ha1-MP2
+Installed 31 packages in 140ms
+exit: 1
