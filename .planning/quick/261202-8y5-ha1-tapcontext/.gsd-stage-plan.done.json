@@ -2,9 +2,9 @@
   "stage": "plan",
   "phase": "261202",
   "exit_kind": "plan-phase",
-  "anchor_mtime_at_write": 1796317903451.7395,
-  "head_sha": "3fc8e0b",
-  "written_at": "2026-12-03T17:20:26.926Z",
+  "anchor_mtime_at_write": 1796320574565.1401,
+  "head_sha": "cd5546d",
+  "written_at": "2026-12-03T18:05:10.527Z",
   "plan_set": [
     "261202-8y5-PLAN.md"
   ],
@@ -12,7 +12,7 @@
   "plan_digests": [
     {
       "path": "261202-8y5-PLAN.md",
-      "sha256": "c204393f93cbfc88a112e12ab1c66165a6b812f5aeec1a6b0f69e069a56edece"
+      "sha256": "5931d9be6c879dabf1d5cb22e0bbbc86d57761a2dc90a41d1f0c495c013d2b73"
     }
   ],
   "review": {

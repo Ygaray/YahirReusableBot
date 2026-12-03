@@ -1,4 +1,6 @@
-RESULT: DONE (C1 fold: r10 (3fc8e0b) applies the cut-first _detach fix and C1-02..C1-04 per D-2859, names app code deliberately written against the boundary as a non-gating known limit (Out of model 14); fresh check round c2 PASSED (0 BLOCKER, 0 WARNING, 3 INFO); plan sealed, seal file committed)
+RESULT: DONE (item-check fold: r11 (cd5546d) applies the lead's 2-line fix (str.__str__ copy in _name_of, tb = None before the _detach walk) with R9 name-str-subclass / R10 globals-check-records, red variants name_uncopied / tb_kept, MP45 / MP46, the Out of model 3 -> 14 sentence and the :637 nit; fresh check round ic1 PASSED (0 BLOCKER, 0 WARNING, 5 INFO); plan sealed, seal file committed)
+
+(Previous first line, C1 fold: RESULT: DONE (C1 fold: r10 (3fc8e0b) applies the cut-first _detach fix and C1-02..C1-04 per D-2859, names app code deliberately written against the boundary as a non-gating known limit (Out of model 14); fresh check round c2 PASSED (0 BLOCKER, 0 WARNING, 3 INFO); plan sealed, seal file committed). Superseded by the item-check fold below.)
 
 (Previous first line, r1 review fold: RESULT: PARTIAL (r1 review fold: r9 (ecb2169) folds RV-003427 F1-F3 and RV-003429 F1-F7 with D-2834 as ruled, but the one fresh check round c1 found 1 BLOCKER of the F1 class (C1-01: _detach can stop before cutting the exception's links when an app frame's globals hold a key whose __eq__ raises); not fixed, not sealed; back to the lead). Superseded by the C1 fold below.)
 
@@ -801,3 +803,117 @@ Start 17:00Z; r10 committed 17:15Z; c2 done and sealed 17:20Z; report ~17:25Z (~
 | planner r10 | opus | 224,086 | 69 | 11.9 min |
 | checker c2 | opus | 160,412 | 32 | 5.2 min |
 | total | | 384,498 | 101 | |
+
+## Item-check fold (r11)
+
+Scheduled step: ONE planner revision (r11) of exactly the items the review lead ruled on the e5edeab item check (NOT
+CLEAR on text only: plants A and B, both of the F1 class), the plan scripts and the lead's model on the r11 sketch,
+ONE fresh plan-checker round (ic1), and a re-seal. Plan only: no library code, no tests under `tests/`. Inputs saved
+verbatim (host paths replaced) under `.planning/quick/261202-8y5-ha1-tapcontext/review-ic-r10/`
+(`itemcheck-e5edeabb.md`, `model/fix-sketch.diff`, `model/model.py`, `model/run-contract.txt`, `model/run-fix.txt`).
+Briefs: `BRIEF-IC.md` (planner), `CHECKER-BRIEF-IC.md` (checker).
+
+### Result
+DONE. r11 (cd5546d) folds the five items; every script exits as required; the lead's model on the r11 sketch prints
+exactly `run-fix.txt`; ic1 PASSED (0 BLOCKER, 0 WARNING, 5 INFO); plan sealed through the GSD gate; seal file committed.
+
+### HEADs
+- YahirReusableBot-cloud `cloud/hub-ha1-tapcontext`, fast-forward from e5edeab: f86d37c (review-ic-r10 inputs +
+  `BRIEF-IC.md`); 7cc3f2b (`CHECKER-BRIEF-IC.md`); cd5546d r11; the next commit (the pushed HEAD) carries
+  `PLAN-CHECK-ic1.md`, `PLAN-CHECK.md`, the seal file and this report.
+- yahir-gsd: origin/personal 53c263832 (`npm ci` + `npm run build:lib` local only). yahir-rig: read-only,
+  `precheck-redruns.py` only (checkout b3de07a; it does not contain 70eede1d, see IC1-04).
+
+### Items -> what changed (plan lines at cd5546d) and red run
+| item | changed | red run |
+|---|---|---|
+| 1. 2-line fix | Sketch `red-probes/tap_sketch.py`: `_name_of` returns `str.__str__(type.__dict__["__name__"].__get__(cls))` (:403); `_detach` sets `tb = None` right after reading `tb.tb_next`, before the walk (:386-387). Plan: truth :34, Design :187-188 (`_describe` / `_name_of`) and :195-206 (`_detach`), Runtime guarantee step 3, Task 2 checklist and done line (N-120..N-134, MP1-MP46), T-HA1-07; new N-133 / N-134 + two Mandated lines. The claims at r10 :33/:189/:196/:219 are kept as written and now hold. | via items 2 and 3 |
+| 2. Plant A | R9 param `name-str-subclass` (exception class whose `__name__` is a str subclass; `__format__`, `__getitem__`, `__str__`, `__repr__` record what they raise and re-raise); asserts no method ran, no walker hit, text `TapContext.ack failed: AppNamedErr: ...`. Variant `name_uncopied`, row PR9e; MP45 (`_name_of` without the copy; reason `R9: building the failure text ran a method of the app\x27s class name`). Knock-on: PR9c's reason widened (`describe_str` is also red on the new param; first E line unchanged). | `red-probes/runs/R9-name_uncopied.txt`: exit 1, 1 failed (only the new param), `AssertionError: R9: building the failure text ran a method of the app's class name: ['__format__', '__getitem__']; walker: ['e.__traceback__[0:_attempt].f_locals[state].interaction -> FakeInteraction', ...]` |
+| 3. Plant B | R10 param `globals-check-records` (C1-01's `_NameKey`, its `__eq__` records the exception it raises). Variant `tb_kept`, row PR10e; MP46 (`_detach` without `tb = None`; reason `f_locals\[tb\]\.tb_frame\.f_locals\[state\]`). The harness shows only the `tb` path (the model's `f_locals[frame].f_locals[kit]` hit is its stub artifact). | `red-probes/runs/R10-tb_kept.txt`: exit 1, 1 failed, `R10: a discord object reached app code through an exception a kit input recorded: ['recorded[2].__traceback__.tb_frame.f_locals[tb].tb_frame.f_locals[state].interaction -> FakeInteraction', '... .kit -> PanelKit']` |
+| 4. Out of model 3 | One sentence (:778-779): a BaseException raised from formatting is item 14; since r11 the hub formats no app value. | n/a (text) |
+| 5. Nit :637 | :642-644 now: "each row fails alone at run time (an import crash by design under the room's rule, not a collection error; the behavioural red is below)". | n/a (text) |
+| side effect | All 48 HA-1 probe runs re-saved (probe line numbers moved); every existing first E line byte-identical to r10. | |
+
+### Script outputs (orchestrator re-run at cd5546d; ic1 re-ran them equal; full outputs in check-inputs.txt)
+- `anchor-sweep.sh` plan mode: exit 0, `# 141 sed rows, 0 failing; mode: plan (base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)`; `--build`: exit 1, `# 141 sed rows, 131 failing` (by design).
+- `change-list.sh`: exit 0, `# 14 files covered, 0 omission(s)`.
+- `selftest.sh`: exit 0, `# selftest: every planted failure caught, every control clean`.
+- `redruns.sh check '^P'`: exit 0, `# 63 red row(s), 6 guard row(s) selected, 0 failing` (all rows: exit 1, 90 failing, by design).
+- `python3 $YAHIR_RIG/docs/triage/precheck-redruns.py check <PLAN> --json`: exit 0, `{"q2": [], "rows": 149, "build": 86}`.
+- `boundary_probe.py` (contract): exit 0; `walk_first` / `describe_unsliced` exit 1 (by design). No new cell.
+- Full HA-1 probe file: before (r10) 404 cases, 155 failed, 249 passed; after **431 cases, 161 failed, 270 passed**
+  (re-run by me and by ic1). `-k contract`: 154 -> 156 passed. HA-2 probe: 23 failed, 38 passed (unchanged).
+- Totals: 90 build rows, 46 MPs, 160 HA-1 cases, 141 anchors (120 new), 121 Mandated lines.
+
+### model.py on the r11 sketch (`python3 -I review-ic-r10/model/model.py <copy dir>`; exit 0; byte-identical to `run-fix.txt`)
+```
+type(_name_of(E1)) = str
+[name-str-subclass-format-records] caught=['TapError: TapContext.ack failed: E1: x'] app_ran=[] hits=[]
+[name-str-subclass-format-raises] caught=['TapError: TapContext.ack failed: E1b: x'] app_ran=[] hits=[]
+[name-format-raises-BaseException] caught=['TapError: TapContext.ack failed: E1c: x'] app_ran=[] hits=[]
+[globals-eq-records] caught=['TapError: TapContext.ack failed: LookupError: kit input'] app_ran=['__eq__'] hits=['recorded[0].__traceback__.tb_next.tb_frame.f_locals[frame].f_locals[kit] -> PanelKit']
+[globals-check-raises (C1-01 shape)] caught=['TapError: TapContext.ack failed: LookupError: kit'] app_ran=['__eq__'] hits=[]
+[int-over-limit] caught=['TapError: TapContext.ack failed: LookupError'] app_ran=[] hits=[]
+[args-and-class-methods-raise] caught=['TapError: TapContext.ack failed: E4'] app_ran=[] hits=[]
+[metaclass-getattr] caught=['TapError: TapContext.ack failed: E5: m'] app_ran=[] hits=[]
+[cause-context-weakref] caught=['TapError: TapContext.ack failed: E6: outer'] app_ran=[] hits=[]
+```
+Plant A: 0 hits. Plant B: 0 walker hits on the `tb` path; the one remaining hit is the stub artifact the item check
+names (its op hands the kit to the app callable; Out of model 1). Baseline: the same model on the e5edeab sketch
+reproduced `run-contract.txt` exactly.
+
+### Check round ic1 (fresh, general-purpose, model opus, read agents/gsd-plan-checker.md first)
+VERDICT: PASSED (0 BLOCKER, 0 WARNING, 5 INFO) (`PLAN-CHECK-ic1.md`). The five items verified; plants A and B
+re-probed in the real harness (plant A also through on_tap / labels, with a ValueError and a KeyboardInterrupt):
+contract clean, variants red; 74 saved runs re-run (72 identical, 2 differ only in nondeterministic ids); 21 plan
+hunks, all fold or bookkeeping.
+- IC1-01 INFO: plan +4,380 bytes (197,068), above the ~2-3 KB aim; fold text only (two literal P rows ~1.7 KB).
+- IC1-02 INFO: PR9c's reason widened (knock-on of the new R9 param); logged.
+- IC1-03 INFO: C2-01 closed; C2-02 (N-70 wording) still open, non-gating; C2-03 recurs as IC1-01.
+- IC1-04 INFO: item-check note 6's precheck false positive did not occur (this yahir-rig checkout lacks 70eede1d).
+- IC1-05 INFO: HA-2 `_type_name` left as is (note 7, not in the ruling).
+
+### Seal
+SEALED. GSD gate: plan-open attempt 45a48b6f83e8cb9e425cb343ac71af54 (removed the r10 seal), plan-check-record
+cycle 1 begin (over cd5546d) / finish `passed` (0 blockers, 0 warnings), plan-seal `--exit-kind plan-phase` exit 0
+(`check: {outcome: checked, cycle: 1, verdict: passed}`). Committed seal file:
+`.planning/quick/261202-8y5-ha1-tapcontext/.gsd-stage-plan.done.json`, sha256
+297d6b0d1258144366e7f1ddad151fd0e5b61461766f80fd536d430495556645 (head_sha cd5546d, plan digest
+5931d9be6c879dabf1d5cb22e0bbbc86d57761a2dc90a41d1f0c495c013d2b73 = `sha256sum` of the plan). Read before commit:
+stage/phase/exit kind, an mtime, head sha, timestamp, plan digest, review/check outcomes; no credential, no host path.
+`.git/info/exclude` holds only `*.lock` and `.gsd-plan-check*`. The attempt's open record was consumed by the seal
+(never committed).
+
+### Plan size and hours
+`261202-8y5-PLAN.md`: 1,237 lines, 197,068 bytes (r10: 1,219 / 192,688). About 2,900 changed product/test/doc lines;
+evidence 90 red-runs files plus 74 probe files (9,589 lines). Build 12.75-13.25 agent-hours (Task 2 ~7.5 h, two more
+MPs), plus one code-review round after Task 2.
+
+### Questions
+None new at owner level (nothing appended to QUESTIONS-hub-ha1.md). Engineering calls: PR9c's reason widened (direct
+knock-on); size growth over the aim accepted (literal rows); note 7 (HA-2) left out as the ruling does not name it.
+
+### Deviations
+1. Plan +4.4 KB vs the brief's ~2-3 KB aim (IC1-01, INFO).
+2. PR9c (a row outside the five items) had its reason pattern widened; the row's text and first E line are unchanged.
+3. Item-check note 6 could not be reproduced: this container's yahir-rig checkout (b3de07a) lacks 70eede1d.
+
+### S-489 wording grep
+`bypass|rogue|hostile|attack|exploit|malicious|leak` over every added plan/probe line and the two new runs: 0 hits.
+The briefs quote the grep command itself.
+
+### gitleaks
+gitleaks 8.30.1 from the official GitHub release tarball (linux x64), sha256 551f6fc8...f2470eb checked OK against
+`gitleaks_8.30.1_checksums.txt`; `gitleaks version` -> 8.30.1 before any fold work. `gitleaks detect --source .
+--log-opts=e5edeab..HEAD`: `no leaks found` before the 7cc3f2b and cd5546d pushes; the final push ran it again on the
+commit carrying this report (a finding would have stopped the push).
+
+### Wall time
+Start 17:45Z; r11 committed ~17:58Z; ic1 done and sealed 18:05Z; report ~18:10Z (~25 min).
+
+### Tokens (subagents, as reported by the harness; the orchestrator's own count is not visible)
+| agent | model | tokens | tool uses | wall |
+|---|---|---|---|---|
+| planner r11 | opus | 237,106 | 66 | 9.9 min |
+| checker ic1 | opus | 144,674 | 39 | 5.7 min |
+| total | | 381,780 | 105 | |

@@ -1,6 +1,7 @@
 # Plan check summary: quick 261202-8y5 (HA-1 slot_contributor + TapContext, with HA-2 registration proof folded in)
 
-STATUS: SEALED. C1 fold (r10, 3fc8e0b; D-2859) check round c2: PASSED (0 BLOCKER, 0 WARNING, 3 INFO); C1-01..C1-04 closed. Seal `.gsd-stage-plan.done.json` committed.
+STATUS: SEALED. Item-check fold (r11, cd5546d; review lead's ruling on the e5edeab item check) check round ic1: PASSED (0 BLOCKER, 0 WARNING, 5 INFO); plants A and B closed. Seal `.gsd-stage-plan.done.json` committed.
+(Earlier: SEALED. C1 fold (r10, 3fc8e0b; D-2859) check round c2: PASSED (0 BLOCKER, 0 WARNING, 3 INFO); C1-01..C1-04 closed. Seal `.gsd-stage-plan.done.json` committed.)
 (Earlier: r1 review fold (r9, ecb2169) check round c1: ISSUES FOUND (1 BLOCKER C1-01, 0 WARNING, 3 INFO); attempt aborted, r8 seal deleted.)
 (Earlier: B2-01 fold (r8, 4b7256e) check round b3: PASSED (0 BLOCKER, 0 WARNING, 3 INFO); sealed.)
 (Earlier: B1F-01 fold (r7) check round b2: ISSUES FOUND (0 BLOCKER, 1 WARNING, 1 INFO); b1's B1F-01..04 closed. No seal.)
@@ -97,3 +98,16 @@ STATUS: SEALED. C1 fold (r10, 3fc8e0b; D-2859) check round c2: PASSED (0 BLOCKER
 2. C2-02: N-70's anchor-row description keeps the r9 order wording ("clears the finished hub frames, cuts the three
    links"); N-131, the Design and the sketch carry the new order. Optional reword; the anchor is unaffected.
 3. C2-03: plan 192,688 bytes, 688 over the ~192,000 aim; growth is fold text only, nothing condensed.
+
+## Item-check fold (whole unit; review lead's ruling on itemcheck-e5edeabb.md; GSD plan-open attempt 45a48b6f..., cycle 1 `passed` (0/0), plan-seal exit 0)
+| round | checker (fresh, opus) | verdict | revision (fresh planner, opus) |
+|---|---|---|---|
+| fold | n/a | n/a | r11 (cd5546d): `_name_of` returns `str.__str__(...)` (N-133); `_detach` sets `tb = None` before the walk (N-134); R9 `name-str-subclass`, sketch `name_uncopied`, PR9e, MP45 (plant A); R10 `globals-check-records`, sketch `tb_kept`, PR10e, MP46 (plant B); Out of model 3 -> 14 sentence; the :637 wording nit |
+| ic1 | PLAN-CHECK-ic1.md | PASSED (0 BLOCKER, 0 WARNING, 5 INFO); five items verified; lead's model on r11 equals `run-fix.txt` | none (sealed) |
+
+## Open items after ic1 (INFO only, not blocking; for the build step)
+1. IC1-01: plan 197,068 bytes (+4,380 over r10), above the brief's ~2-3 KB growth aim; fold text only.
+2. IC1-02: PR9c's reason widened (`describe_str` is also red on the new R9 param); logged in the revision log.
+3. IC1-03: C2-01 closed; C2-02 (N-70 wording) still open, non-gating; C2-03 recurs as IC1-01.
+4. IC1-04: item-check note 6's precheck false positive did not occur with this container's yahir-rig checkout.
+5. IC1-05: HA-2's `_type_name` f-strings left as is (item-check note 7; not in the ruling).
