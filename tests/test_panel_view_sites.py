@@ -86,6 +86,9 @@ EXPECTED_BIND_SITES = [
     "discord/panelkit.py:on_command:edit_message",
     "discord/panelkit.py:on_command:edit_original_response",
     "discord/panelkit.py:on_command:edit_original_response",
+    "discord/slots.py:_op_ack:edit_message",
+    "discord/slots.py:_op_finish:edit_message",
+    "discord/slots.py:_op_finish:edit_original_response",
 ]
 _FUNCS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)
 _LOC = re.compile(r"^([\w./-]+\.py):(\d+):")
