@@ -27,3 +27,11 @@
 
   Recommendation: (a). The plan's "unchanged because no signature, return value, refusal or log changes" holds for
   this file too, and the full suite proves it.
+
+## Code r1 fold + v2 rebase (D-2883): Proceeding on the recommendations unless you say
+
+- **HAF-Q1: the sealed plan's N-12 anchor after F1.** The F1 fix the ruling requires changes the mandated line
+  `_TAP_RENDER: ContextVar[str] = ContextVar("_TAP_RENDER", default="canonical")` to hold `(current_task, mode)`, so
+  `anchor-sweep.sh --build` now fails N-12 as well as N-32/N-33. The sealed plan is not edited. Recommended: accept
+  N-12 as failing by the D-2883 ruling only (recorded as D-10 in the step report, the new line covered by H7T and
+  MP50 in FOLD-code-r1.md); the alternative is a plan fold that re-states N-12, which reopens the seal.
