@@ -1,4 +1,4 @@
-RESULT: DONE (seal pass: round 11 resolved by text corrections (R11-01, R11-03 fixed; R11-02/04/05 named); plan sealed at 75efca0, seal file committed)
+RESULT: DONE (r3 seal pass: six review r3 fixes folded (RV-003436 F1-F3, RV-003438 F1-F4); checker 0 BLOCKER, 0 WARNING, 1 INFO; plan sealed at d54a23f, seal file committed)
 
 # Step report — hub fix FR-069/FR-070 v2 (final PanelKit, redesign-lite), quick 261202-1na
 
@@ -1541,3 +1541,86 @@ gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x6
 --log-opts=9ecfb11..HEAD` runs before the push; result below.
 Result: `gitleaks detect --source . --log-opts=9ecfb11..HEAD` at 30d328b: 2 commits scanned, no leaks found (exit 0);
 re-run over 9ecfb11..HEAD after this report-only commit before the fast-forward push.
+
+## Review r3 seal pass
+
+Lead ruling on plan review r3 at the sealed head 3f0ba45e (codex RV-003436 PASS, F1-F3 MINOR; claude RV-003438 PASS,
+F1-F3 MINOR, F4 INFO; all [follow-up], 0 [blocks]). Strict bar: all fold before seal; no review r4. Six fixes (seven
+refs), one fresh checker, seal. Planning docs and probes only: `git diff 3f0ba45..HEAD -- yahir_reusable_bot tests` is
+empty. Branch `cloud/hub-fix-fr069-070-v2`, fast-forward from 3f0ba45: d54a23f (the fold, the review-r3 inputs saved
+verbatim under `review-r3/`, the r3 probe files; pushed after a clean gitleaks), then the commit carrying
+PLAN-CHECK.md round 12, PLAN-CHECK-r12.md, the seal file and this report. yahir-rig b3de07a read-only (only
+docs/triage/precheck-redruns.py); yahir-gsd origin/personal 53c2638, `npm ci` + `npm run build:lib` local only;
+GSD_TEXT_MODE=1. D-2815, D-2827, D-2840 stand as folded.
+
+### Result
+**DONE.** Plan sealed (gate outcome `not_required`, check `checked`/`passed`), seal file committed.
+
+### Ref -> what changed (plan d54a23f)
+| Ref | Change |
+|---|---|
+| RV-003436 F1 | R59 (l.386) gains param `clone`: an exact `PanelCloneView(panel)` of an exact `PanelKit`, both built with NO running loop, one item added, bound through the public `client.add_view(clone, message_id=1000)` (client.py:3201 -> `store_view` -> `ViewStore.add_view`). Test cell `[add_view / store_view / clone]`; predicted reason adds `... via clone: registered`; marker unchanged (`off-loop self-bind via .*: registered`). The id holds neither `add_view` nor `store_view`, so each MP22 `[sub]` marker (substring match in redruns.sh) selects one param. MP22 (l.412): marker `rows R59[add_view] R59[store_view] R59[clone]`; "R59 red on all three params"; r3 stand-in 3 failed; still removes only A-48. Consumer docs: truth 8 (l.37), change 13 (l.503), C-10 (l.817, sed l.666), X-16 (l.834, sed l.682), Task 3 (l.295), route row (l.921). |
+| RV-003436 F2 | Task 2 `<done>` (l.289): `selftest.sh <fix sha>` runs part 5 against the fix commit's built package; `selftest.sh <fix sha> \| grep -cE '^ok +(committed: each missed double is refused at both doors\|planted: a door that accepts the double fails the fixture\|control: the fixture asserts it runs this worktree)'` prints 3 (first line `19 passed`); parts 1-4 test the scripts against an unbuilt plan head and are not this gate. R11-04 (l.486) now "closed by the review r3 seal pass". |
+| RV-003438 F1 | C-10, X-16 and change 13 add: "on `edit_message` or `send` that point comes after discord.py's HTTP edit, so the message already shows the view's components and the previous bind for it stays filed". C-10's and X-16's seds now pin the clone clause and this clause (whole sed regex through the clause); checked: each sed deletes the new Mandated line and keeps the pre-fold line, so `--build` fails until written. |
+| RV-003438 F2 | Change 16 (l.506) and Task 3 (l.295, twice): "in the consumer's repin test run (ECOSYSTEM §6 step 4: after the tag, before the deploy; the fix is in the consumer's tests, so the tag stands)"; Task 3's migration "in that consumer's repin (ECOSYSTEM §6 step 4: after the tag, before the deploy; the tag stands)". STEP-REPORT l.1396 (r2 fold history) reworded with a note. |
+| RV-003438 F3 | Out of model 4 (l.477) and its EXTENSION-GUIDE copy (Mandated, l.827): "Item code: a contributor's own `Item` subclass is consumer code, and whatever it overrides on discord.py's dispatch path is not claimed: `view` or `_update_view`, which pick the view whose gate a tap meets (ui/view.py:1083, ui/item.py:177-179, 206-207), `_refresh_state` or `_run_checks`, which run before the gate (ui/view.py:589-591), or any other method or property of the item that discord.py calls while dispatching; and direct mutation of private discord.py state". X-9 sed (l.675) pins the new opening; How-skipped row (l.925) updated. |
+| RV-003436 F3 = RV-003438 F4 | Sizing (l.974): "1182 lines, 277605 bytes" from `wc -lc` (1163 / 270489 at 3f0ba45e); the r11 seal log's "Sizing unchanged" now notes the stale length and this restatement; probed cases 594 (556 red), parametrized about 687; effort note: under 0.1 h, estimate stands. |
+
+Counts: rows 81, anchors 153 (43 kept, 59 new, 51 replaced), Mandated lines 105 over 12 files, saved runs 80, estimate
+10.75-13.75 h: all unchanged. Revision log entry "review r3 seal pass" (l.1166) and Self-check line updated.
+New files: `red-probes/test_review_r3_probe.py`, `red-probes/review-r3-probe-output-e1513f5.txt`,
+`red-probes/review-r3-redrun-sim-e1513f5.txt`; `review-r3/verdict-plan-r3-codex.md`, `verdict-plan-r3-claude.md`,
+`triage-plan-r3.md` (verbatim).
+
+### Script outputs (head d54a23f; YAHIR_RIG=/home/user/yahir-rig)
+| Script | Exit | Key line |
+|---|---|---|
+| anchor-sweep.sh (plan mode) | 0 | `# 153 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)` |
+| anchor-sweep.sh --build (unbuilt head, must FAIL) | 1 | `# 153 sed rows, 110 failing; mode: --build (real files)` (C-10, X-9, X-16 ANCHOR among them) |
+| change-list.sh | 0 | `# 17 files covered, 0 omission(s)` |
+| selftest.sh (REV = HEAD d54a23f) | 0 | 53 ok; `# selftest: every planted failure caught, every control clean` |
+| precheck-redruns.py check <plan> --json | 0 | `{"q2": [], "rows": 60, "build": 60}` |
+| redruns.sh check (unbuilt, must FAIL) | 1 | `# 60 red row(s), 21 guard row(s) selected, 81 failing` |
+| r3 probe on e1513f5 (R2_PROTO unset) | 1 | 3 failed, 1 passed: `off-loop self-bind via add_view/store_view/clone: registered`; fact case passes |
+| R59 save + check (scratch ROOT, e1513f5) | 0 | R59.txt `3 failed, 1 deselected`, exit 1; `check '^R59$'`: 0 failing |
+| MP22 stand-in (R2_PROTO=MP22) save + check | 0 | MP22.txt `3 failed, 74 passed, 1 skipped`; `check '^MP22$'`: 0 failing |
+| control (R2_PROTO=control) over MP22's command | 0 | `77 passed, 1 skipped` (not red) |
+| ruff on the new probe | 0 | All checks passed |
+
+F2 grep row: `grep -rnE 'repin test run, before the tag|repin, before the tag'` over the plan, the STEP-REPORT and any
+SUMMARY (none exists yet): **0 hits** (the verbatim review-r3/ inputs quote it and are exempt).
+
+### S-489 grep
+`grep -iE 'bypass|rogue|hostile|attack|exploit|malicious'` over the `+` lines of `git diff 3f0ba45..HEAD` (leaving out
+`review-r3/`): **0 hits**. The new PLAN-CHECK text and this section were written in the same neutral terms.
+
+### Checker verdict (round 12, **opus**, fresh, general-purpose agent reading agents/gsd-plan-checker.md)
+**0 BLOCKER, 0 WARNING, 1 INFO** (`PLAN-CHECK-r12.md`; `PLAN-CHECK.md` round 12). All six closed as ruled; diff limited to
+the six fixes and bookkeeping. R12-01 (INFO, advisory, not folded): the R11-05 known-limit line (l.487), Design
+l.116-126 and the change-table row l.250 name only the off-loop `PanelKit`, not the hand-built clone; true as written.
+It confirmed the discord.py facts and that Task 2's selftest gate is satisfiable at the fix commit (19 passed; plant 18
+failed). One cycle; no revision.
+
+### Seal
+GSD gate (only `*.lock` and `.gsd-plan-check*` in .git/info/exclude): new `plan-open` attempt 35eface9… (it removed
+the r11 seal file); `plan-check-record` cycle 1 `--begin`, then `--finish` verdict `passed` (0 blockers, 0 warnings);
+`plan-seal --exit-kind plan-phase` outcome `not_required` (quick task), check `checked`/`passed`. Seal file committed:
+`.planning/quick/261202-1na-fr069-070-v2-final-panelkit/.gsd-stage-plan.done.json`, sha256
+`5eaff8256941e7496c72c78cf3881a202f04d2f65769f93e1b7688bf5aa3bffd`; head_sha d54a23f; plan digest
+`0fbe83e2be30a070d226714c87743979d49464ca69e8925ec12a9ed1340ad81d` (= `sha256sum 261202-1na-PLAN.md`). Read before
+committing: stage, phase, exit kind, mtime, head, plan set, digest, review/check outcome; no credential and no host
+path. `.gsd-stage-plan.open.json` left uncommitted.
+
+### Plan size
+1182 lines, 277,605 bytes, 3 tasks; 81 rows, 153 anchors, 105 Mandated lines, 80 saved runs; 10.75-13.75 h.
+
+### Wall time and tokens
+- Wall time: started 16:26Z (gitleaks installed and `gitleaks version` = 8.30.1 confirmed first); fold pushed 16:38Z;
+  checker 16:35Z-16:39Z; seal 16:39Z; report about 16:43Z (about 17 min).
+- Checker agent (opus, general-purpose, fresh): 133,394 tokens, 30 tool uses, 218 s. No planner agent (the
+  orchestrator made the text edits). The orchestrator's own count is not visible.
+
+### gitleaks
+gitleaks 8.30.1 from the official GitHub release tarball (linux x64), sha256 matched `gitleaks_8.30.1_checksums.txt`;
+`gitleaks version` printed 8.30.1. `gitleaks detect --source . --log-opts=3f0ba45e..HEAD` at d54a23f: no leaks (pushed
+as a fast-forward); re-run over 3f0ba45e..HEAD before the final push.

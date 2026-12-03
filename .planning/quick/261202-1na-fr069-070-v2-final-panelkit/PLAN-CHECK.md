@@ -178,3 +178,14 @@ GSD gate (cloud session; only `*.lock` and `.gsd-plan-check*` excluded from git)
 `plan-check-record` cycle 1 `--begin`, then `--finish` with verdict `passed` (0 blockers, 0 warnings) recording this
 resolution; `plan-seal --exit-kind plan-phase` outcome `not_required` (quick task), check `checked`/`passed`, wrote
 `.gsd-stage-plan.done.json` (committed, S12-Q1 = 1). The gate did not ask for a fresh checker verdict, so none ran.
+
+## Round 12 (review r3 seal pass, plan d54a23f) — sealed
+Lead ruling on review r3 at 3f0ba45e (codex RV-003436 PASS, claude RV-003438 PASS, 0 [blocks]): six fixes (seven refs)
+folded in one seal pass, then ONE fresh checker (opus) scoped to the six fixes and the diff since 3f0ba45e. Verdict:
+0 BLOCKER, 0 WARNING, 1 INFO (full text `PLAN-CHECK-r12.md`). All six closed as ruled; nothing else changed.
+- **R12-01 (INFO) — advisory, not folded.** The R11-05 known-limit line (l.487), Design l.116-126 and the change-table
+  row l.250 name only the off-loop `PanelKit`; R59[clone], C-10, X-16 and change 13 also name the hand-built off-loop
+  `PanelCloneView`. True as written (A-48 is generic). Not folded: the ruling allows exactly the six fixes.
+GSD gate: new `plan-open` attempt 35eface9…; `plan-check-record` cycle 1 `--begin`, then `--finish` verdict `passed`
+(0 blockers, 0 warnings); `plan-seal --exit-kind plan-phase` outcome `not_required`, check `checked`/`passed`; seal file
+`.gsd-stage-plan.done.json` committed (head d54a23f, plan digest 0fbe83e2…).
