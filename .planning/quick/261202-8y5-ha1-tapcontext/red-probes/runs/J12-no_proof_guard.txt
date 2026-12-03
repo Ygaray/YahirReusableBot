@@ -4,8 +4,8 @@ $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-t
 ___________ test_j12_fresh_fails_closed[no_proof_guard-body-raises] ____________
 
 variant = 'no_proof_guard', param = 'body-raises'
-bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f21249049d0>, <test_ha2_probe.LoopThread object at 0x7f21249ffbb0>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f21248a56a0>
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f15bfcf0d60>, <test_ha2_probe.LoopThread object at 0x7f15bfcf0180>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f15bfc998c0>
 
     @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises"])
     @pytest.mark.parametrize("variant", ["contract", "empty_on_timeout", "empty_on_stopped", "raise_through", "no_proof_guard"])
@@ -36,11 +36,11 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f21248a56a0>
 >           raise AssertionError(f"J12: the proof raised to the caller ({param}): {type(exc).__name__}") from None
 E           AssertionError: J12: the proof raised to the caller (body-raises): RuntimeError
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:385: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:407: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 15:37:04 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 15:03:35 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[no_proof_guard-body-raises]
-1 failed, 3 passed, 53 deselected in 0.97s
+1 failed, 3 passed, 57 deselected in 0.90s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

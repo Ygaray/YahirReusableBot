@@ -45,6 +45,11 @@ every other name changes ONE thing, so that a row turns red for its own reason:
                       on_tap can write) instead of the int it read before awaiting on_tap
   state_unguarded     the r7 shape (r8, B2-01): ``_state_of`` reads ``tap._token`` with no default, so an unset slot
                       (``del tap._token``, ``object.__new__(TapContext)``) raises AttributeError, not the closed TapError
+  describe_unguarded  the r8 shape (r9, F1): ``_attempt``'s except block runs ``_describe`` first and unguarded, then
+                      ``_detach``; a value ``_describe`` cannot format (an int arg over the int-to-str limit) raises
+  log_unguarded       (r9, sweep) ``_quiet_log`` has no guard: a log call that raises leaves the hub frame
+  clone_any_finish    the r8 shape (r9, F3): ``_op_finish`` keeps every clone it binds, the "none" clone included
+  no_early_return     (r9, F5) the callback does not return when the interaction has no message or no user
 """
 
 from __future__ import annotations
@@ -89,6 +94,30 @@ _FAILED = object()
 # "none" -> it returns no item (finish(view=None), r3); every other build (the PanelKit ctor, setup_hook's and
 # summon's clones, the kit's own re-renders) sees the default "canonical".
 _TAP_RENDER: ContextVar[str] = ContextVar("_TAP_RENDER", default="canonical")
+
+
+class _Log:
+    """Stand-in for the build's structlog logger (r9): the probes replace ``_log`` to make a log call raise, as an
+    app-configured processor or handler can."""
+
+    def warning(self, event: str, **kw: Any) -> None:
+        return None
+
+
+_log: Any = _Log()
+
+
+def _quiet_log(event: str, detail: object, exc: BaseException | None = None) -> None:
+    """Every slots.py log call (r9, sweep): a logger that raises (an app-configured processor or handler) stops HERE,
+    in a frame that holds the event text, one hub value and the caught exception; the class name only (``_name_of``),
+    never the exception's text or traceback."""
+    if _v("log_unguarded"):
+        _log.warning(event, detail=detail, error=None if exc is None else _name_of(type(exc)))
+        return
+    try:
+        _log.warning(event, detail=detail, error=None if exc is None else _name_of(type(exc)))
+    except Exception:  # noqa: BLE001 - nothing a log call raises leaves the hub
+        pass
 
 
 class TapError(Exception):
@@ -281,9 +310,16 @@ async def _attempt(tap: TapContext, op: str, args: tuple[Any, ...]) -> tuple[str
     try:
         result = await _OPS[op](state, *args)
     except Exception as exc:  # noqa: BLE001 - every failure becomes text
-        text = _describe(op, exc)
-        if not (_v("no_detach") or _v("labels_direct") or _v("labels_raw")):
+        if _v("describe_unguarded"):
+            text = _describe(op, exc)  # the r8 order: _describe first, unguarded, then _detach
             _detach(exc)
+            return text, None, None
+        if not (_v("no_detach") or _v("labels_direct") or _v("labels_raw")):
+            _detach(exc)  # first (r9, F1): the exception is cut loose before any step that could raise
+        try:
+            text = _describe(op, exc)
+        except Exception:  # noqa: BLE001 - the runtime guarantee: past the boundary only the one TapError
+            text = _fallback(op, exc)
         return text, None, (exc if _v("carry_args") else None)
     return None, (result if _v("reach_return") else None), None
 
@@ -335,7 +371,9 @@ def _name_of(cls: type) -> str:
 
 def _describe(op: str, exc: BaseException) -> str:
     """Failure text from the exception's class name and its RAW args (only when every arg is an exact str or int),
-    formatted by BaseException.__str__ (never the class's own __str__). Calls no app method; cannot raise."""
+    formatted by BaseException.__str__ (never the class's own __str__). Calls no app method. It MAY raise on a value
+    it cannot format (an exact int arg over the int-to-str digit limit: ValueError; MemoryError): ``_attempt`` runs it
+    under its own guard and falls back to ``_fallback`` (r9, F1)."""
     if _v("describe_str"):
         return f"TapContext.{op} failed: {type(exc).__name__}: {exc}"[:300]
     name = _name_of(type(exc))
@@ -344,6 +382,16 @@ def _describe(op: str, exc: BaseException) -> str:
     if all(type(a) is str or type(a) is int for a in raw):
         detail = BaseException.__str__(exc)
     return (f"TapContext.{op} failed: {name}: {detail}" if detail else f"TapContext.{op} failed: {name}")[:300]
+
+
+def _fallback(op: str, exc: BaseException) -> str:
+    """The fixed text when ``_describe`` raised (r9, F1): ``TapContext.<op> failed: <Name>``, the class name read by
+    ``_name_of`` (type's C getter: no app method) and cut to 100 characters; should even that fail (MemoryError), the
+    bare ``TapContext.<op> failed``, built from the hub's own op literal only. Never raises."""
+    try:
+        return f"TapContext.{op} failed: {_name_of(type(exc))[:100]}"
+    except Exception:  # noqa: BLE001 - no app value is left to read
+        return f"TapContext.{op} failed"
 
 
 def _embed(embed: Any) -> Any:
@@ -394,7 +442,7 @@ async def _op_finish(state: _TapState, embed: Any, content: Any, view: Any) -> A
         state.first = "edit"
         return result
     # r3 (R3-01): view=None binds a clone rendered in the "none" mode (no slot button), through the same two
-    # bind lines as "clone"; view="clone" rebinds the ack's clone, or renders one when no ack ran.
+    # bind lines as "clone"; view="clone" rebinds the ack's (or the last "clone") clone, or renders one (r9, F3).
     clone = state.clone if view is not None else None
     if clone is None or _v("finish_fresh"):
         clone = _render(state.kit, True, "labels" if view is not None else "none")
@@ -407,7 +455,8 @@ async def _op_finish(state: _TapState, embed: Any, content: Any, view: Any) -> A
             content=content, embed=_embed(embed), view=_bindable(clone, state.kit)
         )
         state.first = "edit"
-    state.clone = clone
+    if view is not None or _v("clone_any_finish"):
+        state.clone = clone  # "clone" only: finish(view=None)'s no-slot clone is never kept (r9)
     return result
 
 
@@ -445,8 +494,8 @@ async def _run_tap(on_tap: Callable[..., Any], tap: TapContext, index: int) -> N
     token = tap._token  # read once, before on_tap runs; the close pops by this int
     try:
         await on_tap(tap, index)
-    except Exception:  # noqa: BLE001 - logged by the build; never reaches discord.py's frames
-        pass
+    except Exception as exc:  # noqa: BLE001 - never reaches discord.py's frames
+        _quiet_log("slot on_tap raised", index, exc)
     finally:
         if not _v("keep_state"):
             _close(tap, token)
@@ -475,8 +524,10 @@ class _SlotButton(discord.ui.Button):
     async def callback(self, interaction: discord.Interaction) -> None:
         kit = _kit_of(self.view)
         if kit is None and not _v("no_host_check"):
-            return  # the build logs "slot tap refused (not a panel view)"
-        if interaction.message is None or not interaction.user:
+            _quiet_log("slot tap refused (not a panel view)", self.custom_id)
+            return
+        if (interaction.message is None or not interaction.user) and not _v("no_early_return"):
+            _quiet_log("slot tap refused (no message or no user)", self.custom_id)
             return
         tap = _open_tap(interaction, kit)  # type: ignore[arg-type]
         if _v("no_run_tap"):
@@ -515,7 +566,8 @@ def _labels_result(labels: Callable[[Any], Any], selection: Any, count: int) -> 
         if _v("labels_raw"):
             return labels(selection)
         return _label_specs(labels(selection), count)
-    except Exception:  # noqa: BLE001 - the build logs the class name only (_name_of)
+    except Exception as exc:  # noqa: BLE001 - the class name only (_quiet_log)
+        _quiet_log("slot labels raised", count, exc)
         return "slot_contributor: labels raised; no slot was rendered"
 
 

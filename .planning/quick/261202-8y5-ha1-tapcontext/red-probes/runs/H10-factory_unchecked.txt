@@ -20,7 +20,7 @@ variant = 'factory_unchecked', case = 'marker-empty'
 >       raise AssertionError(f"H10: slot_contributor accepted {case}")
 E       AssertionError: H10: slot_contributor accepted marker-empty
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:679: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:784: AssertionError
 _ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-marker-blank] _
 
 variant = 'factory_unchecked', case = 'marker-blank'
@@ -40,7 +40,7 @@ variant = 'factory_unchecked', case = 'marker-blank'
 >       raise AssertionError(f"H10: slot_contributor accepted {case}")
 E       AssertionError: H10: slot_contributor accepted marker-blank
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:679: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:784: AssertionError
 _ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-prefix-empty] _
 
 variant = 'factory_unchecked', case = 'prefix-empty'
@@ -60,7 +60,7 @@ variant = 'factory_unchecked', case = 'prefix-empty'
 >       raise AssertionError(f"H10: slot_contributor accepted {case}")
 E       AssertionError: H10: slot_contributor accepted prefix-empty
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:679: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:784: AssertionError
 __ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-count-0] __
 
 variant = 'factory_unchecked', case = 'count-0'
@@ -80,7 +80,7 @@ variant = 'factory_unchecked', case = 'count-0'
 >       raise AssertionError(f"H10: slot_contributor accepted {case}")
 E       AssertionError: H10: slot_contributor accepted count-0
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:679: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:784: AssertionError
 _ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-count-26] __
 
 variant = 'factory_unchecked', case = 'count-26'
@@ -100,7 +100,7 @@ variant = 'factory_unchecked', case = 'count-26'
 >       raise AssertionError(f"H10: slot_contributor accepted {case}")
 E       AssertionError: H10: slot_contributor accepted count-26
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:679: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:784: AssertionError
 _ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-count-bool] _
 
 variant = 'factory_unchecked', case = 'count-bool'
@@ -120,7 +120,7 @@ variant = 'factory_unchecked', case = 'count-bool'
 >       raise AssertionError(f"H10: slot_contributor accepted {case}")
 E       AssertionError: H10: slot_contributor accepted count-bool
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:679: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:784: AssertionError
 _ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-custom-id-over-100] _
 
 variant = 'factory_unchecked', case = 'custom-id-over-100'
@@ -140,7 +140,7 @@ variant = 'factory_unchecked', case = 'custom-id-over-100'
 >       raise AssertionError(f"H10: slot_contributor accepted {case}")
 E       AssertionError: H10: slot_contributor accepted custom-id-over-100
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:679: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:784: AssertionError
 _ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-labels-not-callable] _
 
 variant = 'factory_unchecked', case = 'labels-not-callable'
@@ -160,7 +160,7 @@ variant = 'factory_unchecked', case = 'labels-not-callable'
 >       raise AssertionError(f"H10: slot_contributor accepted {case}")
 E       AssertionError: H10: slot_contributor accepted labels-not-callable
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:679: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:784: AssertionError
 _ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-on-tap-sync] _
 
 variant = 'factory_unchecked', case = 'on-tap-sync'
@@ -180,7 +180,7 @@ variant = 'factory_unchecked', case = 'on-tap-sync'
 >       raise AssertionError(f"H10: slot_contributor accepted {case}")
 E       AssertionError: H10: slot_contributor accepted on-tap-sync
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:679: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:784: AssertionError
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-marker-empty]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-marker-blank]
@@ -191,6 +191,6 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-custom-id-over-100]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-labels-not-callable]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-on-tap-sync]
-9 failed, 236 deselected in 0.38s
+9 failed, 382 deselected in 0.36s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

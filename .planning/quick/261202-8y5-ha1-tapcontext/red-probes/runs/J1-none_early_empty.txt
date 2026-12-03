@@ -1,27 +1,64 @@
 $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py -k "test_j1_clean_after_setup_hook_and_none_before and none_early_empty"
-F                                                                        [100%]
+FF                                                                       [100%]
 =================================== FAILURES ===================================
-_______ test_j1_clean_after_setup_hook_and_none_before[none_early_empty] _______
+__ test_j1_clean_after_setup_hook_and_none_before[none_early_empty-setup-ok] ___
 
-variant = 'none_early_empty'
-bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f9bcfef0ad0>, <test_ha2_probe.LoopThread object at 0x7f9bd0f2ea50>, <PanelKit timeout=None children=1>)
+variant = 'none_early_empty', param = 'setup-ok'
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7fa1fb4e8c20>, <test_ha2_probe.LoopThread object at 0x7fa1fc532a50>, <PanelKit timeout=None children=1>)
 
-    @pytest.mark.parametrize("variant", ["contract", "none_early_empty"])
-    def test_j1_clean_after_setup_hook_and_none_before(variant: str, bot: Any) -> None:
+    @pytest.mark.parametrize("param", ["setup-ok", "refused-setup"])
+    @pytest.mark.parametrize("variant", ["contract", "none_early_empty", "keep_first"])
+    def test_j1_clean_after_setup_hook_and_none_before(variant: str, param: str, bot: Any) -> None:
+        """refused-setup (r9, F2): a stopped kit and a plain View, each refused by setup_hook's base checks: setup_hook
+        raises and keeps nothing, so both calls return None (``_keep_proof`` is setup_hook's LAST step)."""
         sk, bt, lt, _kit_ = bot
         use(variant)
+        if param == "refused-setup":
+            stopped = _kit()
+            stopped.stop()
+            got = [_refused(sk, lt, stopped), _refused(sk, lt, _plain_view())]
+            assert [g[0] for g in got] != ["nothing", "nothing"], f"J1: setup_hook refused neither view: {got!r}"
+            assert all(g[1] is None and g[2] is None for g in got), f"J1: a refused setup_hook kept a result: {got!r}"
+            return
         early, early_fresh = sk.registration_mismatches(bt), sk.registration_mismatches(bt, fresh=True)
 >       assert early is None and early_fresh is None, (
             f"J1: registration_mismatches() before setup_hook is not None: plain={early!r} fresh={early_fresh!r}")
 E       AssertionError: J1: registration_mismatches() before setup_hook is not None: plain=[] fresh=[]
 E       assert ([] is None)
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:153: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:175: AssertionError
 ------------------------------ Captured log setup ------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+_ test_j1_clean_after_setup_hook_and_none_before[none_early_empty-refused-setup] _
+
+variant = 'none_early_empty', param = 'refused-setup'
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7fa1fb482990>, <test_ha2_probe.LoopThread object at 0x7fa1fc560e10>, <PanelKit timeout=None children=1>)
+
+    @pytest.mark.parametrize("param", ["setup-ok", "refused-setup"])
+    @pytest.mark.parametrize("variant", ["contract", "none_early_empty", "keep_first"])
+    def test_j1_clean_after_setup_hook_and_none_before(variant: str, param: str, bot: Any) -> None:
+        """refused-setup (r9, F2): a stopped kit and a plain View, each refused by setup_hook's base checks: setup_hook
+        raises and keeps nothing, so both calls return None (``_keep_proof`` is setup_hook's LAST step)."""
+        sk, bt, lt, _kit_ = bot
+        use(variant)
+        if param == "refused-setup":
+            stopped = _kit()
+            stopped.stop()
+            got = [_refused(sk, lt, stopped), _refused(sk, lt, _plain_view())]
+            assert [g[0] for g in got] != ["nothing", "nothing"], f"J1: setup_hook refused neither view: {got!r}"
+>           assert all(g[1] is None and g[2] is None for g in got), f"J1: a refused setup_hook kept a result: {got!r}"
+E           AssertionError: J1: a refused setup_hook kept a result: [('ValueError', [], []), ('TypeError', [], [])]
+E           assert False
+E            +  where False = all(<generator object test_j1_clean_after_setup_hook_and_none_before.<locals>.<genexpr> at 0x7fa1fb6239f0>)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:172: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 15:03:20 [critical ] persistent view refused at setup_hook error='View is already finished.' error_type=ValueError
+2026-12-03 15:03:20 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got View. Nothing was registered or posted.' error_type=TypeError
 =========================== short test summary info ============================
-FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j1_clean_after_setup_hook_and_none_before[none_early_empty]
-1 failed, 56 deselected in 0.20s
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j1_clean_after_setup_hook_and_none_before[none_early_empty-setup-ok]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j1_clean_after_setup_hook_and_none_before[none_early_empty-refused-setup]
+2 failed, 59 deselected in 0.20s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

@@ -36,14 +36,14 @@ E
 E         Left contains 2 more items, first extra item: 'view store: a PanelCloneView for message 999 is not the kit build_client was given or one of its clones'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:295: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:317: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 15:36:56 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 15:03:27 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j9_clone_after_taps_stays_clean[kit_only]
-1 failed, 56 deselected in 0.17s
+1 failed, 60 deselected in 0.18s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

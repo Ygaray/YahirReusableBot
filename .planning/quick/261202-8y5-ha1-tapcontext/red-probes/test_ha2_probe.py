@@ -145,10 +145,32 @@ def _setup_on_loop(bt: Any, lt: LoopThread) -> None:
 
 # ------------------------------------------------------------------ J1 clean / None before setup_hook
 
-@pytest.mark.parametrize("variant", ["contract", "none_early_empty"])
-def test_j1_clean_after_setup_hook_and_none_before(variant: str, bot: Any) -> None:
+def _refused(sk: Any, lt: LoopThread, view: Any) -> tuple[str, Any, Any]:
+    """r9 (F2): build_client with ``view``, setup_hook refused by the base checks (it raises), then both calls."""
+    bt = BotThread("synthetic-token", client=sk.build_client(on_message=_noop, view=view))
+    bt._loop = lt.loop
+    try:
+        lt.run(bt._client.setup_hook())
+        raised = "nothing"
+    except Exception as e:  # noqa: BLE001 - the refusal the base setup_hook raises
+        raised = type(e).__name__
+    return raised, sk.registration_mismatches(bt), sk.registration_mismatches(bt, fresh=True)
+
+
+@pytest.mark.parametrize("param", ["setup-ok", "refused-setup"])
+@pytest.mark.parametrize("variant", ["contract", "none_early_empty", "keep_first"])
+def test_j1_clean_after_setup_hook_and_none_before(variant: str, param: str, bot: Any) -> None:
+    """refused-setup (r9, F2): a stopped kit and a plain View, each refused by setup_hook's base checks: setup_hook
+    raises and keeps nothing, so both calls return None (``_keep_proof`` is setup_hook's LAST step)."""
     sk, bt, lt, _kit_ = bot
     use(variant)
+    if param == "refused-setup":
+        stopped = _kit()
+        stopped.stop()
+        got = [_refused(sk, lt, stopped), _refused(sk, lt, _plain_view())]
+        assert [g[0] for g in got] != ["nothing", "nothing"], f"J1: setup_hook refused neither view: {got!r}"
+        assert all(g[1] is None and g[2] is None for g in got), f"J1: a refused setup_hook kept a result: {got!r}"
+        return
     early, early_fresh = sk.registration_mismatches(bt), sk.registration_mismatches(bt, fresh=True)
     assert early is None and early_fresh is None, (
         f"J1: registration_mismatches() before setup_hook is not None: plain={early!r} fresh={early_fresh!r}")

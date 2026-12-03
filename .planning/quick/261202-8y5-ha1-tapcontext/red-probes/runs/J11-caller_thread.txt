@@ -4,8 +4,8 @@ F.                                                                       [100%]
 ______ test_j11_fresh_reads_on_the_bot_loop[caller_thread-worker-thread] _______
 
 variant = 'caller_thread', param = 'worker-thread'
-bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7fd3521e4ad0>, <test_ha2_probe.LoopThread object at 0x7fd353262a50>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fd3521f0180>
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f2a243f0c20>, <test_ha2_probe.LoopThread object at 0x7f2a253eea50>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2a24400510>
 
     @pytest.mark.parametrize("param", ["worker-thread", "loop-thread"])
     @pytest.mark.parametrize("variant", ["contract", "caller_thread", "block_on_loop"])
@@ -34,20 +34,20 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fd3521f0180>
             assert out == [[]], f"J11: fresh=True from a worker thread: {out!r}"
 >           assert seen == [lt.ident], (
                 f"J11: the proof read client state on a thread other than the bot loop's: ran on {seen!r}, loop {lt.ident!r}")
-E           AssertionError: J11: the proof read client state on a thread other than the bot loop's: ran on [140545583384256], loop 140545591776960
-E           assert [140545583384256] == [140545591776960]
+E           AssertionError: J11: the proof read client state on a thread other than the bot loop's: ran on [139818964190912], loop 139818972583616
+E           assert [139818964190912] == [139818972583616]
 E             
-E             At index 0 diff: 140545583384256 != 140545591776960
+E             At index 0 diff: 139818964190912 != 139818972583616
 E             Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:341: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:363: AssertionError
 ------------------------------ Captured log setup ------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 15:36:58 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 15:03:28 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j11_fresh_reads_on_the_bot_loop[caller_thread-worker-thread]
-1 failed, 1 passed, 55 deselected in 0.31s
+1 failed, 1 passed, 59 deselected in 0.18s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

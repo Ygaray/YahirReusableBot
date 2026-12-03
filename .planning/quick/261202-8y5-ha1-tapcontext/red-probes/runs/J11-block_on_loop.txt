@@ -4,8 +4,8 @@ $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-t
 _______ test_j11_fresh_reads_on_the_bot_loop[block_on_loop-loop-thread] ________
 
 variant = 'block_on_loop', param = 'loop-thread'
-bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f23b878a5d0>, <test_ha2_probe.LoopThread object at 0x7f23b9840e10>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f23b89176f0>
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f8bc2282350>, <test_ha2_probe.LoopThread object at 0x7f8bc3360e10>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f8bc2403a80>
 
     @pytest.mark.parametrize("param", ["worker-thread", "loop-thread"])
     @pytest.mark.parametrize("variant", ["contract", "caller_thread", "block_on_loop"])
@@ -52,11 +52,11 @@ E
 E             Left contains one more item: 'proof unavailable: timeout'
 E             Use -v to get more diff)
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:353: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:375: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 15:36:58 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 15:03:29 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j11_fresh_reads_on_the_bot_loop[block_on_loop-loop-thread]
-1 failed, 1 passed, 55 deselected in 0.73s
+1 failed, 1 passed, 59 deselected in 0.68s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

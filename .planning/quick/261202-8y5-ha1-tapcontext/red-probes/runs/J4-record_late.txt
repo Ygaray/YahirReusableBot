@@ -19,11 +19,11 @@ variant = 'record_late', param = 'before-setup'
 E       AssertionError: J4: an extra on_* attribute (before-setup) is not reported: []
 E       assert 'event attribute on_interaction: not installed by build_client' in []
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:209: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:231: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 15:36:52 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 15:03:23 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j4_extra_on_attribute[record_late-before-setup]
-1 failed, 1 passed, 55 deselected in 0.20s
+1 failed, 1 passed, 59 deselected in 0.19s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

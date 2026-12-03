@@ -14,14 +14,14 @@ variant = 'names_only'
 E       AssertionError: J5: a changed on_* attribute is not reported: []
 E       assert 'event attribute on_message: not the one build_client installed' in []
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:217: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:239: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 15:36:53 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 15:03:23 [info     ] persistent view registered     custom_ids=['gx:go']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j5_changed_on_attribute[names_only]
-1 failed, 56 deselected in 0.19s
+1 failed, 60 deselected in 0.24s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

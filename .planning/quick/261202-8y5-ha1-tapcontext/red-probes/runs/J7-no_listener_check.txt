@@ -23,9 +23,9 @@ variant = 'no_listener_check', param = 'wait-for'
 E       AssertionError: J7: an extra listener (wait-for) is not reported: []
 E       assert 'listener message: not installed by build_client' in []
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:247: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:269: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 15:36:54 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 15:03:25 [info     ] persistent view registered     custom_ids=['gx:go']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -51,12 +51,12 @@ variant = 'no_listener_check', param = 'extra-events'
 E       AssertionError: J7: an extra listener (extra-events) is not reported: []
 E       assert 'extra_events listener: present, not installed by build_client' in []
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:247: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:269: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 15:36:54 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 15:03:25 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j7_extra_listener[no_listener_check-wait-for]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j7_extra_listener[no_listener_check-extra-events]
-2 failed, 55 deselected in 0.19s
+2 failed, 59 deselected in 0.22s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

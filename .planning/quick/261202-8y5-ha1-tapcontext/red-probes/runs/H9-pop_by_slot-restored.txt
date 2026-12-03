@@ -73,17 +73,17 @@ variant = 'pop_by_slot', case = 'token-rewritten-restored'
 E       AssertionError: H9: a TapContext used after on_tap returned still edited the message (case token-rewritten-restored)
 E       assert [('edit_messa...children=2>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'late', 'embed': <discord.embeds.Embed object at 0x7faa6b917ac0>, 'view': <PanelCloneView timeout=None children=2>})
+E         Left contains one more item: ('edit_message', {'content': 'late', 'embed': <discord.embeds.Embed object at 0x7f5499c03f40>, 'view': <PanelCloneView timeout=None children=2>})
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:915: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1046: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:44:14 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 15:03:09 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[pop_by_slot-token-rewritten-restored]
-1 failed, 244 deselected in 0.22s
+1 failed, 390 deselected in 0.26s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

@@ -28,6 +28,7 @@ Variants (each undoes one guarantee; rows in test_ha2_probe.py):
   raise_through       an exception from the proof propagates to the caller                             (J12 raises)
   no_proof_guard      registration_proof lets an exception from its body propagate                     (J12 body-raises)
   objects_in_result   a view-store entry carries the view object next to its text                      (J13)
+  keep_first          (r9, F2) _keep_proof runs as setup_hook's FIRST line, before v2's refusals       (J1 refused-setup)
 """
 
 from __future__ import annotations
@@ -182,7 +183,7 @@ def _views(rec: _Installed, d: dict[Any, Any]) -> list[Any]:
                 if not isinstance(item, discord.ui.Item):
                     out.append(f"view store: a {_type_name(item)} that is not an item is filed for {where}")
                     continue
-                v = discord.ui.Item.view.__get__(item)  # the base property: no item subclass runs
+                v = discord.ui.Item.view.__get__(item)  # the base property, not a subclass's own view (Out of model 9)
                 found.setdefault(id(v), (v, where))
         for key, v in dict.items(got["_synced_message_views"]):
             where = f"message {int.__repr__(key)}" if type(key) is int else "an unreadable message id"
@@ -288,8 +289,11 @@ def build_client(**kw: Any) -> discord.Client:
     async def setup_hook() -> None:
         if _v("record_late"):
             _record_installed(client, kw.get("view"))
+        if _v("keep_first"):
+            _keep_proof(client)
         await base_hook()
-        _keep_proof(client)
+        if not _v("keep_first"):
+            _keep_proof(client)
 
     client.setup_hook = setup_hook  # type: ignore[method-assign]
     if not _v("record_late"):

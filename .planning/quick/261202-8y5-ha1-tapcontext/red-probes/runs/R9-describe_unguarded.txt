@@ -1,0 +1,103 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_r9_app_object_methods_on_the_tap_path and describe_unguarded"
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_r9_app_object_methods_on_the_tap_path[describe_unguarded-describe-int-over-limit] _
+
+variant = 'describe_unguarded', param = 'describe-int-over-limit'
+
+    @pytest.mark.parametrize("param", R9_PARAMS)
+    @pytest.mark.parametrize("variant", ["contract", "no_plain", "labels_raw", "describe_str", "describe_unguarded"])
+    def test_r9_app_object_methods_on_the_tap_path(variant: str, param: str) -> None:
+        """App-supplied objects whose methods record their exception and re-raise it. Whatever hub frame calls such a
+        method must hold no discord object (walk the recorded exception's traceback frames), no non-exact value may reach
+        the discord.py call, the failure app code sees is exactly TapError, and _describe never runs an app __str__."""
+        sk = use(variant)
+        recorded: list[BaseException] = []
+        str_calls: list[str] = []
+        caught: list[BaseException] = []
+    
+        class AppErrStr(_AppErr):
+            def __str__(self) -> str:
+                str_calls.append("__str__")
+                raise ValueError("synthetic: the app exception's __str__ raises")
+    
+        def boom(cls: type = _AppErr) -> Any:
+            try:
+                raise cls("synthetic app method failure")
+            except _AppErr as e:
+                recorded.append(e)
+                raise
+    
+        class AppMapping(collections.abc.Mapping):
+            def __init__(self, err: type) -> None:
+                self.err = err
+    
+            def __getitem__(self, key: Any) -> Any:
+                return boom(self.err)
+    
+            def __iter__(self) -> Any:
+                return boom(self.err)
+    
+            def __len__(self) -> int:
+                return 1
+    
+        class AppStr(str):
+            def __str__(self) -> str:
+                return boom()
+    
+        class AppList(list):
+            def __iter__(self) -> Any:
+                return boom()
+    
+        def labels(selection: Any) -> Any:
+            if param == "labels-list-subclass":
+                return AppList([None] * COUNT)
+            return _labels_default(selection)
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            try:
+                if param == "embed-mapping":
+                    await tap.ack(embed=AppMapping(_AppErr), content="x", disabled=True)
+                elif param == "content-str-subclass":
+                    await tap.ack(embed=None, content=AppStr("x"), disabled=True)
+                elif param == "reply-str-subclass":
+                    await tap.reply_ephemeral(AppStr("x"))
+                elif param in ("labels-list-subclass", "describe-int-over-limit"):
+                    await tap.ack(embed=None, content="x", disabled=True)
+                else:
+                    await tap.ack(embed=AppMapping(AppErrStr), content="x", disabled=True)
+            except BaseException as e:  # noqa: BLE001 - the app's view of a failure
+                caught.append(e)
+    
+        async def main() -> Any:
+            _k, client = await _armed(sk, on_tap, labels=labels)
+            if param == "describe-int-over-limit":  # r9 (F1): the ack's Discord call fails with an int arg over the limit
+                return await _tap(client, fail=LookupError(10**5000))
+            return await _tap(client)
+    
+        inter = asyncio.run(main())
+        hits = sorted({x for e in recorded for x in h.walk(h.tb_roots(e))})
+        assert hits == [], (
+            "R9: a discord object reached app code through the traceback of an exception raised by an app object's "
+            f"method: {hits}"
+        )
+        handed = [(name, kw.get("content"), kw.get("embed"))
+                  for name, kw in inter.response.calls + inter.calls + inter._cs_followup.calls]
+        odd = [(n, type(c).__name__, type(m).__name__) for n, c, m in handed
+               if not (type(c) is str or c is None) or not (type(m) is discord.Embed or m is None)]
+        assert odd == [], f"R9: a non-exact value reached the discord.py call: {odd}"
+>       assert caught and all(type(e) is sk.TapError for e in caught), (
+            f"R9: the failure app code caught is not exactly TapError: {[type(e).__name__ for e in caught]}"
+        )
+E       AssertionError: R9: the failure app code caught is not exactly TapError: ['ValueError']
+E       assert ([ValueError('Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit')] and False)
+E        +  where False = all(<generator object test_r9_app_object_methods_on_the_tap_path.<locals>.<genexpr> at 0x7f85fbabfe60>)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:477: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 15:03:13 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[describe_unguarded-describe-int-over-limit]
+1 failed, 5 passed, 385 deselected in 0.23s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

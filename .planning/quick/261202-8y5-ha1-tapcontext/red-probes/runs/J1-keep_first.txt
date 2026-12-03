@@ -1,0 +1,34 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py -k "test_j1_clean_after_setup_hook_and_none_before and keep_first"
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+___ test_j1_clean_after_setup_hook_and_none_before[keep_first-refused-setup] ___
+
+variant = 'keep_first', param = 'refused-setup'
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7faabeb8a490>, <test_ha2_probe.LoopThread object at 0x7faabfc00e10>, <PanelKit timeout=None children=1>)
+
+    @pytest.mark.parametrize("param", ["setup-ok", "refused-setup"])
+    @pytest.mark.parametrize("variant", ["contract", "none_early_empty", "keep_first"])
+    def test_j1_clean_after_setup_hook_and_none_before(variant: str, param: str, bot: Any) -> None:
+        """refused-setup (r9, F2): a stopped kit and a plain View, each refused by setup_hook's base checks: setup_hook
+        raises and keeps nothing, so both calls return None (``_keep_proof`` is setup_hook's LAST step)."""
+        sk, bt, lt, _kit_ = bot
+        use(variant)
+        if param == "refused-setup":
+            stopped = _kit()
+            stopped.stop()
+            got = [_refused(sk, lt, stopped), _refused(sk, lt, _plain_view())]
+            assert [g[0] for g in got] != ["nothing", "nothing"], f"J1: setup_hook refused neither view: {got!r}"
+>           assert all(g[1] is None and g[2] is None for g in got), f"J1: a refused setup_hook kept a result: {got!r}"
+E           AssertionError: J1: a refused setup_hook kept a result: [('ValueError', [], []), ('TypeError', [], [])]
+E           assert False
+E            +  where False = all(<generator object test_j1_clean_after_setup_hook_and_none_before.<locals>.<genexpr> at 0x7faabeb2fac0>)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:172: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 15:03:20 [critical ] persistent view refused at setup_hook error='View is already finished.' error_type=ValueError
+2026-12-03 15:03:20 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got View. Nothing was registered or posted.' error_type=TypeError
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j1_clean_after_setup_hook_and_none_before[keep_first-refused-setup]
+1 failed, 1 passed, 59 deselected in 0.16s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

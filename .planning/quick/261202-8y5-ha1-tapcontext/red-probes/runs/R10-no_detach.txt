@@ -1,12 +1,12 @@
 $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_r10_kit_inputs_on_the_tap_render and no_detach"
-FFFFFF.                                                                  [100%]
+FFFFFF.F                                                                 [100%]
 =================================== FAILURES ===================================
 __________ test_r10_kit_inputs_on_the_tap_render[no_detach-registry] ___________
 
 variant = 'no_detach', param = 'registry'
 
     @pytest.mark.parametrize("param", R10_PARAMS)
-    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear"])
+    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded"])
     def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
         """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
         inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
@@ -21,8 +21,8 @@ variant = 'no_detach', param = 'registry'
         caught: list[str] = []
     
         def boom() -> Any:
-            try:
-                raise LookupError("synthetic kit input failure")
+            try:  # int-arg-over-limit (r9, F1): the registry raises LookupError(10**5000), which _describe cannot format
+                raise LookupError(10**5000 if param == "int-arg-over-limit" else "synthetic kit input failure")
             except LookupError as e:
                 recorded.extend([e, e.__traceback__])
                 above.append(e.__traceback__.tb_frame.f_back)  # the app method's frame; its f_back = the hub caller
@@ -35,7 +35,7 @@ variant = 'no_detach', param = 'registry'
                 except LookupError:
                     above.clear()  # nothing left the app frame: no hub frame above it has finished
                 return False
-            return armed["on"] and param == name
+            return armed["on"] and (param == name or (param == "int-arg-over-limit" and name == "registry"))
     
         class AppRegistry:
             @property
@@ -95,6 +95,9 @@ variant = 'no_detach', param = 'registry'
     
         asyncio.run(main())
         assert recorded, f"R10: the {param} input never ran on the tap render"
+        want = {"self-caught": [], "int-arg-over-limit": ["TapError: TapContext.ack failed: LookupError"]}.get(
+            param, ["TapError: TapContext.ack failed: LookupError: synthetic kit input failure"])
+        assert caught == want, f"R10: the ack's failure is {[c[:120] for c in caught]}, not {want}"
         hits = h.walk([(f"recorded[{n}]", v) for n, v in enumerate(recorded)])
 >       assert hits == [], f"R10: a discord object reached app code through an exception a kit input recorded: {hits}"
 E       AssertionError: R10: a discord object reached app code through an exception a kit input recorded: ['recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction', 'recorded[0].__traceback__.tb_frame.f_locals[state].kit -> PanelKit', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_frame.f_locals[view] -> PanelCloneView', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][0] -> _SlotButton', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][1] -> _SlotButton']
@@ -103,9 +106,9 @@ E
 E         Left contains 5 more items, first extra item: 'recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:507: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:601: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:44:19 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 15:03:15 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -114,7 +117,7 @@ ________ test_r10_kit_inputs_on_the_tap_render[no_detach-command-names] ________
 variant = 'no_detach', param = 'command-names'
 
     @pytest.mark.parametrize("param", R10_PARAMS)
-    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear"])
+    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded"])
     def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
         """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
         inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
@@ -129,8 +132,8 @@ variant = 'no_detach', param = 'command-names'
         caught: list[str] = []
     
         def boom() -> Any:
-            try:
-                raise LookupError("synthetic kit input failure")
+            try:  # int-arg-over-limit (r9, F1): the registry raises LookupError(10**5000), which _describe cannot format
+                raise LookupError(10**5000 if param == "int-arg-over-limit" else "synthetic kit input failure")
             except LookupError as e:
                 recorded.extend([e, e.__traceback__])
                 above.append(e.__traceback__.tb_frame.f_back)  # the app method's frame; its f_back = the hub caller
@@ -143,7 +146,7 @@ variant = 'no_detach', param = 'command-names'
                 except LookupError:
                     above.clear()  # nothing left the app frame: no hub frame above it has finished
                 return False
-            return armed["on"] and param == name
+            return armed["on"] and (param == name or (param == "int-arg-over-limit" and name == "registry"))
     
         class AppRegistry:
             @property
@@ -203,6 +206,9 @@ variant = 'no_detach', param = 'command-names'
     
         asyncio.run(main())
         assert recorded, f"R10: the {param} input never ran on the tap render"
+        want = {"self-caught": [], "int-arg-over-limit": ["TapError: TapContext.ack failed: LookupError"]}.get(
+            param, ["TapError: TapContext.ack failed: LookupError: synthetic kit input failure"])
+        assert caught == want, f"R10: the ack's failure is {[c[:120] for c in caught]}, not {want}"
         hits = h.walk([(f"recorded[{n}]", v) for n, v in enumerate(recorded)])
 >       assert hits == [], f"R10: a discord object reached app code through an exception a kit input recorded: {hits}"
 E       AssertionError: R10: a discord object reached app code through an exception a kit input recorded: ['recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction', 'recorded[0].__traceback__.tb_frame.f_locals[state].kit -> PanelKit', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_frame.f_locals[view] -> PanelCloneView', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][0] -> _SlotButton', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][1] -> _SlotButton']
@@ -211,15 +217,15 @@ E
 E         Left contains 5 more items, first extra item: 'recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:507: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:601: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:44:19 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 15:03:15 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 _________ test_r10_kit_inputs_on_the_tap_render[no_detach-labels-map] __________
 
 variant = 'no_detach', param = 'labels-map'
 
     @pytest.mark.parametrize("param", R10_PARAMS)
-    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear"])
+    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded"])
     def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
         """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
         inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
@@ -234,8 +240,8 @@ variant = 'no_detach', param = 'labels-map'
         caught: list[str] = []
     
         def boom() -> Any:
-            try:
-                raise LookupError("synthetic kit input failure")
+            try:  # int-arg-over-limit (r9, F1): the registry raises LookupError(10**5000), which _describe cannot format
+                raise LookupError(10**5000 if param == "int-arg-over-limit" else "synthetic kit input failure")
             except LookupError as e:
                 recorded.extend([e, e.__traceback__])
                 above.append(e.__traceback__.tb_frame.f_back)  # the app method's frame; its f_back = the hub caller
@@ -248,7 +254,7 @@ variant = 'no_detach', param = 'labels-map'
                 except LookupError:
                     above.clear()  # nothing left the app frame: no hub frame above it has finished
                 return False
-            return armed["on"] and param == name
+            return armed["on"] and (param == name or (param == "int-arg-over-limit" and name == "registry"))
     
         class AppRegistry:
             @property
@@ -308,6 +314,9 @@ variant = 'no_detach', param = 'labels-map'
     
         asyncio.run(main())
         assert recorded, f"R10: the {param} input never ran on the tap render"
+        want = {"self-caught": [], "int-arg-over-limit": ["TapError: TapContext.ack failed: LookupError"]}.get(
+            param, ["TapError: TapContext.ack failed: LookupError: synthetic kit input failure"])
+        assert caught == want, f"R10: the ack's failure is {[c[:120] for c in caught]}, not {want}"
         hits = h.walk([(f"recorded[{n}]", v) for n, v in enumerate(recorded)])
 >       assert hits == [], f"R10: a discord object reached app code through an exception a kit input recorded: {hits}"
 E       AssertionError: R10: a discord object reached app code through an exception a kit input recorded: ['recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction', 'recorded[0].__traceback__.tb_frame.f_locals[state].kit -> PanelKit', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_frame.f_locals[view] -> PanelCloneView', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][0] -> _SlotButton', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][1] -> _SlotButton']
@@ -316,15 +325,15 @@ E
 E         Left contains 5 more items, first extra item: 'recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:507: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:601: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:44:19 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 15:03:15 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 __________ test_r10_kit_inputs_on_the_tap_render[no_detach-emoji-map] __________
 
 variant = 'no_detach', param = 'emoji-map'
 
     @pytest.mark.parametrize("param", R10_PARAMS)
-    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear"])
+    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded"])
     def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
         """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
         inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
@@ -339,8 +348,8 @@ variant = 'no_detach', param = 'emoji-map'
         caught: list[str] = []
     
         def boom() -> Any:
-            try:
-                raise LookupError("synthetic kit input failure")
+            try:  # int-arg-over-limit (r9, F1): the registry raises LookupError(10**5000), which _describe cannot format
+                raise LookupError(10**5000 if param == "int-arg-over-limit" else "synthetic kit input failure")
             except LookupError as e:
                 recorded.extend([e, e.__traceback__])
                 above.append(e.__traceback__.tb_frame.f_back)  # the app method's frame; its f_back = the hub caller
@@ -353,7 +362,7 @@ variant = 'no_detach', param = 'emoji-map'
                 except LookupError:
                     above.clear()  # nothing left the app frame: no hub frame above it has finished
                 return False
-            return armed["on"] and param == name
+            return armed["on"] and (param == name or (param == "int-arg-over-limit" and name == "registry"))
     
         class AppRegistry:
             @property
@@ -413,6 +422,9 @@ variant = 'no_detach', param = 'emoji-map'
     
         asyncio.run(main())
         assert recorded, f"R10: the {param} input never ran on the tap render"
+        want = {"self-caught": [], "int-arg-over-limit": ["TapError: TapContext.ack failed: LookupError"]}.get(
+            param, ["TapError: TapContext.ack failed: LookupError: synthetic kit input failure"])
+        assert caught == want, f"R10: the ack's failure is {[c[:120] for c in caught]}, not {want}"
         hits = h.walk([(f"recorded[{n}]", v) for n, v in enumerate(recorded)])
 >       assert hits == [], f"R10: a discord object reached app code through an exception a kit input recorded: {hits}"
 E       AssertionError: R10: a discord object reached app code through an exception a kit input recorded: ['recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction', 'recorded[0].__traceback__.tb_frame.f_locals[state].kit -> PanelKit', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_frame.f_locals[view] -> PanelCloneView', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][0] -> _SlotButton', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][1] -> _SlotButton']
@@ -421,15 +433,15 @@ E
 E         Left contains 5 more items, first extra item: 'recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:507: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:601: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:44:19 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 15:03:15 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 __________ test_r10_kit_inputs_on_the_tap_render[no_detach-rows-map] ___________
 
 variant = 'no_detach', param = 'rows-map'
 
     @pytest.mark.parametrize("param", R10_PARAMS)
-    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear"])
+    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded"])
     def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
         """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
         inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
@@ -444,8 +456,8 @@ variant = 'no_detach', param = 'rows-map'
         caught: list[str] = []
     
         def boom() -> Any:
-            try:
-                raise LookupError("synthetic kit input failure")
+            try:  # int-arg-over-limit (r9, F1): the registry raises LookupError(10**5000), which _describe cannot format
+                raise LookupError(10**5000 if param == "int-arg-over-limit" else "synthetic kit input failure")
             except LookupError as e:
                 recorded.extend([e, e.__traceback__])
                 above.append(e.__traceback__.tb_frame.f_back)  # the app method's frame; its f_back = the hub caller
@@ -458,7 +470,7 @@ variant = 'no_detach', param = 'rows-map'
                 except LookupError:
                     above.clear()  # nothing left the app frame: no hub frame above it has finished
                 return False
-            return armed["on"] and param == name
+            return armed["on"] and (param == name or (param == "int-arg-over-limit" and name == "registry"))
     
         class AppRegistry:
             @property
@@ -518,6 +530,9 @@ variant = 'no_detach', param = 'rows-map'
     
         asyncio.run(main())
         assert recorded, f"R10: the {param} input never ran on the tap render"
+        want = {"self-caught": [], "int-arg-over-limit": ["TapError: TapContext.ack failed: LookupError"]}.get(
+            param, ["TapError: TapContext.ack failed: LookupError: synthetic kit input failure"])
+        assert caught == want, f"R10: the ack's failure is {[c[:120] for c in caught]}, not {want}"
         hits = h.walk([(f"recorded[{n}]", v) for n, v in enumerate(recorded)])
 >       assert hits == [], f"R10: a discord object reached app code through an exception a kit input recorded: {hits}"
 E       AssertionError: R10: a discord object reached app code through an exception a kit input recorded: ['recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction', 'recorded[0].__traceback__.tb_frame.f_locals[state].kit -> PanelKit', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_frame.f_locals[view] -> PanelCloneView', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][0] -> _SlotButton', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][1] -> _SlotButton']
@@ -526,15 +541,15 @@ E
 E         Left contains 5 more items, first extra item: 'recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:507: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:601: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:44:19 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 15:03:16 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 _________ test_r10_kit_inputs_on_the_tap_render[no_detach-contributor] _________
 
 variant = 'no_detach', param = 'contributor'
 
     @pytest.mark.parametrize("param", R10_PARAMS)
-    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear"])
+    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded"])
     def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
         """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
         inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
@@ -549,8 +564,8 @@ variant = 'no_detach', param = 'contributor'
         caught: list[str] = []
     
         def boom() -> Any:
-            try:
-                raise LookupError("synthetic kit input failure")
+            try:  # int-arg-over-limit (r9, F1): the registry raises LookupError(10**5000), which _describe cannot format
+                raise LookupError(10**5000 if param == "int-arg-over-limit" else "synthetic kit input failure")
             except LookupError as e:
                 recorded.extend([e, e.__traceback__])
                 above.append(e.__traceback__.tb_frame.f_back)  # the app method's frame; its f_back = the hub caller
@@ -563,7 +578,7 @@ variant = 'no_detach', param = 'contributor'
                 except LookupError:
                     above.clear()  # nothing left the app frame: no hub frame above it has finished
                 return False
-            return armed["on"] and param == name
+            return armed["on"] and (param == name or (param == "int-arg-over-limit" and name == "registry"))
     
         class AppRegistry:
             @property
@@ -623,6 +638,9 @@ variant = 'no_detach', param = 'contributor'
     
         asyncio.run(main())
         assert recorded, f"R10: the {param} input never ran on the tap render"
+        want = {"self-caught": [], "int-arg-over-limit": ["TapError: TapContext.ack failed: LookupError"]}.get(
+            param, ["TapError: TapContext.ack failed: LookupError: synthetic kit input failure"])
+        assert caught == want, f"R10: the ack's failure is {[c[:120] for c in caught]}, not {want}"
         hits = h.walk([(f"recorded[{n}]", v) for n, v in enumerate(recorded)])
 >       assert hits == [], f"R10: a discord object reached app code through an exception a kit input recorded: {hits}"
 E       AssertionError: R10: a discord object reached app code through an exception a kit input recorded: ['recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction', 'recorded[0].__traceback__.tb_frame.f_locals[state].kit -> PanelKit', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_frame.f_locals[view] -> PanelCloneView', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][0] -> _SlotButton', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][1] -> _SlotButton']
@@ -631,9 +649,117 @@ E
 E         Left contains 5 more items, first extra item: 'recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:507: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:601: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-02 16:44:19 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 15:03:16 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+_____ test_r10_kit_inputs_on_the_tap_render[no_detach-int-arg-over-limit] ______
+
+variant = 'no_detach', param = 'int-arg-over-limit'
+
+    @pytest.mark.parametrize("param", R10_PARAMS)
+    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded"])
+    def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
+        """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
+        inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
+        the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
+        traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally). Walk every
+        recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+        by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
+        sk = use(variant)
+        armed = {"on": False}
+        recorded: list[Any] = []
+        above: list[Any] = []
+        caught: list[str] = []
+    
+        def boom() -> Any:
+            try:  # int-arg-over-limit (r9, F1): the registry raises LookupError(10**5000), which _describe cannot format
+                raise LookupError(10**5000 if param == "int-arg-over-limit" else "synthetic kit input failure")
+            except LookupError as e:
+                recorded.extend([e, e.__traceback__])
+                above.append(e.__traceback__.tb_frame.f_back)  # the app method's frame; its f_back = the hub caller
+                raise
+    
+        def hit(name: str) -> bool:
+            if armed["on"] and param == "self-caught" and name == "registry":
+                try:
+                    boom()
+                except LookupError:
+                    above.clear()  # nothing left the app frame: no hub frame above it has finished
+                return False
+            return armed["on"] and (param == name or (param == "int-arg-over-limit" and name == "registry"))
+    
+        class AppRegistry:
+            @property
+            def by_name(self) -> Any:
+                if hit("registry"):
+                    boom()
+                return {"go": "go"}
+    
+        class AppNames:
+            def __iter__(self) -> Any:
+                if hit("command-names"):
+                    boom()
+                return iter(["go"])
+    
+        class AppMap:
+            def __init__(self, name: str, value: Any) -> None:
+                self.name, self.value = name, value
+    
+            def __getitem__(self, key: Any) -> Any:
+                if hit(self.name):
+                    boom()
+                return self.value
+    
+            def get(self, key: Any, default: Any = None) -> Any:
+                if hit(self.name):
+                    boom()
+                return None
+    
+            def __len__(self) -> int:
+                return 1
+    
+        def other_contributor(selection: Any) -> list[Any]:
+            if hit("contributor"):
+                boom()
+            return []
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            armed["on"] = True
+            try:
+                await tap.ack(embed=EMBED, content="answering", disabled=True)
+            except Exception as e:  # noqa: BLE001
+                caught.append(f"{type(e).__name__}: {e}")
+            armed["on"] = False
+    
+        async def main() -> None:
+            kit = PanelKit(
+                registry=AppRegistry(), command_names=AppNames(), marker=h.MARKER, operator_id=h.OPERATOR,  # type: ignore[arg-type]
+                selection=SelectedContext(None),
+                contributors=[sk.slot_contributor(marker=h.MARKER, prefix=h.PREFIX, count=COUNT, labels=_labels_default,
+                                                  on_tap=on_tap), other_contributor],
+                render=lambda reply, arg: discord.Embed(), dispatch=_never,
+                labels=AppMap("labels-map", "Go"), emoji=AppMap("emoji-map", None), command_rows=AppMap("rows-map", 2),  # type: ignore[arg-type]
+            )
+            client = build_client(on_message=_noop, view=kit)
+            await client.setup_hook()
+            await _tap(client)
+    
+        asyncio.run(main())
+        assert recorded, f"R10: the {param} input never ran on the tap render"
+        want = {"self-caught": [], "int-arg-over-limit": ["TapError: TapContext.ack failed: LookupError"]}.get(
+            param, ["TapError: TapContext.ack failed: LookupError: synthetic kit input failure"])
+        assert caught == want, f"R10: the ack's failure is {[c[:120] for c in caught]}, not {want}"
+        hits = h.walk([(f"recorded[{n}]", v) for n, v in enumerate(recorded)])
+>       assert hits == [], f"R10: a discord object reached app code through an exception a kit input recorded: {hits}"
+E       AssertionError: R10: a discord object reached app code through an exception a kit input recorded: ['recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction', 'recorded[0].__traceback__.tb_frame.f_locals[state].kit -> PanelKit', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_frame.f_locals[view] -> PanelCloneView', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][0] -> _SlotButton', 'recorded[0].__traceback__.tb_next.tb_next.tb_next.tb_next.tb_frame.f_locals[items][1] -> _SlotButton']
+E       assert ['recorded[0]... _SlotButton'] == []
+E         
+E         Left contains 5 more items, first extra item: 'recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:601: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 15:03:16 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-registry]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-command-names]
@@ -641,6 +767,7 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-emoji-map]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-rows-map]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-contributor]
-6 failed, 1 passed, 238 deselected in 0.36s
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-int-arg-over-limit]
+7 failed, 1 passed, 383 deselected in 0.43s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

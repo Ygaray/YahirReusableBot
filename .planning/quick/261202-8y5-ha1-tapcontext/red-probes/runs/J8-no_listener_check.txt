@@ -25,13 +25,13 @@ variant = 'no_listener_check'
 E       AssertionError: J8: a missing listener is not reported: []
 E       assert 'listener message: installed by build_client, now missing' in []
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:265: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:287: AssertionError
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.state:state.py:238 Guilds intent seems to be disabled. This may cause state related issues.
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j8_missing_listener[no_listener_check]
-1 failed, 56 deselected in 0.21s
+1 failed, 60 deselected in 0.19s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1
