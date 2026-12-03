@@ -1,4 +1,4 @@
-RESULT: DONE (r3 seal pass: six review r3 fixes folded (RV-003436 F1-F3, RV-003438 F1-F4); checker 0 BLOCKER, 0 WARNING, 1 INFO; plan sealed at d54a23f, seal file committed)
+RESULT: DONE (build: Tasks 1-3 built as sealed; 34 red + 21 guard R rows and 26 MP proofs check 0 failing; anchor sweep 153/153; suite 999 passed + 3 known doc_drift; v0.4.0 candidate, not tagged)
 
 # Step report — hub fix FR-069/FR-070 v2 (final PanelKit, redesign-lite), quick 261202-1na
 
@@ -1624,3 +1624,154 @@ path. `.gsd-stage-plan.open.json` left uncommitted.
 gitleaks 8.30.1 from the official GitHub release tarball (linux x64), sha256 matched `gitleaks_8.30.1_checksums.txt`;
 `gitleaks version` printed 8.30.1. `gitleaks detect --source . --log-opts=3f0ba45e..HEAD` at d54a23f: no leaks (pushed
 as a fast-forward); re-run over 3f0ba45e..HEAD before the final push.
+
+## Build (execute)
+
+Executed quick 261202-1na, sealed plan, in the cloud. Seal check before any edit: `sha256sum 261202-1na-PLAN.md` =
+`0fbe83e2be30a070d226714c87743979d49464ca69e8925ec12a9ed1340ad81d` = the plan digest in `.gsd-stage-plan.done.json`
+(holds). Path followed: gsd-core/workflows/quick.md execute + verify, GSD agents spawned as general-purpose agents told
+to read `agents/gsd-executor.md` / `agents/gsd-verifier.md` first, fresh, one executor per task, then one verifier.
+
+### Tools and heads
+- gitleaks 8.30.1 installed first from the official GitHub release tarball (linux x64); sha256 matched
+  `gitleaks_8.30.1_checksums.txt`; `gitleaks version` = `8.30.1`.
+- YahirReusableBot-cloud: base 554305fbcd881ba22e6b4849ea5a591f96cf31d5 (plan head; library and tests = e1513f5);
+  branch `cloud/hub-fix-fr069-070-v2-build`; build head before this report commit: 3414260.
+- yahir-rig (read-only, only `docs/triage/precheck-redruns.py` used, `YAHIR_RIG=/home/user/yahir-rig`):
+  b3de07a2c9c89f2f5b8396ff9d491c202de22597, clean.
+- yahir-gsd: origin/personal 53c2638326c3a2bdb50379b7d9667204054b9af5; `npm ci --no-audit --no-fund` and
+  `npm run build:lib` (`@opengsd/gsd-core@1.13.0`, `tsc -p tsconfig.build.json`) exit 0, local only.
+
+### Commits (in order)
+| sha | what |
+|---|---|
+| 0d0bbc5 | Task 1: `test(quick-261202-1na): v2 red rows — finality, one bind check, shadow, F3, stop gate, AST pin (D-2794)` (six test files) |
+| 6b2a811 | Task 1 deviation 1: R51 red run fix (tap task exceptions retrieved), `tests/test_panel_final_bind.py` only |
+| b67d3b3 | Task 1: `test(quick-261202-1na): saved red and guard runs on e1513f5 + red rows` (54 red-runs/R*.txt) |
+| 0583213 | Task 2 FIX: `fix(quick-261202-1na): final PanelKit/PanelCloneView, one bind check at all six sites, clone everywhere (D-2794)` (panelkit.py, gateway.py, __init__.py) |
+| 711f37e | Task 2: `test(quick-261202-1na): saved mutation-proof runs (D-2794)` (26 red-runs/MP*.txt) |
+| 3414260 | Task 3: `docs(quick-261202-1na): v2 changelog, extension guide, 0.x semver rule, red output (D-2794)` |
+| (this commit) | build report + 261202-1na-VERIFICATION.md |
+
+### Task 1 (RED) — red rows recorded on e1513f5 code (worktree of 6b2a811)
+`redruns.sh check '^R'`: `# 34 red row(s), 21 guard row(s) selected, 0 failing` (exit 0). Verify command on e1513f5:
+`574 failed, 159 passed`, no collection error, no ERROR line. Rows (failed/passed, first E reason):
+- R1 1/0, R2 1/0, R3 4/0, R4 2/0: `non-operator reached ... hits=[222]`
+- R5 42/0: 36x `Regex pattern did not match` (expected `is final`), 6x `DID NOT RAISE TypeError`
+- R6 24/0: 16x `the bad view was bound at <site>: N edit(s)` (cue 2, others 1), 8x `DID NOT RAISE TypeError`
+- R7 2/2: `setup_hook|summon bound the PanelKit itself` ([cue]/[success] green as predicted)
+- R8 2/0: `DID NOT RAISE ValueError`; R9 3/0: `a tap reached the callback after panel.stop(): hits=[111]`, 2x `expected 2 'panel reject (stopped)' logs`
+- R11 3/0, R12a 111/0: `DID NOT RAISE TypeError`; R12b 307/24: `DID NOT RAISE TypeError` / `edits not empty after a dict-written shadow` (24 green as predicted)
+- R15 1/0 `the None-map item's view is PanelKit`; R16 1/0 `ch.sent[0] is PanelKit`; R17 1/0 `4 pending view-arm-* task(s)`; R18 1/0 `arming log present`
+- R20 2/0 `View is already finished`; R22 2/2 `DID NOT RAISE any of (TypeError, ValueError)`; R24 2/2, R25 2/2 `'refused at setup_hook|summon' == 'refused at ...'`
+- R33 1/0 `sends[0]['view'] is PanelKit`; R41 1/0 first extra `discord/gateway.py:173`; R42 1/0 first extra `panelkit._bindable missing`
+- R43 2/0, R49 12/0: the 9 violations (R41's 6, `panelkit._bindable missing`, door lines gateway.py:149 and :253)
+- R50 1/0 `hits=[222]`; R51 10/0 the probe reasons; R52 2/0 `__final__`; R54 20/0 (10x `refused for another reason`, 4x `at cue: edited`, 3x `: registered`, 3x `: posted`)
+- R56 4/0; R57 2/0 `at construction: constructed`; R58 1/0 `owner-mixin at registration: registered`; R59 3/0 `off-loop self-bind via <route>: registered`
+- Green guards passed on e1513f5: R10 1, R12c 1, R13 1, R14 12, R19 2, R21 2, R23 4, R26 2, R27 1, R28 2, R30 35, R31 3, R32 3, R34 1, R35 5, R36 1, R40 1, R44 17, R48 28, R53 6, R55 1.
+- Task 1 ruff on the six files: `All checks passed!`; anchor sweep T-* 55/55 ok.
+
+### Task 2 (FIX) — fix commit 0583213; mutation proofs (each: worktree of 0583213, ONE layer removed)
+Full-suite verify (3 doc_drift ids deselected): `999 passed, 3 deselected`, exit 0. Anchor sweep A 50/50, G 16/16,
+I 3/3 ok. Ignore grep: panelkit.py 2, gateway.py 0, __init__.py 0. No `isinstance(..., PanelKit|PanelCloneView)` left.
+`redruns.sh check` (all rows): `# 60 red row(s), 21 guard row(s) selected, 0 failing`, exit 0.
+| MP | layer removed | failed/passed |
+|---|---|---|
+| MP1 | `PanelKit.__init_subclass__` raise -> `super().__init_subclass__()` | 27/670 |
+| MP2 | `PanelCloneView.__init_subclass__` the same | 21/676 |
+| MP3 | both `__setattr__` deleted | 114/583 |
+| MP4a | `_refuse_shadows(view)` in `_require_panelkit` | 1/696 |
+| MP4b | owner shadow line in `_bindable` | 68/629 |
+| MP4c | MP4a + MP4b | 138/559 |
+| MP5 | `_refuse_shadows(view)` in `_assert_registrable` | 65/632 |
+| MP6 | `view._owner is owner and` | 21/676 |
+| MP7 | `type(view) is PanelCloneView and` | 26/671 |
+| MP8 | stopped check in `PanelKit.interaction_check` | 3/694 |
+| MP9 | `is_finished()` ValueError in `_require_panelkit` | 5/692 |
+| MP10 | setup_hook `client.add_view(panel)` | 22/675 |
+| MP11 | summon `view=panel` | 18/679 |
+| MP12 | `PanelCloneView.__init__` exact clause deleted | 5/692 |
+| MP13 | `_assert_registrable` owner check deleted | 2/695 |
+| MP14a | owner as plain attribute (holder, property, second-run check gone) | 11/685 |
+| MP14b | property setter/deleter removed | 8/689 |
+| MP14c | second-run check removed | 1/696 |
+| MP15 | every exact-type check back to `isinstance` | 38/659 |
+| MP16 | `_refuse_shadows(view)` in `_bindable` | 5/692 |
+| MP17 | DynamicItem walk in `_bindable` | 5/692 |
+| MP18 | hook as a plain method on both classes | 2/697 |
+| MP19 | A-39 -> `isinstance` | 2/695 |
+| MP20 | A-47 deleted | 68/629 |
+| MP21 | A-37 alone -> `isinstance` | 1/696 |
+| MP22 | off-loop check (A-48..A-50) deleted | 3/694 |
+Every MP file's FAILED ids include every row its marker lists (redruns check above).
+
+### Task 3 (docs) — 3414260
+CHANGELOG `## 0.4.0 — unreleased (version bumped, not tagged)` (heading kept; pyproject already 0.4.0 at the base, not
+touched): "Breaking (security)" rewritten from the change list, finality first with migration, C-10 off-loop
+self-bind item verbatim, FR-070 "Fixed" = clone built on the running loop, no arming; one out-of-model line ->
+EXTENSION-GUIDE §6. EXTENSION-GUIDE §6 rewritten with X-14/X-16/X-17 and the 9 Out of model items verbatim. ECOSYSTEM §7
+0.x line (E-2). RED-OUTPUT.txt §1-§3, QUESTIONS.md V2-Q1 status line, 261202-1na-SUMMARY.md, STEP-REPORT-hubfix.md
+"## v2 (D-2794)", STATE.md row. `grep -c "is final" CHANGELOG.md` = 1.
+
+### Gates (final, at 3414260)
+| gate | result |
+|---|---|
+| `redruns.sh check '^R'` (Task 1 gate) | exit 0, `# 34 red row(s), 21 guard row(s) selected, 0 failing` |
+| `redruns.sh check` (all; Task 2/3 gate) | exit 0, `# 60 red row(s), 21 guard row(s) selected, 0 failing` |
+| `anchor-sweep.sh --build` (Task 3 gate) | exit 0, `# 153 sed rows, 0 failing; mode: --build (real files)` |
+| `change-list.sh` | exit 0, `# 18 files covered, 0 omission(s)` |
+| `selftest.sh 0583213` part 5 | gate grep prints **3**: `ok committed: each missed double is refused at both doors (D-2840) (exit 0, shows /19 passed/)`; `ok planted: a door that accepts the double fails the fixture (exit 1, shows /18 failed/)`; `ok control: the fixture asserts it runs this worktree's package (...)`. The script's last line is `# selftest: FAILED` from 3 WRONG lines in parts 1-2 (`anchor sweep --build, unbuilt`, `... and only that row fails`, `deleted base line still present (A-3)`), which expect an UNBUILT head; the plan states parts 1-4 are not this gate. |
+| pre-tag consumer grep (change 16) `grep -rnE 'spec(_set)?=Panel(Kit\|CloneView)\|create_autospec\(Panel(Kit\|CloneView)' tests/` | run over the hub's own tests/: 0 hits (exit 1). Consumer repos were NOT cloned (out of scope for this step); the grep is for the owner's repin of each consumer (WeatherBot) |
+| `uv run --frozen pytest -q` | before (554305f): `3 failed, 376 passed`; after: `3 failed, 999 passed` (same 3 mirror-only test_doc_drift ids) |
+| full suite, 3 doc_drift ids deselected | after: `999 passed, 3 deselected`, exit 0 |
+| `uv run ruff check` | before 24 errors, after 24 errors; error list identical (tests/test_status.py E402 x7 + pre-existing red-probes/ files) |
+| `uv run pytest tests/test_import_hygiene.py` | before 10 passed, after 10 passed |
+| `uv run python scripts/pyright_baseline.py` | before and after: 13 this run vs 12 baseline, 1 NEW = the known channels/reporting.py reportArgumentType |
+| gitleaks `detect --log-opts=554305fb..HEAD` | no leaks found (before each WIP push and the final push) |
+| verifier (fresh gsd-verifier) | **passed**, 8/8 truths, 4/4 artifacts, 5/5 key_links, 0 gaps (261202-1na-VERIFICATION.md) |
+
+### v0.4.0 CANDIDATE
+The head of `cloud/hub-fix-fr069-070-v2-build` after this report commit (code identical to 3414260; fix 0583213).
+NOT tagged, version not bumped (pyproject already 0.4.0 at the base). Tag v0.4.0, the public repo and every consumer
+repin/deploy are the owner's steps (ECOSYSTEM §3, §6).
+
+### Public API change consumers must follow (0.4.0)
+- `PanelKit` and `PanelCloneView` are final: any subclass raises `TypeError` at class definition; every check needs the
+  EXACT class. Move subclass behaviour into contributors, the injected `dispatch`/`render`, or a wrapper holding the PanelKit.
+- Test doubles (`MagicMock(spec=/spec_set=PanelKit)`, `create_autospec(PanelKit...)`, same for `PanelCloneView`) are
+  refused with `TypeError`: pass a real `PanelKit`. Run the change-16 grep in each consumer's tests before the repin.
+- On every hub-bound message `self.view` is a `PanelCloneView`; reach the panel with `self.view.owner`.
+- Instance attributes that replace a class method are refused; a clone's owner is read-only.
+- A stopped `PanelKit` is refused at `setup_hook` and `summon_panel` with `ValueError`; `stop()` makes every bound clone reject taps.
+- A consumer self-bind of a PanelKit (or a hand-built PanelCloneView) built off the event loop raises `ValueError` at
+  registration (re-render with `self.view.owner.build_render_view()` or build on the running loop).
+- Contributors run again at each door call; return fresh items each time.
+
+### Deviations (none changes a claim, the threat model or the public API)
+1. Task 1 extra commit 6b2a811: the first save of R51 failed `check` because the run printed an `ERROR asyncio ... Task
+   exception was never retrieved` log line (from R51[b-del]'s fail-closed tap); the test now keeps the dispatched tap
+   tasks and retrieves their exceptions after the drain; asserts and order unchanged; all R runs re-saved from a fresh
+   worktree of 6b2a811. The plan's "two commits (nothing else)" for Task 1 became three.
+2. R6/R54/R22 lever: the mandated signatures take no `monkeypatch` fixture, so the same `setattr` on
+   `PanelKit.build_render_view` runs under `pytest.MonkeyPatch.context()`.
+3. tests/test_panel_gate_one_door.py: kept import line T-15 verbatim; `PanelCloneView` imported on a separate line.
+4. R35's third snippet gains `import discord` so rule 4a's scope covers it; R44/R48 snippet setup (`import discord`
+   written per snippet; R48 asserts a violation naming the added file at a line inside it).
+5. Task 3: the C-4 line placed under Breaking next to the finality item; QUESTIONS.md V2-Q1 gained a status line;
+   RED-OUTPUT §3 from a scratch script calling the test module's own helpers.
+6. Task 2 code choices inside the plan's words: helpers `_class_value` and `_refuse_method_assignment`; the
+   `PanelCloneView.__init__` refusal text is unpinned build wording.
+
+### S-489 wording check
+`grep -iE 'bypass|rogue|hostile|attack|exploit|malicious'` over the `+` lines of `git diff 554305f..HEAD` (review
+inputs and red-runs excluded): every hit is a pre-existing code identifier the plan keeps (`test_a_rogue_file_makes_the_guard_red`,
+`test_an_in_place_bypass_makes_the_guard_red`, `ROGUE_FILES`, the scratch file name `rogue.py`) quoted in RED-OUTPUT
+and the summary; no prose hit. Library diff: 0 hits.
+
+### Questions
+0 owner-level questions (no QUESTIONS-build.md written; V2-Q1 stays as recorded).
+
+### Wall time and tokens
+- Start 16:51Z (gitleaks first), Task 1 pushed 17:16Z, Task 2 pushed 17:36Z, Task 3 pushed 17:48Z, report push ~17:50Z: about 1 h.
+- Agents (fresh, general-purpose): Task 1 executor 399,194 tokens (81 tool uses, 1,303 s); Task 2 executor 214,853
+  (57, 1,210 s); Task 3 executor 178,982 (70, 504 s); verifier 105,365 (22, 146 s). The orchestrator's own count is not visible.
