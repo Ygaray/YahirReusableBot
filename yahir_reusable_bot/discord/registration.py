@@ -121,7 +121,8 @@ def _keep_proof(client: discord.Client) -> None:
 
 
 def _diff(label: str, recorded: object, current: object) -> list[str]:
-    """EQUALITY by name and identity, both directions (D-71): extra, missing, changed."""
+    """EQUALITY by name and identity, both directions (D-71): extra, missing, changed, one entry per name, in name
+    order (the three interleaved; code r1 fold F3)."""
     if recorded is _UNREADABLE or current is _UNREADABLE:
         return [f"{label}: unreadable (not a plain dict of plain lists)"]
     if recorded is None and current is None:
@@ -132,12 +133,16 @@ def _diff(label: str, recorded: object, current: object) -> list[str]:
         return [f"{label}: installed by build_client, now absent"]
     if type(recorded) is not dict or type(current) is not dict:
         return [f"{label}: unreadable (not a plain dict of plain lists)"]
-    out = [f"{label} {n}: not installed by build_client" for n in sorted(set(current) - set(recorded))]
-    out += [f"{label} {n}: installed by build_client, now missing" for n in sorted(set(recorded) - set(current))]
-    for n in sorted(set(current) & set(recorded)):
-        now, was = current[n], recorded[n]
-        if len(now) != len(was) or any(a is not b for a, b in zip(now, was)):
-            out.append(f"{label} {n}: not the one build_client installed")
+    out: list[str] = []
+    for n in sorted(set(current) | set(recorded)):
+        if n not in recorded:
+            out.append(f"{label} {n}: not installed by build_client")
+        elif n not in current:
+            out.append(f"{label} {n}: installed by build_client, now missing")
+        else:
+            now, was = current[n], recorded[n]
+            if len(now) != len(was) or any(a is not b for a, b in zip(now, was)):
+                out.append(f"{label} {n}: not the one build_client installed")
     return out
 
 
@@ -179,6 +184,7 @@ def _views(rec: _Installed, d: dict[Any, Any]) -> list[str]:
     for view, where in found.values():
         if not _allowed(view, rec.kit):
             out.append(f"view store: a {_type_name(view)} for {where} is not the kit build_client was given or one of its clones")
+    out.sort()  # the view-store entries by their text (exact strs; code r1 fold F3), whatever the store order
     if got["_dynamic_items"]:
         names = sorted(_class_name(c) for c in dict.values(got["_dynamic_items"]))
         out.append(f"dynamic items: {len(names)} registered ({', '.join(names)})")
