@@ -378,14 +378,68 @@ def test_j11_fresh_reads_on_the_bot_loop(variant: str, param: str, bot: Any, mon
 
 # ------------------------------------------------------------------ J12 fail closed: never [], never raises
 
-@pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises"])
-@pytest.mark.parametrize("variant", ["contract", "empty_on_timeout", "empty_on_stopped", "raise_through", "no_proof_guard"])
+NAME_RAN: list[str] = []
+
+
+class _NamedErr(Exception):
+    """(r12, review r2 F5) The exception a str-subclass class name raises; its own class name is one too."""
+
+
+class _RecName(str):
+    """(r12) A class name that is a str subclass: each method records its call and raises ``_NamedErr``."""
+
+    def _ran(self, name: str) -> Any:
+        NAME_RAN.append(name)
+        raise _NamedErr("synthetic: a class name's method ran")
+
+    def __format__(self, spec: str) -> str:
+        return self._ran("__format__")
+
+    def __str__(self) -> str:
+        return self._ran("__str__")
+
+    def __repr__(self) -> str:
+        return self._ran("__repr__")
+
+    def __lt__(self, other: object) -> bool:
+        return self._ran("__lt__")
+
+    def __getitem__(self, key: Any) -> Any:
+        return self._ran("__getitem__")
+
+
+class _NamedView(discord.ui.View):
+    """(r12) A plain view whose class name is a str subclass (filed for message 4242 by the ``str-names`` case)."""
+
+
+_NamedErr.__name__ = _RecName("NamedErr")
+_NamedView.__name__ = _RecName("NamedView")
+
+
+async def _file_named_view(client: Any) -> None:
+    v = _NamedView(timeout=None)
+    v.add_item(discord.ui.Button(label="x", custom_id="zz:2"))
+    client._connection.store_view(v, 4242)
+
+
+def _no_name_method_ran(param: str) -> None:
+    assert not NAME_RAN, f"J12: building the proof's text ran a method of a class name ({param}): {NAME_RAN}"
+
+
+@pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names"])
+@pytest.mark.parametrize("variant", ["contract", "empty_on_timeout", "empty_on_stopped", "raise_through", "no_proof_guard",
+                                     "name_uncopied"])
 def test_j12_fresh_fails_closed(variant: str, param: str, bot: Any, monkeypatch: Any) -> None:
+    """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
+    ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs."""
     sk, bt, lt, _k = bot
     use(variant)
+    NAME_RAN.clear()
     _setup_on_loop(bt, lt)
     want = {"timeout": "proof unavailable: timeout", "stopped": "proof unavailable: bot loop not running",
-            "raises": "proof unavailable: raised RuntimeError", "body-raises": "proof unavailable: raised RuntimeError"}[param]
+            "raises": "proof unavailable: raised RuntimeError", "body-raises": "proof unavailable: raised RuntimeError",
+            "str-names": "view store: a NamedView for message 4242 is not the kit build_client was given or one of its "
+                         "clones"}[param]
 
     def boom(_c: Any) -> list[str]:
         raise RuntimeError("synthetic")
@@ -396,6 +450,8 @@ def test_j12_fresh_fails_closed(variant: str, param: str, bot: Any, monkeypatch:
         lt.stop()
     elif param == "raises":
         monkeypatch.setattr(sk, "registration_proof", boom)
+    elif param == "str-names":
+        lt.run(_file_named_view(bt._client))
     else:
         monkeypatch.setattr(sk, "_prove", boom)
     try:
@@ -404,10 +460,13 @@ def test_j12_fresh_fails_closed(variant: str, param: str, bot: Any, monkeypatch:
         else:
             got = sk.registration_mismatches(bt, fresh=True, timeout=0.2)
     except Exception as exc:  # noqa: BLE001 - the row's own failure
-        raise AssertionError(f"J12: the proof raised to the caller ({param}): {type(exc).__name__}") from None
+        if not NAME_RAN:  # r12: a str-subclass name ran: reported below, outside this block, unformatted
+            raise AssertionError(f"J12: the proof raised to the caller ({param}): {type(exc).__name__}") from None
+        got = None
     finally:
         if param == "timeout":
             time.sleep(0.5)
+    _no_name_method_ran(param)
     assert got == [want], f"J12: not a one-entry fail-closed reason ({param}): {got!r}"
 
 

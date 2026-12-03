@@ -4,7 +4,7 @@ $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-t
 ___ test_j1_clean_after_setup_hook_and_none_before[keep_first-refused-setup] ___
 
 variant = 'keep_first', param = 'refused-setup'
-bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7faabeb8a490>, <test_ha2_probe.LoopThread object at 0x7faabfc00e10>, <PanelKit timeout=None children=1>)
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7fa901f865d0>, <test_ha2_probe.LoopThread object at 0x7fa90307ce10>, <PanelKit timeout=None children=1>)
 
     @pytest.mark.parametrize("param", ["setup-ok", "refused-setup"])
     @pytest.mark.parametrize("variant", ["contract", "none_early_empty", "keep_first"])
@@ -21,14 +21,14 @@ bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/
 >           assert all(g[1] is None and g[2] is None for g in got), f"J1: a refused setup_hook kept a result: {got!r}"
 E           AssertionError: J1: a refused setup_hook kept a result: [('ValueError', [], []), ('TypeError', [], [])]
 E           assert False
-E            +  where False = all(<generator object test_j1_clean_after_setup_hook_and_none_before.<locals>.<genexpr> at 0x7faabeb2fac0>)
+E            +  where False = all(<generator object test_j1_clean_after_setup_hook_and_none_before.<locals>.<genexpr> at 0x7fa901f33c60>)
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:172: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 15:03:20 [critical ] persistent view refused at setup_hook error='View is already finished.' error_type=ValueError
-2026-12-03 15:03:20 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got View. Nothing was registered or posted.' error_type=TypeError
+2026-12-03 19:07:44 [critical ] persistent view refused at setup_hook error='View is already finished.' error_type=ValueError
+2026-12-03 19:07:44 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got View. Nothing was registered or posted.' error_type=TypeError
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j1_clean_after_setup_hook_and_none_before[keep_first-refused-setup]
-1 failed, 1 passed, 59 deselected in 0.16s
+1 failed, 1 passed, 69 deselected in 0.25s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

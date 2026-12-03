@@ -2,6 +2,6 @@ $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-t
 ........................................................................ [ 46%]
 ........................................................................ [ 92%]
 ............                                                             [100%]
-156 passed, 275 deselected in 0.43s
+156 passed, 285 deselected in 0.46s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 0

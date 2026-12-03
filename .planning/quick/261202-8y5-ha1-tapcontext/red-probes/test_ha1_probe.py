@@ -23,6 +23,8 @@ H8 the two early returns (``no_early_return``) (F5). R10 checks the ack's failur
 r10 (check c1): R10 ``globals-check-raises`` (``walk_first``, C1-01: the frame check raises; ``_detach`` cuts first).
 r11 (item check of r10): R9 ``name-str-subclass`` (``name_uncopied``, plant A: the class name is copied by
 ``str.__str__``); R10 ``globals-check-records`` (``tb_kept``, plant B: ``_detach`` drops ``tb`` before the walk).
+r12 (review r2 F1): ``_NameKey.__eq__`` also records ``sys.exc_info()[2]`` (None on ``contract``); R10 gains the
+variant ``cut_after`` (a two-``try`` ``_detach`` that walks first and cuts second).
 """
 
 from __future__ import annotations
@@ -550,7 +552,8 @@ R10_PARAMS = ["registry", "command-names", "labels-map", "emoji-map", "rows-map"
 class _NameKey:
     """(r10, C1-01) A globals key whose hash equals ``hash("__name__")`` and whose ``__eq__`` raises, so a lookup of
     ``"__name__"`` in that dict (the hub's frame check) raises. (r11, plant B) With ``rec``, ``__eq__`` also records
-    the exception it raises (``globals-check-records``)."""
+    the exception it raises (``globals-check-records``) and (r12, review r2 F1) then the traceback ``sys.exc_info()``
+    showed when it was called (None once ``_detach`` has cut the links)."""
 
     def __init__(self, ran: list[str], rec: list[Any] | None = None) -> None:
         self.ran, self.rec = ran, rec
@@ -560,17 +563,18 @@ class _NameKey:
 
     def __eq__(self, other: object) -> bool:
         self.ran.append("__eq__")
+        seen = sys.exc_info()[2]  # r12: the exception being handled while the hub's walk runs this method
         try:
             raise RuntimeError("synthetic: the frame check's globals lookup raises")
         except RuntimeError as e:
             if self.rec is not None:
-                self.rec.append(e)
+                self.rec.extend([e, seen])
             raise
 
 
 @pytest.mark.parametrize("param", R10_PARAMS)
 @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded", "walk_first",
-                                     "tb_kept"])
+                                     "tb_kept", "cut_after"])
 def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
     """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
     inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and

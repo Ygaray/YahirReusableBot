@@ -56,16 +56,16 @@ E
 E             Left contains 2 more items, first extra item: 'send_message'
 E             Use -v to get more diff)
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1038: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1042: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:47 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
-2026-12-03 17:54:47 [error    ] panel view on_error backstop   custom_id=gx:s:1
+2026-12-03 19:07:29 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:29 [error    ] panel view on_error backstop   custom_id=gx:s:1
 Traceback (most recent call last):
   File "/home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py", line 598, in _scheduled_task
     await item.callback(interaction)
-  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 567, in callback
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 593, in callback
     tap = _open_tap(interaction, kit)  # type: ignore[arg-type]
-  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 515, in _open_tap
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 541, in _open_tap
     tap = TapContext(int(interaction.user.id), int(interaction.message.id))
                                                    ^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: 'NoneType' object has no attribute 'id'
@@ -126,12 +126,12 @@ E
 E             Left contains one more item: 'AttributeError'
 E             Use -v to get more diff)
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1038: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1042: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:47 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:29 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_early_return-message-none]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_early_return-user-none]
-2 failed, 1 passed, 428 deselected in 0.23s
+2 failed, 1 passed, 438 deselected in 0.27s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

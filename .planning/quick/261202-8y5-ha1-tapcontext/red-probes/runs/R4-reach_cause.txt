@@ -17,9 +17,9 @@ E
 E         Left contains one more item: 'e.__cause__ -> InteractionResponded'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -39,9 +39,9 @@ E
 E         Left contains one more item: 'e.__cause__ -> NotFound'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ________________ test_r4_exception_cause[reach_cause-ack-http] _________________
 
 variant = 'reach_cause', case = 'ack-http'
@@ -58,9 +58,9 @@ E
 E         Left contains one more item: 'e.__cause__ -> HTTPException'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ________ test_r4_exception_cause[reach_cause-finish_after_ack-deleted] _________
 
 variant = 'reach_cause', case = 'finish_after_ack-deleted'
@@ -77,9 +77,9 @@ E
 E         Left contains one more item: 'e.__cause__ -> NotFound'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r4_exception_cause[reach_cause-finish_after_ack-http] __________
 
 variant = 'reach_cause', case = 'finish_after_ack-http'
@@ -96,9 +96,9 @@ E
 E         Left contains one more item: 'e.__cause__ -> HTTPException'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r4_exception_cause[reach_cause-finish_first-deleted] ___________
 
 variant = 'reach_cause', case = 'finish_first-deleted'
@@ -115,9 +115,9 @@ E
 E         Left contains one more item: 'e.__cause__ -> NotFound'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ____________ test_r4_exception_cause[reach_cause-finish_first-http] ____________
 
 variant = 'reach_cause', case = 'finish_first-http'
@@ -134,9 +134,9 @@ E
 E         Left contains one more item: 'e.__cause__ -> HTTPException'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ____________ test_r4_exception_cause[reach_cause-reply_before-http] ____________
 
 variant = 'reach_cause', case = 'reply_before-http'
@@ -153,9 +153,9 @@ E
 E         Left contains one more item: 'e.__cause__ -> HTTPException'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ____________ test_r4_exception_cause[reach_cause-reply_after-http] _____________
 
 variant = 'reach_cause', case = 'reply_after-http'
@@ -172,9 +172,9 @@ E
 E         Left contains one more item: 'e.__cause__ -> HTTPException'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _____________ test_r4_exception_cause[reach_cause-ack-bindrefused] _____________
 
 variant = 'reach_cause', case = 'ack-bindrefused'
@@ -191,9 +191,9 @@ E
 E         Left contains 3 more items, first extra item: 'e.__cause__.__traceback__.tb_next.tb_frame.f_locals[clone] -> PanelCloneView'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ______ test_r4_exception_cause[reach_cause-finish_after_ack-bindrefused] _______
 
 variant = 'reach_cause', case = 'finish_after_ack-bindrefused'
@@ -210,9 +210,9 @@ E
 E         Left contains 3 more items, first extra item: 'e.__cause__.__traceback__.tb_next.tb_frame.f_locals[clone] -> PanelCloneView'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ________ test_r4_exception_cause[reach_cause-finish_first-bindrefused] _________
 
 variant = 'reach_cause', case = 'finish_first-bindrefused'
@@ -229,9 +229,9 @@ E
 E         Left contains 3 more items, first extra item: 'e.__cause__.__traceback__.tb_next.tb_frame.f_locals[clone] -> PanelCloneView'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r4_exception_cause[reach_cause-reply_before-deleted] ___________
 
 variant = 'reach_cause', case = 'reply_before-deleted'
@@ -248,9 +248,9 @@ E
 E         Left contains one more item: 'e.__cause__ -> NotFound'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ___________ test_r4_exception_cause[reach_cause-reply_after-deleted] ___________
 
 variant = 'reach_cause', case = 'reply_after-deleted'
@@ -267,9 +267,9 @@ E
 E         Left contains one more item: 'e.__cause__ -> NotFound'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:256: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:258: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-ack-responded]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-ack-deleted]
@@ -285,6 +285,6 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-finish_first-bindrefused]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-reply_before-deleted]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-reply_after-deleted]
-14 failed, 6 passed, 411 deselected in 0.46s
+14 failed, 6 passed, 421 deselected in 0.53s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

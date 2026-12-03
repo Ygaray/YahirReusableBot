@@ -18,12 +18,12 @@ variant = 'no_plain', case = 'finish_view-refused'
 >       assert e.args[0].startswith(prefix), f"H4: unexpected text {e.args[0]!r}"
 E       AssertionError: H4: unexpected text 'TapContext.finish failed: TypeError: finish(view=...) takes "clone" or None'
 E       assert False
-E        +  where False = <built-in method startswith of str object at 0x7f459423d1b0>('TapContext.finish: view must be "clone" or None')
-E        +    where <built-in method startswith of str object at 0x7f459423d1b0> = 'TapContext.finish failed: TypeError: finish(view=...) takes "clone" or None'.startswith
+E        +  where False = <built-in method startswith of str object at 0x7f524143ecb0>('TapContext.finish: view must be "clone" or None')
+E        +    where <built-in method startswith of str object at 0x7f524143ecb0> = 'TapContext.finish failed: TypeError: finish(view=...) takes "clone" or None'.startswith
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:789: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:793: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:44 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:24 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _ test_h4_failures_become_one_text_only_tap_error[no_plain-ack_disabled-refused] _
 
 variant = 'no_plain', case = 'ack_disabled-refused'
@@ -34,7 +34,7 @@ variant = 'no_plain', case = 'ack_disabled-refused'
 >       e = _caught_tap_error(variant, case)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:782: 
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:786: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 variant = 'no_plain', case = 'ack_disabled-refused'
@@ -92,9 +92,9 @@ E       AssertionError: the failing ack raised nothing (caught=0)
 E       assert 0 == 1
 E        +  where 0 = len([])
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:201: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:203: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:44 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:24 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _ test_h4_failures_become_one_text_only_tap_error[no_plain-ack_embedkey-refused] _
 
 variant = 'no_plain', case = 'ack_embedkey-refused'
@@ -105,7 +105,7 @@ variant = 'no_plain', case = 'ack_embedkey-refused'
 >       e = _caught_tap_error(variant, case)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:782: 
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:786: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 variant = 'no_plain', case = 'ack_embedkey-refused'
@@ -163,9 +163,9 @@ E       AssertionError: the failing ack raised nothing (caught=0)
 E       assert 0 == 1
 E        +  where 0 = len([])
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:201: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:203: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:44 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:24 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _ test_h4_failures_become_one_text_only_tap_error[no_plain-ack_embedvalue-refused] _
 
 variant = 'no_plain', case = 'ack_embedvalue-refused'
@@ -176,7 +176,7 @@ variant = 'no_plain', case = 'ack_embedvalue-refused'
 >       e = _caught_tap_error(variant, case)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:782: 
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:786: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 variant = 'no_plain', case = 'ack_embedvalue-refused'
@@ -234,9 +234,9 @@ E       AssertionError: the failing ack raised nothing (caught=0)
 E       assert 0 == 1
 E        +  where 0 = len([])
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:201: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:203: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:44 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:25 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _ test_h4_failures_become_one_text_only_tap_error[no_plain-ack_embeddepth-refused] _
 
 variant = 'no_plain', case = 'ack_embeddepth-refused'
@@ -247,7 +247,7 @@ variant = 'no_plain', case = 'ack_embeddepth-refused'
 >       e = _caught_tap_error(variant, case)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:782: 
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:786: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 variant = 'no_plain', case = 'ack_embeddepth-refused'
@@ -305,15 +305,15 @@ E       AssertionError: the failing ack raised nothing (caught=0)
 E       assert 0 == 1
 E        +  where 0 = len([])
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:201: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:203: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:44 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:07:25 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[no_plain-finish_view-refused]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[no_plain-ack_disabled-refused]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[no_plain-ack_embedkey-refused]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[no_plain-ack_embedvalue-refused]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[no_plain-ack_embeddepth-refused]
-5 failed, 15 passed, 411 deselected in 0.33s
+5 failed, 15 passed, 421 deselected in 0.41s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

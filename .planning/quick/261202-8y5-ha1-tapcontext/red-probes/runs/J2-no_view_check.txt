@@ -21,11 +21,11 @@ variant = 'no_view_check', param = 'plain-view'
             f"J2: an extra view ({param}) is not reported: {got!r}")
 E       AssertionError: J2: an extra view (plain-view) is not reported: []
 E       assert False
-E        +  where False = any(<generator object test_j2_extra_view.<locals>.<genexpr> at 0x7f38b9fefd30>)
+E        +  where False = any(<generator object test_j2_extra_view.<locals>.<genexpr> at 0x7ff4a88e6330>)
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:203: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 15:03:21 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 19:07:45 [info     ] persistent view registered     custom_ids=['gx:go']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -49,14 +49,14 @@ variant = 'no_view_check', param = 'other-kit-clone'
             f"J2: an extra view ({param}) is not reported: {got!r}")
 E       AssertionError: J2: an extra view (other-kit-clone) is not reported: []
 E       assert False
-E        +  where False = any(<generator object test_j2_extra_view.<locals>.<genexpr> at 0x7f38b9fefed0>)
+E        +  where False = any(<generator object test_j2_extra_view.<locals>.<genexpr> at 0x7ff4a7a0bc60>)
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:203: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 15:03:21 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 19:07:45 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j2_extra_view[no_view_check-plain-view]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j2_extra_view[no_view_check-other-kit-clone]
-2 failed, 59 deselected in 0.20s
+2 failed, 69 deselected in 0.23s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

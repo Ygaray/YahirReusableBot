@@ -1,20 +1,26 @@
 $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py -k "test_j12_fresh_fails_closed and no_proof_guard"
-...F                                                                     [100%]
+...F.                                                                    [100%]
 =================================== FAILURES ===================================
 ___________ test_j12_fresh_fails_closed[no_proof_guard-body-raises] ____________
 
 variant = 'no_proof_guard', param = 'body-raises'
-bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f15bfcf0d60>, <test_ha2_probe.LoopThread object at 0x7f15bfcf0180>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f15bfc998c0>
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f7d3d815220>, <test_ha2_probe.LoopThread object at 0x7f7d3d814640>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7d3d7a19d0>
 
-    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises"])
-    @pytest.mark.parametrize("variant", ["contract", "empty_on_timeout", "empty_on_stopped", "raise_through", "no_proof_guard"])
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names"])
+    @pytest.mark.parametrize("variant", ["contract", "empty_on_timeout", "empty_on_stopped", "raise_through", "no_proof_guard",
+                                         "name_uncopied"])
     def test_j12_fresh_fails_closed(variant: str, param: str, bot: Any, monkeypatch: Any) -> None:
+        """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
+        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs."""
         sk, bt, lt, _k = bot
         use(variant)
+        NAME_RAN.clear()
         _setup_on_loop(bt, lt)
         want = {"timeout": "proof unavailable: timeout", "stopped": "proof unavailable: bot loop not running",
-                "raises": "proof unavailable: raised RuntimeError", "body-raises": "proof unavailable: raised RuntimeError"}[param]
+                "raises": "proof unavailable: raised RuntimeError", "body-raises": "proof unavailable: raised RuntimeError",
+                "str-names": "view store: a NamedView for message 4242 is not the kit build_client was given or one of its "
+                             "clones"}[param]
     
         def boom(_c: Any) -> list[str]:
             raise RuntimeError("synthetic")
@@ -25,6 +31,8 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f15bfc998c0>
             lt.stop()
         elif param == "raises":
             monkeypatch.setattr(sk, "registration_proof", boom)
+        elif param == "str-names":
+            lt.run(_file_named_view(bt._client))
         else:
             monkeypatch.setattr(sk, "_prove", boom)
         try:
@@ -33,14 +41,15 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f15bfc998c0>
             else:
                 got = sk.registration_mismatches(bt, fresh=True, timeout=0.2)
         except Exception as exc:  # noqa: BLE001 - the row's own failure
->           raise AssertionError(f"J12: the proof raised to the caller ({param}): {type(exc).__name__}") from None
-E           AssertionError: J12: the proof raised to the caller (body-raises): RuntimeError
+            if not NAME_RAN:  # r12: a str-subclass name ran: reported below, outside this block, unformatted
+>               raise AssertionError(f"J12: the proof raised to the caller ({param}): {type(exc).__name__}") from None
+E               AssertionError: J12: the proof raised to the caller (body-raises): RuntimeError
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:407: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:464: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 15:03:35 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 19:07:41 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[no_proof_guard-body-raises]
-1 failed, 3 passed, 57 deselected in 0.90s
+1 failed, 4 passed, 66 deselected in 0.91s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

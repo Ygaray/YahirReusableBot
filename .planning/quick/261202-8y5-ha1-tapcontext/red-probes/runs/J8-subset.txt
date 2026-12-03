@@ -32,6 +32,6 @@ WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j8_missing_listener[subset]
-1 failed, 60 deselected in 0.22s
+1 failed, 70 deselected in 0.25s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

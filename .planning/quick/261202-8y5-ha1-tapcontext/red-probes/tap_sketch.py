@@ -57,6 +57,10 @@ every other name changes ONE thing, so that a row turns red for its own reason:
                       it, so a str subclass ``__name__`` runs its own ``__format__`` / ``__getitem__`` in the failure text
   tb_kept             the r10 ``_detach`` (r11, item check plant B): the saved ``tb`` (head: ``_attempt``'s frame) stays a
                       local of ``_detach`` while the walk runs an app frame's globals check
+  cut_after           (r12, review r2 F1) a two-``try`` ``_detach`` in the wrong order: the frame walk in its own
+                      ``try`` first, the three link cuts in a second ``try`` after it, so app code the walk runs (the
+                      frame check's ``__eq__``) still sees ``sys.exc_info()`` holding the traceback (head: ``_attempt``'s
+                      frame)
 """
 
 from __future__ import annotations
@@ -357,7 +361,29 @@ def _detach(exc: BaseException) -> None:
     executing and is skipped; the run stops at the first app frame, so the app's own frames keep their locals). A frame
     check that raises (an app frame's globals) only ends the walk: the links are already cut, the hub frames above it
     already cleared and no local of ``_detach`` reaches ``_attempt``'s frame. An app object that recorded this exception
-    then reaches no hub frame through it. Never raises an Exception."""
+    (or the traceback ``sys.exc_info()`` showed it during the walk: None, r12) then reaches no discord object and not
+    ``_attempt``'s frame through it (its traceback passes only ``_detach``'s and ``_is_hub_frame``'s frames, which hold
+    none). Never raises an Exception."""
+    if _v("cut_after"):  # r12 (review r2 F1): two tries, walk first, cut second
+        try:
+            tb = BaseException.__traceback__.__get__(exc)
+            nxt = None if tb is None else tb.tb_next
+            tb = None
+            while nxt is not None and _is_hub_frame(nxt.tb_frame):
+                try:
+                    nxt.tb_frame.clear()
+                except RuntimeError:
+                    pass
+                nxt = nxt.tb_next
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            BaseException.__traceback__.__set__(exc, None)
+            BaseException.__cause__.__set__(exc, None)
+            BaseException.__context__.__set__(exc, None)
+        except Exception:  # noqa: BLE001
+            pass
+        return
     if _v("walk_first"):  # the r9 order: one try, walk first, cut after; a raising frame check skips the cut
         try:
             tb = BaseException.__traceback__.__get__(exc)

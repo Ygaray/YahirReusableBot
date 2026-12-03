@@ -1,7 +1,7 @@
-# check inputs — quick 261202-8y5 (HA-1 + HA-2) plan head r11 (item-check fold of e5edeab, D-2859: plants A and B, the 2-line fix) = 7cc3f2b + this task dir's working tree
+# check inputs — quick 261202-8y5 (HA-1 + HA-2) plan head r12 (plan review r2 fold, D-2868: 8 refs, 7 fixes) = this task dir's working tree
 # (uncommitted; the orchestrator commits it). Every output below was produced by running the command shown, from the
-# hub checkout /home/user/YahirReusableBot-cloud, at 2026-12-03T17:57Z. selftest.sh tests the task dir's working copy against a
-# scratch export of HEAD (git archive; nothing written outside its temp dir).
+# hub checkout /home/user/YahirReusableBot-cloud, with YAHIR_RIG=/home/user/yahir-rig, at 2026-12-03T19:11Z. selftest.sh tests the task
+# dir's working copy against a scratch export of HEAD (git archive; nothing written outside its temp dir).
 
 ## 1. anchor-sweep.sh (plan mode: base 15d2c8451 + v2 mandated lines + HA-1/HA-2 mandated lines)
 
@@ -148,7 +148,9 @@ N-131	yahir_reusable_bot/discord/slots.py	1 changed	ok
 N-132	yahir_reusable_bot/discord/slots.py	1 changed	ok
 N-133	yahir_reusable_bot/discord/slots.py	1 changed	ok
 N-134	yahir_reusable_bot/discord/slots.py	1 changed	ok
-# 141 sed rows, 0 failing; mode: plan (base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)
+N-135	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-136	yahir_reusable_bot/discord/registration.py	1 changed	ok
+# 143 sed rows, 0 failing; mode: plan (base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)
 exit: 0
 ```
 
@@ -297,7 +299,9 @@ N-131	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
 N-132	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
 N-133	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
 N-134	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
-# 141 sed rows, 131 failing; mode: --build (real files)
+N-135	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-136	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+# 143 sed rows, 133 failing; mode: --build (real files)
 exit: 1
 ```
 
@@ -332,7 +336,7 @@ exit: 0
 
 ```
 $ bash .planning/quick/261202-8y5-ha1-tapcontext/selftest.sh
-# selftest — scripts and plan from the working copy of .planning/quick/261202-8y5-ha1-tapcontext; tree = export of HEAD in /tmp/tmp.PqgOdl6oSG/wt
+# selftest — scripts and plan from the working copy of .planning/quick/261202-8y5-ha1-tapcontext; tree = export of HEAD in /tmp/tmp.C9UqlFqEXc/wt
 ok     plan mode (base + v2 overlay + HA-1 mandated) (exit 0, shows /# [0-9]+ sed rows, 0 failing/)
 ok     plan mode without the v2 overlay (exit 1, shows /V-1	.*ANCHOR/)
 ok     --build at the unbuilt head (v2 rows) (exit 1, shows /V-1	.*ANCHOR/)
@@ -393,11 +397,11 @@ ok     planted: a macro left in a cell (r6: none expanded) (exit 1, shows /PR1	r
 exit: 0
 ```
 
-## 4. redruns.sh check '^P' (the saved probe runs: HA-1 43 red + 5 guard, HA-2 20 red + 1 guard)
+## 4. redruns.sh check '^P' (the saved probe runs: HA-1 44 red + 5 guard, HA-2 21 red + 1 guard)
 
 ```
 $ bash .planning/quick/261202-8y5-ha1-tapcontext/redruns.sh check '^P'
-# 63 red row(s), 6 guard row(s) selected, 0 failing
+# 65 red row(s), 6 guard row(s) selected, 0 failing
 exit: 0
 ```
 
@@ -427,8 +431,6 @@ H9	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H9.tx
 H10	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H10.txt
 H11	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H11.txt
 H12	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H12.txt
-G3	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G3.txt
-G4	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G4.txt
 S1	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/S1.txt
 V40	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/V40.txt
 MP1	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP1.txt
@@ -491,15 +493,19 @@ MP43	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP4
 MP44	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP44.txt
 MP45	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP45.txt
 MP46	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP46.txt
+MP47	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP47.txt
+MP48	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP48.txt
 G1	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G1.txt
 G2	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G2.txt
 V41	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/V41.txt
 V36	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/V36.txt
-# 149 red row(s), 10 guard row(s) selected, 90 failing
+G3	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G3.txt
+G4	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G4.txt
+# 151 red row(s), 12 guard row(s) selected, 92 failing
 exit: 1
 ```
 
-## 5. the HA-1 probe file on the sketch (exit 1 by design: the 161 failures are exactly variant cases and G2's r5_walker case)
+## 5. the HA-1 probe file on the sketch (exit 1 by design: the 162 failures are exactly variant cases and G2's r5_walker case)
 
 ```
 $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py 2>&1 | grep -E '^(FAILED|[0-9]+ (passed|failed))'; exit ${PIPESTATUS[0]}
@@ -603,6 +609,7 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[walk_first-globals-check-raises]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[walk_first-globals-check-records]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[tb_kept-globals-check-records]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[cut_after-globals-check-records]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h1_ack_binds_the_kits_disabled_clone[ack_plain_view]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h2_finish_after_ack_rebinds_the_ack_clone[finish_fresh-after-ack]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h2_finish_after_ack_rebinds_the_ack_clone[finish_fresh-after-finish-none]
@@ -664,11 +671,19 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[pop_by_slot-token-deleted]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[state_unguarded-token-deleted]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_g2_walker_follows_every_named_edge_and_no_excluded_edge[r5_walker]
-161 failed, 270 passed in 4.33s
+162 failed, 279 passed in 5.13s
 exit: 1
 ```
 
-## 5b. the HA-2 probe file on the sketch (exit 1 by design: the 23 failures are exactly variant cases)
+## 5a. the HA-1 probe file, contract cases only
+
+```
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k contract 2>&1 | tail -1; exit ${PIPESTATUS[0]}
+156 passed, 285 deselected in 0.45s
+exit: 0
+```
+
+## 5b. the HA-2 probe file on the sketch (exit 1 by design: the 24 failures are exactly variant cases)
 
 ```
 $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py 2>&1 | grep -E '^(FAILED|[0-9]+ (passed|failed))'; exit ${PIPESTATUS[0]}
@@ -694,40 +709,41 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[empty_on_stopped-stopped]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[raise_through-raises]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[no_proof_guard-body-raises]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[name_uncopied-str-names]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j13_result_is_text_only[objects_in_result]
-23 failed, 38 passed in 4.45s
+24 failed, 47 passed in 5.26s
 exit: 1
 ```
 
-## 6. frames probe (saved as red-probes/runs/frames-contract.txt; r11 output equal to it but for timestamps and task ids)
+## 6. frames probe (saved as red-probes/runs/frames-contract.txt; r12 output equal to it but for timestamps and task ids)
 
 ```
 $ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/frames_probe.py
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 (1) live stack while on_tap runs (innermost first, via f_back; f_back is an EXCLUDED edge):
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:40 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     on_tap_stack           locals=['_', 'f', 'i', 'tap'] discord_locals=[]
     _run_tap               locals=['index', 'on_tap', 'tap', 'token'] discord_locals=[]
     callback               locals=['interaction', 'kit', 'self', 'tap'] discord_locals=['interaction', 'kit', 'self']
     _scheduled_task        locals=['allow', 'interaction', 'item', 'self'] discord_locals=['interaction', 'item', 'self']
 (2) traceback chain of the TapError app code catches (ack on a deleted message):
 Task was destroyed but it is pending!
-task: <Task pending name='view-arm-07044f47e46c43273be7f0aa8885e4e4' coro=<BaseView.wait() done, defined at /home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py:686> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /home/user/YahirReusableBot-cloud/yahir_reusable_bot/discord/gateway.py:245]>
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+task: <Task pending name='view-arm-ee85f277bd39e42e9b0b991fcd0603f8' coro=<BaseView.wait() done, defined at /home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py:686> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /home/user/YahirReusableBot-cloud/yahir_reusable_bot/discord/gateway.py:245]>
+2026-12-03 19:11:40 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     on_tap_ack             locals=['caught', 'i', 'tap'] discord_locals=[]
     ack                    locals=['content', 'disabled', 'embed', 'self'] discord_locals=[]
     _surface               locals=['args', 'carried', 'content', 'embed', 'flag', 'op', 'result', 'tap', 'text'] discord_locals=[]
     type=TapError args=('TapContext.ack failed: NotFound: 404 Not Found (error code: 10008): Unknown Message',) vars={} cause=None context=None suppress_context=True
 (3) traceback chain of an Exception that leaves on_tap:
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:40 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     _run_tap               locals=['index', 'on_tap', 'tap', 'token'] discord_locals=[]
     on_tap_raise           locals=['i', 'stored', 'tap'] discord_locals=[]
 (4) traceback chain of an exception raised by labels:
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:40 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
     _labels_result         locals=['count', 'labels', 'selection'] discord_locals=[]
     labels                 locals=['lab', 'selection'] discord_locals=[]
 (5) an exception the kit's registry raised on a tap render, as _attempt catches it (before / after _detach):
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 19:11:40 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
     before tb[0] hub=True  _attempt               locals=['args', 'exc', 'op', 'state', 'tap'] discord_locals=[]
     before tb[1] hub=True  _op_ack                locals=['content', 'disabled', 'embed', 'state'] discord_locals=[]
     before tb[2] hub=True  _render                locals=['disabled', 'kit', 'mode', 'token'] discord_locals=['kit']
@@ -748,75 +764,75 @@ task: <Task pending name='view-arm-07044f47e46c43273be7f0aa8885e4e4' coro=<BaseV
 exit: 0
 ```
 
-## 6b. entry-point sweep probe (r8; saved as red-probes/runs/sweep-contract.txt; r11 output equal to it but for timestamps)
+## 6b. entry-point sweep probe (r8; saved as red-probes/runs/sweep-contract.txt; r12 output equal to it but for timestamps)
 
 ```
 $ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/sweep_probe.py
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 variant=contract
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   token-unhashable: ack/finish/reply_ephemeral | tap._token = AppValue() in on_tap | expect closed
      sent=[] left=[] recorded=[] hits=[]
      TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   token-int-subclass: ack/finish/reply_ephemeral | tap._token = AppInt(live token) in on_tap | expect closed
      sent=[] left=[] recorded=[] hits=[]
      TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   token-other-int: ack/finish/reply_ephemeral | tap._token = 10**9 (never issued) in on_tap | expect closed
      sent=[] left=[] recorded=[] hits=[]
      TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   token-deleted: ack/finish/reply_ephemeral | del tap._token in on_tap | expect closed
      sent=[] left=[] recorded=[] hits=[]
      TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   token-never-set: ack/finish/reply_ephemeral (unbound) | object.__new__(TapContext) | expect closed
      sent=[] left=[] recorded=[] hits=[]
      TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   subclass-live-token: ack/finish/reply_ephemeral | class Sub(TapContext): __slots__ = (); Sub(1, 2)._token = live | expect closed
      sent=[] left=[] recorded=[] hits=[]
      TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   class-set-to-subclass: ack/finish/reply_ephemeral | tap.__class__ = Sub in on_tap | expect closed
      sent=[] left=[] recorded=[] hits=[]
      TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   unbound-other-object: ack/finish/reply_ephemeral (unbound) | SimpleNamespace(_token=live) | expect closed
      sent=[] left=[] recorded=[] hits=[]
      TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
      TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   foreign-class-set-to-TapContext: ack/finish/reply_ephemeral | an object of a layout-equal class, __class__ = TapContext, _token = live | expect acts on that open tap (Out of model 2)
      sent=['edit_message', 'edit_original_response', 'followup.send'] left=[] recorded=[] hits=[]
      returned None
      returned None
      returned None
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   ids-rewritten: user_id/message_id | tap._user_id = AppValue(); tap._message_id = 'm' | expect returns the app's own values
      sent=[] left=[] recorded=[] hits=[]
      user_id -> AppValue, message_id -> 'm'
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   ids-deleted: user_id | del tap._user_id | expect AttributeError (Out of model 2)
      sent=[] left=[] recorded=[] hits=[]
      user_id -> AttributeError: 'tap_sketch.TapContext' object has no attribute '_user_id'
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   ids-never-set: user_id | object.__new__(TapContext) | expect AttributeError (Out of model 2)
      sent=[] left=[] recorded=[] hits=[]
      user_id -> AttributeError: 'tap_sketch.TapContext' object has no attribute '_user_id'
@@ -824,12 +840,12 @@ ok   ids-never-set: user_id | object.__new__(TapContext) | expect AttributeError
 exit: 0
 ```
 
-## 6c. boundary sweep probe (r9, r10 cells 2b and 4b; saved as red-probes/runs/boundary-contract.txt; r11 output equal to it but for timestamps)
+## 6c. boundary sweep probe (r9, r10 cells 2b and 4b; saved as red-probes/runs/boundary-contract.txt; r12 output equal to it but for timestamps; no new cell)
 
 ```
 $ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/boundary_probe.py
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   attempt-int-arg: _attempt except -> _detach, then _describe under its guard | held by _attempt's try/except -> _fallback
      caught=['TapError: TapContext.ack failed: LookupError']
 ok   describe-direct: _describe | held by none of its own (r9: it may raise; _attempt guards it)
@@ -842,37 +858,37 @@ ok   detach-del-raises: _detach clears a frame whose local's __del__ raises | he
      raised from _detach=[]; unraisable=['RuntimeError']
 ok   detach-frame-check-raises: _detach on an app frame whose globals' frame check raises | held by _detach cuts the links first, then walks under its own try (r10); a failing frame check ends the walk
      raised from _detach=[]; frame check raised=True; links left=[]; hub frame locals=[]
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   order-refusal-token: _order_refusal (_state_of) then _surface's raise | held by _state_of's exact-type guards (r8)
      [('TapError', 'str'), ('TapError', 'str'), ('TapError', 'str')]
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   labels-log-raises: _labels_result's except -> _quiet_log | held by _quiet_log's try
      caught=['TapError: TapContext.ack failed: TypeError: slot_contributor: labels raised; no slot was rendered']; log raised 1, its walk=[]
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   run-tap-log-raises: _run_tap except -> _quiet_log; finally pops by the int token | held by _quiet_log's try; the pop reads no app value (r7)
      app __str__ ran=[]; left=[]; calls=[]; log walk=[]
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   callback-refused-not-panel: _SlotButton.callback's refusal log | held by _quiet_log's try
      on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   callback-refused-no-message: _SlotButton.callback's refusal log | held by _quiet_log's try
      on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   keep-proof-raising-class: _keep_proof -> registration_proof | held by registration_proof's try (one entry)
      kept=['proof unavailable: raised LookupError']
-2026-12-03 17:58:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   item-defines-_view: registration_proof reads Item.view (base property) | held by named: Out of model 9 (r9, F4)
      the subclass's _view ran 1 time(s); proof=['view store: a NoneType for persistent is not the kit build_client was given or one of its clones']
 # contract: 0 cell(s) not as the plan states: []
 exit: 0
 ```
 
-## 6d. boundary sweep probe on the two r10 sketch variants (exit 1 by design: one cell BAD each; saved as red-probes/runs/boundary-walk_first.txt, boundary-describe_unsliced.txt)
+## 6d. boundary sweep probe on the two r10 sketch variants (exit 1 by design: one cell BAD each)
 
 ```
 $ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/boundary_probe.py walk_first
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   attempt-int-arg: _attempt except -> _detach, then _describe under its guard | held by _attempt's try/except -> _fallback
      caught=['TapError: TapContext.ack failed: LookupError']
 ok   describe-direct: _describe | held by none of its own (r9: it may raise; _attempt guards it)
@@ -885,33 +901,37 @@ ok   detach-del-raises: _detach clears a frame whose local's __del__ raises | he
      raised from _detach=[]; unraisable=['RuntimeError']
 BAD  detach-frame-check-raises: _detach on an app frame whose globals' frame check raises | held by _detach cuts the links first, then walks under its own try (r10); a failing frame check ends the walk
      raised from _detach=[]; frame check raised=True; links left=['__traceback__', '__cause__', '__context__']; hub frame locals=[]
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   order-refusal-token: _order_refusal (_state_of) then _surface's raise | held by _state_of's exact-type guards (r8)
      [('TapError', 'str'), ('TapError', 'str'), ('TapError', 'str')]
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   labels-log-raises: _labels_result's except -> _quiet_log | held by _quiet_log's try
      caught=['TapError: TapContext.ack failed: TypeError: slot_contributor: labels raised; no slot was rendered']; log raised 1, its walk=[]
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   run-tap-log-raises: _run_tap except -> _quiet_log; finally pops by the int token | held by _quiet_log's try; the pop reads no app value (r7)
      app __str__ ran=[]; left=[]; calls=[]; log walk=[]
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   callback-refused-not-panel: _SlotButton.callback's refusal log | held by _quiet_log's try
      on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   callback-refused-no-message: _SlotButton.callback's refusal log | held by _quiet_log's try
      on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   keep-proof-raising-class: _keep_proof -> registration_proof | held by registration_proof's try (one entry)
      kept=['proof unavailable: raised LookupError']
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   item-defines-_view: registration_proof reads Item.view (base property) | held by named: Out of model 9 (r9, F4)
      the subclass's _view ran 1 time(s); proof=['view store: a NoneType for persistent is not the kit build_client was given or one of its clones']
 # walk_first: 1 cell(s) not as the plan states: ['detach-frame-check-raises']
 exit: 1
+```
 
+## 6d (cont.)
+
+```
 $ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/boundary_probe.py describe_unsliced
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   attempt-int-arg: _attempt except -> _detach, then _describe under its guard | held by _attempt's try/except -> _fallback
      caught=['TapError: TapContext.ack failed: LookupError']
 ok   describe-direct: _describe | held by none of its own (r9: it may raise; _attempt guards it)
@@ -924,40 +944,48 @@ ok   detach-del-raises: _detach clears a frame whose local's __del__ raises | he
      raised from _detach=[]; unraisable=['RuntimeError']
 ok   detach-frame-check-raises: _detach on an app frame whose globals' frame check raises | held by _detach cuts the links first, then walks under its own try (r10); a failing frame check ends the walk
      raised from _detach=[]; frame check raised=True; links left=[]; hub frame locals=[]
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   order-refusal-token: _order_refusal (_state_of) then _surface's raise | held by _state_of's exact-type guards (r8)
      [('TapError', 'str'), ('TapError', 'str'), ('TapError', 'str')]
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   labels-log-raises: _labels_result's except -> _quiet_log | held by _quiet_log's try
      caught=['TapError: TapContext.ack failed: TypeError: slot_contributor: labels raised; no slot was rendered']; log raised 1, its walk=[]
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   run-tap-log-raises: _run_tap except -> _quiet_log; finally pops by the int token | held by _quiet_log's try; the pop reads no app value (r7)
      app __str__ ran=[]; left=[]; calls=[]; log walk=[]
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   callback-refused-not-panel: _SlotButton.callback's refusal log | held by _quiet_log's try
      on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   callback-refused-no-message: _SlotButton.callback's refusal log | held by _quiet_log's try
      on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   keep-proof-raising-class: _keep_proof -> registration_proof | held by registration_proof's try (one entry)
      kept=['proof unavailable: raised LookupError']
-2026-12-03 17:58:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:11:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ok   item-defines-_view: registration_proof reads Item.view (base property) | held by named: Out of model 9 (r9, F4)
      the subclass's _view ran 1 time(s); proof=['view store: a NoneType for persistent is not the kit build_client was given or one of its clones']
 # describe_unsliced: 1 cell(s) not as the plan states: ['describe-long-detail']
 exit: 1
 ```
 
-## 7. the room's checker, unchanged and read-only (every cell literal; r11: 149 rows, 86 build; this yahir-rig checkout's precheck-redruns.py is at 5d91234, without T-6620 70eede1d, so item-check note 6 does not show here)
+## 7. the room's checker, unchanged and read-only (yahir-rig master e6bac18; every cell literal; r12: 151 rows, 86 build)
 
 ```
 $ python3 /home/user/yahir-rig/docs/triage/precheck-redruns.py check .planning/quick/261202-8y5-ha1-tapcontext/261202-8y5-PLAN.md --json
-{"q2": [], "rows": 149, "build": 86}
+{"q2": [], "rows": 151, "build": 86}
 exit: 0
 ```
 
-## 8. the review lead's model (review-ic-r10/model/model.py, read-only) on a copy of the r11 tap_sketch.py (output equal to review-ic-r10/model/run-fix.txt)
+## 7b. the room's checker in --build mode (reads build rows like plan-time rows: the 86 build files do not exist yet, so it fails by design)
+
+```
+$ python3 /home/user/yahir-rig/docs/triage/precheck-redruns.py check .planning/quick/261202-8y5-ha1-tapcontext/261202-8y5-PLAN.md --build --json
+{"q2": [{"row": "R1", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R1.txt"}, {"row": "R2", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R2.txt"}, {"row": "R3", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R3.txt"}, {"row": "R4", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R4.txt"}, {"row": "R5", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R5.txt"}, {"row": "R6", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R6.txt"}, {"row": "R7", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R7.txt"}, {"row": "R8", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R8.txt"}, {"row": "R9", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R9.txt"}, {"row": "R10", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R10.txt"}, {"row": "H1", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H1.txt"}, {"row": "H2", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H2.txt"}, {"row": "H3", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H3.txt"}, {"row": "H4", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H4.txt"}, {"row": "H5", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H5.txt"}, {"row": "H6", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H6.txt"}, {"row": "H7", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H7.txt"}, {"row": "H8", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H8.txt"}, {"row": "H9", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H9.txt"}, {"row": "H10", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H10.txt"}, {"row": "H11", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H11.txt"}, {"row": "H12", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H12.txt"}, {"row": "S1", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/S1.txt"}, {"row": "V40", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/V40.txt"}, {"row": "MP1", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP1.txt"}, {"row": "MP2", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP2.txt"}, {"row": "MP3", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP3.txt"}, {"row": "MP4", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP4.txt"}, {"row": "MP5", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP5.txt"}, {"row": "MP6", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP6.txt"}, {"row": "MP7", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP7.txt"}, {"row": "MP8", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP8.txt"}, {"row": "MP9", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP9.txt"}, {"row": "MP10", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP10.txt"}, {"row": "MP11", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP11.txt"}, {"row": "MP12", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP12.txt"}, {"row": "MP13", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP13.txt"}, {"row": "MP14", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP14.txt"}, {"row": "MP15", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP15.txt"}, {"row": "MP16", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP16.txt"}, {"row": "MP17", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP17.txt"}, {"row": "MP18", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP18.txt"}, {"row": "MP19", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP19.txt"}, {"row": "MP20", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP20.txt"}, {"row": "MP21", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP21.txt"}, {"row": "MP22", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP22.txt"}, {"row": "MP23", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP23.txt"}, {"row": "MP24", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP24.txt"}, {"row": "J1", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J1.txt"}, {"row": "J2", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J2.txt"}, {"row": "J3", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J3.txt"}, {"row": "J4", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J4.txt"}, {"row": "J5", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J5.txt"}, {"row": "J6", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J6.txt"}, {"row": "J7", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J7.txt"}, {"row": "J8", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J8.txt"}, {"row": "J9", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J9.txt"}, {"row": "J10", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J10.txt"}, {"row": "J11", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J11.txt"}, {"row": "J12", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J12.txt"}, {"row": "J13", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J13.txt"}, {"row": "S2", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/S2.txt"}, {"row": "MP25", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP25.txt"}, {"row": "MP26", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP26.txt"}, {"row": "MP27", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP27.txt"}, {"row": "MP28", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP28.txt"}, {"row": "MP29", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP29.txt"}, {"row": "MP30", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP30.txt"}, {"row": "MP31", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP31.txt"}, {"row": "MP32", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP32.txt"}, {"row": "MP33", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP33.txt"}, {"row": "MP34", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP34.txt"}, {"row": "MP35", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP35.txt"}, {"row": "MP36", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP36.txt"}, {"row": "MP37", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP37.txt"}, {"row": "MP38", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP38.txt"}, {"row": "MP39", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP39.txt"}, {"row": "MP40", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP40.txt"}, {"row": "MP41", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP41.txt"}, {"row": "MP42", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP42.txt"}, {"row": "MP43", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP43.txt"}, {"row": "MP44", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP44.txt"}, {"row": "MP45", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP45.txt"}, {"row": "MP46", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP46.txt"}, {"row": "MP47", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP47.txt"}, {"row": "MP48", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP48.txt"}], "rows": 151, "build": 0}
+exit: 1
+```
+
+## 8. the review lead's model (review-ic-r10/model/model.py, read-only) on a copy of the r12 tap_sketch.py (output equal to review-ic-r10/model/run-fix.txt)
 
 ```
 $ D=$(mktemp -d) && cp .planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py $D/ && cd $D && python3 -I /home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/review-ic-r10/model/model.py $D > $D/out.txt 2>&1; rc=$?; cat $D/out.txt; diff -q $D/out.txt /home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/review-ic-r10/model/run-fix.txt && echo 'equal to run-fix.txt'; rm -rf $D; exit $rc
@@ -976,4 +1004,4 @@ exit: 0
 ```
 
 ## Footer
-Plan: 261202-8y5-PLAN.md, 1237 lines, 197068 bytes at this head (r11, item-check fold; r10 was 1219 lines, 192688 bytes; brief aim ~192688 + 2-3 KB). Expected exits: §1 0, §1b 1, §2 0, §3 0, §4 0, §4b 1, §5 1, §5b 1, §6 0, §6b 0, §6c 0, §6d 1 1, §7 0, §8 0 (observed: 0 1 0 0 0 1 1 1 0 0 0 1 1 0 0, in that order).
+Plan: 261202-8y5-PLAN.md, 1262 lines, 202396 bytes at this head (r12, plan review r2 fold; r11 was 1237 lines, 197068 bytes; brief: ~3-5 KB growth). Expected exits: §1 0, §1b 1, §2 0, §3 0, §4 0, §4b 1, §5 1, §5a 0, §5b 1, §6 0, §6b 0, §6c 0, §6d 1 1, §7 0, §7b 1, §8 0 (observed: 0 1 0 0 0 1 1 0 1 0 0 0 1 1 0 1 0, in that order).

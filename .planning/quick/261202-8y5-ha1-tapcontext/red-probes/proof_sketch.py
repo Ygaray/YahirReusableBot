@@ -29,6 +29,8 @@ Variants (each undoes one guarantee; rows in test_ha2_probe.py):
   no_proof_guard      registration_proof lets an exception from its body propagate                     (J12 body-raises)
   objects_in_result   a view-store entry carries the view object next to its text                      (J13)
   keep_first          (r9, F2) _keep_proof runs as setup_hook's FIRST line, before v2's refusals       (J1 refused-setup)
+  name_uncopied       (r12, review r2 F5) _type_name / _class_name return the class name exactly as type's getter
+                      gives it (no str.__str__ copy), so a str subclass name runs its own __format__ in the texts (J12 str-names)
 """
 
 from __future__ import annotations
@@ -65,11 +67,17 @@ _RECORDS: weakref.WeakKeyDictionary[discord.Client, _Installed] = weakref.WeakKe
 
 
 def _type_name(obj: object) -> str:
-    return type.__dict__["__name__"].__get__(type(obj))
+    return _class_name(type(obj))
 
 
 def _class_name(cls: object) -> str:
-    return type.__dict__["__name__"].__get__(cls) if isinstance(cls, type) else _type_name(cls)
+    """A class's own name through type's C getter, copied to an exact str by ``str.__str__`` (r12: as HA-1's
+    ``_name_of``; a str subclass name runs none of its methods in the texts or in ``sorted``)."""
+    if not isinstance(cls, type):
+        return _type_name(cls)
+    if _v("name_uncopied"):  # the r11 shape: the getter's value as it is
+        return type.__dict__["__name__"].__get__(cls)
+    return str.__str__(type.__dict__["__name__"].__get__(cls))  # exact str copy: no app method runs (r12)
 
 
 def _entries(value: object) -> Any:

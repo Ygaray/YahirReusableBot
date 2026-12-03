@@ -7,7 +7,7 @@ variant = 'tb_kept', param = 'globals-check-records'
 
     @pytest.mark.parametrize("param", R10_PARAMS)
     @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded", "walk_first",
-                                         "tb_kept"])
+                                         "tb_kept", "cut_after"])
     def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
         """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
         inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
@@ -123,11 +123,11 @@ E
 E         Left contains 2 more items, first extra item: 'recorded[2].__traceback__.tb_frame.f_locals[tb].tb_frame.f_locals[state].interaction -> FakeInteraction'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:682: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:686: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:54:57 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 19:07:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[tb_kept-globals-check-records]
-1 failed, 9 passed, 421 deselected in 0.25s
+1 failed, 9 passed, 431 deselected in 0.29s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1
