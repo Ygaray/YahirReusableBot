@@ -1,4 +1,5 @@
-RESULT: PARTIAL (r2 fold: r12 (efc4e15) folds all 8 refs (7 fixes) per D-2868 and every script/probe/model run is as required, but the one plan-check pass r2c1 found ISSUES (0 BLOCKER, 3 WARNING, 3 INFO: R2C1-01 G4 per-tap state not red-first, R2C1-02 OOM3 sentence too wide, R2C1-03 guide section 6 pointers); not sealed, not forced, attempt aborted; open items go to the triager's item check)
+RESULT: PARTIAL (item-check fold r13: r13 (aeea5e1) folds the 5 ruled items (R2C1-01 one_token/G4 assert/PG4b/MP49, R2C1-02 OOM3 sentence, R2C1-03 guide pointers, INFO 04, INFO 06 str-sorted) with every script/probe/model run as required and both new reds assertion reds, but the one plan-check pass ic12c1 found ISSUES (0 BLOCKER, 3 WARNING: IC12-01 Task 1 selector misses G4, IC12-02 guide copy names plan anchor N-118, IC12-03 OOM2 guide copy points to plan Design 'The walk'); not sealed, not forced, attempt aborted, no seal file)
+(Previous first line, r2 fold: RESULT: PARTIAL (r2 fold: r12 (efc4e15) folds all 8 refs (7 fixes) per D-2868 and every script/probe/model run is as required, but the one plan-check pass r2c1 found ISSUES (0 BLOCKER, 3 WARNING, 3 INFO: R2C1-01 G4 per-tap state not red-first, R2C1-02 OOM3 sentence too wide, R2C1-03 guide section 6 pointers); not sealed, not forced, attempt aborted; open items go to the triager's item check). Superseded by the item-check fold (r13) below.)
 
 (Previous first line, item-check fold: RESULT: DONE (item-check fold: r11 (cd5546d) applies the lead's 2-line fix (str.__str__ copy in _name_of, tb = None before the _detach walk) with R9 name-str-subclass / R10 globals-check-records, red variants name_uncopied / tb_kept, MP45 / MP46, the Out of model 3 -> 14 sentence and the :637 nit; fresh check round ic1 PASSED (0 BLOCKER, 0 WARNING, 5 INFO); plan sealed, seal file committed). Superseded by the r2 review fold below.)
 
@@ -1027,3 +1028,100 @@ Start 18:55Z; r12 committed ~19:13Z; r2c1 done ~19:22Z; report ~19:23Z (~28 min)
 | planner r12 | opus | 293,501 | 71 | 14.3 min |
 | checker r2c1 | opus | 176,090 | 47 | 8.6 min |
 | total | | 469,591 | 118 | |
+
+## Item-check fold (r13)
+
+Scheduled step: ONE planner revision (r13) of exactly the lead's ruling on the triager's item check of 8906ad43
+(R2C1-01..03 + INFO 04/06), the plan scripts and the lead's model on the r13 sketch, ONE fresh plan-checker pass
+(D-2861, no revise or re-check loop), seal only if clean. Plan only: no library code, no tests under `tests/`. Input
+saved verbatim (host path line replaced, as given) at
+`.planning/quick/261202-8y5-ha1-tapcontext/review-ic-r12/itemcheck-8906ad43.md`; ruling quoted verbatim in
+`BRIEF-IC12.md` (planner) and `CHECKER-BRIEF-IC12.md`.
+
+### Result
+PARTIAL. r13 (aeea5e1) folds all 5 ruled items; every script exits as required; the model on r13 is byte-equal to
+`run-fix.txt`. The one checker pass ic12c1 returned ISSUES FOUND (0 BLOCKER, 3 WARNING, 0 INFO), so r13 is NOT sealed:
+not forced, open items in `PLAN-CHECK.md`, attempt aborted, no seal file (no seal path / sha256).
+
+### HEADs
+- YahirReusableBot-cloud `cloud/hub-ha1-tapcontext`, fast-forward from 8906ad43: ba2627c (item-check input +
+  `BRIEF-IC12.md`); f209a97 (`CHECKER-BRIEF-IC12.md`); aeea5e1 r13; the next commit (the pushed HEAD) carries
+  `PLAN-CHECK-ic12c1.md`, `PLAN-CHECK.md`, the question and this report.
+- yahir-rig: master e8ae22dfbc8c442c96f5e635dede02b69824bb4f (read-only; `docs/triage/precheck-redruns.py`; `YAHIR_RIG`
+  exported for every plan script).
+- yahir-gsd: origin/personal 53c2638326c3a2bdb50379b7d9667204054b9af5 (`npm ci` + `npm run build:lib` local only;
+  gsd-core 1.13.0, runtime-identity ok).
+
+### Items -> what changed (plan lines at aeea5e1) and red run
+| item | changed | red run |
+|---|---|---|
+| R2C1-01 | `tap_sketch.py` variant `one_token` (`_open_tap`: `tap._token = 1 if _v("one_token") else next(_TAP_TOKENS)`, :544). G4 parametrized over contract/one_token, with `assert len(a.response.calls) == 1 and len(b.response.calls) == 1` (message `G4: two open taps did not each get one ack: response calls per tap=...`) before indexing (test_ha1_probe.py:1327-1328). PG4b :616; PG4 cell `-k "... and contract"` :645; G4 build row back in the red-first set :686; MP49 :751 (`_open_tap` assigns a fixed token; rows `G4`; reason `G4: two open taps did not each get one ack`); (B) note :659-660 (only G3 post-GREEN); guard table (G3 only), Task 1/2 files/behavior/action/done, Design :270, Sizing, log. | `red-probes/runs/G4-one_token.txt`: exit 1; FAILED `test_g4_two_taps_get_their_own_clone_and_message[one_token]` only; `E AssertionError: G4: two open taps did not each get one ack: response calls per tap=(0, 1)` (assertion red, T-6620 clean; precheck exit 0) |
+| R2C1-02 | Out of model 3 :789-795: "One that app code the hub calls inside its own steps raises (formatting, the frame check's `__eq__` in `_detach`'s walk, a log processor `_quiet_log` calls) is item 14"; rest kept (catch `Exception` only, none widened, cancellation propagates); a non-deliberate one (a KeyboardInterrupt landing in a log processor) still propagates (item 3). No "on purpose". The docstring list and guide copy take the list verbatim. | n/a (text) |
+| R2C1-03 | Task 3 guide copy only (:523): list opens "Out of model, slot buttons and `registration_proof` (items 1-14; N-118 continues it with 9-13)"; item 6 "HA-2's `registration_proof` (subsection N-118) has its own items 9-13"; item 7 "(v2's own Out of model list in this guide)". Plan's own list unchanged. (Checker: IC12-02, IC12-03.) | n/a (text) |
+| INFO 04 | Truth :34 carries "(on the walk's edges; Out of model 2)". | n/a (text) |
+| INFO 06 | New J12 param `str-sorted` (sibling of `str-names`, kept for the view path N-136): two dynamic item classes `_RecDynA`/`_RecDynB` named by `_RecName`, no named view. Contract green (`dynamic items: 2 registered (RecDynA, RecDynB)`). MP48 rows add `J12[str-sorted]`; HA-2 text :455, ask map :480. | `runs/J12-name_uncopied.txt` (PJ12e) re-saved: exit 1; FAILED `[name_uncopied-str-names]`, `[name_uncopied-str-sorted]`; first `E AssertionError: J12: building the proof's text ran a method of a class name (str-names): ['__format__', '__format__', '__format__', '__format__']` (unchanged quote); str-sorted's own: `... (str-sorted): ['__lt__', '__format__', '__format__', '__format__']` (`sorted` ran `__lt__` first) |
+| side effect | All P runs re-saved (77 files; line numbers, counts, J11 thread ids only); PJ11 quote updated; 0 quote/first-E mismatches. | |
+
+Totals: 93 build rows (49 MPs), 143 anchors, 123 Mandated lines; precheck 154 rows / 88 build.
+
+### Script outputs (orchestrator re-run at aeea5e1; ic12c1 re-ran them equal; full outputs in check-inputs.txt)
+- `anchor-sweep.sh` plan mode: exit 0, `# 143 sed rows, 0 failing`; `--build`: exit 1, `# 143 sed rows, 133 failing` (by design).
+- `change-list.sh`: exit 0, `# 14 files covered, 0 omission(s)`.
+- `selftest.sh`: exit 0, `# selftest: every planted failure caught, every control clean`.
+- `redruns.sh check '^P'`: exit 0, `# 66 red row(s), 6 guard row(s) selected, 0 failing` (all rows: exit 1, 93 failing, build files absent, by design).
+- `python3 $YAHIR_RIG/docs/triage/precheck-redruns.py check <PLAN> --json`: exit 0, `{"q2": [], "rows": 154, "build": 88}` (no separate redruns check mode; `--build` exit 1 by design).
+- `boundary_probe.py` (contract): exit 0, `# contract: 0 cell(s) not as the plan states: []`. `frames_probe.py` exit 0; `sweep_probe.py` exit 0, `# 12 cells, 0 not as the plan states`.
+- HA-1 probe file: before (r12) 441 cases, 162 failed, 279 passed; after **442 cases, 163 failed, 279 passed**; `-k contract` 156 -> 157 passed.
+  HA-2 probe file: before 71 cases, 24 failed, 47 passed; after **77 cases, 25 failed, 52 passed** (contract 22 -> 23).
+
+### model.py on the r13 sketch (`python3 -I review-ic-r10/model/model.py <copy dir>`; exit 0)
+Byte-identical to `review-ic-r10/model/run-fix.txt` (`cmp` equal, orchestrator and checker): 0 real walker hits; only
+the known stub artifact `f_locals[frame].f_locals[kit]` (Out of model 1).
+
+### Check round ic12c1 (fresh, general-purpose, model opus, read agents/gsd-plan-checker.md first; one pass)
+VERDICT: ISSUES FOUND (0 BLOCKER, 3 WARNING, 0 INFO) (`PLAN-CHECK-ic12c1.md`). All 5 ruled items present and verified
+(PG4b re-run equal, assertion red; J12 str-sorted red by its own assertion with `__lt__` first; counts, Sizing, model,
+scripts, S-489 grep clean). R2C1-01..04, 06 closed.
+- IC12-01 WARNING: Task 1 `<verify>`/`<done>` (:505, :507) still check `'^(R|H|G[12]|S|V|J)'`, which misses G4 (now a Task 1 red-first row; 43 saved, 42 checked). Fix: `'^(R|H|G[124]|S|V|J)'` in both. (Orchestrator confirmed by grep.)
+- IC12-02 WARNING: the guide copy (:523) names the plan-only anchor "N-118" (opener and item 6); EXTENSION-GUIDE.md has no N-118. Fix: name the heading `Registration proof (HA-2, 0.5.0)`. (This wording came from the ruling itself.)
+- IC12-03 WARNING: Out of model item 2 (:782), copied into guide section 6, points to the plan's Design "The walk" (:283), not carried by section 6 (same class as R2C1-03, since r12). Fix: in the guide copy item 2's parenthetical reads "(r6, B1)", or section 6 adds "The walk".
+
+### Seal
+NOT SEALED (D-2861: not forced). GSD gate: plan-open attempt dc78e1e0911da115cc7e62bfb599b9b6 (no prior seal to
+remove), plan-check-record cycle 1 begin (over aeea5e1) / finish `issues` (0 blockers, 3 warnings), plan-abort with the
+ic12c1 reason; plan-seal not run, so there is no `.gsd-stage-plan.done.json` to commit (no seal path / sha256). Plan
+sha256 at r13: 766f8b72102efdfa9eb60d95aa011d710296cd4fc9e40b103015496be64d726f. `.git/info/exclude` holds only
+`*.lock` and `.gsd-plan-check*`; the attempt's open record was never committed.
+
+### Plan size and hours
+`261202-8y5-PLAN.md`: 1,273 lines, 204,520 bytes (r12: 1,262 / 202,396; +2,124 B). Build 13.5-14 agent-hours (Task 2
+~8 h with MP49). Evidence: 77 probe run files (9,971 lines).
+
+### Questions
+One appended to QUESTIONS-hub-ha1.md ("Proceeding on the recommendations unless you say"): HA-IC3-Q1 (route for the
+three ic12c1 text WARNINGs: recommendation, item check, then one small fold + one checker pass + seal).
+
+### Deviations
+1. Not sealed: the single checker pass found 3 WARNINGs; per D-2861 no revise or re-check loop was run.
+2. INFO 06 went as a sibling case `str-sorted` (planner's call), not a change to `str-names`, so N-136's view path stays covered.
+3. IC12-02 is caused by wording the ruling prescribed ("subsection N-118"); applied as ruled.
+
+### S-489 wording grep
+`bypass|rogue|hostile|attack|exploit|malicious|leak` over every added plan/probe line: 0 hits (orchestrator and
+ic12c1). Hits only in verbatim review inputs and briefs quoting the rule.
+
+### gitleaks
+gitleaks 8.30.1 from the official GitHub release tarball (linux x64), sha256
+551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb checked OK against `gitleaks_8.30.1_checksums.txt`;
+`gitleaks version` -> 8.30.1 before any fold work. `gitleaks detect --source . --log-opts=8906ad43..HEAD`: `no leaks
+found` before each push (f209a97, aeea5e1) and again on the commit carrying this report.
+
+### Wall time
+Start 19:38Z; r13 committed ~19:51Z; ic12c1 done ~19:54Z; report ~19:56Z (~18 min).
+
+### Tokens (subagents, as reported by the harness; the orchestrator's own count is not visible)
+| agent | model | tokens | tool uses | wall |
+|---|---|---|---|---|
+| planner r13 | opus | 176,771 | 57 | 8.8 min |
+| checker ic12c1 | opus | 149,034 | 24 | 4.1 min |
+| total | | 325,805 | 81 | |
