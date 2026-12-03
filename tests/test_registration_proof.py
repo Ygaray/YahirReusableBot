@@ -496,6 +496,50 @@ def test_j13_result_is_text_only() -> None:
     assert len(got) >= 7 and all(type(e) is str for e in got), f"J13: an entry is not an exact str: {got!r}"
 
 
+# ------------------------------------------------------------------ J14 the order of the entries (code r1 fold, F3)
+
+J14_KINDS = ("view store", "dynamic items", "event attribute", "listener", "extra_events listener")
+
+
+def _j14_kind_and_name(entry: str) -> tuple[str, str]:
+    """(kind, name): the kind is the entry's label (the longest that prefixes it); the name is the word after a kind
+    3/4 label, or the whole text for the view store and dynamic items."""
+    kind = max((k for k in J14_KINDS if entry.startswith(k + " ") or entry.startswith(k + ":")), key=len)
+    if kind in ("view store", "dynamic items"):
+        return kind, entry
+    return kind, entry[len(kind) + 1:].split(":", 1)[0]
+
+
+def test_j14_entries_are_sorted_by_name_within_each_kind() -> None:
+    """Code r1 fold (D-2883, F3): the entries come out kind by kind (view store, dynamic items, event attribute,
+    listener, extra_events listener) and, within each kind, sorted by name (kinds 3 and 4: extra, missing and changed
+    names interleaved in name order; view store: by the entry's text)."""
+    reg = _reg()
+
+    def plant(client: Any) -> None:  # several entries of each kind, planted in an order that is not sorted
+        client._connection.store_view(_kit().build_render_view(), 9999)
+        client._connection.store_view(_kit().build_render_view(), 1111)
+        client.add_view(_plain_view())
+        client.on_zeta = _h
+        client.on_message = on_message
+        del client.on_disconnect
+        client.on_alpha = _h
+        loop = asyncio.get_running_loop()
+        client._listeners.setdefault("zeta", []).append(_waiter(loop))
+        client._listeners.setdefault("alpha", []).append(_waiter(loop))
+
+    _c, got = _proof_after(reg, plant)
+    keyed = [_j14_kind_and_name(e) for e in got]
+    kinds = [k for k, _n in keyed]
+    assert kinds == sorted(kinds, key=J14_KINDS.index), (
+        f"J14: the proof's entries are not grouped kind by kind in the stated order: {got!r}")
+    per_kind = {k: [n for kk, n in keyed if kk == k] for k in J14_KINDS}
+    assert all(names == sorted(names) for names in per_kind.values()), (
+        f"J14: the proof's entries are not sorted by name within each kind: {per_kind!r}")
+    assert len(per_kind["view store"]) >= 3 and len(per_kind["event attribute"]) == 4 and len(per_kind["listener"]) == 2, (
+        f"J14: not every planted entry was reported: {got!r}")
+
+
 # ------------------------------------------------------------------ S2 the package export
 
 
