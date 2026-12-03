@@ -1,0 +1,139 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py -k "test_j12_fresh_fails_closed and name_uncopied"
+....FF                                                                   [100%]
+=================================== FAILURES ===================================
+_____________ test_j12_fresh_fails_closed[name_uncopied-str-names] _____________
+
+variant = 'name_uncopied', param = 'str-names'
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7fc6b0a09cd0>, <test_ha2_probe.LoopThread object at 0x7fc6b0a08770>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc6b09ad8c0>
+
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
+    @pytest.mark.parametrize("variant", ["contract", "empty_on_timeout", "empty_on_stopped", "raise_through", "no_proof_guard",
+                                         "name_uncopied"])
+    def test_j12_fresh_fails_closed(variant: str, param: str, bot: Any, monkeypatch: Any) -> None:
+        """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
+        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs.
+        (r13) ``str-sorted``: two dynamic item classes named by ``_RecName`` and no named view, so ``sorted`` compares
+        str-subclass names; the one entry lists both and no method of a name runs."""
+        sk, bt, lt, _k = bot
+        use(variant)
+        NAME_RAN.clear()
+        _setup_on_loop(bt, lt)
+        want = {"timeout": "proof unavailable: timeout", "stopped": "proof unavailable: bot loop not running",
+                "raises": "proof unavailable: raised RuntimeError", "body-raises": "proof unavailable: raised RuntimeError",
+                "str-names": "view store: a NamedView for message 4242 is not the kit build_client was given or one of its "
+                             "clones", "str-sorted": "dynamic items: 2 registered (RecDynA, RecDynB)"}[param]
+    
+        def boom(_c: Any) -> list[str]:
+            raise RuntimeError("synthetic")
+    
+        if param == "timeout":
+            lt.loop.call_soon_threadsafe(time.sleep, 0.6)  # the bot loop is busy past the timeout
+        elif param == "stopped":
+            lt.stop()
+        elif param == "raises":
+            monkeypatch.setattr(sk, "registration_proof", boom)
+        elif param == "str-names":
+            lt.run(_file_named_view(bt._client))
+        elif param == "str-sorted":
+            bt._client.add_dynamic_items(_RecDynB, _RecDynA)
+        else:
+            monkeypatch.setattr(sk, "_prove", boom)
+        try:
+            if param == "body-raises":
+                got = lt.run(_proof_async(sk, bt))
+            else:
+                got = sk.registration_mismatches(bt, fresh=True, timeout=0.2)
+        except Exception as exc:  # noqa: BLE001 - the row's own failure
+            if not NAME_RAN:  # r12: a str-subclass name ran: reported below, outside this block, unformatted
+                raise AssertionError(f"J12: the proof raised to the caller ({param}): {type(exc).__name__}") from None
+            got = None
+        finally:
+            if param == "timeout":
+                time.sleep(0.5)
+>       _no_name_method_ran(param)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:484: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+param = 'str-names'
+
+    def _no_name_method_ran(param: str) -> None:
+>       assert not NAME_RAN, f"J12: building the proof's text ran a method of a class name ({param}): {NAME_RAN}"
+E       AssertionError: J12: building the proof's text ran a method of a class name (str-names): ['__format__', '__format__', '__format__', '__format__']
+E       assert not ['__format__', '__format__', '__format__', '__format__']
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:437: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 19:46:00 [info     ] persistent view registered     custom_ids=['gx:go']
+____________ test_j12_fresh_fails_closed[name_uncopied-str-sorted] _____________
+
+variant = 'name_uncopied', param = 'str-sorted'
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7fc6b0060170>, <test_ha2_probe.LoopThread object at 0x7fc6b097ac30>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc6b0976c50>
+
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
+    @pytest.mark.parametrize("variant", ["contract", "empty_on_timeout", "empty_on_stopped", "raise_through", "no_proof_guard",
+                                         "name_uncopied"])
+    def test_j12_fresh_fails_closed(variant: str, param: str, bot: Any, monkeypatch: Any) -> None:
+        """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
+        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs.
+        (r13) ``str-sorted``: two dynamic item classes named by ``_RecName`` and no named view, so ``sorted`` compares
+        str-subclass names; the one entry lists both and no method of a name runs."""
+        sk, bt, lt, _k = bot
+        use(variant)
+        NAME_RAN.clear()
+        _setup_on_loop(bt, lt)
+        want = {"timeout": "proof unavailable: timeout", "stopped": "proof unavailable: bot loop not running",
+                "raises": "proof unavailable: raised RuntimeError", "body-raises": "proof unavailable: raised RuntimeError",
+                "str-names": "view store: a NamedView for message 4242 is not the kit build_client was given or one of its "
+                             "clones", "str-sorted": "dynamic items: 2 registered (RecDynA, RecDynB)"}[param]
+    
+        def boom(_c: Any) -> list[str]:
+            raise RuntimeError("synthetic")
+    
+        if param == "timeout":
+            lt.loop.call_soon_threadsafe(time.sleep, 0.6)  # the bot loop is busy past the timeout
+        elif param == "stopped":
+            lt.stop()
+        elif param == "raises":
+            monkeypatch.setattr(sk, "registration_proof", boom)
+        elif param == "str-names":
+            lt.run(_file_named_view(bt._client))
+        elif param == "str-sorted":
+            bt._client.add_dynamic_items(_RecDynB, _RecDynA)
+        else:
+            monkeypatch.setattr(sk, "_prove", boom)
+        try:
+            if param == "body-raises":
+                got = lt.run(_proof_async(sk, bt))
+            else:
+                got = sk.registration_mismatches(bt, fresh=True, timeout=0.2)
+        except Exception as exc:  # noqa: BLE001 - the row's own failure
+            if not NAME_RAN:  # r12: a str-subclass name ran: reported below, outside this block, unformatted
+                raise AssertionError(f"J12: the proof raised to the caller ({param}): {type(exc).__name__}") from None
+            got = None
+        finally:
+            if param == "timeout":
+                time.sleep(0.5)
+>       _no_name_method_ran(param)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:484: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+param = 'str-sorted'
+
+    def _no_name_method_ran(param: str) -> None:
+>       assert not NAME_RAN, f"J12: building the proof's text ran a method of a class name ({param}): {NAME_RAN}"
+E       AssertionError: J12: building the proof's text ran a method of a class name (str-sorted): ['__lt__', '__format__', '__format__', '__format__']
+E       assert not ['__lt__', '__format__', '__format__', '__format__']
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:437: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 19:46:00 [info     ] persistent view registered     custom_ids=['gx:go']
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[name_uncopied-str-names]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[name_uncopied-str-sorted]
+2 failed, 4 passed, 71 deselected in 0.90s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

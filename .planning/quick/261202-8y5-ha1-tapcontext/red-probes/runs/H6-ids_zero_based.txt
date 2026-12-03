@@ -1,0 +1,30 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_h6_custom_ids_and_five_per_row and ids_zero_based"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_h6_custom_ids_and_five_per_row[ids_zero_based] ______________
+
+variant = 'ids_zero_based'
+
+    @pytest.mark.parametrize("variant", ["contract", "ids_zero_based"])
+    def test_h6_custom_ids_and_five_per_row(variant: str) -> None:
+        sk = use(variant)
+    
+        async def main() -> list[tuple[str, int]]:
+            kit = _kit(sk, _never, count=12)
+            return [(c.custom_id, c.row) for c in kit.children]
+    
+        got = asyncio.run(main())
+        ids = [c for c, _r in got]
+>       assert ids == [h.custom_id(i) for i in range(1, 13)], f"H6: custom ids are not marker+prefix+i for i=1..count: {ids}"
+E       AssertionError: H6: custom ids are not marker+prefix+i for i=1..count: ['gx:s:0', 'gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:s:10', 'gx:s:11']
+E       assert ['gx:s:0', 'g...'gx:s:5', ...] == ['gx:s:1', 'g...'gx:s:6', ...]
+E         
+E         At index 0 diff: 'gx:s:0' != 'gx:s:1'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:975: AssertionError
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h6_custom_ids_and_five_per_row[ids_zero_based]
+1 failed, 441 deselected in 0.19s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

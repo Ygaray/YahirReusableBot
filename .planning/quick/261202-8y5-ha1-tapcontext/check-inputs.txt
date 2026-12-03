@@ -1,0 +1,1010 @@
+# check inputs — quick 261202-8y5 (HA-1 + HA-2) plan head r13 (item-check fold of 8906ad43: R2C1-01..03, INFO 04, 06) = this task dir's working tree
+# (uncommitted; the orchestrator commits it). Every output below was produced by running the command shown, from the
+# hub checkout /home/user/YahirReusableBot-cloud, with YAHIR_RIG=/home/user/yahir-rig (master e8ae22d), at 2026-12-03T19:48Z. selftest.sh tests the task
+# dir's working copy against a scratch export of HEAD (git archive; nothing written outside its temp dir).
+
+## 1. anchor-sweep.sh (plan mode: base 15d2c8451 + v2 mandated lines + HA-1/HA-2 mandated lines)
+
+```
+$ bash .planning/quick/261202-8y5-ha1-tapcontext/anchor-sweep.sh
+K-1	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-2	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-3	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-4	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-5	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+V-1	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+V-2	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+V-3	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+V-4	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+V-5	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+V-6	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+V-7	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+V-8	tests/test_panel_view_sites.py	1 changed	ok
+V-9	tests/test_panel_view_sites.py	1 changed	ok
+N-1	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-2	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-3	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-4	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-5	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-6	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-7	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-8	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-9	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-10	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-11	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-12	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-13	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-14	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-15	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-16	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-17	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-18	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-19	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-20	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-21	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-22	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-23	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-24	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+N-25	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+N-26	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+N-27	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+N-28	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+N-29	tests/test_panel_view_sites.py	1 changed	ok
+N-30	tests/test_panel_view_sites.py	1 changed	ok
+N-31	tests/test_panel_view_sites.py	1 changed	ok
+N-32	pyproject.toml	1 changed	ok
+N-33	CHANGELOG.md	1 changed	ok
+N-34	CHANGELOG.md	1 changed	ok
+N-35	CHANGELOG.md	1 changed	ok
+N-36	CHANGELOG.md	1 changed	ok
+N-37	EXTENSION-GUIDE.md	1 changed	ok
+N-38	tests/test_tap_context.py	1 changed	ok
+N-39	tests/test_tap_context.py	1 changed	ok
+N-40	tests/test_tap_context.py	1 changed	ok
+N-41	tests/test_tap_context.py	1 changed	ok
+N-42	tests/test_tap_context.py	1 changed	ok
+N-43	tests/test_tap_context.py	1 changed	ok
+N-44	tests/test_tap_context.py	1 changed	ok
+N-45	tests/test_tap_context.py	1 changed	ok
+N-46	tests/test_tap_context.py	1 changed	ok
+N-47	tests/test_tap_context.py	1 changed	ok
+N-48	tests/test_tap_context.py	1 changed	ok
+N-49	tests/test_tap_context.py	1 changed	ok
+N-50	tests/test_tap_context.py	1 changed	ok
+N-51	tests/test_tap_context.py	1 changed	ok
+N-52	tests/test_tap_context.py	1 changed	ok
+N-53	tests/test_tap_context.py	1 changed	ok
+N-54	tests/test_tap_context.py	1 changed	ok
+N-55	tests/test_tap_context.py	1 changed	ok
+N-56	tests/test_tap_context.py	1 changed	ok
+N-57	tests/test_tap_context.py	1 changed	ok
+N-58	tests/test_tap_context.py	1 changed	ok
+N-59	tests/test_tap_context.py	1 changed	ok
+N-60	tests/test_tap_context.py	1 changed	ok
+N-61	tests/test_tap_context.py	1 changed	ok
+N-62	tests/test_tap_context.py	1 changed	ok
+N-63	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-64	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-65	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-66	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-67	EXTENSION-GUIDE.md	1 changed	ok
+N-68	tests/test_tap_context.py	1 changed	ok
+N-69	tests/test_tap_context.py	1 changed	ok
+N-70	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-71	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-72	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-73	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-74	tests/test_tap_context.py	1 changed	ok
+N-75	yahir_reusable_bot/discord/slots.py	1 changed	ok
+K-6	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-7	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-8	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+K-9	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+K-10	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+V-10	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+N-76	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-77	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-78	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-79	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-80	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-81	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-82	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-83	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-84	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-85	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-86	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-87	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-88	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-89	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-90	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-91	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-92	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-93	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-94	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+N-95	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+N-96	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+N-97	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+N-98	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+N-99	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+N-100	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+N-101	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+N-102	tests/test_registration_proof.py	1 changed	ok
+N-116	CHANGELOG.md	1 changed	ok
+N-117	CHANGELOG.md	1 changed	ok
+N-118	EXTENSION-GUIDE.md	1 changed	ok
+N-119	EXTENSION-GUIDE.md	1 changed	ok
+N-120	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-121	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-122	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-123	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-124	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-125	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-126	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-127	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-128	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-129	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-130	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-131	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-132	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-133	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-134	yahir_reusable_bot/discord/slots.py	1 changed	ok
+N-135	yahir_reusable_bot/discord/registration.py	1 changed	ok
+N-136	yahir_reusable_bot/discord/registration.py	1 changed	ok
+# 143 sed rows, 0 failing; mode: plan (base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)
+exit: 0
+```
+
+## 1b. anchor-sweep.sh --build at this head (v2, HA-1, HA-2 not built: fails by design; the v2 rows are the build gate)
+
+```
+$ bash .planning/quick/261202-8y5-ha1-tapcontext/anchor-sweep.sh --build
+K-1	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-2	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-3	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-4	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-5	yahir_reusable_bot/discord/__init__.py	1 changed	ok
+V-1	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+V-2	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+V-3	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+V-4	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+V-5	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
+V-6	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+V-7	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+V-8	tests/test_panel_view_sites.py	0 changed	ANCHOR
+V-9	tests/test_panel_view_sites.py	0 changed	ANCHOR
+N-1	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-2	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-3	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-4	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-5	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-6	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-7	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-8	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-9	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-10	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-11	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-12	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-13	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-14	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-15	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-16	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-17	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-18	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-19	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-20	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-21	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-22	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-23	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-24	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+N-25	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+N-26	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+N-27	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+N-28	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+N-29	tests/test_panel_view_sites.py	0 changed	ANCHOR
+N-30	tests/test_panel_view_sites.py	0 changed	ANCHOR
+N-31	tests/test_panel_view_sites.py	0 changed	ANCHOR
+N-32	pyproject.toml	0 changed	ANCHOR (base line still present x1)
+N-33	CHANGELOG.md	0 changed	ANCHOR
+N-34	CHANGELOG.md	0 changed	ANCHOR
+N-35	CHANGELOG.md	0 changed	ANCHOR
+N-36	CHANGELOG.md	0 changed	ANCHOR
+N-37	EXTENSION-GUIDE.md	0 changed	ANCHOR
+N-38	tests/test_tap_context.py	0 changed	ANCHOR
+N-39	tests/test_tap_context.py	0 changed	ANCHOR
+N-40	tests/test_tap_context.py	0 changed	ANCHOR
+N-41	tests/test_tap_context.py	0 changed	ANCHOR
+N-42	tests/test_tap_context.py	0 changed	ANCHOR
+N-43	tests/test_tap_context.py	0 changed	ANCHOR
+N-44	tests/test_tap_context.py	0 changed	ANCHOR
+N-45	tests/test_tap_context.py	0 changed	ANCHOR
+N-46	tests/test_tap_context.py	0 changed	ANCHOR
+N-47	tests/test_tap_context.py	0 changed	ANCHOR
+N-48	tests/test_tap_context.py	0 changed	ANCHOR
+N-49	tests/test_tap_context.py	0 changed	ANCHOR
+N-50	tests/test_tap_context.py	0 changed	ANCHOR
+N-51	tests/test_tap_context.py	0 changed	ANCHOR
+N-52	tests/test_tap_context.py	0 changed	ANCHOR
+N-53	tests/test_tap_context.py	0 changed	ANCHOR
+N-54	tests/test_tap_context.py	0 changed	ANCHOR
+N-55	tests/test_tap_context.py	0 changed	ANCHOR
+N-56	tests/test_tap_context.py	0 changed	ANCHOR
+N-57	tests/test_tap_context.py	0 changed	ANCHOR
+N-58	tests/test_tap_context.py	0 changed	ANCHOR
+N-59	tests/test_tap_context.py	0 changed	ANCHOR
+N-60	tests/test_tap_context.py	0 changed	ANCHOR
+N-61	tests/test_tap_context.py	0 changed	ANCHOR
+N-62	tests/test_tap_context.py	0 changed	ANCHOR
+N-63	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-64	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-65	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-66	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-67	EXTENSION-GUIDE.md	0 changed	ANCHOR
+N-68	tests/test_tap_context.py	0 changed	ANCHOR
+N-69	tests/test_tap_context.py	0 changed	ANCHOR
+N-70	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-71	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-72	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-73	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-74	tests/test_tap_context.py	0 changed	ANCHOR
+N-75	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+K-6	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-7	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+K-8	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+K-9	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+K-10	yahir_reusable_bot/discord/gateway.py	1 changed	ok
+V-10	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+N-76	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-77	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-78	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-79	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-80	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-81	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-82	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-83	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-84	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-85	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-86	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-87	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-88	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-89	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-90	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-91	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-92	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-93	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-94	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+N-95	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+N-96	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+N-97	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+N-98	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR
+N-99	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+N-100	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+N-101	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
+N-102	tests/test_registration_proof.py	0 changed	ANCHOR
+N-116	CHANGELOG.md	0 changed	ANCHOR
+N-117	CHANGELOG.md	0 changed	ANCHOR
+N-118	EXTENSION-GUIDE.md	0 changed	ANCHOR
+N-119	EXTENSION-GUIDE.md	0 changed	ANCHOR
+N-120	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-121	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-122	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-123	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-124	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-125	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-126	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-127	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-128	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-129	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-130	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-131	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-132	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-133	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-134	yahir_reusable_bot/discord/slots.py	0 changed	ANCHOR
+N-135	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+N-136	yahir_reusable_bot/discord/registration.py	0 changed	ANCHOR
+# 143 sed rows, 133 failing; mode: --build (real files)
+exit: 1
+```
+
+## 2. change-list.sh
+
+```
+$ bash .planning/quick/261202-8y5-ha1-tapcontext/change-list.sh
+# change list — 17 derived names, 14 files hit, 22 exact paths in Change scope cells
+# spellings: mod = module.name, alias = alias.name, import = bare name in a file that imports it, word = whole word
+slot_contributor	owner: -	0 file(s)	(no hit: new or doc-only name)
+TapContext	owner: -	0 file(s)	(no hit: new or doc-only name)
+TapError	owner: -	0 file(s)	(no hit: new or doc-only name)
+SlotLabels	owner: -	0 file(s)	(no hit: new or doc-only name)
+OnTap	owner: -	0 file(s)	(no hit: new or doc-only name)
+ItemContributor	owner: yahir_reusable_bot.discord.panelkit	1 file(s)	yahir_reusable_bot/discord/panelkit.py[word]
+build_render_view	owner: -	9 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_clone_gate.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], tests/test_summon_panel_factory_type.py[word], yahir_reusable_bot/discord/__init__.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+_bindable	owner: -	0 file(s)	(no hit: new or doc-only name)
+EXPECTED_BIND_SITES	owner: -	0 file(s)	(no hit: new or doc-only name)
+registration_proof	owner: -	0 file(s)	(no hit: new or doc-only name)
+registration_mismatches	owner: -	0 file(s)	(no hit: new or doc-only name)
+_record_installed	owner: -	0 file(s)	(no hit: new or doc-only name)
+_keep_proof	owner: -	0 file(s)	(no hit: new or doc-only name)
+_mismatches	owner: -	0 file(s)	(no hit: new or doc-only name)
+build_client	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.gateway	12 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], scripts/new_consumer.py[word], tests/test_gateway.py[import,word], tests/test_gateway_offloop_view.py[import,word], tests/test_panel_gate_one_door.py[import,word], tests/test_panel_view_sites.py[word], tests/test_panelkit_dynamic_item_refusal.py[import,word], tests/test_reporting_hooks.py[import,word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+setup_hook	owner: -	8 file(s)	CHANGELOG.md[word], EXTENSION-GUIDE.md[word], tests/test_gateway_offloop_view.py[word], tests/test_panel_gate_one_door.py[word], tests/test_panel_view_sites.py[word], tests/test_panelkit_dynamic_item_refusal.py[word], yahir_reusable_bot/discord/gateway.py[word], yahir_reusable_bot/discord/panelkit.py[word]
+BotThread	owner: yahir_reusable_bot.discord, yahir_reusable_bot.discord.gateway	5 file(s)	CHANGELOG.md[word], tests/test_gateway.py[import,word], tests/test_panel_gate_one_door.py[word], yahir_reusable_bot/discord/__init__.py[import,word], yahir_reusable_bot/discord/gateway.py[word]
+# 14 files covered, 0 omission(s)
+exit: 0
+```
+
+## 3. selftest.sh
+
+```
+$ bash .planning/quick/261202-8y5-ha1-tapcontext/selftest.sh
+# selftest — scripts and plan from the working copy of .planning/quick/261202-8y5-ha1-tapcontext; tree = export of HEAD in /tmp/tmp.hi4AqOa2rs/wt
+ok     plan mode (base + v2 overlay + HA-1 mandated) (exit 0, shows /# [0-9]+ sed rows, 0 failing/)
+ok     plan mode without the v2 overlay (exit 1, shows /V-1	.*ANCHOR/)
+ok     --build at the unbuilt head (v2 rows) (exit 1, shows /V-1	.*ANCHOR/)
+ok     --build at the unbuilt head (HA-1 rows) (exit 1, shows /N-1	.*ANCHOR/)
+ok     change list (exit 0, shows / 0 omission/)
+ok     redruns check '^P' (saved probe runs) (exit 0, shows /red row\(s\), [0-9]+ guard row\(s\) selected, 0 failing/)
+ok     redruns check (every row), unbuilt (exit 1, shows /no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs//)
+ok     planted: drifted HA-1 mandated line (N-9) (exit 1, shows /^N-9	.*0 changed	ANCHOR/)
+ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
+ok     planted: drifted HA-2 mandated line (N-95) (exit 1, shows /^N-95	.*0 changed	ANCHOR/)
+ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
+ok     planted: drifted v2 mandated line (V-1) (exit 1, shows /^V-1	.*0 changed	ANCHOR/)
+ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
+ok     planted: drifted kept base line (K-2) (exit 1, shows /^K-2	.*0 changed	ANCHOR/)
+ok     planted: ... and only that row fails (exit 1, shows /sed rows, 1 failing/)
+ok     planted: replaced base line kept (N-32) (exit 1, shows /^N-32	.*1 changed	ANCHOR \(base line still present/)
+ok     planted: unlisted test names a new name (word) (exit 1, shows /OMISSION	tests/test_planted_word.py	.*slot_contributor\[word/)
+ok     planted: unlisted test uses alias.name (exit 1, shows /OMISSION	tests/test_planted_alias.py	.*ItemContributor\[alias/)
+ok     planted: unlisted bare import (renamed) (exit 1, shows /OMISSION	tests/test_planted_bare.py	.*ItemContributor\[(mod,|alias,)*import/)
+ok     planted: unlisted relative bare import (exit 1, shows /OMISSION	yahir_reusable_bot/discord/planted_rel.py	.*ItemContributor\[import/)
+ok     planted: unlisted test names an HA-2 name (exit 1, shows /OMISSION	tests/test_planted_ha2.py	.*registration_proof\[word/)
+ok     planted: basename-substring file (exit 1, shows /OMISSION	tests/slots.py	/)
+ok     planted: tests/test_panel_view_sites.py dropped from the table (exit 1, shows /OMISSION	tests/test_panel_view_sites.py	/)
+ok     planted: tests/test_panel_view_sites.py named by basename only (exit 1, shows /OMISSION	tests/test_panel_view_sites.py	/)
+ok     planted: tests/test_panel_view_sites.py named with a .bak suffix (exit 1, shows /OMISSION	tests/test_panel_view_sites.py	/)
+ok     fixture clean: plan mode with overlay (exit 0, shows /4 sed rows, 0 failing/)
+ok     fixture: v2 row needs the overlay (exit 1, shows /V-1	.*0 changed	ANCHOR/)
+ok     fixture: --build before any build (exit 1, shows /4 sed rows, 3 failing/)
+ok     fixture: --build after v2 only (HA-1 rows fail) (exit 1, shows /4 sed rows, 2 failing/)
+ok     fixture: --build after v2 and HA-1 (exit 0, shows /4 sed rows, 0 failing/)
+ok     fixture clean: change list (exit 0, shows / 0 omission/)
+ok     fixture: missing anchor (exit 1, shows /K-4	.*0 changed	ANCHOR/)
+ok     fixture: duplicate anchor (exit 1, shows /K-5	.*2 changed	ANCHOR/)
+ok     fixture: anchor file missing (exit 1, shows /K-6	.*0 changed	ANCHOR/)
+ok     fixture: map row with no parsable sed (exit 1, shows /K-7	-	0 changed	ANCHOR \(no parsable sed/)
+ok     fixture control: near-miss name not a hit (exit 0, shows / 0 omission/)
+ok     fixture: empty anchor map fails closed (exit 1, shows /# 0 sed rows/)
+ok     fixture: empty names fail closed (exit 1, shows /0 derived names/)
+ok     fixture: missing overlay file exits 2 (exit 2, shows /no overlay plan/)
+ok     fixture: check before any save (exit 1, shows /PR1	red	no saved file/)
+ok     fixture: list shows plan and build rows (exit 0, shows /^R5	red-runs/R5.txt	.*	red	build/)
+ok     fixture: saved runs pass (exit 0, shows /3 red row\(s\), 1 guard row\(s\) selected, 0 failing/)
+ok     fixture: ROWS filter selects the probe rows (exit 0, shows /1 red row\(s\), 1 guard row\(s\) selected, 0 failing/)
+ok     planted: red row whose run exits 0 (exit 1, shows /PR1	red	.*exit 0: not red/)
+ok     planted: red row that crashes (no summary) (exit 1, shows /PR1	red	.*is a crash/)
+ok     planted: CMD requoted in the header (exit 1, shows /PR1	red	.*is the output of .bash fx/red.sh -k 'test_one/)
+ok     planted: body crash WITH a pytest summary (exit 1, shows /PR1	red	.*test_one\[p1\] failed for another reason than predicted: ModuleNotFoundError/)
+ok     planted: MP file whose failures are in another row (exit 1, shows /MP1	red	.*listed row PR1\[p1\] has no FAILED id/)
+ok     planted: MP file, listed row red for another reason (exit 1, shows /MP1	red	.*test_one\[p1\] \(row PR1\[p1\]\) failed for another reason than the row's: ModuleNotFoundError/)
+ok     planted: MP marker with no reason to check (exit 1, shows /MP1	red	listed row PR1\[p1\]: no reason to check/)
+ok     planted: MP own reason matches no failure (r7) (exit 1, shows /MP1	red	.*the MP's own reason .R1: planted own reason. matches no failure/)
+ok     planted: MP marker per group, one group not red (exit 1, shows /MP1	red	.*listed row PR1\[p2\] has no FAILED id/)
+ok     planted: red row with no red marker (exit 1, shows /R5	red	no parsable red marker/)
+ok     planted: green guard whose run exits 1 (exit 1, shows /PG1	guard	.*must end .exit: 0./)
+ok     planted: build row with no file (exit 1, shows /R5	red	no saved file at red-runs/R5.txt/)
+ok     planted: a macro left in a cell (r6: none expanded) (exit 1, shows /PR1	red	no saved file at \{PRUNS\}/PR1.txt/)
+# selftest: every planted failure caught, every control clean
+exit: 0
+```
+
+## 4. redruns.sh check '^P' (the saved probe runs: HA-1 45 red + 5 guard, HA-2 21 red + 1 guard)
+
+```
+$ bash .planning/quick/261202-8y5-ha1-tapcontext/redruns.sh check '^P'
+# 66 red row(s), 6 guard row(s) selected, 0 failing
+exit: 0
+```
+
+## 4b. redruns.sh check (every row: the build rows' red-runs/ files do not exist yet, so it fails by design)
+
+```
+$ bash .planning/quick/261202-8y5-ha1-tapcontext/redruns.sh check
+R1	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R1.txt
+R2	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R2.txt
+R3	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R3.txt
+R4	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R4.txt
+R5	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R5.txt
+R6	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R6.txt
+R7	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R7.txt
+R8	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R8.txt
+R9	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R9.txt
+R10	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R10.txt
+H1	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H1.txt
+H2	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H2.txt
+H3	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H3.txt
+H4	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H4.txt
+H5	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H5.txt
+H6	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H6.txt
+H7	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H7.txt
+H8	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H8.txt
+H9	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H9.txt
+H10	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H10.txt
+H11	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H11.txt
+H12	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H12.txt
+G4	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G4.txt
+S1	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/S1.txt
+V40	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/V40.txt
+MP1	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP1.txt
+MP2	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP2.txt
+MP3	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP3.txt
+MP4	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP4.txt
+MP5	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP5.txt
+MP6	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP6.txt
+MP7	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP7.txt
+MP8	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP8.txt
+MP9	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP9.txt
+MP10	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP10.txt
+MP11	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP11.txt
+MP12	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP12.txt
+MP13	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP13.txt
+MP14	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP14.txt
+MP15	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP15.txt
+MP16	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP16.txt
+MP17	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP17.txt
+MP18	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP18.txt
+MP19	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP19.txt
+MP20	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP20.txt
+MP21	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP21.txt
+MP22	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP22.txt
+MP23	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP23.txt
+MP24	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP24.txt
+J1	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J1.txt
+J2	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J2.txt
+J3	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J3.txt
+J4	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J4.txt
+J5	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J5.txt
+J6	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J6.txt
+J7	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J7.txt
+J8	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J8.txt
+J9	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J9.txt
+J10	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J10.txt
+J11	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J11.txt
+J12	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J12.txt
+J13	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J13.txt
+S2	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/S2.txt
+MP25	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP25.txt
+MP26	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP26.txt
+MP27	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP27.txt
+MP28	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP28.txt
+MP29	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP29.txt
+MP30	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP30.txt
+MP31	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP31.txt
+MP32	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP32.txt
+MP33	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP33.txt
+MP34	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP34.txt
+MP35	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP35.txt
+MP36	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP36.txt
+MP37	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP37.txt
+MP38	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP38.txt
+MP39	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP39.txt
+MP40	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP40.txt
+MP41	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP41.txt
+MP42	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP42.txt
+MP43	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP43.txt
+MP44	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP44.txt
+MP45	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP45.txt
+MP46	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP46.txt
+MP47	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP47.txt
+MP48	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP48.txt
+MP49	red	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP49.txt
+G1	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G1.txt
+G2	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G2.txt
+V41	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/V41.txt
+V36	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/V36.txt
+G3	guard	no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G3.txt
+# 154 red row(s), 11 guard row(s) selected, 93 failing
+exit: 1
+```
+
+## 5. the HA-1 probe file on the sketch (exit 1 by design: the 163 failures are exactly variant cases and G2's r5_walker case)
+
+```
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py 2>&1 | grep -E '^(FAILED|[0-9]+ (passed|failed))'; exit ${PIPESTATUS[0]}
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r1_return_values[reach_return]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-ack-responded]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-ack-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-ack-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-finish_after_ack-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-finish_after_ack-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-finish_first-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-finish_first-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-reply_before-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-reply_after-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-ack-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-finish_after_ack-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-finish_first-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-reply_before-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r2_exception_args_and_attributes[carry_args-reply_after-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-ack-responded]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-ack-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-ack-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-finish_after_ack-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-finish_after_ack-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-finish_first-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-finish_first-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-reply_before-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-reply_after-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-ack-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-finish_after_ack-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-finish_first-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-reply_before-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r3_exception_context[reach_context-reply_after-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-ack-responded]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-ack-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-ack-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-finish_after_ack-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-finish_after_ack-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-finish_first-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-finish_first-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-reply_before-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-reply_after-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-ack-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-finish_after_ack-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-finish_first-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-reply_before-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r4_exception_cause[reach_cause-reply_after-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack-responded]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-finish_after_ack-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-finish_after_ack-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-finish_first-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-finish_first-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-finish_view-refused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-reply_before-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-reply_after-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-finish_after_reply-refused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-finish_after_ack-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-finish_first-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-reply_before-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-reply_after-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack_disabled-refused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack_embedkey-refused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack_embedvalue-refused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack_embeddepth-refused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r6_tap_attributes_and_on_tap_args[reach_attr]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r6_tap_attributes_and_on_tap_args[reach_closure]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r6_tap_attributes_and_on_tap_args[weak_key]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r6_tap_attributes_and_on_tap_args[labels_gets_kit]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r7_exception_leaving_on_tap[no_run_tap-on-tap-raises]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r7_exception_leaving_on_tap[no_run_tap-log-raises]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r7_exception_leaving_on_tap[log_unguarded-log-raises]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r8_exception_raised_by_labels[labels_direct]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[no_plain-content-str-subclass]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[no_plain-reply-str-subclass]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[labels_raw-labels-list-subclass]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[describe_str-exception-str-raises]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[describe_str-name-str-subclass]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[describe_unguarded-describe-int-over-limit]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[name_uncopied-name-str-subclass]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-registry]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-command-names]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-labels-map]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-emoji-map]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-rows-map]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-contributor]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-int-arg-over-limit]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-globals-check-raises]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-globals-check-records]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_clear-registry]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_clear-command-names]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_clear-labels-map]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_clear-emoji-map]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_clear-rows-map]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_clear-contributor]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_clear-int-arg-over-limit]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_clear-globals-check-raises]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_clear-globals-check-records]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[describe_unguarded-int-arg-over-limit]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[walk_first-globals-check-raises]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[walk_first-globals-check-records]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[tb_kept-globals-check-records]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[cut_after-globals-check-records]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h1_ack_binds_the_kits_disabled_clone[ack_plain_view]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h2_finish_after_ack_rebinds_the_ack_clone[finish_fresh-after-ack]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h2_finish_after_ack_rebinds_the_ack_clone[finish_fresh-after-finish-none]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h2_finish_after_ack_rebinds_the_ack_clone[clone_any_finish-after-finish-none]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h3_reply_ephemeral_before_and_after_ack[reply_response_only]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-ack-responded]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-ack-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-ack-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-finish_after_ack-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-finish_after_ack-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-finish_first-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-finish_first-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-reply_before-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-reply_after-http]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-ack-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-finish_after_ack-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-finish_first-bindrefused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-reply_before-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[raw_errors-reply_after-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[no_plain-finish_view-refused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[no_plain-ack_disabled-refused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[no_plain-ack_embedkey-refused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[no_plain-ack_embedvalue-refused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h4_failures_become_one_text_only_tap_error[no_plain-ack_embeddepth-refused]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_none_kept-ok]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-wrong-length]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-not-a-list]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-entry-not-tuple]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-primary-not-bool]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-empty-label]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h5_labels_shape[labels_unchecked-label-over-80]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-marker-empty]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-marker-blank]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-prefix-empty]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-count-0]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-count-26]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-count-bool]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-custom-id-over-100]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-labels-not-callable]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-on-tap-sync]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h11_finish_after_an_ephemeral_reply_is_refused[finish_any_order]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_keeps_view-first]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_keeps_view-after-ack]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_keeps_view-other-items]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_renders_slots-first]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_renders_slots-after-ack]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h12_finish_none_removes_the_slot_buttons[none_renders_slots-other-items]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h6_custom_ids_and_five_per_row[ids_zero_based]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h7_canonical_mode_builds_all_slots_without_labels[canonical_calls_labels]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_host_check-plain-view]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_early_return-message-none]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_early_return-user-none]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[keep_state-kept]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[keep_state-token-rewritten-unhashable]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[keep_state-token-rewritten-restored]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[keep_state-token-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[pop_by_slot-token-rewritten-unhashable]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[pop_by_slot-token-rewritten-restored]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[pop_by_slot-token-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[state_unguarded-token-deleted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_g2_walker_follows_every_named_edge_and_no_excluded_edge[r5_walker]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_g4_two_taps_get_their_own_clone_and_message[one_token]
+163 failed, 279 passed in 4.61s
+exit: 1
+```
+
+## 5a. the HA-1 probe file, contract cases only
+
+```
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k contract 2>&1 | tail -1; exit ${PIPESTATUS[0]}
+157 passed, 285 deselected in 0.45s
+exit: 0
+```
+
+## 5b. the HA-2 probe file on the sketch (exit 1 by design: the 25 failures are exactly variant cases)
+
+```
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py 2>&1 | grep -E '^(FAILED|[0-9]+ (passed|failed))'; exit ${PIPESTATUS[0]}
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j1_clean_after_setup_hook_and_none_before[none_early_empty-setup-ok]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j1_clean_after_setup_hook_and_none_before[none_early_empty-refused-setup]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j1_clean_after_setup_hook_and_none_before[keep_first-refused-setup]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j2_extra_view[no_view_check-plain-view]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j2_extra_view[no_view_check-other-kit-clone]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j2_extra_view[any_clone-other-kit-clone]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j3_dynamic_item[no_dynamic_check]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j4_extra_on_attribute[record_late-before-setup]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j5_changed_on_attribute[names_only]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j6_missing_hub_on_attribute[subset]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j7_extra_listener[no_listener_check-wait-for]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j7_extra_listener[no_listener_check-extra-events]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j8_missing_listener[subset]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j8_missing_listener[no_listener_check]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j9_clone_after_taps_stays_clean[kit_only]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j10_fresh_sees_a_later_mutation[cached_fresh]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j11_fresh_reads_on_the_bot_loop[caller_thread-worker-thread]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j11_fresh_reads_on_the_bot_loop[block_on_loop-loop-thread]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[empty_on_timeout-timeout]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[empty_on_stopped-stopped]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[raise_through-raises]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[no_proof_guard-body-raises]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[name_uncopied-str-names]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[name_uncopied-str-sorted]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j13_result_is_text_only[objects_in_result]
+25 failed, 52 passed in 5.36s
+exit: 1
+```
+
+## 6. frames probe (saved as red-probes/runs/frames-contract.txt; r13 output equal to it but for timestamps and task ids)
+
+```
+$ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/frames_probe.py
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+(1) live stack while on_tap runs (innermost first, via f_back; f_back is an EXCLUDED edge):
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+    on_tap_stack           locals=['_', 'f', 'i', 'tap'] discord_locals=[]
+    _run_tap               locals=['index', 'on_tap', 'tap', 'token'] discord_locals=[]
+    callback               locals=['interaction', 'kit', 'self', 'tap'] discord_locals=['interaction', 'kit', 'self']
+    _scheduled_task        locals=['allow', 'interaction', 'item', 'self'] discord_locals=['interaction', 'item', 'self']
+(2) traceback chain of the TapError app code catches (ack on a deleted message):
+Task was destroyed but it is pending!
+task: <Task pending name='view-arm-2d838668fd59502e0194b862249d4c35' coro=<BaseView.wait() done, defined at /home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py:686> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /home/user/YahirReusableBot-cloud/yahir_reusable_bot/discord/gateway.py:245]>
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+    on_tap_ack             locals=['caught', 'i', 'tap'] discord_locals=[]
+    ack                    locals=['content', 'disabled', 'embed', 'self'] discord_locals=[]
+    _surface               locals=['args', 'carried', 'content', 'embed', 'flag', 'op', 'result', 'tap', 'text'] discord_locals=[]
+    type=TapError args=('TapContext.ack failed: NotFound: 404 Not Found (error code: 10008): Unknown Message',) vars={} cause=None context=None suppress_context=True
+(3) traceback chain of an Exception that leaves on_tap:
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+    _run_tap               locals=['index', 'on_tap', 'tap', 'token'] discord_locals=[]
+    on_tap_raise           locals=['i', 'stored', 'tap'] discord_locals=[]
+(4) traceback chain of an exception raised by labels:
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+    _labels_result         locals=['count', 'labels', 'selection'] discord_locals=[]
+    labels                 locals=['lab', 'selection'] discord_locals=[]
+(5) an exception the kit's registry raised on a tap render, as _attempt catches it (before / after _detach):
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+    before tb[0] hub=True  _attempt               locals=['args', 'exc', 'op', 'state', 'tap'] discord_locals=[]
+    before tb[1] hub=True  _op_ack                locals=['content', 'disabled', 'embed', 'state'] discord_locals=[]
+    before tb[2] hub=True  _render                locals=['disabled', 'kit', 'mode', 'token'] discord_locals=['kit']
+    before tb[3] hub=True  build_render_view      locals=['disabled', 'self', 'view'] discord_locals=['self', 'view']
+    before tb[4] hub=True  _build_children        locals=['contributor', 'items', 'self'] discord_locals=['self']
+    before tb[5] hub=True  _build_command_buttons locals=['self'] discord_locals=['self']
+    before tb[6] hub=False by_name                locals=['armed', 'self'] discord_locals=[]
+    tb[0].tb_frame.clear() -> RuntimeError: cannot clear an executing frame
+    after  tb[0] _attempt               locals=['args', 'exc', 'op', 'state', 'tap'] discord_locals=[]
+    after  tb[1] _op_ack                locals=[] discord_locals=[]
+    after  tb[2] _render                locals=[] discord_locals=[]
+    after  tb[3] build_render_view      locals=[] discord_locals=[]
+    after  tb[4] _build_children        locals=[] discord_locals=[]
+    after  tb[5] _build_command_buttons locals=[] discord_locals=[]
+    after  tb[6] by_name                locals=['armed', 'self'] discord_locals=[]
+    after  exc.__traceback__=None __cause__=None __context__=None
+    app caught TapError: TapContext.ack failed: LookupError: synthetic
+exit: 0
+```
+
+## 6b. entry-point sweep probe (r8; saved as red-probes/runs/sweep-contract.txt; r13 output equal to it but for timestamps)
+
+```
+$ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/sweep_probe.py
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+variant=contract
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   token-unhashable: ack/finish/reply_ephemeral | tap._token = AppValue() in on_tap | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   token-int-subclass: ack/finish/reply_ephemeral | tap._token = AppInt(live token) in on_tap | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   token-other-int: ack/finish/reply_ephemeral | tap._token = 10**9 (never issued) in on_tap | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   token-deleted: ack/finish/reply_ephemeral | del tap._token in on_tap | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   token-never-set: ack/finish/reply_ephemeral (unbound) | object.__new__(TapContext) | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   subclass-live-token: ack/finish/reply_ephemeral | class Sub(TapContext): __slots__ = (); Sub(1, 2)._token = live | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   class-set-to-subclass: ack/finish/reply_ephemeral | tap.__class__ = Sub in on_tap | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   unbound-other-object: ack/finish/reply_ephemeral (unbound) | SimpleNamespace(_token=live) | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   foreign-class-set-to-TapContext: ack/finish/reply_ephemeral | an object of a layout-equal class, __class__ = TapContext, _token = live | expect acts on that open tap (Out of model 2)
+     sent=['edit_message', 'edit_original_response', 'followup.send'] left=[] recorded=[] hits=[]
+     returned None
+     returned None
+     returned None
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   ids-rewritten: user_id/message_id | tap._user_id = AppValue(); tap._message_id = 'm' | expect returns the app's own values
+     sent=[] left=[] recorded=[] hits=[]
+     user_id -> AppValue, message_id -> 'm'
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   ids-deleted: user_id | del tap._user_id | expect AttributeError (Out of model 2)
+     sent=[] left=[] recorded=[] hits=[]
+     user_id -> AttributeError: 'tap_sketch.TapContext' object has no attribute '_user_id'
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   ids-never-set: user_id | object.__new__(TapContext) | expect AttributeError (Out of model 2)
+     sent=[] left=[] recorded=[] hits=[]
+     user_id -> AttributeError: 'tap_sketch.TapContext' object has no attribute '_user_id'
+# 12 cells, 0 not as the plan states
+exit: 0
+```
+
+## 6c. boundary sweep probe (r9, r10 cells 2b and 4b; saved as red-probes/runs/boundary-contract.txt; r13 output equal to it but for timestamps; no new cell)
+
+```
+$ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/boundary_probe.py
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   attempt-int-arg: _attempt except -> _detach, then _describe under its guard | held by _attempt's try/except -> _fallback
+     caught=['TapError: TapContext.ack failed: LookupError']
+ok   describe-direct: _describe | held by none of its own (r9: it may raise; _attempt guards it)
+     int arg -> ValueError; huge class name -> 300 chars
+ok   describe-long-detail: _describe on a 10,000,000-character str arg and on two args | held by the detail cut before the join (r10); the final [:300] unchanged
+     text equal=True, two args equal=True; peak under 1 MB=True
+ok   fallback-name: _fallback / _name_of | held by _fallback's try (bare op text); _name_of reads type's C getter
+     'TapContext.finish failed: AppErr'; metaclass ran=[]; huge name -> 123 chars
+ok   detach-del-raises: _detach clears a frame whose local's __del__ raises | held by _detach's try (CPython reports a finalizer's exception as unraisable; it never propagates)
+     raised from _detach=[]; unraisable=['RuntimeError']
+ok   detach-frame-check-raises: _detach on an app frame whose globals' frame check raises | held by _detach cuts the links first, then walks under its own try (r10); a failing frame check ends the walk
+     raised from _detach=[]; frame check raised=True; links left=[]; hub frame locals=[]
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   order-refusal-token: _order_refusal (_state_of) then _surface's raise | held by _state_of's exact-type guards (r8)
+     [('TapError', 'str'), ('TapError', 'str'), ('TapError', 'str')]
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   labels-log-raises: _labels_result's except -> _quiet_log | held by _quiet_log's try
+     caught=['TapError: TapContext.ack failed: TypeError: slot_contributor: labels raised; no slot was rendered']; log raised 1, its walk=[]
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   run-tap-log-raises: _run_tap except -> _quiet_log; finally pops by the int token | held by _quiet_log's try; the pop reads no app value (r7)
+     app __str__ ran=[]; left=[]; calls=[]; log walk=[]
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   callback-refused-not-panel: _SlotButton.callback's refusal log | held by _quiet_log's try
+     on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   callback-refused-no-message: _SlotButton.callback's refusal log | held by _quiet_log's try
+     on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   keep-proof-raising-class: _keep_proof -> registration_proof | held by registration_proof's try (one entry)
+     kept=['proof unavailable: raised LookupError']
+2026-12-03 19:48:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   item-defines-_view: registration_proof reads Item.view (base property) | held by named: Out of model 9 (r9, F4)
+     the subclass's _view ran 1 time(s); proof=['view store: a NoneType for persistent is not the kit build_client was given or one of its clones']
+# contract: 0 cell(s) not as the plan states: []
+exit: 0
+```
+
+## 6d. boundary sweep probe on the two r10 sketch variants (exit 1 by design: one cell BAD each)
+
+```
+$ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/boundary_probe.py walk_first
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   attempt-int-arg: _attempt except -> _detach, then _describe under its guard | held by _attempt's try/except -> _fallback
+     caught=['TapError: TapContext.ack failed: LookupError']
+ok   describe-direct: _describe | held by none of its own (r9: it may raise; _attempt guards it)
+     int arg -> ValueError; huge class name -> 300 chars
+ok   describe-long-detail: _describe on a 10,000,000-character str arg and on two args | held by the detail cut before the join (r10); the final [:300] unchanged
+     text equal=True, two args equal=True; peak under 1 MB=True
+ok   fallback-name: _fallback / _name_of | held by _fallback's try (bare op text); _name_of reads type's C getter
+     'TapContext.finish failed: AppErr'; metaclass ran=[]; huge name -> 123 chars
+ok   detach-del-raises: _detach clears a frame whose local's __del__ raises | held by _detach's try (CPython reports a finalizer's exception as unraisable; it never propagates)
+     raised from _detach=[]; unraisable=['RuntimeError']
+BAD  detach-frame-check-raises: _detach on an app frame whose globals' frame check raises | held by _detach cuts the links first, then walks under its own try (r10); a failing frame check ends the walk
+     raised from _detach=[]; frame check raised=True; links left=['__traceback__', '__cause__', '__context__']; hub frame locals=[]
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   order-refusal-token: _order_refusal (_state_of) then _surface's raise | held by _state_of's exact-type guards (r8)
+     [('TapError', 'str'), ('TapError', 'str'), ('TapError', 'str')]
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   labels-log-raises: _labels_result's except -> _quiet_log | held by _quiet_log's try
+     caught=['TapError: TapContext.ack failed: TypeError: slot_contributor: labels raised; no slot was rendered']; log raised 1, its walk=[]
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   run-tap-log-raises: _run_tap except -> _quiet_log; finally pops by the int token | held by _quiet_log's try; the pop reads no app value (r7)
+     app __str__ ran=[]; left=[]; calls=[]; log walk=[]
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   callback-refused-not-panel: _SlotButton.callback's refusal log | held by _quiet_log's try
+     on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   callback-refused-no-message: _SlotButton.callback's refusal log | held by _quiet_log's try
+     on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   keep-proof-raising-class: _keep_proof -> registration_proof | held by registration_proof's try (one entry)
+     kept=['proof unavailable: raised LookupError']
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   item-defines-_view: registration_proof reads Item.view (base property) | held by named: Out of model 9 (r9, F4)
+     the subclass's _view ran 1 time(s); proof=['view store: a NoneType for persistent is not the kit build_client was given or one of its clones']
+# walk_first: 1 cell(s) not as the plan states: ['detach-frame-check-raises']
+exit: 1
+```
+
+## 6d (cont.)
+
+```
+$ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/boundary_probe.py describe_unsliced
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   attempt-int-arg: _attempt except -> _detach, then _describe under its guard | held by _attempt's try/except -> _fallback
+     caught=['TapError: TapContext.ack failed: LookupError']
+ok   describe-direct: _describe | held by none of its own (r9: it may raise; _attempt guards it)
+     int arg -> ValueError; huge class name -> 300 chars
+BAD  describe-long-detail: _describe on a 10,000,000-character str arg and on two args | held by the detail cut before the join (r10); the final [:300] unchanged
+     text equal=True, two args equal=True; peak under 1 MB=False
+ok   fallback-name: _fallback / _name_of | held by _fallback's try (bare op text); _name_of reads type's C getter
+     'TapContext.finish failed: AppErr'; metaclass ran=[]; huge name -> 123 chars
+ok   detach-del-raises: _detach clears a frame whose local's __del__ raises | held by _detach's try (CPython reports a finalizer's exception as unraisable; it never propagates)
+     raised from _detach=[]; unraisable=['RuntimeError']
+ok   detach-frame-check-raises: _detach on an app frame whose globals' frame check raises | held by _detach cuts the links first, then walks under its own try (r10); a failing frame check ends the walk
+     raised from _detach=[]; frame check raised=True; links left=[]; hub frame locals=[]
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   order-refusal-token: _order_refusal (_state_of) then _surface's raise | held by _state_of's exact-type guards (r8)
+     [('TapError', 'str'), ('TapError', 'str'), ('TapError', 'str')]
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   labels-log-raises: _labels_result's except -> _quiet_log | held by _quiet_log's try
+     caught=['TapError: TapContext.ack failed: TypeError: slot_contributor: labels raised; no slot was rendered']; log raised 1, its walk=[]
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   run-tap-log-raises: _run_tap except -> _quiet_log; finally pops by the int token | held by _quiet_log's try; the pop reads no app value (r7)
+     app __str__ ran=[]; left=[]; calls=[]; log walk=[]
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   callback-refused-not-panel: _SlotButton.callback's refusal log | held by _quiet_log's try
+     on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   callback-refused-no-message: _SlotButton.callback's refusal log | held by _quiet_log's try
+     on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   keep-proof-raising-class: _keep_proof -> registration_proof | held by registration_proof's try (one entry)
+     kept=['proof unavailable: raised LookupError']
+2026-12-03 19:48:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   item-defines-_view: registration_proof reads Item.view (base property) | held by named: Out of model 9 (r9, F4)
+     the subclass's _view ran 1 time(s); proof=['view store: a NoneType for persistent is not the kit build_client was given or one of its clones']
+# describe_unsliced: 1 cell(s) not as the plan states: ['describe-long-detail']
+exit: 1
+```
+
+## 7. the room's checker, unchanged and read-only (yahir-rig master e8ae22d; every cell literal; r13: 154 rows, 88 build)
+
+```
+$ python3 /home/user/yahir-rig/docs/triage/precheck-redruns.py check .planning/quick/261202-8y5-ha1-tapcontext/261202-8y5-PLAN.md --json
+{"q2": [], "rows": 154, "build": 88}
+exit: 0
+```
+
+## 7b. the room's checker in --build mode (reads build rows like plan-time rows: the 88 build files do not exist yet, so it fails by design)
+
+```
+$ python3 /home/user/yahir-rig/docs/triage/precheck-redruns.py check .planning/quick/261202-8y5-ha1-tapcontext/261202-8y5-PLAN.md --build --json
+{"q2": [{"row": "R1", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R1.txt"}, {"row": "R2", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R2.txt"}, {"row": "R3", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R3.txt"}, {"row": "R4", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R4.txt"}, {"row": "R5", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R5.txt"}, {"row": "R6", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R6.txt"}, {"row": "R7", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R7.txt"}, {"row": "R8", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R8.txt"}, {"row": "R9", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R9.txt"}, {"row": "R10", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/R10.txt"}, {"row": "H1", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H1.txt"}, {"row": "H2", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H2.txt"}, {"row": "H3", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H3.txt"}, {"row": "H4", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H4.txt"}, {"row": "H5", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H5.txt"}, {"row": "H6", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H6.txt"}, {"row": "H7", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H7.txt"}, {"row": "H8", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H8.txt"}, {"row": "H9", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H9.txt"}, {"row": "H10", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H10.txt"}, {"row": "H11", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H11.txt"}, {"row": "H12", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/H12.txt"}, {"row": "G4", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/G4.txt"}, {"row": "S1", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/S1.txt"}, {"row": "V40", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/V40.txt"}, {"row": "MP1", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP1.txt"}, {"row": "MP2", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP2.txt"}, {"row": "MP3", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP3.txt"}, {"row": "MP4", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP4.txt"}, {"row": "MP5", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP5.txt"}, {"row": "MP6", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP6.txt"}, {"row": "MP7", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP7.txt"}, {"row": "MP8", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP8.txt"}, {"row": "MP9", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP9.txt"}, {"row": "MP10", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP10.txt"}, {"row": "MP11", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP11.txt"}, {"row": "MP12", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP12.txt"}, {"row": "MP13", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP13.txt"}, {"row": "MP14", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP14.txt"}, {"row": "MP15", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP15.txt"}, {"row": "MP16", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP16.txt"}, {"row": "MP17", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP17.txt"}, {"row": "MP18", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP18.txt"}, {"row": "MP19", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP19.txt"}, {"row": "MP20", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP20.txt"}, {"row": "MP21", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP21.txt"}, {"row": "MP22", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP22.txt"}, {"row": "MP23", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP23.txt"}, {"row": "MP24", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP24.txt"}, {"row": "J1", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J1.txt"}, {"row": "J2", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J2.txt"}, {"row": "J3", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J3.txt"}, {"row": "J4", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J4.txt"}, {"row": "J5", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J5.txt"}, {"row": "J6", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J6.txt"}, {"row": "J7", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J7.txt"}, {"row": "J8", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J8.txt"}, {"row": "J9", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J9.txt"}, {"row": "J10", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J10.txt"}, {"row": "J11", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J11.txt"}, {"row": "J12", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J12.txt"}, {"row": "J13", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/J13.txt"}, {"row": "S2", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/S2.txt"}, {"row": "MP25", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP25.txt"}, {"row": "MP26", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP26.txt"}, {"row": "MP27", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP27.txt"}, {"row": "MP28", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP28.txt"}, {"row": "MP29", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP29.txt"}, {"row": "MP30", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP30.txt"}, {"row": "MP31", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP31.txt"}, {"row": "MP32", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP32.txt"}, {"row": "MP33", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP33.txt"}, {"row": "MP34", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP34.txt"}, {"row": "MP35", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP35.txt"}, {"row": "MP36", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP36.txt"}, {"row": "MP37", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP37.txt"}, {"row": "MP38", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP38.txt"}, {"row": "MP39", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP39.txt"}, {"row": "MP40", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP40.txt"}, {"row": "MP41", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP41.txt"}, {"row": "MP42", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP42.txt"}, {"row": "MP43", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP43.txt"}, {"row": "MP44", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP44.txt"}, {"row": "MP45", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP45.txt"}, {"row": "MP46", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP46.txt"}, {"row": "MP47", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP47.txt"}, {"row": "MP48", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP48.txt"}, {"row": "MP49", "problem": "no saved file at .planning/quick/261202-8y5-ha1-tapcontext/red-runs/MP49.txt"}], "rows": 154, "build": 0}
+exit: 1
+```
+
+## 8. the review lead's model (review-ic-r10/model/model.py, read-only) on a copy of the r13 tap_sketch.py (output equal to review-ic-r10/model/run-fix.txt)
+
+```
+$ D=$(mktemp -d) && cp .planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py $D/ && cd $D && python3 -I /home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/review-ic-r10/model/model.py $D > $D/out.txt 2>&1; rc=$?; cat $D/out.txt; diff -q $D/out.txt /home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/review-ic-r10/model/run-fix.txt && echo 'equal to run-fix.txt'; rm -rf $D; exit $rc
+type(_name_of(E1)) = str
+[name-str-subclass-format-records] caught=['TapError: TapContext.ack failed: E1: x'] app_ran=[] hits=[]
+[name-str-subclass-format-raises] caught=['TapError: TapContext.ack failed: E1b: x'] app_ran=[] hits=[]
+[name-format-raises-BaseException] caught=['TapError: TapContext.ack failed: E1c: x'] app_ran=[] hits=[]
+[globals-eq-records] caught=['TapError: TapContext.ack failed: LookupError: kit input'] app_ran=['__eq__'] hits=['recorded[0].__traceback__.tb_next.tb_frame.f_locals[frame].f_locals[kit] -> PanelKit']
+[globals-check-raises (C1-01 shape)] caught=['TapError: TapContext.ack failed: LookupError: kit'] app_ran=['__eq__'] hits=[]
+[int-over-limit] caught=['TapError: TapContext.ack failed: LookupError'] app_ran=[] hits=[]
+[args-and-class-methods-raise] caught=['TapError: TapContext.ack failed: E4'] app_ran=[] hits=[]
+[metaclass-getattr] caught=['TapError: TapContext.ack failed: E5: m'] app_ran=[] hits=[]
+[cause-context-weakref] caught=['TapError: TapContext.ack failed: E6: outer'] app_ran=[] hits=[]
+equal to run-fix.txt
+exit: 0
+```
+
+## Footer
+Plan: 261202-8y5-PLAN.md, 1273 lines, 204520 bytes at this head (r13, item-check fold; r12 was 1262 lines, 202396 bytes; brief: <= ~2 KB growth). Expected exits: §1 0, §1b 1, §2 0, §3 0, §4 0, §4b 1, §5 1, §5a 0, §5b 1, §6 0, §6b 0, §6c 0, §6d 1 1, §7 0, §7b 1, §8 0 (observed: 0 1 0 0 0 1 1 0 1 0 0 0 1 1 0 1 0, in that order).

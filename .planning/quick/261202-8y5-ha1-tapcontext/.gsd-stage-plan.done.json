@@ -1,0 +1,25 @@
+{
+  "stage": "plan",
+  "phase": "261202",
+  "exit_kind": "plan-phase",
+  "anchor_mtime_at_write": 1796328194120.7288,
+  "head_sha": "ae51fb6",
+  "written_at": "2026-12-03T20:04:53.320Z",
+  "plan_set": [
+    "261202-8y5-PLAN.md"
+  ],
+  "seal_schema": 2,
+  "plan_digests": [
+    {
+      "path": "261202-8y5-PLAN.md",
+      "sha256": "c69220c3fd37c3fd2e663e3a9606577e336138876d6b27637be246e631d8d0ea"
+    }
+  ],
+  "review": {
+    "mode": "not_required",
+    "outcome": "not_required"
+  },
+  "check": {
+    "outcome": "no_record"
+  }
+}

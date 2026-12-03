@@ -1,0 +1,137 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap and no_early_return"
+.FF                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_early_return-message-none] _
+
+variant = 'no_early_return', param = 'message-none'
+
+    @pytest.mark.parametrize("param", ["plain-view", "message-none", "user-none"])
+    @pytest.mark.parametrize("variant", ["contract", "no_host_check", "no_early_return"])
+    def test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap(variant: str, param: str) -> None:
+        """plain-view: a slot hosted in a plain View. r9 (F5): message-none (dispatched by the kit, interaction.message is
+        None) and user-none (the kit's slot button's callback called with no user; the kit's gate stops such a tap first
+        when dispatched): the callback returns before on_tap, makes no Discord call and raises nothing."""
+        sk = use(variant)
+        hits: list[int] = []
+        left: list[str] = []
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            hits.append(tap.user_id)
+    
+        async def main() -> Any:
+            kit, client = await _armed(sk, on_tap)
+            if param == "message-none":
+                store = client._connection._view_store
+                inter = h.FakeInteraction(client._connection.store_view, custom_id=h.custom_id(1))
+                inter.message = None
+                store.dispatch_view(2, h.custom_id(1), inter)
+                await h.drain()
+                return inter
+            if param == "user-none":
+                inter = h.FakeInteraction(client._connection.store_view, custom_id=h.custom_id(1))
+                inter.user = None  # type: ignore[assignment]
+                try:
+                    await kit.children[0].callback(inter)
+                except Exception as e:  # noqa: BLE001
+                    left.append(type(e).__name__)
+                return inter
+            plain = discord.ui.View(timeout=None)
+            for item in sk.slot_contributor(marker=h.MARKER, prefix=h.PREFIX, count=COUNT, labels=_labels_default,
+                                            on_tap=on_tap)(SelectedContext(None)):
+                plain.add_item(item)
+            client._connection.store_view(plain, h.MESSAGE_ID)
+            return await _tap(client, user_id=h.OTHER)
+    
+        inter = asyncio.run(main())
+        assert hits == [], f"H8: on_tap ran for a slot hosted outside a PanelKit: hits={hits}"
+        if param != "plain-view":
+            sent = [n for n, _kw in inter.response.calls + inter.calls + inter._cs_followup.calls]
+>           assert sent == [] and left == [], (
+                f"H8: the callback did not return quietly for a tap with no message or no user ({param}): "
+                f"calls={sent} raised={left}"
+            )
+E           AssertionError: H8: the callback did not return quietly for a tap with no message or no user (message-none): calls=['send_message', 'edit_original_response'] raised=[]
+E           assert (['send_messag...nal_response'] == []
+E             
+E             Left contains 2 more items, first extra item: 'send_message'
+E             Use -v to get more diff)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1042: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 19:45:29 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:29 [error    ] panel view on_error backstop   custom_id=gx:s:1
+Traceback (most recent call last):
+  File "/home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py", line 598, in _scheduled_task
+    await item.callback(interaction)
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 595, in callback
+    tap = _open_tap(interaction, kit)  # type: ignore[arg-type]
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 543, in _open_tap
+    tap = TapContext(int(interaction.user.id), int(interaction.message.id))
+                                                   ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'id'
+_ test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_early_return-user-none] _
+
+variant = 'no_early_return', param = 'user-none'
+
+    @pytest.mark.parametrize("param", ["plain-view", "message-none", "user-none"])
+    @pytest.mark.parametrize("variant", ["contract", "no_host_check", "no_early_return"])
+    def test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap(variant: str, param: str) -> None:
+        """plain-view: a slot hosted in a plain View. r9 (F5): message-none (dispatched by the kit, interaction.message is
+        None) and user-none (the kit's slot button's callback called with no user; the kit's gate stops such a tap first
+        when dispatched): the callback returns before on_tap, makes no Discord call and raises nothing."""
+        sk = use(variant)
+        hits: list[int] = []
+        left: list[str] = []
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            hits.append(tap.user_id)
+    
+        async def main() -> Any:
+            kit, client = await _armed(sk, on_tap)
+            if param == "message-none":
+                store = client._connection._view_store
+                inter = h.FakeInteraction(client._connection.store_view, custom_id=h.custom_id(1))
+                inter.message = None
+                store.dispatch_view(2, h.custom_id(1), inter)
+                await h.drain()
+                return inter
+            if param == "user-none":
+                inter = h.FakeInteraction(client._connection.store_view, custom_id=h.custom_id(1))
+                inter.user = None  # type: ignore[assignment]
+                try:
+                    await kit.children[0].callback(inter)
+                except Exception as e:  # noqa: BLE001
+                    left.append(type(e).__name__)
+                return inter
+            plain = discord.ui.View(timeout=None)
+            for item in sk.slot_contributor(marker=h.MARKER, prefix=h.PREFIX, count=COUNT, labels=_labels_default,
+                                            on_tap=on_tap)(SelectedContext(None)):
+                plain.add_item(item)
+            client._connection.store_view(plain, h.MESSAGE_ID)
+            return await _tap(client, user_id=h.OTHER)
+    
+        inter = asyncio.run(main())
+        assert hits == [], f"H8: on_tap ran for a slot hosted outside a PanelKit: hits={hits}"
+        if param != "plain-view":
+            sent = [n for n, _kw in inter.response.calls + inter.calls + inter._cs_followup.calls]
+>           assert sent == [] and left == [], (
+                f"H8: the callback did not return quietly for a tap with no message or no user ({param}): "
+                f"calls={sent} raised={left}"
+            )
+E           AssertionError: H8: the callback did not return quietly for a tap with no message or no user (user-none): calls=[] raised=['AttributeError']
+E           assert ([] == []
+E             
+E             Use -v to get more diff and ['AttributeError'] == []
+E             
+E             Left contains one more item: 'AttributeError'
+E             Use -v to get more diff)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1042: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 19:45:29 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_early_return-message-none]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[no_early_return-user-none]
+2 failed, 1 passed, 439 deselected in 0.23s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

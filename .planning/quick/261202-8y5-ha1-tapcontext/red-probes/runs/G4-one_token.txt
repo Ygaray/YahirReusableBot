@@ -1,0 +1,54 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_g4_two_taps_get_their_own_clone_and_message and one_token"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_g4_two_taps_get_their_own_clone_and_message[one_token] __________
+
+variant = 'one_token'
+
+    @pytest.mark.parametrize("variant", ["contract", "one_token"])  # r13 (check R2C1-01): red-first per-tap isolation
+    def test_g4_two_taps_get_their_own_clone_and_message(variant: str) -> None:
+        sk = use(variant)
+        gate = asyncio.Event
+        seen: list[tuple[int, int]] = []
+    
+        async def main() -> tuple[Any, Any, Any]:
+            both = gate()
+            inside = {"n": 0}
+    
+            async def on_tap(tap: Any, i: int) -> None:
+                inside["n"] += 1
+                if inside["n"] == 2:
+                    both.set()
+                await both.wait()  # both taps are inside on_tap at once
+                await tap.ack(embed=EMBED, content=f"answering {i}", disabled=True)
+                seen.append((tap.message_id, i))
+    
+            _kit, client = await _armed(sk, on_tap)
+            store = client._connection._view_store
+            a = h.FakeInteraction(client._connection.store_view, custom_id=h.custom_id(1), message_id=999)
+            b = h.FakeInteraction(client._connection.store_view, custom_id=h.custom_id(2), message_id=998)
+            store.dispatch_view(2, h.custom_id(1), a)
+            store.dispatch_view(2, h.custom_id(2), b)
+            await h.drain()
+            return a, b, store
+    
+        a, b, store = asyncio.run(main())
+        got = (len(a.response.calls), len(b.response.calls))  # before any indexing: a missing ack is an assertion red
+>       assert got == (1, 1), f"G4: two open taps did not each get one ack: response calls per tap={got}"
+E       AssertionError: G4: two open taps did not each get one ack: response calls per tap=(0, 1)
+E       assert (0, 1) == (1, 1)
+E         
+E         At index 0 diff: 0 != 1
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1328: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 19:45:44 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_g4_two_taps_get_their_own_clone_and_message[one_token]
+1 failed, 441 deselected in 0.19s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

@@ -1,0 +1,10 @@
+type(_name_of(E1)) = str
+[name-str-subclass-format-records] caught=['TapError: TapContext.ack failed: E1: x'] app_ran=[] hits=[]
+[name-str-subclass-format-raises] caught=['TapError: TapContext.ack failed: E1b: x'] app_ran=[] hits=[]
+[name-format-raises-BaseException] caught=['TapError: TapContext.ack failed: E1c: x'] app_ran=[] hits=[]
+[globals-eq-records] caught=['TapError: TapContext.ack failed: LookupError: kit input'] app_ran=['__eq__'] hits=['recorded[0].__traceback__.tb_next.tb_frame.f_locals[frame].f_locals[kit] -> PanelKit']
+[globals-check-raises (C1-01 shape)] caught=['TapError: TapContext.ack failed: LookupError: kit'] app_ran=['__eq__'] hits=[]
+[int-over-limit] caught=['TapError: TapContext.ack failed: LookupError'] app_ran=[] hits=[]
+[args-and-class-methods-raise] caught=['TapError: TapContext.ack failed: E4'] app_ran=[] hits=[]
+[metaclass-getattr] caught=['TapError: TapContext.ack failed: E5: m'] app_ran=[] hits=[]
+[cause-context-weakref] caught=['TapError: TapContext.ack failed: E6: outer'] app_ran=[] hits=[]

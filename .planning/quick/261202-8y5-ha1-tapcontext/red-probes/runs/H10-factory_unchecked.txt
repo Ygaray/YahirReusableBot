@@ -1,0 +1,196 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_h10_slot_contributor_refuses_bad_arguments and factory_unchecked"
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+_ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-marker-empty] _
+
+variant = 'factory_unchecked', case = 'marker-empty'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    @pytest.mark.parametrize("variant", ["contract", "factory_unchecked"])
+    def test_h10_slot_contributor_refuses_bad_arguments(variant: str, case: str) -> None:
+        sk = use(variant)
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": h.MARKER, "prefix": h.PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted marker-empty
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:871: AssertionError
+_ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-marker-blank] _
+
+variant = 'factory_unchecked', case = 'marker-blank'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    @pytest.mark.parametrize("variant", ["contract", "factory_unchecked"])
+    def test_h10_slot_contributor_refuses_bad_arguments(variant: str, case: str) -> None:
+        sk = use(variant)
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": h.MARKER, "prefix": h.PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted marker-blank
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:871: AssertionError
+_ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-prefix-empty] _
+
+variant = 'factory_unchecked', case = 'prefix-empty'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    @pytest.mark.parametrize("variant", ["contract", "factory_unchecked"])
+    def test_h10_slot_contributor_refuses_bad_arguments(variant: str, case: str) -> None:
+        sk = use(variant)
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": h.MARKER, "prefix": h.PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted prefix-empty
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:871: AssertionError
+__ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-count-0] __
+
+variant = 'factory_unchecked', case = 'count-0'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    @pytest.mark.parametrize("variant", ["contract", "factory_unchecked"])
+    def test_h10_slot_contributor_refuses_bad_arguments(variant: str, case: str) -> None:
+        sk = use(variant)
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": h.MARKER, "prefix": h.PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted count-0
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:871: AssertionError
+_ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-count-26] __
+
+variant = 'factory_unchecked', case = 'count-26'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    @pytest.mark.parametrize("variant", ["contract", "factory_unchecked"])
+    def test_h10_slot_contributor_refuses_bad_arguments(variant: str, case: str) -> None:
+        sk = use(variant)
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": h.MARKER, "prefix": h.PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted count-26
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:871: AssertionError
+_ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-count-bool] _
+
+variant = 'factory_unchecked', case = 'count-bool'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    @pytest.mark.parametrize("variant", ["contract", "factory_unchecked"])
+    def test_h10_slot_contributor_refuses_bad_arguments(variant: str, case: str) -> None:
+        sk = use(variant)
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": h.MARKER, "prefix": h.PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted count-bool
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:871: AssertionError
+_ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-custom-id-over-100] _
+
+variant = 'factory_unchecked', case = 'custom-id-over-100'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    @pytest.mark.parametrize("variant", ["contract", "factory_unchecked"])
+    def test_h10_slot_contributor_refuses_bad_arguments(variant: str, case: str) -> None:
+        sk = use(variant)
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": h.MARKER, "prefix": h.PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted custom-id-over-100
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:871: AssertionError
+_ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-labels-not-callable] _
+
+variant = 'factory_unchecked', case = 'labels-not-callable'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    @pytest.mark.parametrize("variant", ["contract", "factory_unchecked"])
+    def test_h10_slot_contributor_refuses_bad_arguments(variant: str, case: str) -> None:
+        sk = use(variant)
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": h.MARKER, "prefix": h.PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted labels-not-callable
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:871: AssertionError
+_ test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-on-tap-sync] _
+
+variant = 'factory_unchecked', case = 'on-tap-sync'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    @pytest.mark.parametrize("variant", ["contract", "factory_unchecked"])
+    def test_h10_slot_contributor_refuses_bad_arguments(variant: str, case: str) -> None:
+        sk = use(variant)
+        change, want, rule = H10_CASES[case]
+        args: dict[str, Any] = {"marker": h.MARKER, "prefix": h.PREFIX, "count": COUNT, "labels": _labels_default,
+                                "on_tap": _never, **change}
+        try:
+            sk.slot_contributor(**args)
+        except Exception as e:  # noqa: BLE001
+            assert type(e) is want and rule in str(e), f"H10: {case} raised {type(e).__name__}: {e}, not {want.__name__}"
+            return
+>       raise AssertionError(f"H10: slot_contributor accepted {case}")
+E       AssertionError: H10: slot_contributor accepted on-tap-sync
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:871: AssertionError
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-marker-empty]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-marker-blank]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-prefix-empty]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-count-0]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-count-26]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-count-bool]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-custom-id-over-100]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-labels-not-callable]
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-on-tap-sync]
+9 failed, 433 deselected in 0.33s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

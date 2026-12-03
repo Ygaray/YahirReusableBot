@@ -1,0 +1,19 @@
+--- a/tap_sketch.py	2026-12-03 10:25:45.663833312 -0700
++++ b/tap_sketch.py	2026-12-03 10:27:53.196232799 -0700
+@@ -378,6 +378,7 @@
+         return
+     try:
+         nxt = None if tb is None else tb.tb_next
++        tb = None  # the walk frame holds no link to _attempt's frame
+         while nxt is not None and not _v("no_clear") and _is_hub_frame(nxt.tb_frame):
+             try:
+                 nxt.tb_frame.clear()
+@@ -390,7 +391,7 @@
+
+ def _name_of(cls: type) -> str:
+     """A class's own name, read through type's C getter (no metaclass attribute runs)."""
+-    return type.__dict__["__name__"].__get__(cls)
++    return str.__str__(type.__dict__["__name__"].__get__(cls))  # exact str copy: no app method
+
+
+ def _describe(op: str, exc: BaseException) -> str:

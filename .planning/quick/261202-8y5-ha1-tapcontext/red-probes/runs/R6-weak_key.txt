@@ -1,0 +1,49 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_r6_tap_attributes_and_on_tap_args and weak_key"
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_r6_tap_attributes_and_on_tap_args[weak_key] _______________
+
+variant = 'weak_key'
+
+    @pytest.mark.parametrize("variant", ["contract", "reach_attr", "reach_closure", "weak_key", "labels_gets_kit"])
+    def test_r6_tap_attributes_and_on_tap_args(variant: str) -> None:
+        sk = use(variant)
+        seen: dict[str, Any] = {"labels": []}
+    
+        def labels(*args: Any, **kwargs: Any) -> list[Any]:
+            # r6 (Q1): labels' arguments are a channel entry too, walked at each call (the tap's ack renders its clone)
+            seen["labels"].append(h.walk([("labels.args", args), ("labels.kwargs", kwargs)]))
+            return _labels_default(None)
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            seen["hits"] = h.walk([("on_tap.args", (tap, i))])  # walked while the tap is open
+            seen["public"] = sorted(n for n in dir(tap) if not n.startswith("_"))
+            seen["vars"] = getattr(tap, "__dict__", None)
+            await tap.ack(embed=EMBED, content="r6", disabled=True)
+    
+        async def main() -> None:
+            _k, client = await _armed(sk, on_tap, labels=labels)
+            await _tap(client)
+    
+        asyncio.run(main())
+        assert "hits" in seen, "R6: on_tap never ran"
+>       assert seen["hits"] == [], (
+            f"R6: a discord object reached app code through the TapContext or on_tap's arguments: {seen['hits']}"
+        )
+E       AssertionError: R6: a discord object reached app code through the TapContext or on_tap's arguments: ['on_tap.args[0].__weakref__.__callback__.__defaults__[0].().data[value].interaction -> FakeInteraction', 'on_tap.args[0].__weakref__.__callback__.__defaults__[0].().data[value].kit -> PanelKit']
+E       assert ['on_tap.args... -> PanelKit'] == []
+E         
+E         Left contains 2 more items, first extra item: 'on_tap.args[0].__weakref__.__callback__.__defaults__[0].().data[value].interaction -> FakeInteraction'
+E         Use -v to get more diff
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:296: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 19:45:19 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r6_tap_attributes_and_on_tap_args[weak_key]
+1 failed, 441 deselected in 0.19s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

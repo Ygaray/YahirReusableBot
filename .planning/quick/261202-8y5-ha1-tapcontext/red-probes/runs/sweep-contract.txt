@@ -1,0 +1,71 @@
+$ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/sweep_probe.py
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+variant=contract
+2026-12-03 15:00:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   token-unhashable: ack/finish/reply_ephemeral | tap._token = AppValue() in on_tap | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 15:00:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   token-int-subclass: ack/finish/reply_ephemeral | tap._token = AppInt(live token) in on_tap | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 15:00:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   token-other-int: ack/finish/reply_ephemeral | tap._token = 10**9 (never issued) in on_tap | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 15:00:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   token-deleted: ack/finish/reply_ephemeral | del tap._token in on_tap | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 15:00:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   token-never-set: ack/finish/reply_ephemeral (unbound) | object.__new__(TapContext) | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 15:00:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   subclass-live-token: ack/finish/reply_ephemeral | class Sub(TapContext): __slots__ = (); Sub(1, 2)._token = live | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 15:00:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   class-set-to-subclass: ack/finish/reply_ephemeral | tap.__class__ = Sub in on_tap | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 15:00:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   unbound-other-object: ack/finish/reply_ephemeral (unbound) | SimpleNamespace(_token=live) | expect closed
+     sent=[] left=[] recorded=[] hits=[]
+     TapError: TapContext.ack: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.finish: this tap is closed (on_tap returned); nothing was sent.
+     TapError: TapContext.reply_ephemeral: this tap is closed (on_tap returned); nothing was sent.
+2026-12-03 15:00:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   foreign-class-set-to-TapContext: ack/finish/reply_ephemeral | an object of a layout-equal class, __class__ = TapContext, _token = live | expect acts on that open tap (Out of model 2)
+     sent=['edit_message', 'edit_original_response', 'followup.send'] left=[] recorded=[] hits=[]
+     returned None
+     returned None
+     returned None
+2026-12-03 15:00:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   ids-rewritten: user_id/message_id | tap._user_id = AppValue(); tap._message_id = 'm' | expect returns the app's own values
+     sent=[] left=[] recorded=[] hits=[]
+     user_id -> AppValue, message_id -> 'm'
+2026-12-03 15:00:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   ids-deleted: user_id | del tap._user_id | expect AttributeError (Out of model 2)
+     sent=[] left=[] recorded=[] hits=[]
+     user_id -> AttributeError: 'tap_sketch.TapContext' object has no attribute '_user_id'
+2026-12-03 15:00:01 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   ids-never-set: user_id | object.__new__(TapContext) | expect AttributeError (Out of model 2)
+     sent=[] left=[] recorded=[] hits=[]
+     user_id -> AttributeError: 'tap_sketch.TapContext' object has no attribute '_user_id'
+# 12 cells, 0 not as the plan states
+exit: 0

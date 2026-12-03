@@ -1,0 +1,94 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_h9_tap_context_after_the_callback_is_closed and state_unguarded"
+...F                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_h9_tap_context_after_the_callback_is_closed[state_unguarded-token-deleted] _
+
+variant = 'state_unguarded', case = 'token-deleted'
+
+    @pytest.mark.parametrize("case", H9_CASES)
+    @pytest.mark.parametrize("variant", ["contract", "keep_state", "pop_by_slot", "state_unguarded"])
+    def test_h9_tap_context_after_the_callback_is_closed(variant: str, case: str) -> None:
+        """kept: a TapContext on_tap stored is closed once on_tap returns. on_tap writes the tap's ``_token`` slot (r7,
+        B1F-01; r8, B2-02: one case per value): token-rewritten-unhashable, a value whose __hash__ / __eq__ record their
+        exception and re-raise it; token-rewritten-restored, 0, then the app restores the hub's token after on_tap
+        returned. The close must pop by the hub's own int: nothing the app recorded reaches a discord object (walk), the
+        late ack is refused with no Discord call, no entry is left. token-deleted (r8, B2-01): on_tap deletes the slot
+        and calls the three methods, calls them again after on_tap returned, and calls them unbound on
+        ``object.__new__(TapContext)`` (no slot set): each raises the closed TapError, nothing is sent, no entry is left."""
+        sk = use(variant)
+        kept: list[Any] = []
+        saved: list[Any] = []
+        recorded: list[BaseException] = []
+        late: list[str] = []
+        calls: list[tuple[str, str, str]] = []
+    
+        class AppToken:
+            def _fail(self) -> Any:
+                try:
+                    raise RuntimeError("synthetic: a method of the app's _token value")
+                except RuntimeError as e:
+                    recorded.append(e)
+                    raise
+    
+            def __hash__(self) -> int:
+                return self._fail()
+    
+            def __eq__(self, other: object) -> bool:
+                return self._fail()
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            kept.append(tap)
+            if case == "token-rewritten-unhashable":
+                tap._token = AppToken()
+            elif case == "token-rewritten-restored":
+                saved.append(tap._token)
+                tap._token = 0
+            elif case == "token-deleted":
+                del tap._token
+                await _h9_calls(tap, "in on_tap", calls)
+    
+        async def main() -> tuple[Any, list[int]]:
+            before = set(dict.keys(sk._TAP_STATE))
+            _kit, client = await _armed(sk, on_tap)
+            inter = await _tap(client)
+            if case == "token-rewritten-restored":
+                kept[0]._token = saved[0]  # the app restores the hub's token after on_tap returned
+            if case == "token-deleted":
+                await _h9_calls(kept[0], "after", calls)
+                await _h9_calls(object.__new__(sk.TapContext), "new", calls, unbound=sk.TapContext)
+            try:
+                await kept[0].ack(embed=EMBED, content="late", disabled=True)
+            except Exception as e:  # noqa: BLE001
+                late.append(f"{type(e).__name__}: {e}")
+            return inter, [k for k in dict.keys(sk._TAP_STATE) if k not in before]
+    
+        inter, left = asyncio.run(main())
+        hits = sorted({x for e in recorded for x in h.walk(h.tb_roots(e))})
+        assert hits == [], (
+            "H9: closing the tap ran a method of the value on_tap wrote to _token, and a discord object reached app code "
+            f"through its exception: {hits}"
+        )
+        sent = inter.response.calls + inter.calls + inter.followup.calls
+        assert sent == [], f"H9: a TapContext used after on_tap returned still edited the message (case {case})"
+        if case == "token-deleted":
+            closed = "TapError: TapContext.{}: this tap is closed (on_tap returned); nothing was sent."
+            bad = [got for _w, op, got in calls if got != closed.format(op)]
+>           assert len(calls) == 9 and bad == [], (
+                f"H9: a method of a TapContext with no _token raised {sorted({b.split(':')[0] for b in bad})}, not the "
+                f"closed TapError ({len(bad)} of {len(calls)} calls)"
+            )
+E           AssertionError: H9: a method of a TapContext with no _token raised ['AttributeError'], not the closed TapError (9 of 9 calls)
+E           assert (9 == 9 and ["AttributeEr..._token'", ...] == []
+E            +  where 9 = len([('in on_tap', 'ack', "AttributeError: 'tap_sketch.TapContext' object has no attribute '_token'"), ('in on_tap', 'fini...oken'"), ('after', 'reply_ephemeral', "AttributeError: 'tap_sketch.TapContext' object has no attribute '_token'"), ...])
+E             
+E             Left contains 9 more items, first extra item: "AttributeError: 'tap_sketch.TapContext' object has no attribute '_token'"
+E             Use -v to get more diff)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1137: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 19:45:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[state_unguarded-token-deleted]
+1 failed, 3 passed, 438 deselected in 0.25s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1
