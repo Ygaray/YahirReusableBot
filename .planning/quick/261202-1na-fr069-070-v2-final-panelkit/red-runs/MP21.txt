@@ -37,9 +37,9 @@ E
 E         - refused at registration
 E         + registered
 
-tests/test_panel_final_bind.py:1366: AssertionError
+tests/test_panel_final_bind.py:1372: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality
-1 failed, 696 passed in 27.76s
+1 failed, 696 passed in 31.49s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

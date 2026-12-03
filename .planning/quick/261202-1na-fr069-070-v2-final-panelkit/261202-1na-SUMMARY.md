@@ -78,8 +78,9 @@ is a convenience, not a complete list: a double it misses (a qualified, spaced o
 `patch.object(..., autospec=True)`) fails loudly with a `TypeError` where it is first checked in the consumer's repin
 test run: passed as the owner of `PanelCloneView(owner)` it fails at construction, before any door; any other missed
 double reaches a door and fails there with the door's `TypeError` (selftest.sh part 5). Known limit (R11-05): the
-check covers test doubles only; a consumer's own self-bind of a `PanelKit` built off the event loop is refused at
-runtime (`ValueError`, C-10, X-16), not caught before the tag.
+check covers test doubles only; a consumer's own self-bind of a `PanelKit` built off the event loop, or of a
+`PanelCloneView` constructed off the loop (R59[clone]), is refused at runtime (`ValueError`, C-10, X-16), not caught
+before the tag.
 
 ## Deviations
 

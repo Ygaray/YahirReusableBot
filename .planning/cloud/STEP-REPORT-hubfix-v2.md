@@ -1,4 +1,4 @@
-RESULT: DONE (build: Tasks 1-3 built as sealed; 34 red + 21 guard R rows and 26 MP proofs check 0 failing; anchor sweep 153/153; suite 999 passed + 3 known doc_drift; v0.4.0 candidate, not tagged)
+RESULT: DONE (§B fix: B1 R15/R16/R50/R51 fail by assertion; R51 + MP10/MP11/MP14a/MP14b re-saved with every R row and MP of the changed test files; redruns check 60 red + 21 guard 0 failing, precheck --build 0 failing; selftest 554305fb exit 0; B2 R59[clone] added; v0.4.0 candidate, not tagged)
 
 # Step report — hub fix FR-069/FR-070 v2 (final PanelKit, redesign-lite), quick 261202-1na
 
@@ -1775,3 +1775,84 @@ and the summary; no prose hit. Library diff: 0 hits.
 - Start 16:51Z (gitleaks first), Task 1 pushed 17:16Z, Task 2 pushed 17:36Z, Task 3 pushed 17:48Z, report push ~17:50Z: about 1 h.
 - Agents (fresh, general-purpose): Task 1 executor 399,194 tokens (81 tool uses, 1,303 s); Task 2 executor 214,853
   (57, 1,210 s); Task 3 executor 178,982 (70, 504 s); verifier 105,365 (22, 146 s). The orchestrator's own count is not visible.
+
+## §B pre-check fix
+
+Scope: the review lead's ruling on the triager's pre-check of build head 9e615d73 (B1 crash-form red runs under T-6620,
+B2 one doc line), with its CORRECTION (B1 = 5 rows: MP10/R15, MP11/R16, MP14a/R51[b-del], MP14b/R50). No library
+change, no plan change (seal sha unchanged), no new rows, no tag, no version bump.
+
+### Tools and heads
+- gitleaks 8.30.1 installed first from the official release tarball (linux x64); sha256
+  `551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb` matched `gitleaks_8.30.1_checksums.txt`;
+  `gitleaks version` = `8.30.1`.
+- Base: `cloud/hub-fix-fr069-070-v2-build` @ 9e615d7341e00c7420ff14e54a05d1b0ff91aa63. Test commit bc42588, then this
+  report commit (fast-forward, no rewrite).
+- Checker: yahir-rig master b4aeb80c (read-only, local); the prompt's INPUT text written over
+  `docs/triage/precheck-redruns.py` was byte-identical to the file already there (`diff` empty, yahir-rig clean).
+  sha256 `4f76c24cfd064c238263768267ca28778a2a2ad59b7c0125f6eb46cddd1c7d3c`. `YAHIR_RIG=/home/user/yahir-rig` for every
+  plan script. yahir-gsd not needed (no plan check, D-2861).
+
+### Items
+| # | change (file:line) | re-saved run: exit, FAILED ids, E line |
+|---|---|---|
+| 1 R51[b-del] (MP14a) | `tests/test_panel_final_bind.py:1080-1082`: `assert getattr(state["clone"], "_owner", None) is state["panel"]`, message `"{route}: the clone's owner changed"` plus `": the clone has no attribute '_owner'"` when the attribute is gone | R51 (e1513f5 code): exit 1, `10 failed`, all 10 params; [b-del] `E AssertionError: b-del: the clone's owner changed: the clone has no attribute '_owner'`. MP14a: exit 1, `11 failed, 685 passed` (R50 + R51 x10), same E line for [b-del] |
+| 2 R50 (MP14b) | `tests/test_panel_final_bind.py:995-996` `except Exception` records the type seen; `:1007-1008` after the hits check (still first) `pytest.fail(f"expected TypeError at the assignment, got {type}")` | MP14b: exit 1, `8 failed, 689 passed` (R50, R51 a/b/c x7); R50 `E Failed: expected TypeError at the assignment, got AttributeError`. R50 on e1513f5: exit 1, 1 failed, `hits=[222]` (unchanged reason) |
+| 3a R15 (MP10) | `tests/test_gateway_offloop_view.py:104-107` try/except around `asyncio.run(_main())`, `pytest.fail(f"setup_hook raised {type} for the off-loop panel: {exc}")` | MP10: exit 1, `22 failed, 675 passed`; R15 `E Failed: setup_hook raised ValueError for the off-loop panel: PanelKit: a panel built off the event loop cannot be bound ...`. R15 on e1513f5: 1 failed, `the None-map item's view is PanelKit` (unchanged) |
+| 3b R16 (MP11) | `tests/test_panel_gate_one_door.py:514-517` the same, `"summon raised {type} for the off-loop factory panel: {exc}"` | MP11: exit 1, `18 failed, 679 passed`; R16 `E Failed: summon raised ValueError for the off-loop factory panel: ...`. R16 on e1513f5: 1 failed, `ch.sent[0] is PanelKit` (unchanged) |
+| 4 markers | no saved row's marker broke: R51's marker `has no attribute '_owner'` matches the new message (item 1 keeps the stated reason visible by design); R15/R16/R50 reasons on e1513f5 unchanged; MP markers are row lists | — |
+| 5 re-saves | R rows of the three changed test files (29 red + 11 guard: R1-R9, R11, R12a, R12b, R15-R18, R20, R22, R24, R25, R50-R52, R54, R56-R59; guards R10, R12c, R13, R14, R19, R21, R23, R26-R28, R53) from a fresh worktree of 6b2a811 (the red-test commit, library = e1513f5) with bc42588's three test files; all 26 MP runs (each runs all five plan test files) from fresh worktrees of 0583213 + bc42588's tests, each with ONE layer removed | every R run: same exit and same pass/fail counts as before (only line numbers/timestamps moved). Every MP run: same summary counts and the SAME FAILED-id set as the run committed at 9e615d7 (26/26 compared) |
+| 6 selftest part 4 | `selftest.sh:300-306`: control renamed "control: precheck alone refuses the body crash (T-6620)", expects exit 1 and precheck's `is a crash (ImportError in a test)` problem for R1; the C1 plant's marker is now `R1 red .*is a crash \(ImportError in a test\), not the assertion going red`; header comment :21-22 updated. No planted row changed | `selftest.sh 554305fb` exit 0 |
+| 7 B2 | `261202-1na-SUMMARY.md:81-83` and `.planning/cloud/STEP-REPORT-hubfix.md:335-337`: "or of a `PanelCloneView` constructed off the loop (R59[clone])" added to the Known limit (R11-05) sentence | — |
+
+MP mutants: the build did not keep its mutant patches, so each layer removal was rebuilt from the plan's MP row text
+(one string edit each in panelkit.py or gateway.py) and accepted only when its run reproduced the committed run's
+summary counts and FAILED-id set exactly. 25 matched on the first try; MP14a first kept the `_CLONE_OWNERS` dict (2
+extra failures, R10/R58, through the `_force_owner` test lever), and was rebuilt with the holder removed too ("holder,
+property, second-run check gone"), then matched (11/685, same ids, 696 collected as before).
+
+### Gates (at the new head)
+| gate | result |
+|---|---|
+| `redruns.sh check` (all rows) | exit 0, `# 60 red row(s), 21 guard row(s) selected, 0 failing` |
+| `redruns.sh check '^R'` | exit 0, `# 34 red row(s), 21 guard row(s) selected, 0 failing` |
+| `precheck-redruns.py check 261202-1na-PLAN.md --build --root .` | exit 0, `60 rows, 0 failing, 0 build` (MPs counted by their listed rows, D-2862) |
+| before the fix (9e615d73, same checker) | `redruns.sh check` exit 1, 5 failing (R51, MP10, MP11, MP14a, MP14b, as the triager found) |
+| `selftest.sh 554305fb` | exit 0, 53 `ok`, `# selftest: every planted failure caught, every control clean` |
+| `selftest.sh 0583213` part 5 | 3 `ok` as before (`committed ... (exit 0, shows /19 passed/)`, `planted: a door that accepts the double ... /18 failed/`, `control: the fixture asserts it runs this worktree's package`); script exit 1 from the same 3 parts 1-2 lines that expect an unbuilt head (`anchor sweep --build, unbuilt`, `... and only that row fails`, `deleted base line still present (A-3)`), as at 9e615d73 |
+| plan suite, 3 doc_drift ids deselected | exit 0, `999 passed, 3 deselected` (unchanged count) |
+| `uv run --frozen pytest -q` | `3 failed, 999 passed` (the same 3 mirror-only test_doc_drift ids) |
+| `anchor-sweep.sh --build` | exit 0, `# 153 sed rows, 0 failing; mode: --build (real files)` |
+| `change-list.sh` | exit 0, `# 18 files covered, 0 omission(s)` |
+| `uv run ruff check` | 24 errors, unchanged from 9e615d73 (changed test files: `All checks passed!`) |
+| `uv run python scripts/pyright_baseline.py` | 13 this run vs 12 baseline, 1 NEW = the known channels/reporting.py reportArgumentType; unchanged |
+| `uv run pytest tests/test_import_hygiene.py` | 10 passed |
+| plan seal | 261202-1na-PLAN.md not touched |
+| gitleaks `detect --source . --log-opts=9e615d73..HEAD` | see the line below (run before the push) |
+
+### New head
+The head of `cloud/hub-fix-fr069-070-v2-build` after this report commit is the new v0.4.0 candidate (library
+identical to 0583213/9e615d73; only tests, saved runs, selftest.sh and docs changed). NOT tagged, version not bumped;
+tag, public repo and consumer repins stay the owner's steps (ECOSYSTEM §3).
+
+### Deviations
+1. MP mutants rebuilt from the plan text (none were saved by the build), each verified against the committed run's
+   FAILED-id set; MP14a needed one rebuild (above). The mutant patches are not committed (outside the allowed file set).
+2. R50's `pytest.fail` runs after the hits assertion, not inside the except block, so the row keeps its "hits asserted
+   FIRST" order; the except block records the type seen.
+3. R15/R16 wrap `asyncio.run(_main())` (the call the door's exception escapes from), so the shared `_setup_and_tap`
+   helper used by other tests is unchanged.
+4. selftest.sh control name changed with its expectation (it now says what it checks).
+5. R rows re-saved = every row whose test file changed (40), wider than the 4 named rows, so every saved run matches
+   the committed tests, as item 5 asks.
+
+### S-489 wording check
+`grep -iE 'bypass|rogue|hostile|attack|exploit|malicious'` over the `+` lines of `git diff 9e615d7..HEAD` (red-runs
+excluded): 0 hits.
+
+### Questions
+0 owner-level questions (no QUESTIONS-build.md written).
+
+### Wall time and tokens
+- Start 18:11Z (gitleaks first), runs and gates done ~18:40Z, report and push ~18:45Z: about 35 min.
+- No subagents were spawned; the orchestrator's own token count is not visible.

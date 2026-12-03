@@ -102,7 +102,7 @@ site = 'success', bad = 'clone-with-dynamic-item'
 E               AssertionError: the bad view was bound at success: 1 edit(s)
 E               assert [{'content': ... children=3>}] == []
 E                 
-E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f674a57b2e0>, 'view': <PanelCloneView timeout=None children=3>}
+E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f5e6714e290>, 'view': <PanelCloneView timeout=None children=3>}
 E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
@@ -139,12 +139,12 @@ E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:32:29 [error    ] panel command callback failed  custom_id=mk:cmd:status
+2026-12-03 18:17:21 [error    ] panel command callback failed  custom_id=mk:cmd:status
 Traceback (most recent call last):
-  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/mp-MP17/yahir_reusable_bot/discord/panelkit.py", line 678, in on_command
+  File "/tmp/claude-0/wt-mp4/yahir_reusable_bot/discord/panelkit.py", line 678, in on_command
     outcome = await self._dispatch(name, self._selection)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/mp-MP17/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
+  File "/tmp/claude-0/wt-mp4/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
     raise RuntimeError("synthetic dispatch failure")
 RuntimeError: synthetic dispatch failure
 _ test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-clone-with-dynamic-item] _
@@ -238,6 +238,11 @@ FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[success-clone-with-dynamic-item]
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[safe_error_edit-clone-with-dynamic-item]
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-clone-with-dynamic-item]
-5 failed, 692 passed in 28.78s
+5 failed, 692 passed in 34.25s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/claude-0/wt-mp4
+      Built yahir-reusable-bot @ file:///tmp/claude-0/wt-mp4
+Installed 31 packages in 76ms
 exit: 1

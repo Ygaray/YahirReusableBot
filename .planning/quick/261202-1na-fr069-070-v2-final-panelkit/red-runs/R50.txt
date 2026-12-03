@@ -19,6 +19,8 @@ _________________ test_clone_owner_is_fixed_after_construction _________________
                 clone._owner = other
             except TypeError:
                 outcome = "refused at assignment"
+            except Exception as exc:  # another refusal type: the row fails by assertion naming it, below
+                state["wrong_type"] = type(exc).__name__
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
             await _drain()
             state.update(panel=panel, clone=clone)
@@ -35,9 +37,9 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1001: AssertionError
+tests/test_panel_final_bind.py:1003: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_after_construction
-1 failed, 592 deselected in 0.28s
+1 failed, 592 deselected in 0.22s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

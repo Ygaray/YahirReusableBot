@@ -42,7 +42,7 @@ E         + refused at setup_hook
 
 tests/test_panel_gate_one_door.py:325: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:24 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got _Patched with interaction_check replaced. Nothing was registered or posted.' error_type=TypeError
+2026-12-03 18:15:46 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got _Patched with interaction_check replaced. Nothing was registered or posted.' error_type=TypeError
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -87,10 +87,10 @@ E         + refused at setup_hook
 
 tests/test_panel_gate_one_door.py:325: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:24 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got PanelKit with interaction_check replaced. Nothing was registered or posted.' error_type=TypeError
+2026-12-03 18:15:46 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got PanelKit with interaction_check replaced. Nothing was registered or posted.' error_type=TypeError
 =========================== short test summary info ============================
 FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched]
 FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
-2 failed, 2 passed, 18 deselected in 0.20s
+2 failed, 2 passed, 18 deselected in 0.24s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

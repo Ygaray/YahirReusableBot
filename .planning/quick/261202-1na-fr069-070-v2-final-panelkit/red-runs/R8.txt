@@ -57,6 +57,6 @@ tests/test_panel_final_bind.py:565: Failed
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_f3_summon_refuses_a_stopped_factory_panel_before_any_io[on-loop]
 FAILED tests/test_panel_final_bind.py::test_f3_summon_refuses_a_stopped_factory_panel_before_any_io[off-loop]
-2 failed, 591 deselected in 0.27s
+2 failed, 591 deselected in 0.25s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

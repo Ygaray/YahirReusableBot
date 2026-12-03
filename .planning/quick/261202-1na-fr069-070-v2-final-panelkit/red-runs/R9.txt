@@ -126,6 +126,6 @@ tests/test_panel_final_bind.py:603: AssertionError
 FAILED tests/test_panel_final_bind.py::test_stop_ends_the_panel_on_every_bound_clone[operator]
 FAILED tests/test_panel_final_bind.py::test_stop_ends_the_panel_on_every_bound_clone[none]
 FAILED tests/test_panel_final_bind.py::test_stop_ends_the_panel_on_every_bound_clone[missing]
-3 failed, 590 deselected in 0.28s
+3 failed, 590 deselected in 0.30s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

@@ -1762,6 +1762,6 @@ FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_
 FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-to_components]
 FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-wait]
 FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-walk_children]
-111 failed, 482 deselected in 3.08s
+111 failed, 482 deselected in 2.58s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

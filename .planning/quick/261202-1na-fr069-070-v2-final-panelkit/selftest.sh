@@ -18,8 +18,8 @@
 #           so the criterion is not vacuous); on a fixture plan, saved runs pass, and each plant fails with its marker:
 #           a red row whose run exits 0, a red row that crashes, a green guard whose run exits non-zero, and a run
 #           saved with its CMD split into words (precheck-redruns.py requotes `"a or b"` as `'a or b'`, I-3); review r1
-#           fold C1: a test BODY crash (ImportError) WITH a pytest `failed` summary (precheck alone passes it, shown by a
-#           control), a mutation-proof file whose failures are in another row, a red row with no red marker, an MP
+#           fold C1: a test BODY crash (ImportError) WITH a pytest `failed` summary (the current precheck refuses it
+#           itself, T-6620, shown by a control), a mutation-proof file whose failures are in another row, a red row with no red marker, an MP
 #           marker listed per param group with one group not red (review r1 fold b, R7-04); and
 #           YAHIR_RIG unset or naming a tree without precheck-redruns.py (both exit 2).
 #           part 2 also plants (review r1 fold C2) a scope cell naming `tests/test_reporting_hooks.py.bak`: no credit.
@@ -297,11 +297,13 @@ printf '$ %s\nImportError: no module\nexit: 1\n' "$R1CMD" > "$RROOT/red-runs/R1.
 expect "planted: red row that crashes (no summary)" 1 "R1	red	.*is a crash" rr check
 python3 "$PRE" save --out "$RROOT/red-runs/R1.txt" --cwd "$TMP" -- bash fx/red.sh -k "test_one or test_two" >/dev/null
 expect "planted: CMD split into words (I-3)"      1 "R1	red	.*is the output of .bash fx/red.sh -k 'test_one" rr check
-# C1a: the test BODY dies on ImportError and pytest still prints FAILED + `2 failed`: precheck alone passes it
+# C1a: the test BODY dies on ImportError and pytest still prints FAILED + `2 failed`. The current room checker catches
+# it itself (T-6620: a test red on a non-assertion exception is a crash), so precheck's crash message is the one
+# redruns.sh reports for the row (§B pre-check fix: control and marker updated; the plant is unchanged)
 resave "$RROOT/red-runs/R1.txt" "$R1CMD" "$TMP/fx/crash.sh"
 sed 's#^\(| R1 | .*\)` build |$#\1` |#' "$RP" > "$TMP/rr-r1-built.md"
-expect "control: precheck alone passes the body crash" 0 '"q2": \[\]' python3 "$PRE" check "$TMP/rr-r1-built.md" --root "$RROOT" --json
-expect "planted: body crash WITH a pytest summary (C1)" 1 "R1	red	.*test_one\[p1\] failed for another reason than predicted: ImportError" rr check
+expect "control: precheck alone refuses the body crash (T-6620)" 1 '"row": "R1", "problem": "[^"]*is a crash \(ImportError in a test\)' python3 "$PRE" check "$TMP/rr-r1-built.md" --root "$RROOT" --json
+expect "planted: body crash WITH a pytest summary (C1)" 1 "R1	red	.*is a crash \(ImportError in a test\), not the assertion going red" rr check
 cp "$TMP/R1.keep" "$RROOT/red-runs/R1.txt"
 # C1b: a mutation-proof file whose failures are all in another row (R5's test_five): its listed row R1[p1] is not red
 resave "$RROOT/red-runs/MP1.txt" "bash fx/red.sh" "$TMP/fx/red5.sh"

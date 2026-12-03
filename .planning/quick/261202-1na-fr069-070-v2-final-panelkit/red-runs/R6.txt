@@ -285,7 +285,7 @@ site = 'success', bad = 'plain-view'
 E               AssertionError: the bad view was bound at success: 1 edit(s)
 E               assert [{'content': ... children=1>}] == []
 E                 
-E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f2ec74c8280>, 'view': <View timeout=None children=1>}
+E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f1a2a5ed240>, 'view': <View timeout=None children=1>}
 E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
@@ -317,7 +317,7 @@ site = 'success', bad = 'foreign-owner-clone'
 E               AssertionError: the bad view was bound at success: 1 edit(s)
 E               assert [{'content': ... children=1>}] == []
 E                 
-E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f2ec7523880>, 'view': <PanelCloneView timeout=None children=1>}
+E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f1a2a5ed480>, 'view': <PanelCloneView timeout=None children=1>}
 E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
@@ -349,7 +349,7 @@ site = 'success', bad = 'clone-with-dynamic-item'
 E               AssertionError: the bad view was bound at success: 1 edit(s)
 E               assert [{'content': ... children=3>}] == []
 E                 
-E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f2ec7523c70>, 'view': <PanelCloneView timeout=None children=3>}
+E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f1a2a5ed6c0>, 'view': <PanelCloneView timeout=None children=3>}
 E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
@@ -381,7 +381,7 @@ site = 'success', bad = 'clone-with-instance-shadow'
 E               AssertionError: the bad view was bound at success: 1 edit(s)
 E               assert [{'content': ... children=2>}] == []
 E                 
-E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f2ec7523d90>, 'view': <PanelCloneView timeout=None children=2>}
+E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f1a2a5ed990>, 'view': <PanelCloneView timeout=None children=2>}
 E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
@@ -418,12 +418,12 @@ E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:13:57 [error    ] panel command callback failed  custom_id=mk:cmd:status
+2026-12-03 18:15:19 [error    ] panel command callback failed  custom_id=mk:cmd:status
 Traceback (most recent call last):
-  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/wt-task1/yahir_reusable_bot/discord/panelkit.py", line 590, in on_command
+  File "/tmp/claude-0/wt-r/yahir_reusable_bot/discord/panelkit.py", line 590, in on_command
     outcome = await self._dispatch(name, self._selection)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/wt-task1/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
+  File "/tmp/claude-0/wt-r/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
     raise RuntimeError("synthetic dispatch failure")
 RuntimeError: synthetic dispatch failure
 _ test_every_bind_site_refuses_a_wrong_view_before_any_io[safe_error_edit-foreign-owner-clone] _
@@ -459,12 +459,12 @@ E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:13:57 [error    ] panel command callback failed  custom_id=mk:cmd:status
+2026-12-03 18:15:19 [error    ] panel command callback failed  custom_id=mk:cmd:status
 Traceback (most recent call last):
-  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/wt-task1/yahir_reusable_bot/discord/panelkit.py", line 590, in on_command
+  File "/tmp/claude-0/wt-r/yahir_reusable_bot/discord/panelkit.py", line 590, in on_command
     outcome = await self._dispatch(name, self._selection)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/wt-task1/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
+  File "/tmp/claude-0/wt-r/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
     raise RuntimeError("synthetic dispatch failure")
 RuntimeError: synthetic dispatch failure
 _ test_every_bind_site_refuses_a_wrong_view_before_any_io[safe_error_edit-clone-with-dynamic-item] _
@@ -500,12 +500,12 @@ E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:13:57 [error    ] panel command callback failed  custom_id=mk:cmd:status
+2026-12-03 18:15:19 [error    ] panel command callback failed  custom_id=mk:cmd:status
 Traceback (most recent call last):
-  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/wt-task1/yahir_reusable_bot/discord/panelkit.py", line 590, in on_command
+  File "/tmp/claude-0/wt-r/yahir_reusable_bot/discord/panelkit.py", line 590, in on_command
     outcome = await self._dispatch(name, self._selection)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/wt-task1/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
+  File "/tmp/claude-0/wt-r/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
     raise RuntimeError("synthetic dispatch failure")
 RuntimeError: synthetic dispatch failure
 _ test_every_bind_site_refuses_a_wrong_view_before_any_io[safe_error_edit-clone-with-instance-shadow] _
@@ -541,12 +541,12 @@ E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:13:57 [error    ] panel command callback failed  custom_id=mk:cmd:status
+2026-12-03 18:15:19 [error    ] panel command callback failed  custom_id=mk:cmd:status
 Traceback (most recent call last):
-  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/wt-task1/yahir_reusable_bot/discord/panelkit.py", line 590, in on_command
+  File "/tmp/claude-0/wt-r/yahir_reusable_bot/discord/panelkit.py", line 590, in on_command
     outcome = await self._dispatch(name, self._selection)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/wt-task1/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
+  File "/tmp/claude-0/wt-r/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
     raise RuntimeError("synthetic dispatch failure")
 RuntimeError: synthetic dispatch failure
 _ test_every_bind_site_refuses_a_wrong_view_before_any_io[setup_hook-plain-view] _
@@ -1181,6 +1181,6 @@ FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-foreign-owner-clone]
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-clone-with-dynamic-item]
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-clone-with-instance-shadow]
-24 failed, 569 deselected in 0.83s
+24 failed, 569 deselected in 0.90s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

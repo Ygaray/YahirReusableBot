@@ -41,6 +41,6 @@ tests/test_panel_final_bind.py:646: Failed
 FAILED tests/test_panel_final_bind.py::test_panelclone_refuses_a_non_panelkit_owner_at_construction[plain-view]
 FAILED tests/test_panel_final_bind.py::test_panelclone_refuses_a_non_panelkit_owner_at_construction[none]
 FAILED tests/test_panel_final_bind.py::test_panelclone_refuses_a_non_panelkit_owner_at_construction[object]
-3 failed, 590 deselected in 0.25s
+3 failed, 590 deselected in 0.30s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

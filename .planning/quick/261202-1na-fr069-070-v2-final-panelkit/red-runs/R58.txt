@@ -28,7 +28,7 @@ E
 E         - refused at registration
 E         + registered
 
-tests/test_panel_final_bind.py:1366: AssertionError
+tests/test_panel_final_bind.py:1372: AssertionError
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported

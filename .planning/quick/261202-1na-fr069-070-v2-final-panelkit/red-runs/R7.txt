@@ -33,7 +33,7 @@ E       assert <PanelKit timeout=None children=2> is not <PanelKit timeout=None 
 
 tests/test_panel_final_bind.py:540: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:13:58 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:20 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -71,6 +71,6 @@ tests/test_panel_final_bind.py:540: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_hub_binds_only_clones_owned_by_the_panel[setup_hook]
 FAILED tests/test_panel_final_bind.py::test_hub_binds_only_clones_owned_by_the_panel[summon]
-2 failed, 2 passed, 589 deselected in 0.28s
+2 failed, 2 passed, 589 deselected in 0.31s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

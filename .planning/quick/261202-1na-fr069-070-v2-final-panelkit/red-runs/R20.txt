@@ -33,9 +33,9 @@ E
 E         - build_client: view must be a PanelKit that is not finished (stop() ran); got a finished PanelKit. Nothing was registered or posted.
 E         + View is already finished.
 
-tests/test_gateway_offloop_view.py:175: AssertionError
+tests/test_gateway_offloop_view.py:178: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:23 [critical ] persistent view refused at setup_hook error='View is already finished.' error_type=ValueError
+2026-12-03 18:15:45 [critical ] persistent view refused at setup_hook error='View is already finished.' error_type=ValueError
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -71,12 +71,12 @@ E
 E         - refused: build_client: view must be a PanelKit that is not finished (stop() ran); got a finished PanelKit. Nothing was registered or posted.
 E         + refused: View is already finished.
 
-tests/test_gateway_offloop_view.py:204: AssertionError
+tests/test_gateway_offloop_view.py:207: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:23 [critical ] persistent view refused at setup_hook error='View is already finished.' error_type=ValueError
+2026-12-03 18:15:45 [critical ] persistent view refused at setup_hook error='View is already finished.' error_type=ValueError
 =========================== short test summary info ============================
 FAILED tests/test_gateway_offloop_view.py::test_stopped_view_fails_loudly_at_setup_hook
 FAILED tests/test_gateway_offloop_view.py::test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived
-2 failed, 6 deselected in 0.27s
+2 failed, 6 deselected in 0.19s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

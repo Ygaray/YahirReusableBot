@@ -64,9 +64,9 @@ E             Use -v to get more diff
 
 tests/test_panel_final_bind.py:362: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:24:06 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute build_render_view shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
+2026-12-03 18:20:26 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute build_render_view shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_r3_instance_build_render_view_patch[dict-write]
-1 failed, 696 passed in 30.41s
+1 failed, 696 passed in 33.08s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

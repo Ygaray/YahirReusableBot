@@ -1,5 +1,5 @@
 $ uv run --frozen pytest -q tests/test_gateway_offloop_view.py -k test_setup_hook_refuses_a_plain_view_before_add_view
 ..                                                                       [100%]
-2 passed, 6 deselected in 0.14s
+2 passed, 6 deselected in 0.20s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 0

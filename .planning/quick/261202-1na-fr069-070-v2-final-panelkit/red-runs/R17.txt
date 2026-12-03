@@ -18,14 +18,14 @@ ____________ test_no_view_task_outlives_setup_hook_or_three_summons ____________
         pending = asyncio.run(_main())
 >       assert pending == [], f"{len(pending)} pending view-arm-* task(s)"
 E       AssertionError: 4 pending view-arm-* task(s)
-E       assert ['view-arm-16...a81e49559f0f'] == []
+E       assert ['view-arm-a0...ee9788bb6c44'] == []
 E         
-E         Left contains 4 more items, first extra item: 'view-arm-16a6fb6b2571fe9b478b8088074f331f'
+E         Left contains 4 more items, first extra item: 'view-arm-a052ebd64fe3548b32d15860c9a281fb'
 E         Use -v to get more diff
 
 tests/test_panel_final_bind.py:972: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:21 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:43 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported

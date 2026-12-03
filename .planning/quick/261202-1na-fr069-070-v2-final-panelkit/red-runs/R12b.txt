@@ -85,7 +85,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:04 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:26 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -169,7 +169,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:04 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:26 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__delattr__] _
 
 target = 'panel@setup_hook', name = '__delattr__'
@@ -250,7 +250,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:04 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:26 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__dict__] _
 
 target = 'panel@setup_hook', name = '__dict__'
@@ -331,7 +331,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:26 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__dir__] _
 
 target = 'panel@setup_hook', name = '__dir__'
@@ -412,7 +412,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:26 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__eq__] _
 
 target = 'panel@setup_hook', name = '__eq__'
@@ -493,7 +493,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:26 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__format__] _
 
 target = 'panel@setup_hook', name = '__format__'
@@ -574,7 +574,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:26 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__ge__] _
 
 target = 'panel@setup_hook', name = '__ge__'
@@ -655,7 +655,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:26 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__getattribute__] _
 
 target = 'panel@setup_hook', name = '__getattribute__'
@@ -736,7 +736,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:26 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__getstate__] _
 
 target = 'panel@setup_hook', name = '__getstate__'
@@ -817,7 +817,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:26 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__gt__] _
 
 target = 'panel@setup_hook', name = '__gt__'
@@ -898,7 +898,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__hash__] _
 
 target = 'panel@setup_hook', name = '__hash__'
@@ -979,7 +979,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__init__] _
 
 target = 'panel@setup_hook', name = '__init__'
@@ -1060,7 +1060,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__init_subclass__] _
 
 target = 'panel@setup_hook', name = '__init_subclass__'
@@ -1141,7 +1141,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__le__] _
 
 target = 'panel@setup_hook', name = '__le__'
@@ -1222,7 +1222,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__lt__] _
 
 target = 'panel@setup_hook', name = '__lt__'
@@ -1303,7 +1303,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__ne__] _
 
 target = 'panel@setup_hook', name = '__ne__'
@@ -1384,7 +1384,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__reduce__] _
 
 target = 'panel@setup_hook', name = '__reduce__'
@@ -1465,7 +1465,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__reduce_ex__] _
 
 target = 'panel@setup_hook', name = '__reduce_ex__'
@@ -1546,7 +1546,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__repr__] _
 
 target = 'panel@setup_hook', name = '__repr__'
@@ -1627,7 +1627,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__setattr__] _
 
 target = 'panel@setup_hook', name = '__setattr__'
@@ -1708,7 +1708,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__sizeof__] _
 
 target = 'panel@setup_hook', name = '__sizeof__'
@@ -1789,7 +1789,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__str__] _
 
 target = 'panel@setup_hook', name = '__str__'
@@ -1870,7 +1870,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:05 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__subclasshook__] _
 
 target = 'panel@setup_hook', name = '__subclasshook__'
@@ -1951,7 +1951,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-__weakref__] _
 
 target = 'panel@setup_hook', name = '__weakref__'
@@ -2032,7 +2032,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_add_count] _
 
 target = 'panel@setup_hook', name = '_add_count'
@@ -2113,7 +2113,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_assert_layout] _
 
 target = 'panel@setup_hook', name = '_assert_layout'
@@ -2194,7 +2194,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_assert_layout_children] _
 
 target = 'panel@setup_hook', name = '_assert_layout_children'
@@ -2275,7 +2275,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_build_children] _
 
 target = 'panel@setup_hook', name = '_build_children'
@@ -2356,7 +2356,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_build_clone_view] _
 
 target = 'panel@setup_hook', name = '_build_clone_view'
@@ -2437,7 +2437,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_build_command_buttons] _
 
 target = 'panel@setup_hook', name = '_build_command_buttons'
@@ -2518,7 +2518,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:27 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_dispatch_timeout] _
 
 target = 'panel@setup_hook', name = '_dispatch_timeout'
@@ -2599,7 +2599,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_get_snapshot] _
 
 target = 'panel@setup_hook', name = '_get_snapshot'
@@ -2680,7 +2680,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_get_snapshot_diff] _
 
 target = 'panel@setup_hook', name = '_get_snapshot_diff'
@@ -2761,7 +2761,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_init_children] _
 
 target = 'panel@setup_hook', name = '_init_children'
@@ -2842,7 +2842,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_is_layout] _
 
 target = 'panel@setup_hook', name = '_is_layout'
@@ -2923,7 +2923,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_refresh] _
 
 target = 'panel@setup_hook', name = '_refresh'
@@ -3004,7 +3004,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_refresh_timeout] _
 
 target = 'panel@setup_hook', name = '_refresh_timeout'
@@ -3085,7 +3085,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_safe_error_edit] _
 
 target = 'panel@setup_hook', name = '_safe_error_edit'
@@ -3166,7 +3166,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_snapshot] _
 
 target = 'panel@setup_hook', name = '_snapshot'
@@ -3247,7 +3247,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:06 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-_swap_item] _
 
 target = 'panel@setup_hook', name = '_swap_item'
@@ -3328,7 +3328,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-build_render_view] _
 
 target = 'panel@setup_hook', name = 'build_render_view'
@@ -3409,7 +3409,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-children] _
 
 target = 'panel@setup_hook', name = 'children'
@@ -3490,7 +3490,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-clear_items] _
 
 target = 'panel@setup_hook', name = 'clear_items'
@@ -3571,7 +3571,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-find_item] _
 
 target = 'panel@setup_hook', name = 'find_item'
@@ -3652,7 +3652,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-from_message] _
 
 target = 'panel@setup_hook', name = 'from_message'
@@ -3733,7 +3733,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-has_components_v2] _
 
 target = 'panel@setup_hook', name = 'has_components_v2'
@@ -3814,7 +3814,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-is_dispatchable] _
 
 target = 'panel@setup_hook', name = 'is_dispatchable'
@@ -3895,7 +3895,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-is_dispatching] _
 
 target = 'panel@setup_hook', name = 'is_dispatching'
@@ -3976,7 +3976,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-is_finished] _
 
 target = 'panel@setup_hook', name = 'is_finished'
@@ -4057,7 +4057,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-is_owned_panel] _
 
 target = 'panel@setup_hook', name = 'is_owned_panel'
@@ -4138,7 +4138,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-is_persistent] _
 
 target = 'panel@setup_hook', name = 'is_persistent'
@@ -4219,7 +4219,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-on_command] _
 
 target = 'panel@setup_hook', name = 'on_command'
@@ -4300,7 +4300,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-on_timeout] _
 
 target = 'panel@setup_hook', name = 'on_timeout'
@@ -4381,7 +4381,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-owner] _
 
 target = 'panel@setup_hook', name = 'owner'
@@ -4462,7 +4462,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-remove_item] _
 
 target = 'panel@setup_hook', name = 'remove_item'
@@ -4543,7 +4543,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:07 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-stop] _
 
 target = 'panel@setup_hook', name = 'stop'
@@ -4624,7 +4624,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:08 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-timeout] _
 
 target = 'panel@setup_hook', name = 'timeout'
@@ -4705,7 +4705,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:08 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-to_components] _
 
 target = 'panel@setup_hook', name = 'to_components'
@@ -4786,7 +4786,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:08 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-total_children_count] _
 
 target = 'panel@setup_hook', name = 'total_children_count'
@@ -4867,7 +4867,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:08 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-wait] _
 
 target = 'panel@setup_hook', name = 'wait'
@@ -4948,7 +4948,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:08 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@setup_hook-walk_children] _
 
 target = 'panel@setup_hook', name = 'walk_children'
@@ -5029,7 +5029,7 @@ E           Failed: DID NOT RAISE TypeError
 
 tests/test_panel_final_bind.py:688: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:08 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_BaseView__timeout_task_impl] _
 
 target = 'panel@summon', name = '_BaseView__timeout_task_impl'
@@ -10484,7 +10484,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:11 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__class__] _
 
 target = 'panel@on_command', name = '__class__'
@@ -10545,7 +10545,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:11 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__delattr__] _
 
 target = 'panel@on_command', name = '__delattr__'
@@ -10606,7 +10606,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:11 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__dict__] _
 
 target = 'panel@on_command', name = '__dict__'
@@ -10667,7 +10667,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:11 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__dir__] _
 
 target = 'panel@on_command', name = '__dir__'
@@ -10728,7 +10728,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__eq__] _
 
 target = 'panel@on_command', name = '__eq__'
@@ -10789,7 +10789,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__format__] _
 
 target = 'panel@on_command', name = '__format__'
@@ -10850,7 +10850,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__ge__] _
 
 target = 'panel@on_command', name = '__ge__'
@@ -10911,7 +10911,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__getattribute__] _
 
 target = 'panel@on_command', name = '__getattribute__'
@@ -10972,7 +10972,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__getstate__] _
 
 target = 'panel@on_command', name = '__getstate__'
@@ -11033,7 +11033,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__gt__] _
 
 target = 'panel@on_command', name = '__gt__'
@@ -11094,7 +11094,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__hash__] _
 
 target = 'panel@on_command', name = '__hash__'
@@ -11155,7 +11155,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__init__] _
 
 target = 'panel@on_command', name = '__init__'
@@ -11216,7 +11216,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__init_subclass__] _
 
 target = 'panel@on_command', name = '__init_subclass__'
@@ -11277,7 +11277,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__le__] _
 
 target = 'panel@on_command', name = '__le__'
@@ -11338,7 +11338,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__lt__] _
 
 target = 'panel@on_command', name = '__lt__'
@@ -11399,7 +11399,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__ne__] _
 
 target = 'panel@on_command', name = '__ne__'
@@ -11460,7 +11460,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__reduce__] _
 
 target = 'panel@on_command', name = '__reduce__'
@@ -11521,7 +11521,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__reduce_ex__] _
 
 target = 'panel@on_command', name = '__reduce_ex__'
@@ -11582,7 +11582,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__repr__] _
 
 target = 'panel@on_command', name = '__repr__'
@@ -11643,7 +11643,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__setattr__] _
 
 target = 'panel@on_command', name = '__setattr__'
@@ -11704,7 +11704,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__sizeof__] _
 
 target = 'panel@on_command', name = '__sizeof__'
@@ -11765,7 +11765,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__str__] _
 
 target = 'panel@on_command', name = '__str__'
@@ -11826,7 +11826,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__subclasshook__] _
 
 target = 'panel@on_command', name = '__subclasshook__'
@@ -11887,7 +11887,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__weakref__] _
 
 target = 'panel@on_command', name = '__weakref__'
@@ -11948,7 +11948,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_add_count] _
 
 target = 'panel@on_command', name = '_add_count'
@@ -12009,7 +12009,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_assert_layout] _
 
 target = 'panel@on_command', name = '_assert_layout'
@@ -12070,7 +12070,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_assert_layout_children] _
 
 target = 'panel@on_command', name = '_assert_layout_children'
@@ -12131,7 +12131,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_build_children] _
 
 target = 'panel@on_command', name = '_build_children'
@@ -12192,7 +12192,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_build_clone_view] _
 
 target = 'panel@on_command', name = '_build_clone_view'
@@ -12253,7 +12253,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_build_command_buttons] _
 
 target = 'panel@on_command', name = '_build_command_buttons'
@@ -12314,7 +12314,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_dispatch_item] _
 
 target = 'panel@on_command', name = '_dispatch_item'
@@ -12375,7 +12375,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:33 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_dispatch_timeout] _
 
 target = 'panel@on_command', name = '_dispatch_timeout'
@@ -12436,7 +12436,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_get_snapshot] _
 
 target = 'panel@on_command', name = '_get_snapshot'
@@ -12497,7 +12497,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_get_snapshot_diff] _
 
 target = 'panel@on_command', name = '_get_snapshot_diff'
@@ -12558,7 +12558,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_init_children] _
 
 target = 'panel@on_command', name = '_init_children'
@@ -12619,7 +12619,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_is_layout] _
 
 target = 'panel@on_command', name = '_is_layout'
@@ -12680,7 +12680,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:12 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_refresh] _
 
 target = 'panel@on_command', name = '_refresh'
@@ -12741,7 +12741,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_refresh_timeout] _
 
 target = 'panel@on_command', name = '_refresh_timeout'
@@ -12802,7 +12802,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_safe_error_edit] _
 
 target = 'panel@on_command', name = '_safe_error_edit'
@@ -12863,7 +12863,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_scheduled_task] _
 
 target = 'panel@on_command', name = '_scheduled_task'
@@ -12924,7 +12924,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_snapshot] _
 
 target = 'panel@on_command', name = '_snapshot'
@@ -12985,7 +12985,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_start_listening_from_store] _
 
 target = 'panel@on_command', name = '_start_listening_from_store'
@@ -13046,7 +13046,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_swap_item] _
 
 target = 'panel@on_command', name = '_swap_item'
@@ -13107,7 +13107,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-add_item] _
 
 target = 'panel@on_command', name = 'add_item'
@@ -13168,7 +13168,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-build_render_view] _
 
 target = 'panel@on_command', name = 'build_render_view'
@@ -13229,7 +13229,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-children] _
 
 target = 'panel@on_command', name = 'children'
@@ -13290,7 +13290,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-clear_items] _
 
 target = 'panel@on_command', name = 'clear_items'
@@ -13351,7 +13351,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-find_item] _
 
 target = 'panel@on_command', name = 'find_item'
@@ -13412,7 +13412,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-from_message] _
 
 target = 'panel@on_command', name = 'from_message'
@@ -13473,7 +13473,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-has_components_v2] _
 
 target = 'panel@on_command', name = 'has_components_v2'
@@ -13534,7 +13534,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-interaction_check] _
 
 target = 'panel@on_command', name = 'interaction_check'
@@ -13595,7 +13595,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-is_dispatchable] _
 
 target = 'panel@on_command', name = 'is_dispatchable'
@@ -13656,7 +13656,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-is_dispatching] _
 
 target = 'panel@on_command', name = 'is_dispatching'
@@ -13717,7 +13717,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-is_finished] _
 
 target = 'panel@on_command', name = 'is_finished'
@@ -13778,7 +13778,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-is_owned_panel] _
 
 target = 'panel@on_command', name = 'is_owned_panel'
@@ -13839,7 +13839,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-is_persistent] _
 
 target = 'panel@on_command', name = 'is_persistent'
@@ -13900,7 +13900,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-on_command] _
 
 target = 'panel@on_command', name = 'on_command'
@@ -13961,7 +13961,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-on_error] _
 
 target = 'panel@on_command', name = 'on_error'
@@ -14022,7 +14022,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-on_timeout] _
 
 target = 'panel@on_command', name = 'on_timeout'
@@ -14083,7 +14083,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-owner] _
 
 target = 'panel@on_command', name = 'owner'
@@ -14144,7 +14144,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-remove_item] _
 
 target = 'panel@on_command', name = 'remove_item'
@@ -14205,7 +14205,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-stop] _
 
 target = 'panel@on_command', name = 'stop'
@@ -14266,7 +14266,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-timeout] _
 
 target = 'panel@on_command', name = 'timeout'
@@ -14327,7 +14327,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-to_components] _
 
 target = 'panel@on_command', name = 'to_components'
@@ -14388,7 +14388,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-total_children_count] _
 
 target = 'panel@on_command', name = 'total_children_count'
@@ -14449,7 +14449,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-wait] _
 
 target = 'panel@on_command', name = 'wait'
@@ -14510,7 +14510,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-walk_children] _
 
 target = 'panel@on_command', name = 'walk_children'
@@ -14571,7 +14571,7 @@ E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeo
 
 tests/test_panel_final_bind.py:728: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:34 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_BaseView__timeout_task_impl] _
 
 target = 'clone@registration', name = '_BaseView__timeout_task_impl'
@@ -27460,6 +27460,6 @@ FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_a
 FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-total_children_count]
 FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-wait]
 FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-walk_children]
-307 failed, 24 passed, 262 deselected in 15.02s
+307 failed, 24 passed, 262 deselected in 15.18s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

@@ -94,7 +94,7 @@ bad = 'stopped-panel'
 >           exc, logs = asyncio.run(_main())
                         ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_gate_one_door.py:552: 
+tests/test_panel_gate_one_door.py:555: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -122,7 +122,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE any of (TypeError, ValueError)
 
-tests/test_panel_gate_one_door.py:542: Failed
+tests/test_panel_gate_one_door.py:545: Failed
 _________________ test_stopped_view_fails_loudly_at_setup_hook _________________
 
     def test_stopped_view_fails_loudly_at_setup_hook():
@@ -155,9 +155,9 @@ E
 E         - build_client: view must be a PanelKit that is not finished (stop() ran); got a finished PanelKit. Nothing was registered or posted.
 E         + registered
 
-tests/test_gateway_offloop_view.py:175: AssertionError
+tests/test_gateway_offloop_view.py:178: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:27:49 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:17:21 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _______ test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived ________
 
     def test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived():
@@ -190,16 +190,21 @@ E
 E         - refused: build_client: view must be a PanelKit that is not finished (stop() ran); got a finished PanelKit. Nothing was registered or posted.
 E         + armed (revived)
 
-tests/test_gateway_offloop_view.py:204: AssertionError
+tests/test_gateway_offloop_view.py:207: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:27:49 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
-2026-12-03 17:27:49 [info     ] panel reject (stopped)         custom_id=mk:probe
+2026-12-03 18:17:21 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:17:21 [info     ] panel reject (stopped)         custom_id=mk:probe
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_f3_summon_refuses_a_stopped_factory_panel_before_any_io[on-loop]
 FAILED tests/test_panel_final_bind.py::test_f3_summon_refuses_a_stopped_factory_panel_before_any_io[off-loop]
 FAILED tests/test_panel_gate_one_door.py::test_setup_hook_logs_the_refusal_at_critical_then_reraises[stopped-panel]
 FAILED tests/test_gateway_offloop_view.py::test_stopped_view_fails_loudly_at_setup_hook
 FAILED tests/test_gateway_offloop_view.py::test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived
-5 failed, 692 passed in 28.93s
+5 failed, 692 passed in 35.34s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/claude-0/wt-mp3
+      Built yahir-reusable-bot @ file:///tmp/claude-0/wt-mp3
+Installed 31 packages in 93ms
 exit: 1

@@ -60,7 +60,7 @@ E         Use -v to get more diff
 
 tests/test_panel_final_bind.py:307: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:13:53 [info     ] persistent view registered     custom_ids=['mk:cmd:status']
+2026-12-03 18:15:15 [info     ] persistent view registered     custom_ids=['mk:cmd:status']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -123,7 +123,7 @@ E         Use -v to get more diff
 
 tests/test_panel_final_bind.py:307: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:13:53 [info     ] persistent view registered     custom_ids=['mk:cmd:status']
+2026-12-03 18:15:15 [info     ] persistent view registered     custom_ids=['mk:cmd:status']
 ______________ test_r3_instance_walk_children_patch[clone-assign] ______________
 
 variant = 'clone-assign'

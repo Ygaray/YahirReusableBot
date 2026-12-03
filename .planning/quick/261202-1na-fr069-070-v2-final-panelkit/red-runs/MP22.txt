@@ -49,7 +49,7 @@ E
 E         - refused at registration
 E         + registered
 
-tests/test_panel_final_bind.py:1404: AssertionError
+tests/test_panel_final_bind.py:1410: AssertionError
 ____ test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[store_view] _____
 
 route = 'store_view'
@@ -89,7 +89,7 @@ E
 E         - refused at registration
 E         + registered
 
-tests/test_panel_final_bind.py:1404: AssertionError
+tests/test_panel_final_bind.py:1410: AssertionError
 _______ test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[clone] _______
 
 route = 'clone'
@@ -129,11 +129,11 @@ E
 E         - refused at registration
 E         + registered
 
-tests/test_panel_final_bind.py:1404: AssertionError
+tests/test_panel_final_bind.py:1410: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[add_view]
 FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[store_view]
 FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[clone]
-3 failed, 694 passed in 30.88s
+3 failed, 694 passed in 34.48s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

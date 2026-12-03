@@ -28,42 +28,25 @@ _________________ test_clone_owner_is_fixed_after_construction _________________
                 clone._owner = other
             except TypeError:
                 outcome = "refused at assignment"
+            except Exception as exc:  # another refusal type: the row fails by assertion naming it, below
+                state["wrong_type"] = type(exc).__name__
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
             await _drain()
             state.update(panel=panel, clone=clone)
             return outcome
     
->       outcome = asyncio.run(_main())
-                  ^^^^^^^^^^^^^^^^^^^^
+        outcome = asyncio.run(_main())
+        assert hits == [], (
+            "non-operator reached the panel's item through a clone whose _owner was swapped after "
+            f"bind: hits={hits}"
+        )
+        if "wrong_type" in state:
+>           pytest.fail(f"expected TypeError at the assignment, got {state['wrong_type']}")
+E           Failed: expected TypeError at the assignment, got AttributeError
 
-tests/test_panel_final_bind.py:1000: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/usr/local/lib/python3.13/asyncio/runners.py:196: in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-/usr/local/lib/python3.13/asyncio/runners.py:119: in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-tests/test_panel_final_bind.py:992: in _main
-    clone._owner = other
-    ^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = <PanelCloneView timeout=None children=2>, name = '_owner'
-value = <PanelKit timeout=None children=1>
-
-    def __setattr__(self, name: str, value: Any) -> None:
-        """An instance attribute may not replace a method of the class (D-2794, E4); a data
-        descriptor (``timeout``, ``owner`` / ``_owner``, the registration hook) is passed to
-        its own setter."""
-        _refuse_method_assignment(self, name)
->       super().__setattr__(name, value)
-E       AttributeError: property '_owner' of 'PanelCloneView' object has no setter
-
-yahir_reusable_bot/discord/panelkit.py:338: AttributeError
+tests/test_panel_final_bind.py:1008: Failed
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 ___________ test_clone_owner_is_fixed_on_every_write_route[a-assign] ___________
 
 route = 'a-assign'
@@ -111,7 +94,9 @@ route = 'a-assign'
     
         asyncio.run(_main())
         assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
-        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        assert getattr(state["clone"], "_owner", None) is state["panel"], f"{route}: the clone's owner changed" + (
+            "" if hasattr(state["clone"], "_owner") else ": the clone has no attribute '_owner'"
+        )
         if kind == "raise":
 >           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
 E           AssertionError: a-assign: expected TypeError at the write, got AttributeError
@@ -120,9 +105,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1078: AssertionError
+tests/test_panel_final_bind.py:1084: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 ________ test_clone_owner_is_fixed_on_every_write_route[a-owner-assign] ________
 
 route = 'a-owner-assign'
@@ -170,7 +155,9 @@ route = 'a-owner-assign'
     
         asyncio.run(_main())
         assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
-        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        assert getattr(state["clone"], "_owner", None) is state["panel"], f"{route}: the clone's owner changed" + (
+            "" if hasattr(state["clone"], "_owner") else ": the clone has no attribute '_owner'"
+        )
         if kind == "raise":
 >           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
 E           AssertionError: a-owner-assign: expected TypeError at the write, got AttributeError
@@ -179,9 +166,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1078: AssertionError
+tests/test_panel_final_bind.py:1084: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 ____________ test_clone_owner_is_fixed_on_every_write_route[b-del] _____________
 
 route = 'b-del'
@@ -229,7 +216,9 @@ route = 'b-del'
     
         asyncio.run(_main())
         assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
-        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        assert getattr(state["clone"], "_owner", None) is state["panel"], f"{route}: the clone's owner changed" + (
+            "" if hasattr(state["clone"], "_owner") else ": the clone has no attribute '_owner'"
+        )
         if kind == "raise":
 >           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
 E           AssertionError: b-del: expected TypeError at the write, got AttributeError
@@ -238,9 +227,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1078: AssertionError
+tests/test_panel_final_bind.py:1084: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 _________ test_clone_owner_is_fixed_on_every_write_route[b-del-owner] __________
 
 route = 'b-del-owner'
@@ -288,7 +277,9 @@ route = 'b-del-owner'
     
         asyncio.run(_main())
         assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
-        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        assert getattr(state["clone"], "_owner", None) is state["panel"], f"{route}: the clone's owner changed" + (
+            "" if hasattr(state["clone"], "_owner") else ": the clone has no attribute '_owner'"
+        )
         if kind == "raise":
 >           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
 E           AssertionError: b-del-owner: expected TypeError at the write, got AttributeError
@@ -297,9 +288,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1078: AssertionError
+tests/test_panel_final_bind.py:1084: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 ______ test_clone_owner_is_fixed_on_every_write_route[b-del-then-assign] _______
 
 route = 'b-del-then-assign'
@@ -347,7 +338,9 @@ route = 'b-del-then-assign'
     
         asyncio.run(_main())
         assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
-        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        assert getattr(state["clone"], "_owner", None) is state["panel"], f"{route}: the clone's owner changed" + (
+            "" if hasattr(state["clone"], "_owner") else ": the clone has no attribute '_owner'"
+        )
         if kind == "raise":
 >           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
 E           AssertionError: b-del-then-assign: expected TypeError at the write, got AttributeError
@@ -356,9 +349,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1078: AssertionError
+tests/test_panel_final_bind.py:1084: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 _______ test_clone_owner_is_fixed_on_every_write_route[c-object-setattr] _______
 
 route = 'c-object-setattr'
@@ -406,7 +399,9 @@ route = 'c-object-setattr'
     
         asyncio.run(_main())
         assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
-        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        assert getattr(state["clone"], "_owner", None) is state["panel"], f"{route}: the clone's owner changed" + (
+            "" if hasattr(state["clone"], "_owner") else ": the clone has no attribute '_owner'"
+        )
         if kind == "raise":
 >           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
 E           AssertionError: c-object-setattr: expected TypeError at the write, got AttributeError
@@ -415,9 +410,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1078: AssertionError
+tests/test_panel_final_bind.py:1084: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 _ test_clone_owner_is_fixed_on_every_write_route[c-object-delattr-then-setattr] _
 
 route = 'c-object-delattr-then-setattr'
@@ -465,7 +460,9 @@ route = 'c-object-delattr-then-setattr'
     
         asyncio.run(_main())
         assert hits == [], f"{route}: non-operator reached the panel's item after the owner write: hits={hits}"
-        assert state["clone"]._owner is state["panel"], f"{route}: the clone's owner changed"
+        assert getattr(state["clone"], "_owner", None) is state["panel"], f"{route}: the clone's owner changed" + (
+            "" if hasattr(state["clone"], "_owner") else ": the clone has no attribute '_owner'"
+        )
         if kind == "raise":
 >           assert outcome == "TypeError", f"{route}: expected TypeError at the write, got {outcome}"
 E           AssertionError: c-object-delattr-then-setattr: expected TypeError at the write, got AttributeError
@@ -474,9 +471,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1078: AssertionError
+tests/test_panel_final_bind.py:1084: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:30:36 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_after_construction
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[a-assign]
@@ -486,6 +483,6 @@ FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[b-del-then-assign]
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[c-object-setattr]
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[c-object-delattr-then-setattr]
-8 failed, 689 passed in 28.07s
+8 failed, 689 passed in 38.30s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

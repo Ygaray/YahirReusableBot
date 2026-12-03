@@ -33,16 +33,16 @@ _____ test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing _____
         assert errors == [], [e.get("message") for e in errors]
         arming = [e for e in logs if e["event"] == "view arming wait ended"]
 >       assert len(arming) == 0, f"arming log present: {arming}"
-E       AssertionError: arming log present: [{'error': 'RuntimeError("Task <Task pending name=\'view-arm-401e497ddcef09636fe91047179f7df0\' coro=<BaseView.wait() running at /tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/wt-task1/.venv/lib/python3.13/site-packages/discord/ui/view.py:703> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/wt-task1/yahir_reusable_bot/discord/gateway.py:245]> got Future <Future pending> attached to a different loop")', 'event': 'view arming wait ended', 'log_level': 'debug'}]
+E       AssertionError: arming log present: [{'error': 'RuntimeError("Task <Task pending name=\'view-arm-ace78bb799a1e5735d6c0c96cc826438\' coro=<BaseView.wait() running at /tmp/claude-0/wt-r/.venv/lib/python3.13/site-packages/discord/ui/view.py:703> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /tmp/claude-0/wt-r/yahir_reusable_bot/discord/gateway.py:245]> got Future <Future pending> attached to a different loop")', 'event': 'view arming wait ended', 'log_level': 'debug'}]
 E       assert 1 == 0
-E        +  where 1 = len([{'error': 'RuntimeError("Task <Task pending name=\'view-arm-401e497ddcef09636fe91047179f7df0\' coro=<BaseView.wait() ... got Future <Future pending> attached to a different loop")', 'event': 'view arming wait ended', 'log_level': 'debug'}])
+E        +  where 1 = len([{'error': 'RuntimeError("Task <Task pending name=\'view-arm-ace78bb799a1e5735d6c0c96cc826438\' coro=<BaseView.wait() ... got Future <Future pending> attached to a different loop")', 'event': 'view arming wait ended', 'log_level': 'debug'}])
 
-tests/test_gateway_offloop_view.py:241: AssertionError
+tests/test_gateway_offloop_view.py:244: AssertionError
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED tests/test_gateway_offloop_view.py::test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing
-1 failed, 7 deselected in 0.21s
+1 failed, 7 deselected in 0.22s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

@@ -333,7 +333,8 @@ after the tag, before the deploy; the tag stands). The grep is a convenience, no
 it misses (a qualified, spaced or positional spec, `patch.object(..., autospec=True)`) fails loudly with a
 `TypeError` where it is first checked in the consumer's repin test run: as the owner of `PanelCloneView(owner)` at
 construction, before any door; any other missed double at a door. Known limit (R11-05): a consumer's own self-bind
-of a `PanelKit` built off the event loop is refused at runtime (`ValueError`), not caught by this check.
+of a `PanelKit` built off the event loop, or of a `PanelCloneView` constructed off the loop (R59[clone]), is refused
+at runtime (`ValueError`), not caught by this check.
 
 ### gitleaks
 `gitleaks detect --source . --log-opts=e1513f5..HEAD` (8.30.1) before the Task 3 commit: 47 commits scanned, no

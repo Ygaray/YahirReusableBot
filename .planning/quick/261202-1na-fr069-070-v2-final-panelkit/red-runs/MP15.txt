@@ -79,9 +79,9 @@ E
 E         Left contains 2 more items, first extra item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:31:35 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:20:00 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-summon] _
 
 cls = 'PanelKit', kind = 'mixin', site = 'summon'
@@ -151,7 +151,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-cue] __
 
 cls = 'PanelKit', kind = 'mixin', site = 'cue'
@@ -221,7 +221,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-registration] _
 
 cls = 'PanelKit', kind = 'mixin', site = 'registration'
@@ -291,7 +291,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-setup_hook] _
 
 cls = 'PanelKit', kind = 'bases', site = 'setup_hook'
@@ -361,9 +361,9 @@ E
 E         Left contains 2 more items, first extra item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:31:35 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:20:01 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-summon] _
 
 cls = 'PanelKit', kind = 'bases', site = 'summon'
@@ -433,7 +433,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-cue] __
 
 cls = 'PanelKit', kind = 'bases', site = 'cue'
@@ -503,7 +503,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-registration] _
 
 cls = 'PanelKit', kind = 'bases', site = 'registration'
@@ -573,7 +573,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-class-property-setup_hook] _
 
 cls = 'PanelKit', kind = 'class-property', site = 'setup_hook'
@@ -638,7 +638,7 @@ cls = 'PanelKit', kind = 'class-property', site = 'setup_hook'
 >           outcome, text, edits = asyncio.run(_main(mp))
                                    ^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:1257: 
+tests/test_panel_final_bind.py:1263: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -649,7 +649,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-tests/test_panel_final_bind.py:1229: in _main
+tests/test_panel_final_bind.py:1235: in _main
     await door.setup_hook()
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
@@ -744,7 +744,7 @@ cls = 'PanelKit', kind = 'class-property', site = 'summon'
 >           outcome, text, edits = asyncio.run(_main(mp))
                                    ^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:1257: 
+tests/test_panel_final_bind.py:1263: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -755,20 +755,20 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-tests/test_panel_final_bind.py:1233: in _main
+tests/test_panel_final_bind.py:1239: in _main
     await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
 tests/test_panel_final_bind.py:174: in _summon_on
     await summon_panel(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-channel = <test_panel_final_bind._RecChan object at 0x7ffb299e35c0>
+channel = <test_panel_final_bind._RecChan object at 0x7f0e24f289d0>
 bot_user = namespace(id=1)
-idle_embed = <discord.embeds.Embed object at 0x7ffb29791a20>
-panel_factory = <function test_a_type_made_past_finality_is_refused_at_every_door.<locals>._main.<locals>.<lambda> at 0x7ffb296e14e0>
-is_owned = <function _summon_on.<locals>.<lambda> at 0x7ffb296e0180>
-on_created = <function _summon_on.<locals>._cb at 0x7ffb296e0a40>
-on_resummoned = <function _summon_on.<locals>._cb at 0x7ffb296e0a40>
-on_strays_cleaned = <function _summon_on.<locals>._cb at 0x7ffb296e0a40>
+idle_embed = <discord.embeds.Embed object at 0x7f0e24fcdcf0>
+panel_factory = <function test_a_type_made_past_finality_is_refused_at_every_door.<locals>._main.<locals>.<lambda> at 0x7f0e250f36a0>
+is_owned = <function _summon_on.<locals>.<lambda> at 0x7f0e250f0360>
+on_created = <function _summon_on.<locals>._cb at 0x7f0e250f3f60>
+on_resummoned = <function _summon_on.<locals>._cb at 0x7f0e250f3f60>
+on_strays_cleaned = <function _summon_on.<locals>._cb at 0x7f0e250f3f60>
 
     async def summon_panel(
         *,
@@ -913,9 +913,9 @@ E
 E         Left contains 2 more items, first extra item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:31:35 [info     ] persistent view registered     custom_ids=['mk:probe']
+2026-12-03 18:20:01 [info     ] persistent view registered     custom_ids=['mk:probe']
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-summon] _
 
 cls = 'PanelCloneView', kind = 'mixin', site = 'summon'
@@ -985,7 +985,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-cue] _
 
 cls = 'PanelCloneView', kind = 'mixin', site = 'cue'
@@ -1055,7 +1055,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-registration] _
 
 cls = 'PanelCloneView', kind = 'mixin', site = 'registration'
@@ -1125,7 +1125,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-setup_hook] _
 
 cls = 'PanelCloneView', kind = 'bases', site = 'setup_hook'
@@ -1195,9 +1195,9 @@ E
 E         Left contains 2 more items, first extra item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:31:35 [info     ] persistent view registered     custom_ids=['mk:probe']
+2026-12-03 18:20:01 [info     ] persistent view registered     custom_ids=['mk:probe']
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-summon] _
 
 cls = 'PanelCloneView', kind = 'bases', site = 'summon'
@@ -1267,7 +1267,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-cue] _
 
 cls = 'PanelCloneView', kind = 'bases', site = 'cue'
@@ -1337,7 +1337,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-registration] _
 
 cls = 'PanelCloneView', kind = 'bases', site = 'registration'
@@ -1407,7 +1407,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-setup_hook] _
 
 cls = 'PanelCloneView', kind = 'class-property', site = 'setup_hook'
@@ -1477,9 +1477,9 @@ E
 E         Left contains 2 more items, first extra item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:31:35 [info     ] persistent view registered     custom_ids=['mk:probe']
+2026-12-03 18:20:01 [info     ] persistent view registered     custom_ids=['mk:probe']
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-summon] _
 
 cls = 'PanelCloneView', kind = 'class-property', site = 'summon'
@@ -1549,7 +1549,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1258: AssertionError
+tests/test_panel_final_bind.py:1264: AssertionError
 _____ test_panelclone_init_refuses_a_type_made_past_finality[clone-mixin] ______
 
 kind = 'clone-mixin'
@@ -1564,7 +1564,7 @@ E
 E         - refused at construction
 E         + constructed
 
-tests/test_panel_final_bind.py:1340: AssertionError
+tests/test_panel_final_bind.py:1346: AssertionError
 _____ test_panelclone_init_refuses_a_type_made_past_finality[owner-mixin] ______
 
 kind = 'owner-mixin'
@@ -1579,7 +1579,7 @@ E
 E         - refused at construction
 E         + constructed
 
-tests/test_panel_final_bind.py:1340: AssertionError
+tests/test_panel_final_bind.py:1346: AssertionError
 _ test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality _
 
     def test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality() -> None:
@@ -1607,7 +1607,7 @@ E
 E         - refused at registration
 E         + registered
 
-tests/test_panel_final_bind.py:1366: AssertionError
+tests/test_panel_final_bind.py:1372: AssertionError
 _ test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check _
 
     def test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check() -> None:
@@ -1630,7 +1630,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:634: AssertionError
 ________________ test_the_scratch_copy_of_the_package_is_clean _________________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_the_scratch_copy_of_the_p0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_the_scratch_copy_of_the_p0')
 
     def test_the_scratch_copy_of_the_package_is_clean(tmp_path: Path) -> None:
 >       assert guard_violations(_scratch_pkg(tmp_path)) == []
@@ -1642,7 +1642,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:887: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S1-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_an_in_place_bypass_makes_0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_an_in_place_bypass_makes_0')
 mutant = 'S1-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1659,7 +1659,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S2-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_an_in_place_bypass_makes_1')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_an_in_place_bypass_makes_1')
 mutant = 'S2-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1676,7 +1676,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S3-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_an_in_place_bypass_makes_2')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_an_in_place_bypass_makes_2')
 mutant = 'S3-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1693,7 +1693,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S4-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_an_in_place_bypass_makes_3')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_an_in_place_bypass_makes_3')
 mutant = 'S4-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1710,7 +1710,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S5-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_an_in_place_bypass_makes_4')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_an_in_place_bypass_makes_4')
 mutant = 'S5-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1727,7 +1727,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S6-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_an_in_place_bypass_makes_5')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_an_in_place_bypass_makes_5')
 mutant = 'S6-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1744,7 +1744,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 ________ test_an_in_place_bypass_makes_the_guard_red[extra-site-added] _________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_an_in_place_bypass_makes_6')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_an_in_place_bypass_makes_6')
 mutant = 'extra-site-added'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1761,7 +1761,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 _ test_an_in_place_bypass_makes_the_guard_red[helper-clone-type-clause-removed] _
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_an_in_place_bypass_makes_7')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_an_in_place_bypass_makes_7')
 mutant = 'helper-clone-type-clause-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1778,7 +1778,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 ___ test_an_in_place_bypass_makes_the_guard_red[helper-exact-type-reverted] ____
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_an_in_place_bypass_makes_8')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_an_in_place_bypass_makes_8')
 mutant = 'helper-exact-type-reverted'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1795,7 +1795,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 ___ test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed] ___
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_an_in_place_bypass_makes_9')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_an_in_place_bypass_makes_9')
 mutant = 'helper-owner-clause-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1812,7 +1812,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 _____ test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed] _____
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_an_in_place_bypass_makes_10')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_an_in_place_bypass_makes_10')
 mutant = 'setup_hook-door-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1829,7 +1829,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 _______ test_an_in_place_bypass_makes_the_guard_red[summon-door-removed] _______
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_an_in_place_bypass_makes_11')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-20/test_an_in_place_bypass_makes_11')
 mutant = 'summon-door-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1883,6 +1883,6 @@ FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_r
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed]
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed]
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[summon-door-removed]
-38 failed, 659 passed in 22.60s
+38 failed, 659 passed in 25.90s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

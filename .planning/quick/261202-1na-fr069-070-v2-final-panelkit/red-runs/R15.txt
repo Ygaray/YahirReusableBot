@@ -16,7 +16,10 @@ _________ test_offloop_panelkit_tap_is_scheduled_and_reaches_callback __________
             arm = [t.get_name() for t in asyncio.all_tasks() if t.get_name().startswith("view-arm-")]
             return tasks, getattr(item, "view", None), arm
     
-        tasks, view, arm = asyncio.run(_main())
+        try:
+            tasks, view, arm = asyncio.run(_main())
+        except Exception as exc:  # the door raised instead of binding a clone: fail by assertion naming the type
+            pytest.fail(f"setup_hook raised {type(exc).__name__} for the off-loop panel: {exc}")
         assert tasks == 1, "ViewStore dropped the tap: the off-loop view cannot dispatch"
         assert hits == [1]
 >       assert type(view) is PanelCloneView, f"the None-map item's view is {type(view).__name__}"
@@ -24,14 +27,14 @@ E       AssertionError: the None-map item's view is PanelKit
 E       assert <class 'yahir_reusable_bot.discord.panelkit.PanelKit'> is PanelCloneView
 E        +  where <class 'yahir_reusable_bot.discord.panelkit.PanelKit'> = type(<PanelKit timeout=None children=2>)
 
-tests/test_gateway_offloop_view.py:107: AssertionError
+tests/test_gateway_offloop_view.py:110: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:14:20 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 18:15:42 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED tests/test_gateway_offloop_view.py::test_offloop_panelkit_tap_is_scheduled_and_reaches_callback
-1 failed, 7 deselected in 0.25s
+1 failed, 7 deselected in 0.22s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

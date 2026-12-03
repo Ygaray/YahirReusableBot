@@ -75,7 +75,7 @@ E         + refused at setup_hook
 
 tests/test_panel_final_bind.py:317: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:23:31 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute walk_children shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
+2026-12-03 18:19:52 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute walk_children shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -194,7 +194,7 @@ E         + refused at setup_hook
 
 tests/test_panel_final_bind.py:360: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:23:31 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute build_render_view shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
+2026-12-03 18:19:52 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute build_render_view shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_BaseView__timeout_task_impl] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -1854,7 +1854,7 @@ E         + refused at setup_hook
 
 tests/test_panel_gate_one_door.py:325: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:23:34 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute interaction_check shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
+2026-12-03 18:19:55 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute interaction_check shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
 _ test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute] _
 
 how = 'instance-attribute'
@@ -2010,6 +2010,6 @@ FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_
 FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-walk_children]
 FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
 FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
-114 failed, 583 passed in 32.46s
+114 failed, 583 passed in 33.85s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

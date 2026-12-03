@@ -84,6 +84,6 @@ tests/test_panel_gate_one_door.py:406: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched]
 FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
-2 failed, 2 passed, 18 deselected in 0.24s
+2 failed, 2 passed, 18 deselected in 0.30s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

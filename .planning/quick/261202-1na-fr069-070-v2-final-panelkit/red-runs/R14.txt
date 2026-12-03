@@ -1,5 +1,5 @@
 $ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_premise_discord_py_2_7_1
 ............                                                             [100%]
-12 passed, 581 deselected in 0.21s
+12 passed, 581 deselected in 0.23s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 0

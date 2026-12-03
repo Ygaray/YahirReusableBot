@@ -102,7 +102,7 @@ site = 'success', bad = 'clone-with-instance-shadow'
 E               AssertionError: the bad view was bound at success: 1 edit(s)
 E               assert [{'content': ... children=2>}] == []
 E                 
-E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f3b34c33370>, 'view': <PanelCloneView timeout=None children=2>}
+E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f5fb19e4940>, 'view': <PanelCloneView timeout=None children=2>}
 E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
@@ -139,12 +139,12 @@ E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:31:59 [error    ] panel command callback failed  custom_id=mk:cmd:status
+2026-12-03 18:20:26 [error    ] panel command callback failed  custom_id=mk:cmd:status
 Traceback (most recent call last):
-  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/mp-MP16/yahir_reusable_bot/discord/panelkit.py", line 678, in on_command
+  File "/tmp/claude-0/wt-mp3/yahir_reusable_bot/discord/panelkit.py", line 678, in on_command
     outcome = await self._dispatch(name, self._selection)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/mp-MP16/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
+  File "/tmp/claude-0/wt-mp3/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
     raise RuntimeError("synthetic dispatch failure")
 RuntimeError: synthetic dispatch failure
 _ test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-clone-with-instance-shadow] _
@@ -238,6 +238,6 @@ FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[success-clone-with-instance-shadow]
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[safe_error_edit-clone-with-instance-shadow]
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-clone-with-instance-shadow]
-5 failed, 692 passed in 28.19s
+5 failed, 692 passed in 32.65s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

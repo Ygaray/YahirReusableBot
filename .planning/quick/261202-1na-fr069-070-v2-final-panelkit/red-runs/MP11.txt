@@ -67,10 +67,11 @@ _______ test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel _______
             await _drain()
             return len(scheduled), ch.sent[0]
     
->       tasks, sent = asyncio.run(_main())
-                      ^^^^^^^^^^^^^^^^^^^^
+        try:
+>           tasks, sent = asyncio.run(_main())
+                          ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_gate_one_door.py:514: 
+tests/test_panel_gate_one_door.py:515: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -134,6 +135,40 @@ view = <PanelKit timeout=None children=2>
 E           ValueError: PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.
 
 yahir_reusable_bot/discord/panelkit.py:230: ValueError
+
+During handling of the above exception, another exception occurred:
+
+    def test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel():
+        """A PanelKit built off-loop (no stop future) and returned by the factory: summon posts a
+        clone of it built on the running loop (E1), so a tap under the new message id is
+        scheduled, not silently dropped, and the posted view is a PanelCloneView it owns."""
+        hits: list[int] = []
+        offloop = _panel(hits)  # built with NO running loop
+    
+        async def _main() -> tuple[int, Any]:
+            client = build_client(on_message=_noop, view=_panel())
+            ch = _channel(client)
+            await _summon(ch, lambda: offloop)
+            store = client._connection._view_store
+            scheduled: list[Any] = []
+            original = store.add_task
+    
+            def _count(task: Any) -> None:
+                scheduled.append(task)
+                original(task)
+    
+            store.add_task = _count
+            store.dispatch_view(2, PROBE_ID, _tap(OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return len(scheduled), ch.sent[0]
+    
+        try:
+            tasks, sent = asyncio.run(_main())
+        except Exception as exc:  # the door raised instead of posting a clone: fail by assertion naming the type
+>           pytest.fail(f"summon raised {type(exc).__name__} for the off-loop factory panel: {exc}")
+E           Failed: summon raised ValueError for the off-loop factory panel: PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.
+
+tests/test_panel_gate_one_door.py:517: Failed
 ____ test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before _____
 
     def test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before() -> None:
@@ -182,7 +217,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:634: AssertionError
 ________________ test_the_scratch_copy_of_the_package_is_clean _________________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_the_scratch_copy_of_the_p0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_the_scratch_copy_of_the_p0')
 
     def test_the_scratch_copy_of_the_package_is_clean(tmp_path: Path) -> None:
 >       assert guard_violations(_scratch_pkg(tmp_path)) == []
@@ -194,7 +229,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:887: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S1-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_an_in_place_bypass_makes_0')
 mutant = 'S1-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -211,7 +246,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S2-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_1')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_an_in_place_bypass_makes_1')
 mutant = 'S2-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -228,7 +263,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S3-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_2')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_an_in_place_bypass_makes_2')
 mutant = 'S3-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -245,7 +280,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S4-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_3')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_an_in_place_bypass_makes_3')
 mutant = 'S4-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -262,7 +297,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S5-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_4')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_an_in_place_bypass_makes_4')
 mutant = 'S5-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -279,7 +314,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S6-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_5')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_an_in_place_bypass_makes_5')
 mutant = 'S6-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -296,7 +331,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 ________ test_an_in_place_bypass_makes_the_guard_red[extra-site-added] _________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_6')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_an_in_place_bypass_makes_6')
 mutant = 'extra-site-added'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -313,7 +348,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 _ test_an_in_place_bypass_makes_the_guard_red[helper-clone-type-clause-removed] _
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_7')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_an_in_place_bypass_makes_7')
 mutant = 'helper-clone-type-clause-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -330,7 +365,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 ___ test_an_in_place_bypass_makes_the_guard_red[helper-exact-type-reverted] ____
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_8')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_an_in_place_bypass_makes_8')
 mutant = 'helper-exact-type-reverted'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -347,7 +382,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 ___ test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed] ___
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_9')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_an_in_place_bypass_makes_9')
 mutant = 'helper-owner-clause-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -364,7 +399,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 _____ test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed] _____
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_10')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_an_in_place_bypass_makes_10')
 mutant = 'setup_hook-door-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -381,7 +416,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 _______ test_an_in_place_bypass_makes_the_guard_red[summon-door-removed] _______
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-28/test_an_in_place_bypass_makes_11')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-6/test_an_in_place_bypass_makes_11')
 mutant = 'summon-door-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -415,6 +450,6 @@ FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_r
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed]
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed]
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[summon-door-removed]
-18 failed, 679 passed in 21.39s
+18 failed, 679 passed in 29.08s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

@@ -40,7 +40,7 @@ E
 E         - refused at registration
 E         + registered
 
-tests/test_panel_final_bind.py:1404: AssertionError
+tests/test_panel_final_bind.py:1410: AssertionError
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -83,7 +83,7 @@ E
 E         - refused at registration
 E         + registered
 
-tests/test_panel_final_bind.py:1404: AssertionError
+tests/test_panel_final_bind.py:1410: AssertionError
 _______ test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[clone] _______
 
 route = 'clone'
@@ -123,11 +123,11 @@ E
 E         - refused at registration
 E         + registered
 
-tests/test_panel_final_bind.py:1404: AssertionError
+tests/test_panel_final_bind.py:1410: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[add_view]
 FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[store_view]
 FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[clone]
-3 failed, 590 deselected in 0.25s
+3 failed, 590 deselected in 0.27s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1
