@@ -21,6 +21,8 @@ r9 (review r1): R9 ``describe-int-over-limit`` and R10 ``int-arg-over-limit`` (`
 ``_bindable`` refusals at S7-S9, NotFound on both reply calls and four ``_plain`` refusals (H4 adds ``no_plain``), and
 H8 the two early returns (``no_early_return``) (F5). R10 checks the ack's failure text before its walks.
 r10 (check c1): R10 ``globals-check-raises`` (``walk_first``, C1-01: the frame check raises; ``_detach`` cuts first).
+r11 (item check of r10): R9 ``name-str-subclass`` (``name_uncopied``, plant A: the class name is copied by
+``str.__str__``); R10 ``globals-check-records`` (``tb_kept``, plant B: ``_detach`` drops ``tb`` before the walk).
 """
 
 from __future__ import annotations
@@ -391,11 +393,12 @@ class _AppErr(Exception):
 
 
 R9_PARAMS = ["embed-mapping", "content-str-subclass", "reply-str-subclass", "labels-list-subclass",
-             "exception-str-raises", "describe-int-over-limit"]
+             "exception-str-raises", "describe-int-over-limit", "name-str-subclass"]
 
 
 @pytest.mark.parametrize("param", R9_PARAMS)
-@pytest.mark.parametrize("variant", ["contract", "no_plain", "labels_raw", "describe_str", "describe_unguarded"])
+@pytest.mark.parametrize("variant", ["contract", "no_plain", "labels_raw", "describe_str", "describe_unguarded",
+                                     "name_uncopied"])
 def test_r9_app_object_methods_on_the_tap_path(variant: str, param: str) -> None:
     """App-supplied objects whose methods record their exception and re-raise it. Whatever hub frame calls such a
     method must hold no discord object (walk the recorded exception's traceback frames), no non-exact value may reach
@@ -409,6 +412,36 @@ def test_r9_app_object_methods_on_the_tap_path(variant: str, param: str) -> None
         def __str__(self) -> str:
             str_calls.append("__str__")
             raise ValueError("synthetic: the app exception's __str__ raises")
+
+    name_ran: list[str] = []
+
+    class AppName(str):
+        """(r11, plant A) an app exception class's ``__name__``: each method records the exception it raises."""
+
+        def _ran(self, what: str) -> Any:
+            name_ran.append(what)
+            try:
+                raise ValueError(f"synthetic: the class name's {what} raises")
+            except ValueError as e:
+                recorded.append(e)
+                raise
+
+        def __format__(self, spec: str) -> str:
+            return self._ran("__format__")
+
+        def __getitem__(self, key: Any) -> Any:
+            return self._ran("__getitem__")
+
+        def __str__(self) -> str:
+            return self._ran("__str__")
+
+        def __repr__(self) -> str:
+            return self._ran("__repr__")
+
+    class AppNamedErr(_AppErr):
+        pass
+
+    AppNamedErr.__name__ = AppName("AppNamedErr")  # type keeps the str subclass object as the class name
 
     def boom(cls: type = _AppErr) -> Any:
         try:
@@ -451,7 +484,7 @@ def test_r9_app_object_methods_on_the_tap_path(variant: str, param: str) -> None
                 await tap.ack(embed=None, content=AppStr("x"), disabled=True)
             elif param == "reply-str-subclass":
                 await tap.reply_ephemeral(AppStr("x"))
-            elif param in ("labels-list-subclass", "describe-int-over-limit"):
+            elif param in ("labels-list-subclass", "describe-int-over-limit", "name-str-subclass"):
                 await tap.ack(embed=None, content="x", disabled=True)
             else:
                 await tap.ack(embed=AppMapping(AppErrStr), content="x", disabled=True)
@@ -462,10 +495,19 @@ def test_r9_app_object_methods_on_the_tap_path(variant: str, param: str) -> None
         _k, client = await _armed(sk, on_tap, labels=labels)
         if param == "describe-int-over-limit":  # r9 (F1): the ack's Discord call fails with an int arg over the limit
             return await _tap(client, fail=LookupError(10**5000))
+        if param == "name-str-subclass":  # r11 (plant A): the ack's Discord call fails with the app's named class
+            return await _tap(client, fail=AppNamedErr("synthetic app method failure"))
         return await _tap(client)
 
     inter = asyncio.run(main())
     hits = sorted({x for e in recorded for x in h.walk(h.tb_roots(e))})
+    if param == "name-str-subclass":  # r11 (plant A): the failure text copies the class name, runs none of its methods
+        assert name_ran == [] and hits == [], (
+            f"R9: building the failure text ran a method of the app's class name: {name_ran}; walker: {hits}"
+        )
+        assert [str(e) for e in caught] == ["TapContext.ack failed: AppNamedErr: synthetic app method failure"], (
+            f"R9: the ack's failure is not the copied class name's text: {[str(e)[:120] for e in caught]}"
+        )
     assert hits == [], (
         "R9: a discord object reached app code through the traceback of an exception raised by an app object's "
         f"method: {hits}"
@@ -502,33 +544,40 @@ def test_r9_app_object_methods_on_the_tap_path(variant: str, param: str) -> None
 
 
 R10_PARAMS = ["registry", "command-names", "labels-map", "emoji-map", "rows-map", "contributor", "self-caught",
-              "int-arg-over-limit", "globals-check-raises"]
+              "int-arg-over-limit", "globals-check-raises", "globals-check-records"]
 
 
 class _NameKey:
     """(r10, C1-01) A globals key whose hash equals ``hash("__name__")`` and whose ``__eq__`` raises, so a lookup of
-    ``"__name__"`` in that dict (the hub's frame check) raises."""
+    ``"__name__"`` in that dict (the hub's frame check) raises. (r11, plant B) With ``rec``, ``__eq__`` also records
+    the exception it raises (``globals-check-records``)."""
 
-    def __init__(self, ran: list[str]) -> None:
-        self.ran = ran
+    def __init__(self, ran: list[str], rec: list[Any] | None = None) -> None:
+        self.ran, self.rec = ran, rec
 
     def __hash__(self) -> int:
         return hash("__name__")
 
     def __eq__(self, other: object) -> bool:
         self.ran.append("__eq__")
-        raise RuntimeError("synthetic: the frame check's globals lookup raises")
+        try:
+            raise RuntimeError("synthetic: the frame check's globals lookup raises")
+        except RuntimeError as e:
+            if self.rec is not None:
+                self.rec.append(e)
+            raise
 
 
 @pytest.mark.parametrize("param", R10_PARAMS)
-@pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded", "walk_first"])
+@pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded", "walk_first",
+                                     "tb_kept"])
 def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
     """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
     inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
     the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
     traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
     ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
-    hub's frame check on its frame raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+    hub's frame check on its frame raises; ``globals-check-records``, r11: and its ``__eq__`` records what it raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
     by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
     sk = use(variant)
     armed = {"on": False}
@@ -562,13 +611,14 @@ def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
             return {"go": "go"}
 
     def by_name_src(self: Any) -> Any:
-        if hit("globals-check-raises"):
+        if hit("globals-check-raises") or hit("globals-check-records"):
             boom()
         return {"go": "go"}
 
     app_globals: dict[Any, Any] = {}  # no "__name__": the key below is the only one with its hash
     by_name_fn = types.FunctionType(by_name_src.__code__, app_globals, "by_name", None, by_name_src.__closure__)
-    app_globals[_NameKey(eq_ran)] = None  # set after the function is made (making it reads "__name__")
+    app_globals[_NameKey(eq_ran, recorded if param == "globals-check-records" else None)] = None  # set after the
+    # function is made (making it reads "__name__")
 
     class AppRegistryGlobals:
         by_name = property(by_name_fn)
@@ -611,7 +661,7 @@ def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
 
     async def main() -> None:
         kit = PanelKit(
-            registry=AppRegistryGlobals() if param == "globals-check-raises" else AppRegistry(),
+            registry=AppRegistryGlobals() if param.startswith("globals-check-") else AppRegistry(),
             command_names=AppNames(), marker=h.MARKER, operator_id=h.OPERATOR,  # type: ignore[arg-type]
             selection=SelectedContext(None),
             contributors=[sk.slot_contributor(marker=h.MARKER, prefix=h.PREFIX, count=COUNT, labels=_labels_default,
@@ -633,7 +683,7 @@ def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
     back = [(f"{f.f_code.co_name}.f_back[{f.f_back.f_code.co_name}]", f.f_back) for f in above if f.f_back is not None]
     held = h.walk(back)
     assert held == [], f"R10: a finished hub frame above the app frame still holds a discord object: {held}"
-    if param == "globals-check-raises":  # r10 (C1-01): the case reached the frame check that raises
+    if param.startswith("globals-check-"):  # r10 (C1-01): the case reached the frame check that raises
         assert eq_ran, "R10: the hub's frame check never read the app frame's globals"
 
 

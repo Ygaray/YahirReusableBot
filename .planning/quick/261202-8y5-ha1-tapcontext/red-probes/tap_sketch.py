@@ -53,6 +53,10 @@ every other name changes ONE thing, so that a row turns red for its own reason:
   walk_first          the r9 ``_detach`` (r10, C1-01): one ``try``, the frame walk first and the three link cuts after,
                       so a frame check that raises (an app frame's globals) ends ``_detach`` before the cut
   describe_unsliced   the r9 ``_describe`` (r10, C1-04): the whole detail is joined, then cut to 300 characters
+  name_uncopied       the r10 ``_name_of`` (r11, item check plant A): the class name exactly as type's getter returns
+                      it, so a str subclass ``__name__`` runs its own ``__format__`` / ``__getitem__`` in the failure text
+  tb_kept             the r10 ``_detach`` (r11, item check plant B): the saved ``tb`` (head: ``_attempt``'s frame) stays a
+                      local of ``_detach`` while the walk runs an app frame's globals check
 """
 
 from __future__ import annotations
@@ -347,12 +351,13 @@ def _is_hub_frame(frame: Any) -> bool:
 def _detach(exc: BaseException) -> None:
     """Called in ``_attempt``'s except block on the exception it caught (r2, R2-01). (1) Reads its traceback, then
     sets its ``__traceback__``, ``__cause__`` and ``__context__`` to None through BaseException's own descriptors (no
-    method of an app exception runs), in their own step, BEFORE any frame check (r10, C1-01). (2) Walks the saved
-    traceback under a separate ``try`` and clears the LEADING RUN of hub and discord.py frames below ``_attempt``: the
-    exception unwound them, so they have finished (``_attempt``'s own entry, tb[0], is executing and is skipped; the
-    run stops at the first app frame, so the app's own frames keep their locals). A frame check that raises (an app
-    frame's globals) only ends the walk: the links are already cut and the hub frames above it already cleared. An app
-    object that recorded this exception then reaches no hub frame through it. Never raises an Exception."""
+    method of an app exception runs), in their own step, BEFORE any frame check (r10, C1-01). (2) Reads ``tb.tb_next``
+    and drops ``tb`` (r11), then walks under a separate ``try`` and clears the LEADING RUN of hub and discord.py frames
+    below ``_attempt``: the exception unwound them, so they have finished (``_attempt``'s own entry, tb[0], is
+    executing and is skipped; the run stops at the first app frame, so the app's own frames keep their locals). A frame
+    check that raises (an app frame's globals) only ends the walk: the links are already cut, the hub frames above it
+    already cleared and no local of ``_detach`` reaches ``_attempt``'s frame. An app object that recorded this exception
+    then reaches no hub frame through it. Never raises an Exception."""
     if _v("walk_first"):  # the r9 order: one try, walk first, cut after; a raising frame check skips the cut
         try:
             tb = BaseException.__traceback__.__get__(exc)
@@ -378,6 +383,8 @@ def _detach(exc: BaseException) -> None:
         return
     try:
         nxt = None if tb is None else tb.tb_next
+        if not _v("tb_kept"):
+            tb = None  # the walk holds no link to _attempt's frame (r11)
         while nxt is not None and not _v("no_clear") and _is_hub_frame(nxt.tb_frame):
             try:
                 nxt.tb_frame.clear()
@@ -389,8 +396,11 @@ def _detach(exc: BaseException) -> None:
 
 
 def _name_of(cls: type) -> str:
-    """A class's own name, read through type's C getter (no metaclass attribute runs)."""
-    return type.__dict__["__name__"].__get__(cls)
+    """A class's own name, read through type's C getter (no metaclass attribute runs) and copied to an exact str by
+    ``str.__str__`` (r11: a str subclass ``__name__`` runs none of its methods)."""
+    if _v("name_uncopied"):  # the r10 shape: the getter's value as it is
+        return type.__dict__["__name__"].__get__(cls)
+    return str.__str__(type.__dict__["__name__"].__get__(cls))  # exact str copy: no app method runs (r11)
 
 
 def _describe(op: str, exc: BaseException) -> str:

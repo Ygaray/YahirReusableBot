@@ -32,14 +32,14 @@ E       AssertionError: H1: ack did not bind the kit's own clone: got View
 E       assert (<class 'discord.ui.view.View'> is PanelCloneView)
 E        +  where <class 'discord.ui.view.View'> = type(<View timeout=None children=2>)
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:662: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:712: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:08:54 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 17:54:41 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h1_ack_binds_the_kits_disabled_clone[ack_plain_view]
-1 failed, 403 deselected in 0.22s
+1 failed, 430 deselected in 0.25s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

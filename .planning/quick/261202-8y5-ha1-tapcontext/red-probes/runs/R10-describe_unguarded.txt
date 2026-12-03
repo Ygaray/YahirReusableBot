@@ -1,19 +1,20 @@
 $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_r10_kit_inputs_on_the_tap_render and describe_unguarded"
-.......F.                                                                [100%]
+.......F..                                                               [100%]
 =================================== FAILURES ===================================
 _ test_r10_kit_inputs_on_the_tap_render[describe_unguarded-int-arg-over-limit] _
 
 variant = 'describe_unguarded', param = 'int-arg-over-limit'
 
     @pytest.mark.parametrize("param", R10_PARAMS)
-    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded", "walk_first"])
+    @pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded", "walk_first",
+                                         "tb_kept"])
     def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
         """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
         inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
         the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
         traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
         ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
-        hub's frame check on its frame raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+        hub's frame check on its frame raises; ``globals-check-records``, r11: and its ``__eq__`` records what it raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
         by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
         sk = use(variant)
         armed = {"on": False}
@@ -47,13 +48,14 @@ variant = 'describe_unguarded', param = 'int-arg-over-limit'
                 return {"go": "go"}
     
         def by_name_src(self: Any) -> Any:
-            if hit("globals-check-raises"):
+            if hit("globals-check-raises") or hit("globals-check-records"):
                 boom()
             return {"go": "go"}
     
         app_globals: dict[Any, Any] = {}  # no "__name__": the key below is the only one with its hash
         by_name_fn = types.FunctionType(by_name_src.__code__, app_globals, "by_name", None, by_name_src.__closure__)
-        app_globals[_NameKey(eq_ran)] = None  # set after the function is made (making it reads "__name__")
+        app_globals[_NameKey(eq_ran, recorded if param == "globals-check-records" else None)] = None  # set after the
+        # function is made (making it reads "__name__")
     
         class AppRegistryGlobals:
             by_name = property(by_name_fn)
@@ -96,7 +98,7 @@ variant = 'describe_unguarded', param = 'int-arg-over-limit'
     
         async def main() -> None:
             kit = PanelKit(
-                registry=AppRegistryGlobals() if param == "globals-check-raises" else AppRegistry(),
+                registry=AppRegistryGlobals() if param.startswith("globals-check-") else AppRegistry(),
                 command_names=AppNames(), marker=h.MARKER, operator_id=h.OPERATOR,  # type: ignore[arg-type]
                 selection=SelectedContext(None),
                 contributors=[sk.slot_contributor(marker=h.MARKER, prefix=h.PREFIX, count=COUNT, labels=_labels_default,
@@ -119,11 +121,11 @@ E
 E         At index 0 diff: 'ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit' != 'TapError: TapContext.ack failed: LookupError'
 E         Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:630: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:680: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 17:09:12 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 17:54:56 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[describe_unguarded-int-arg-over-limit]
-1 failed, 8 passed, 395 deselected in 0.25s
+1 failed, 9 passed, 421 deselected in 0.22s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

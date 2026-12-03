@@ -1,0 +1,130 @@
+$ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py -k "test_r9_app_object_methods_on_the_tap_path and name_uncopied"
+......F                                                                  [100%]
+=================================== FAILURES ===================================
+_ test_r9_app_object_methods_on_the_tap_path[name_uncopied-name-str-subclass] __
+
+variant = 'name_uncopied', param = 'name-str-subclass'
+
+    @pytest.mark.parametrize("param", R9_PARAMS)
+    @pytest.mark.parametrize("variant", ["contract", "no_plain", "labels_raw", "describe_str", "describe_unguarded",
+                                         "name_uncopied"])
+    def test_r9_app_object_methods_on_the_tap_path(variant: str, param: str) -> None:
+        """App-supplied objects whose methods record their exception and re-raise it. Whatever hub frame calls such a
+        method must hold no discord object (walk the recorded exception's traceback frames), no non-exact value may reach
+        the discord.py call, the failure app code sees is exactly TapError, and _describe never runs an app __str__."""
+        sk = use(variant)
+        recorded: list[BaseException] = []
+        str_calls: list[str] = []
+        caught: list[BaseException] = []
+    
+        class AppErrStr(_AppErr):
+            def __str__(self) -> str:
+                str_calls.append("__str__")
+                raise ValueError("synthetic: the app exception's __str__ raises")
+    
+        name_ran: list[str] = []
+    
+        class AppName(str):
+            """(r11, plant A) an app exception class's ``__name__``: each method records the exception it raises."""
+    
+            def _ran(self, what: str) -> Any:
+                name_ran.append(what)
+                try:
+                    raise ValueError(f"synthetic: the class name's {what} raises")
+                except ValueError as e:
+                    recorded.append(e)
+                    raise
+    
+            def __format__(self, spec: str) -> str:
+                return self._ran("__format__")
+    
+            def __getitem__(self, key: Any) -> Any:
+                return self._ran("__getitem__")
+    
+            def __str__(self) -> str:
+                return self._ran("__str__")
+    
+            def __repr__(self) -> str:
+                return self._ran("__repr__")
+    
+        class AppNamedErr(_AppErr):
+            pass
+    
+        AppNamedErr.__name__ = AppName("AppNamedErr")  # type keeps the str subclass object as the class name
+    
+        def boom(cls: type = _AppErr) -> Any:
+            try:
+                raise cls("synthetic app method failure")
+            except _AppErr as e:
+                recorded.append(e)
+                raise
+    
+        class AppMapping(collections.abc.Mapping):
+            def __init__(self, err: type) -> None:
+                self.err = err
+    
+            def __getitem__(self, key: Any) -> Any:
+                return boom(self.err)
+    
+            def __iter__(self) -> Any:
+                return boom(self.err)
+    
+            def __len__(self) -> int:
+                return 1
+    
+        class AppStr(str):
+            def __str__(self) -> str:
+                return boom()
+    
+        class AppList(list):
+            def __iter__(self) -> Any:
+                return boom()
+    
+        def labels(selection: Any) -> Any:
+            if param == "labels-list-subclass":
+                return AppList([None] * COUNT)
+            return _labels_default(selection)
+    
+        async def on_tap(tap: Any, i: int) -> None:
+            try:
+                if param == "embed-mapping":
+                    await tap.ack(embed=AppMapping(_AppErr), content="x", disabled=True)
+                elif param == "content-str-subclass":
+                    await tap.ack(embed=None, content=AppStr("x"), disabled=True)
+                elif param == "reply-str-subclass":
+                    await tap.reply_ephemeral(AppStr("x"))
+                elif param in ("labels-list-subclass", "describe-int-over-limit", "name-str-subclass"):
+                    await tap.ack(embed=None, content="x", disabled=True)
+                else:
+                    await tap.ack(embed=AppMapping(AppErrStr), content="x", disabled=True)
+            except BaseException as e:  # noqa: BLE001 - the app's view of a failure
+                caught.append(e)
+    
+        async def main() -> Any:
+            _k, client = await _armed(sk, on_tap, labels=labels)
+            if param == "describe-int-over-limit":  # r9 (F1): the ack's Discord call fails with an int arg over the limit
+                return await _tap(client, fail=LookupError(10**5000))
+            if param == "name-str-subclass":  # r11 (plant A): the ack's Discord call fails with the app's named class
+                return await _tap(client, fail=AppNamedErr("synthetic app method failure"))
+            return await _tap(client)
+    
+        inter = asyncio.run(main())
+        hits = sorted({x for e in recorded for x in h.walk(h.tb_roots(e))})
+        if param == "name-str-subclass":  # r11 (plant A): the failure text copies the class name, runs none of its methods
+>           assert name_ran == [] and hits == [], (
+                f"R9: building the failure text ran a method of the app's class name: {name_ran}; walker: {hits}"
+            )
+E           AssertionError: R9: building the failure text ran a method of the app's class name: ['__format__', '__getitem__']; walker: ['e.__traceback__[0:_attempt].f_locals[state].interaction -> FakeInteraction', 'e.__traceback__[0:_attempt].f_locals[state].kit -> PanelKit', 'e.__traceback__[2:_ran].f_locals[recorded][0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction', 'e.__traceback__[2:_ran].f_locals[recorded][0].__traceback__.tb_frame.f_locals[state].kit -> PanelKit']
+E           assert (['__format__', '__getitem__'] == []
+E             
+E             Left contains 2 more items, first extra item: '__format__'
+E             Use -v to get more diff)
+
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:505: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:54:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+=========================== short test summary info ============================
+FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[name_uncopied-name-str-subclass]
+1 failed, 6 passed, 424 deselected in 0.22s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1
