@@ -102,7 +102,7 @@ site = 'success', bad = 'clone-with-dynamic-item'
 E               AssertionError: the bad view was bound at success: 1 edit(s)
 E               assert [{'content': ... children=3>}] == []
 E                 
-E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f5e6714e290>, 'view': <PanelCloneView timeout=None children=3>}
+E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7fee08c26560>, 'view': <PanelCloneView timeout=None children=3>}
 E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
@@ -139,12 +139,12 @@ E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:21 [error    ] panel command callback failed  custom_id=mk:cmd:status
+2026-12-03 21:41:30 [error    ] panel command callback failed  custom_id=mk:cmd:status
 Traceback (most recent call last):
-  File "/tmp/claude-0/wt-mp4/yahir_reusable_bot/discord/panelkit.py", line 678, in on_command
+  File "/tmp/claude-0/wt-MP17/yahir_reusable_bot/discord/panelkit.py", line 682, in on_command
     outcome = await self._dispatch(name, self._selection)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/claude-0/wt-mp4/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
+  File "/tmp/claude-0/wt-MP17/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
     raise RuntimeError("synthetic dispatch failure")
 RuntimeError: synthetic dispatch failure
 _ test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-clone-with-dynamic-item] _
@@ -184,12 +184,19 @@ site = 'summon', bad = 'clone-with-dynamic-item'
     
                 async def _setup() -> tuple[Any, list[dict], dict]:
                     client = build_client(on_message=_noop, view=_panel())
+                    seen: BaseException | None = None
                     with capture_logs() as logs:
-                        with pytest.raises(TypeError) as err:
+                        try:
                             await client.setup_hook()
-                    return err.value, logs, _store(client)._views
+                        except Exception as err:  # any type: a wrong one fails by assertion naming it, below
+                            seen = err
+                    return seen, logs, _store(client)._views
     
                 exc, logs, views = asyncio.run(_setup())
+                if exc is None:
+                    pytest.fail("DID NOT RAISE TypeError at setup_hook")
+                if not isinstance(exc, TypeError):
+                    pytest.fail(f"expected TypeError at setup_hook, got {type(exc).__name__}: {exc}")
                 crit = [e for e in logs if e.get("log_level") == "critical"]
                 assert len(crit) == 1 and crit[0]["error"] == str(exc)
                 assert views == {}
@@ -227,22 +234,22 @@ site = 'summon', bad = 'clone-with-dynamic-item'
                     on_strays_cleaned=_cb,
                 )
     
->           with pytest.raises(TypeError):
-                 ^^^^^^^^^^^^^^^^^^^^^^^^
-E           Failed: DID NOT RAISE TypeError
+            seen: BaseException | None = None
+            try:
+                asyncio.run(_summon_main())
+            except Exception as err:  # any type: a wrong one fails by assertion naming it, below
+                seen = err
+            if seen is None:
+>               pytest.fail("DID NOT RAISE TypeError at summon")
+E               Failed: DID NOT RAISE TypeError at summon
 
-tests/test_panel_final_bind.py:509: Failed
+tests/test_panel_final_bind.py:522: Failed
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[cue-clone-with-dynamic-item]
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[error_message-clone-with-dynamic-item]
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[success-clone-with-dynamic-item]
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[safe_error_edit-clone-with-dynamic-item]
 FAILED tests/test_panel_final_bind.py::test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-clone-with-dynamic-item]
-5 failed, 692 passed in 34.25s
+5 failed, 692 passed in 23.91s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/claude-0/wt-mp4
-      Built yahir-reusable-bot @ file:///tmp/claude-0/wt-mp4
-Installed 31 packages in 76ms
 exit: 1

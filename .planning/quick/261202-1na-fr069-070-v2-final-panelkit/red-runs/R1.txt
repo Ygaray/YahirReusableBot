@@ -46,12 +46,17 @@ E         Use -v to get more diff
 
 tests/test_panel_final_bind.py:221: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:13 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:30:23 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_r3_f1_build_render_view_class_override_never_binds_a_plain_view
-1 failed, 592 deselected in 0.78s
+1 failed, 592 deselected in 0.61s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/claude-0/wt-red
+      Built yahir-reusable-bot @ file:///tmp/claude-0/wt-red
+Installed 31 packages in 39ms
 exit: 1

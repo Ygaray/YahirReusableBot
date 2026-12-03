@@ -44,9 +44,9 @@ _________________ test_clone_owner_is_fixed_after_construction _________________
 >           pytest.fail(f"expected TypeError at the assignment, got {state['wrong_type']}")
 E           Failed: expected TypeError at the assignment, got AttributeError
 
-tests/test_panel_final_bind.py:1008: Failed
+tests/test_panel_final_bind.py:1022: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:39:41 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 ___________ test_clone_owner_is_fixed_on_every_write_route[a-assign] ___________
 
 route = 'a-assign'
@@ -105,9 +105,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1084: AssertionError
+tests/test_panel_final_bind.py:1098: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:39:41 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 ________ test_clone_owner_is_fixed_on_every_write_route[a-owner-assign] ________
 
 route = 'a-owner-assign'
@@ -166,9 +166,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1084: AssertionError
+tests/test_panel_final_bind.py:1098: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:39:41 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 ____________ test_clone_owner_is_fixed_on_every_write_route[b-del] _____________
 
 route = 'b-del'
@@ -227,9 +227,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1084: AssertionError
+tests/test_panel_final_bind.py:1098: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:39:41 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 _________ test_clone_owner_is_fixed_on_every_write_route[b-del-owner] __________
 
 route = 'b-del-owner'
@@ -288,9 +288,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1084: AssertionError
+tests/test_panel_final_bind.py:1098: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:39:41 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 ______ test_clone_owner_is_fixed_on_every_write_route[b-del-then-assign] _______
 
 route = 'b-del-then-assign'
@@ -349,9 +349,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1084: AssertionError
+tests/test_panel_final_bind.py:1098: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:39:41 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 _______ test_clone_owner_is_fixed_on_every_write_route[c-object-setattr] _______
 
 route = 'c-object-setattr'
@@ -410,9 +410,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1084: AssertionError
+tests/test_panel_final_bind.py:1098: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:39:41 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 _ test_clone_owner_is_fixed_on_every_write_route[c-object-delattr-then-setattr] _
 
 route = 'c-object-delattr-then-setattr'
@@ -471,9 +471,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1084: AssertionError
+tests/test_panel_final_bind.py:1098: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:55 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:39:41 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_after_construction
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[a-assign]
@@ -483,6 +483,6 @@ FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[b-del-then-assign]
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[c-object-setattr]
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[c-object-delattr-then-setattr]
-8 failed, 689 passed in 38.30s
+8 failed, 689 passed in 26.42s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

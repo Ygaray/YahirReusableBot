@@ -75,7 +75,7 @@ E         + refused at setup_hook
 
 tests/test_panel_final_bind.py:317: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:19:52 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute walk_children shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
+2026-12-03 21:33:03 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute walk_children shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -194,7 +194,7 @@ E         + refused at setup_hook
 
 tests/test_panel_final_bind.py:360: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:19:52 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute build_render_view shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
+2026-12-03 21:33:03 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute build_render_view shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_BaseView__timeout_task_impl] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -209,7 +209,7 @@ name = '_BaseView__timeout_task_impl'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__delattr__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -224,7 +224,7 @@ name = '__delattr__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__dir__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__dir__'
@@ -238,7 +238,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__dir__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__eq__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__eq__'
@@ -252,7 +252,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__eq__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__format__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -267,7 +267,7 @@ name = '__format__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__ge__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__ge__'
@@ -281,7 +281,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__ge__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__getattribute__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -296,7 +296,7 @@ name = '__getattribute__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__getstate__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -311,7 +311,7 @@ name = '__getstate__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__gt__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__gt__'
@@ -325,7 +325,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__gt__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__hash__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__hash__'
@@ -339,7 +339,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__hash__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__init__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__init__'
@@ -353,7 +353,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__init__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__init_subclass__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -368,7 +368,7 @@ name = '__init_subclass__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__le__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__le__'
@@ -382,7 +382,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__le__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__lt__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__lt__'
@@ -396,7 +396,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__lt__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__ne__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__ne__'
@@ -410,7 +410,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__ne__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__reduce__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -425,7 +425,7 @@ name = '__reduce__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__reduce_ex__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -440,7 +440,7 @@ name = '__reduce_ex__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__repr__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__repr__'
@@ -454,7 +454,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__repr__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__setattr__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -469,7 +469,7 @@ name = '__setattr__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__sizeof__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -484,7 +484,7 @@ name = '__sizeof__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__str__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__str__'
@@ -498,7 +498,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '__str__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-__subclasshook__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -513,7 +513,7 @@ name = '__subclasshook__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_add_count] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -528,7 +528,7 @@ name = '_add_count'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_assert_layout] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -543,7 +543,7 @@ name = '_assert_layout'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_assert_layout_children] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -558,7 +558,7 @@ name = '_assert_layout_children'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_build_children] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -573,7 +573,7 @@ name = '_build_children'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_build_clone_view] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -588,7 +588,7 @@ name = '_build_clone_view'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_build_command_buttons] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -603,7 +603,7 @@ name = '_build_command_buttons'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_dispatch_item] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -618,7 +618,7 @@ name = '_dispatch_item'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_dispatch_timeout] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -633,7 +633,7 @@ name = '_dispatch_timeout'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_get_snapshot] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -648,7 +648,7 @@ name = '_get_snapshot'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_get_snapshot_diff] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -663,7 +663,7 @@ name = '_get_snapshot_diff'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_init_children] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -678,7 +678,7 @@ name = '_init_children'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_is_layout] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -693,7 +693,7 @@ name = '_is_layout'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_refresh] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '_refresh'
@@ -707,7 +707,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = '_refresh'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_refresh_timeout] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -722,7 +722,7 @@ name = '_refresh_timeout'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_safe_error_edit] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -737,7 +737,7 @@ name = '_safe_error_edit'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_scheduled_task] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -752,7 +752,7 @@ name = '_scheduled_task'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-_swap_item] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -767,7 +767,7 @@ name = '_swap_item'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-add_item] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'add_item'
@@ -781,7 +781,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'add_item'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-build_render_view] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -796,7 +796,7 @@ name = 'build_render_view'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-clear_items] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -811,7 +811,7 @@ name = 'clear_items'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-find_item] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'find_item'
@@ -825,7 +825,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'find_item'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-from_message] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -840,7 +840,7 @@ name = 'from_message'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-has_components_v2] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -855,7 +855,7 @@ name = 'has_components_v2'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-interaction_check] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -870,7 +870,7 @@ name = 'interaction_check'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_dispatchable] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -885,7 +885,7 @@ name = 'is_dispatchable'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_dispatching] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -900,7 +900,7 @@ name = 'is_dispatching'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_finished] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -915,7 +915,7 @@ name = 'is_finished'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_owned_panel] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -930,7 +930,7 @@ name = 'is_owned_panel'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-is_persistent] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -945,7 +945,7 @@ name = 'is_persistent'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-on_command] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -960,7 +960,7 @@ name = 'on_command'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-on_error] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'on_error'
@@ -974,7 +974,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'on_error'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-on_timeout] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -989,7 +989,7 @@ name = 'on_timeout'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-remove_item] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -1004,7 +1004,7 @@ name = 'remove_item'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-stop] __
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'stop'
@@ -1018,7 +1018,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'stop'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-to_components] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -1033,7 +1033,7 @@ name = 'to_components'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-wait] __
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'wait'
@@ -1047,7 +1047,7 @@ cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, name = 'wait'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelKit-walk_children] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -1062,7 +1062,7 @@ name = 'walk_children'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_BaseView__timeout_task_impl] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1077,7 +1077,7 @@ name = '_BaseView__timeout_task_impl'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__delattr__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1092,7 +1092,7 @@ name = '__delattr__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__dir__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1107,7 +1107,7 @@ name = '__dir__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__eq__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1122,7 +1122,7 @@ name = '__eq__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__format__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1137,7 +1137,7 @@ name = '__format__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__ge__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1152,7 +1152,7 @@ name = '__ge__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__getattribute__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1167,7 +1167,7 @@ name = '__getattribute__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__getstate__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1182,7 +1182,7 @@ name = '__getstate__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__gt__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1197,7 +1197,7 @@ name = '__gt__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__hash__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1212,7 +1212,7 @@ name = '__hash__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__init__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1227,7 +1227,7 @@ name = '__init__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__init_subclass__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1242,7 +1242,7 @@ name = '__init_subclass__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__le__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1257,7 +1257,7 @@ name = '__le__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__lt__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1272,7 +1272,7 @@ name = '__lt__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__ne__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1287,7 +1287,7 @@ name = '__ne__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__reduce__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1302,7 +1302,7 @@ name = '__reduce__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__reduce_ex__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1317,7 +1317,7 @@ name = '__reduce_ex__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__repr__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1332,7 +1332,7 @@ name = '__repr__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__setattr__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1347,7 +1347,7 @@ name = '__setattr__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__sizeof__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1362,7 +1362,7 @@ name = '__sizeof__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__str__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1377,7 +1377,7 @@ name = '__str__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-__subclasshook__] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1392,7 +1392,7 @@ name = '__subclasshook__'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_add_count] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1407,7 +1407,7 @@ name = '_add_count'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_dispatch_item] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1422,7 +1422,7 @@ name = '_dispatch_item'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_dispatch_timeout] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1437,7 +1437,7 @@ name = '_dispatch_timeout'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_get_snapshot] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1452,7 +1452,7 @@ name = '_get_snapshot'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_get_snapshot_diff] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1467,7 +1467,7 @@ name = '_get_snapshot_diff'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_init_children] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1482,7 +1482,7 @@ name = '_init_children'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_is_layout] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1497,7 +1497,7 @@ name = '_is_layout'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_refresh] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1512,7 +1512,7 @@ name = '_refresh'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_refresh_timeout] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1527,7 +1527,7 @@ name = '_refresh_timeout'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_scheduled_task] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1542,7 +1542,7 @@ name = '_scheduled_task'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-_swap_item] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1557,7 +1557,7 @@ name = '_swap_item'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-add_item] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1572,7 +1572,7 @@ name = 'add_item'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-clear_items] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1587,7 +1587,7 @@ name = 'clear_items'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-find_item] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1602,7 +1602,7 @@ name = 'find_item'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-from_message] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1617,7 +1617,7 @@ name = 'from_message'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-has_components_v2] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1632,7 +1632,7 @@ name = 'has_components_v2'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-interaction_check] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1647,7 +1647,7 @@ name = 'interaction_check'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-is_dispatchable] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1662,7 +1662,7 @@ name = 'is_dispatchable'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-is_dispatching] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1677,7 +1677,7 @@ name = 'is_dispatching'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-is_finished] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1692,7 +1692,7 @@ name = 'is_finished'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-is_persistent] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1707,7 +1707,7 @@ name = 'is_persistent'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-on_error] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1722,7 +1722,7 @@ name = 'on_error'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-on_timeout] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1737,7 +1737,7 @@ name = 'on_timeout'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-remove_item] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1752,7 +1752,7 @@ name = 'remove_item'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-stop] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1767,7 +1767,7 @@ name = 'stop'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-to_components] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1782,7 +1782,7 @@ name = 'to_components'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-wait] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1797,7 +1797,7 @@ name = 'wait'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-walk_children] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
@@ -1812,7 +1812,7 @@ name = 'walk_children'
              ^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:665: Failed
+tests/test_panel_final_bind.py:679: Failed
 _ test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute] _
 
 how = 'instance-attribute'
@@ -1854,7 +1854,7 @@ E         + refused at setup_hook
 
 tests/test_panel_gate_one_door.py:325: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:19:55 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute interaction_check shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
+2026-12-03 21:33:06 [critical ] persistent view refused at setup_hook error="PanelKit: instance attribute interaction_check shadows an attribute of the class (a method or property); the panel's methods and owner are fixed. Nothing was bound." error_type=TypeError
 _ test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute] _
 
 how = 'instance-attribute'
@@ -2010,6 +2010,6 @@ FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_
 FAILED tests/test_panel_final_bind.py::test_assigning_a_class_method_name_on_an_instance_is_refused[PanelCloneView-walk_children]
 FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
 FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
-114 failed, 583 passed in 33.85s
+114 failed, 583 passed in 28.50s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

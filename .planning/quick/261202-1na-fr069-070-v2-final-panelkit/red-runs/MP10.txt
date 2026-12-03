@@ -40,9 +40,9 @@ site = 'setup_hook'
 E       AssertionError: setup_hook bound the PanelKit itself
 E       assert <PanelKit timeout=None children=2> is not <PanelKit timeout=None children=2>
 
-tests/test_panel_final_bind.py:540: AssertionError
+tests/test_panel_final_bind.py:554: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:20 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:37:19 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 ___________ test_stop_ends_the_panel_on_every_bound_clone[operator] ____________
 
 user = 'operator'
@@ -82,7 +82,7 @@ E       AssertionError: expected 2 'panel reject (stopped)' logs, got events ['p
 E       assert 1 == 2
 E        +  where 1 = len([{'custom_id': 'mk:probe', 'event': 'panel reject (stopped)', 'log_level': 'info'}])
 
-tests/test_panel_final_bind.py:603: AssertionError
+tests/test_panel_final_bind.py:617: AssertionError
 _____________ test_stop_ends_the_panel_on_every_bound_clone[none] ______________
 
 user = 'none'
@@ -122,7 +122,7 @@ E       AssertionError: expected 2 'panel reject (stopped)' logs, got events ['p
 E       assert 1 == 2
 E        +  where 1 = len([{'custom_id': 'mk:probe', 'event': 'panel reject (stopped)', 'log_level': 'info'}])
 
-tests/test_panel_final_bind.py:603: AssertionError
+tests/test_panel_final_bind.py:617: AssertionError
 ____________ test_stop_ends_the_panel_on_every_bound_clone[missing] ____________
 
 user = 'missing'
@@ -162,7 +162,7 @@ E       AssertionError: expected 2 'panel reject (stopped)' logs, got events ['p
 E       assert 1 == 2
 E        +  where 1 = len([{'custom_id': 'mk:probe', 'event': 'panel reject (stopped)', 'log_level': 'info'}])
 
-tests/test_panel_final_bind.py:603: AssertionError
+tests/test_panel_final_bind.py:617: AssertionError
 ______ test_premise_normal_operation_sets_no_shadowing_instance_attribute ______
 
     def test_premise_normal_operation_sets_no_shadowing_instance_attribute() -> None:
@@ -197,7 +197,7 @@ ______ test_premise_normal_operation_sets_no_shadowing_instance_attribute ______
     
 >       asyncio.run(_main())
 
-tests/test_panel_final_bind.py:778: 
+tests/test_panel_final_bind.py:792: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -208,7 +208,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-tests/test_panel_final_bind.py:758: in _main
+tests/test_panel_final_bind.py:772: in _main
     await client.setup_hook()
 yahir_reusable_bot/discord/gateway.py:168: in setup_hook
     client.add_view(panel)
@@ -218,7 +218,7 @@ yahir_reusable_bot/discord/gateway.py:168: in setup_hook
     self._view_store.add_view(view, message_id)
 .venv/lib/python3.13/site-packages/discord/ui/view.py:941: in add_view
     view._start_listening_from_store(self)
-yahir_reusable_bot/discord/panelkit.py:254: in start_listening
+yahir_reusable_bot/discord/panelkit.py:256: in start_listening
     _assert_registrable(self)  # the registration point (first call of add_view)
     ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
@@ -257,9 +257,9 @@ view = <PanelKit timeout=None children=2>
             )
 E           ValueError: PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.
 
-yahir_reusable_bot/discord/panelkit.py:230: ValueError
+yahir_reusable_bot/discord/panelkit.py:232: ValueError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:21 [critical ] persistent view refused at setup_hook error='PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.' error_type=ValueError
+2026-12-03 21:37:19 [critical ] persistent view refused at setup_hook error='PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.' error_type=ValueError
 _________ test_offloop_panelkit_tap_is_scheduled_and_reaches_callback __________
 
     def test_offloop_panelkit_tap_is_scheduled_and_reaches_callback():
@@ -303,7 +303,7 @@ yahir_reusable_bot/discord/gateway.py:168: in setup_hook
     self._view_store.add_view(view, message_id)
 .venv/lib/python3.13/site-packages/discord/ui/view.py:941: in add_view
     view._start_listening_from_store(self)
-yahir_reusable_bot/discord/panelkit.py:254: in start_listening
+yahir_reusable_bot/discord/panelkit.py:256: in start_listening
     _assert_registrable(self)  # the registration point (first call of add_view)
     ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
@@ -342,7 +342,7 @@ view = <PanelKit timeout=None children=2>
             )
 E           ValueError: PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.
 
-yahir_reusable_bot/discord/panelkit.py:230: ValueError
+yahir_reusable_bot/discord/panelkit.py:232: ValueError
 
 During handling of the above exception, another exception occurred:
 
@@ -367,7 +367,7 @@ E           Failed: setup_hook raised ValueError for the off-loop panel: PanelKi
 
 tests/test_gateway_offloop_view.py:107: Failed
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:21 [critical ] persistent view refused at setup_hook error='PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.' error_type=ValueError
+2026-12-03 21:37:20 [critical ] persistent view refused at setup_hook error='PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.' error_type=ValueError
 _ test_offloop_panelkit_tap_through_build_client_still_dispatches_after_refusal_rule _
 
     def test_offloop_panelkit_tap_through_build_client_still_dispatches_after_refusal_rule():
@@ -398,7 +398,7 @@ yahir_reusable_bot/discord/gateway.py:168: in setup_hook
     self._view_store.add_view(view, message_id)
 .venv/lib/python3.13/site-packages/discord/ui/view.py:941: in add_view
     view._start_listening_from_store(self)
-yahir_reusable_bot/discord/panelkit.py:254: in start_listening
+yahir_reusable_bot/discord/panelkit.py:256: in start_listening
     _assert_registrable(self)  # the registration point (first call of add_view)
     ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
@@ -437,9 +437,9 @@ view = <PanelKit timeout=None children=2>
             )
 E           ValueError: PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.
 
-yahir_reusable_bot/discord/panelkit.py:230: ValueError
+yahir_reusable_bot/discord/panelkit.py:232: ValueError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:17:21 [critical ] persistent view refused at setup_hook error='PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.' error_type=ValueError
+2026-12-03 21:37:20 [critical ] persistent view refused at setup_hook error='PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. Nothing was registered.' error_type=ValueError
 ________________ test_every_bind_site_is_a_direct_bindable_call ________________
 
     def test_every_bind_site_is_a_direct_bindable_call() -> None:
@@ -462,7 +462,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:634: AssertionError
 ________________ test_the_scratch_copy_of_the_package_is_clean _________________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_the_scratch_copy_of_the_p0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_the_scratch_copy_of_the_p0')
 
     def test_the_scratch_copy_of_the_package_is_clean(tmp_path: Path) -> None:
 >       assert guard_violations(_scratch_pkg(tmp_path)) == []
@@ -474,7 +474,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:887: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S1-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_an_in_place_bypass_makes_0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_0')
 mutant = 'S1-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -491,7 +491,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S2-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_an_in_place_bypass_makes_1')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_1')
 mutant = 'S2-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -508,7 +508,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S3-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_an_in_place_bypass_makes_2')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_2')
 mutant = 'S3-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -525,7 +525,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S4-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_an_in_place_bypass_makes_3')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_3')
 mutant = 'S4-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -542,7 +542,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S5-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_an_in_place_bypass_makes_4')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_4')
 mutant = 'S5-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -559,7 +559,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S6-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_an_in_place_bypass_makes_5')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_5')
 mutant = 'S6-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -576,7 +576,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 ________ test_an_in_place_bypass_makes_the_guard_red[extra-site-added] _________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_an_in_place_bypass_makes_6')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_6')
 mutant = 'extra-site-added'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -593,7 +593,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 _ test_an_in_place_bypass_makes_the_guard_red[helper-clone-type-clause-removed] _
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_an_in_place_bypass_makes_7')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_7')
 mutant = 'helper-clone-type-clause-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -610,7 +610,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 ___ test_an_in_place_bypass_makes_the_guard_red[helper-exact-type-reverted] ____
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_an_in_place_bypass_makes_8')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_8')
 mutant = 'helper-exact-type-reverted'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -627,7 +627,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 ___ test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed] ___
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_an_in_place_bypass_makes_9')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_9')
 mutant = 'helper-owner-clause-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -644,7 +644,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 _____ test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed] _____
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_an_in_place_bypass_makes_10')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_10')
 mutant = 'setup_hook-door-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -661,7 +661,7 @@ E         Use -v to get more diff
 tests/test_panel_view_sites.py:908: AssertionError
 _______ test_an_in_place_bypass_makes_the_guard_red[summon-door-removed] _______
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_an_in_place_bypass_makes_11')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_11')
 mutant = 'summon-door-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -699,11 +699,6 @@ FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_r
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed]
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed]
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[summon-door-removed]
-22 failed, 675 passed in 28.09s
+22 failed, 675 passed in 23.38s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/claude-0/wt-mp1
-      Built yahir-reusable-bot @ file:///tmp/claude-0/wt-mp1
-Installed 31 packages in 66ms
 exit: 1

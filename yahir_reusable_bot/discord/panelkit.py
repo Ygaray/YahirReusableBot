@@ -29,8 +29,10 @@ constructor-injection-of-opaque-callables idiom — ``CommandRegistry(specs)`` /
 
 THE LIVE-ROUTING TRAP (the highest-risk mechanism — clone-dead-after-first-tap): discord.py
 routes component interactions by ``message_id`` FIRST, and ``edit_message(view=clone)`` binds
-the clone to the panel message — so every tap AFTER the first render dispatches to the
-clone's children, NOT the persistent ``add_view``-registered ``self``. A clone carrying a
+the clone to the panel message — so every tap dispatches to the bound clone's children.
+In v0.4.0 every hub bind (``setup_hook``'s ``add_view``, ``summon_panel``'s post, every
+re-render) is a :class:`PanelCloneView` of the panel; the panel itself is never
+``add_view``-registered nor posted. A clone carrying a
 plain ``discord.ui.Button``/``Select`` (whose base ``callback`` is a no-op ``pass`` in
 discord.py 2.7.1) therefore goes DEAD after the first tap with no log. The cure: the clone
 path rebuilds every child as a REAL callback-bearing item bound to ``self`` — the module
@@ -433,8 +435,9 @@ class PanelKit(discord.ui.View):
         self._emoji = emoji or {}
         self._command_rows = command_rows
 
-        # Build the canonical children once (every custom_id must be registered at
-        # add_view time — never add_item/remove_item post-registration, Phase-18).
+        # Build the canonical children once. The panel itself is never add_view-registered
+        # (v0.4.0): every hub bind is a PanelCloneView whose children are rebuilt from the
+        # command buttons and the contributors (build_render_view), not copied from these.
         for item in self._build_children():
             self.add_item(item)
 
@@ -484,8 +487,9 @@ class PanelKit(discord.ui.View):
     @property
     def owner(self) -> "PanelKit":
         """The panel itself — so ``self.view.owner.build_render_view()`` works from any
-        callback, whether ``self.view`` is this canonical panel (``add_view``'d, after a
-        summon or a restart) or a :class:`PanelCloneView` (whose ``owner`` is this panel)."""
+        callback. On every hub-bound message (after a summon, a restart or a re-render)
+        ``self.view`` is a :class:`PanelCloneView` whose ``owner`` is this panel; the panel
+        itself is never ``add_view``-registered (v0.4.0)."""
         return self
 
     # -- child assembly -------------------------------------------------------- #
@@ -733,9 +737,9 @@ class PanelKit(discord.ui.View):
         and ``on_error`` delegate to ``self`` — the one operator gate and the one backstop —
         carrying REAL callback-bearing clones of EVERY child, with one knob (``disabled``).
 
-        It NEVER mutates the registered persistent view (``self``): the canonical view keeps
-        all its children (so ``add_view`` registers every ``custom_id`` and post-restart taps
-        route); this only produces the message-bound clone.
+        It NEVER mutates the panel (``self``), which is never bound itself: every hub bind
+        (``setup_hook``'s ``add_view``, so post-restart taps route; ``summon_panel``'s post;
+        every re-render) is a clone this returns.
 
         THE LIVE-ROUTING TRAP: the clone MUST carry the REAL callback-bearing items, NOT plain
         ``discord.ui.Button``/``Select`` (whose base ``callback`` is a no-op ``pass``).
@@ -749,8 +753,8 @@ class PanelKit(discord.ui.View):
         CALL IT ON THE BOT LOOP (review r1 C1): discord.py 2.7.1 gives a view its internal
         stop future only when built under a running loop; a clone built off-loop would be
         bound to the message yet drop every tap silently. Off-loop it raises
-        ``RuntimeError`` before building anything. Every real caller (an interaction
-        callback, ``summon_panel``'s factory) already runs on the bot loop.
+        ``RuntimeError`` before building anything. Every hub caller (``setup_hook``,
+        ``summon_panel`` after its factory returns, an interaction callback) runs on the bot loop.
         """
         try:
             asyncio.get_running_loop()
@@ -786,11 +790,11 @@ class PanelKit(discord.ui.View):
         """
         try:
             try:
-                # Attach a fresh gated clone (NOT the raw persistent ``self``, NOT a plain
-                # View): the clone carries REAL callback-bearing items bound to the panel and
-                # delegates its gate/backstop to ``self`` (FR-069), so the message-bound error
-                # view still routes live AND stays operator-gated. Callback routing on the persistent ``self``
-                # (add_view) is unaffected; this only re-renders the message.
+                # Attach a fresh gated clone (NOT the panel ``self``, NOT a plain View): the
+                # clone carries REAL callback-bearing items bound to the panel and delegates its
+                # gate/backstop to ``self`` (FR-069), so the message-bound error view still
+                # routes live AND stays operator-gated. The panel itself is never bound (every
+                # hub bind is a clone); this only re-renders the message.
                 await interaction.edit_original_response(
                     content=_ERROR_REPLY,
                     embed=None,

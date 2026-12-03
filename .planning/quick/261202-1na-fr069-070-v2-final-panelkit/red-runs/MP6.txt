@@ -102,7 +102,7 @@ site = 'success', bad = 'foreign-owner-clone'
 E               AssertionError: the bad view was bound at success: 1 edit(s)
 E               assert [{'content': ... children=1>}] == []
 E                 
-E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7fdae6814310>, 'view': <PanelCloneView timeout=None children=1>}
+E                 Left contains one more item: {'content': None, 'embed': <discord.embeds.Embed object at 0x7f0cf0c664d0>, 'view': <PanelCloneView timeout=None children=1>}
 E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
@@ -139,12 +139,12 @@ E                 Use -v to get more diff
 
 tests/test_panel_final_bind.py:453: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:20:05 [error    ] panel command callback failed  custom_id=mk:cmd:status
+2026-12-03 21:35:33 [error    ] panel command callback failed  custom_id=mk:cmd:status
 Traceback (most recent call last):
-  File "/tmp/claude-0/wt-mp2/yahir_reusable_bot/discord/panelkit.py", line 678, in on_command
+  File "/tmp/claude-0/wt-MP6/yahir_reusable_bot/discord/panelkit.py", line 682, in on_command
     outcome = await self._dispatch(name, self._selection)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/claude-0/wt-mp2/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
+  File "/tmp/claude-0/wt-MP6/tests/test_panelkit_clone_gate.py", line 93, in _dispatch
     raise RuntimeError("synthetic dispatch failure")
 RuntimeError: synthetic dispatch failure
 _ test_every_bind_site_refuses_a_wrong_view_before_any_io[setup_hook-foreign-owner-clone] _
@@ -184,35 +184,20 @@ site = 'setup_hook', bad = 'foreign-owner-clone'
     
                 async def _setup() -> tuple[Any, list[dict], dict]:
                     client = build_client(on_message=_noop, view=_panel())
+                    seen: BaseException | None = None
                     with capture_logs() as logs:
-                        with pytest.raises(TypeError) as err:
+                        try:
                             await client.setup_hook()
-                    return err.value, logs, _store(client)._views
+                        except Exception as err:  # any type: a wrong one fails by assertion naming it, below
+                            seen = err
+                    return seen, logs, _store(client)._views
     
->               exc, logs, views = asyncio.run(_setup())
-                                   ^^^^^^^^^^^^^^^^^^^^^
+                exc, logs, views = asyncio.run(_setup())
+                if exc is None:
+>                   pytest.fail("DID NOT RAISE TypeError at setup_hook")
+E                   Failed: DID NOT RAISE TypeError at setup_hook
 
-tests/test_panel_final_bind.py:471: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/usr/local/lib/python3.13/asyncio/runners.py:196: in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-/usr/local/lib/python3.13/asyncio/runners.py:119: in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-    async def _setup() -> tuple[Any, list[dict], dict]:
-        client = build_client(on_message=_noop, view=_panel())
-        with capture_logs() as logs:
->           with pytest.raises(TypeError) as err:
-                 ^^^^^^^^^^^^^^^^^^^^^^^^
-E           Failed: DID NOT RAISE TypeError
-
-tests/test_panel_final_bind.py:467: Failed
+tests/test_panel_final_bind.py:476: Failed
 _ test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-foreign-owner-clone] _
 
 site = 'summon', bad = 'foreign-owner-clone'
@@ -250,12 +235,19 @@ site = 'summon', bad = 'foreign-owner-clone'
     
                 async def _setup() -> tuple[Any, list[dict], dict]:
                     client = build_client(on_message=_noop, view=_panel())
+                    seen: BaseException | None = None
                     with capture_logs() as logs:
-                        with pytest.raises(TypeError) as err:
+                        try:
                             await client.setup_hook()
-                    return err.value, logs, _store(client)._views
+                        except Exception as err:  # any type: a wrong one fails by assertion naming it, below
+                            seen = err
+                    return seen, logs, _store(client)._views
     
                 exc, logs, views = asyncio.run(_setup())
+                if exc is None:
+                    pytest.fail("DID NOT RAISE TypeError at setup_hook")
+                if not isinstance(exc, TypeError):
+                    pytest.fail(f"expected TypeError at setup_hook, got {type(exc).__name__}: {exc}")
                 crit = [e for e in logs if e.get("log_level") == "critical"]
                 assert len(crit) == 1 and crit[0]["error"] == str(exc)
                 assert views == {}
@@ -293,18 +285,23 @@ site = 'summon', bad = 'foreign-owner-clone'
                     on_strays_cleaned=_cb,
                 )
     
->           with pytest.raises(TypeError):
-                 ^^^^^^^^^^^^^^^^^^^^^^^^
-E           Failed: DID NOT RAISE TypeError
+            seen: BaseException | None = None
+            try:
+                asyncio.run(_summon_main())
+            except Exception as err:  # any type: a wrong one fails by assertion naming it, below
+                seen = err
+            if seen is None:
+>               pytest.fail("DID NOT RAISE TypeError at summon")
+E               Failed: DID NOT RAISE TypeError at summon
 
-tests/test_panel_final_bind.py:509: Failed
+tests/test_panel_final_bind.py:522: Failed
 _ test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check _
 
     def test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check() -> None:
 >       assert helper_violations(PKG_ROOT) == []
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:617: AssertionError
@@ -314,25 +311,25 @@ _________________ test_the_whole_guard_is_clean_on_the_package _________________
 >       assert guard_violations(PKG_ROOT) == []
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:634: AssertionError
 ________________ test_the_scratch_copy_of_the_package_is_clean _________________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_the_scratch_copy_of_the_p0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_the_scratch_copy_of_the_p0')
 
     def test_the_scratch_copy_of_the_package_is_clean(tmp_path: Path) -> None:
 >       assert guard_violations(_scratch_pkg(tmp_path)) == []
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:887: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S1-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_an_in_place_bypass_makes_0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_an_in_place_bypass_makes_0')
 mutant = 'S1-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -343,13 +340,13 @@ mutant = 'S1-unwrapped'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S2-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_an_in_place_bypass_makes_1')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_an_in_place_bypass_makes_1')
 mutant = 'S2-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -360,13 +357,13 @@ mutant = 'S2-unwrapped'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S3-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_an_in_place_bypass_makes_2')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_an_in_place_bypass_makes_2')
 mutant = 'S3-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -377,13 +374,13 @@ mutant = 'S3-unwrapped'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S4-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_an_in_place_bypass_makes_3')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_an_in_place_bypass_makes_3')
 mutant = 'S4-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -394,13 +391,13 @@ mutant = 'S4-unwrapped'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S5-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_an_in_place_bypass_makes_4')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_an_in_place_bypass_makes_4')
 mutant = 'S5-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -411,13 +408,13 @@ mutant = 'S5-unwrapped'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S6-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_an_in_place_bypass_makes_5')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_an_in_place_bypass_makes_5')
 mutant = 'S6-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -428,13 +425,13 @@ mutant = 'S6-unwrapped'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 ________ test_an_in_place_bypass_makes_the_guard_red[extra-site-added] _________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_an_in_place_bypass_makes_6')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_an_in_place_bypass_makes_6')
 mutant = 'extra-site-added'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -445,13 +442,13 @@ mutant = 'extra-site-added'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 _ test_an_in_place_bypass_makes_the_guard_red[helper-clone-type-clause-removed] _
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_an_in_place_bypass_makes_7')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_an_in_place_bypass_makes_7')
 mutant = 'helper-clone-type-clause-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -462,13 +459,13 @@ mutant = 'helper-clone-type-clause-removed'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 ___ test_an_in_place_bypass_makes_the_guard_red[helper-exact-type-reverted] ____
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_an_in_place_bypass_makes_8')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_an_in_place_bypass_makes_8')
 mutant = 'helper-exact-type-reverted'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -479,13 +476,13 @@ mutant = 'helper-exact-type-reverted'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 ___ test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed] ___
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_an_in_place_bypass_makes_9')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_an_in_place_bypass_makes_9')
 mutant = 'helper-owner-clause-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -496,13 +493,13 @@ mutant = 'helper-owner-clause-removed'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 _____ test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed] _____
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_an_in_place_bypass_makes_10')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_an_in_place_bypass_makes_10')
 mutant = 'setup_hook-door-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -513,13 +510,13 @@ mutant = 'setup_hook-door-removed'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 _______ test_an_in_place_bypass_makes_the_guard_red[summon-door-removed] _______
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_an_in_place_bypass_makes_11')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_an_in_place_bypass_makes_11')
 mutant = 'summon-door-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -530,7 +527,7 @@ mutant = 'summon-door-removed'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
@@ -556,6 +553,6 @@ FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_r
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed]
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed]
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[summon-door-removed]
-21 failed, 676 passed in 24.88s
+21 failed, 676 passed in 22.53s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

@@ -1,4 +1,4 @@
-RESULT: DONE (§B fix: B1 R15/R16/R50/R51 fail by assertion; R51 + MP10/MP11/MP14a/MP14b re-saved with every R row and MP of the changed test files; redruns check 60 red + 21 guard 0 failing, precheck --build 0 failing; selftest 554305fb exit 0; B2 R59[clone] added; v0.4.0 candidate, not tagged)
+RESULT: DONE (code r1 fold: F1 R6/R54 fail by assertion naming the type, MP7/MP15 re-saved with every R row of the changed file and all 26 MPs; F2 six panelkit.py docstrings; F3 CHANGELOG Breaking + guide §6 panel.add_item line; redruns check 60 red + 21 guard 0 failing, precheck --build 0 failing; selftest 554305fb exit 0; v0.4.0 candidate, not tagged)
 
 # Step report — hub fix FR-069/FR-070 v2 (final PanelKit, redesign-lite), quick 261202-1na
 
@@ -1856,3 +1856,85 @@ excluded): 0 hits.
 ### Wall time and tokens
 - Start 18:11Z (gitleaks first), runs and gates done ~18:22Z, report and push ~18:25Z: about 15 min of work plus run time (~25 min end to end).
 - No subagents were spawned; the orchestrator's own token count is not visible.
+
+## Code r1 fold (D-2869)
+
+Scope: the lead's ruling D-2869 on code review r1 @ca753e87 (PASS/PASS, RV-003450, RV-003451): fold claude F1-F3 in one
+test/docs pass. No library code change (docstrings and comments only; the AST of panelkit.py with docstrings blanked is
+identical before and after), no plan change (seal untouched), no new rows, no tag, no version bump. F4 was fixed outside
+the unit (rig master e6bac18c).
+
+### Tools and heads
+- gitleaks 8.30.1 installed first from the official release tarball (linux x64); sha256 matched
+  `gitleaks_8.30.1_checksums.txt` (`gitleaks_8.30.1_linux_x64.tar.gz: OK`); `gitleaks version` = `8.30.1`.
+- Base: `cloud/hub-fix-fr069-070-v2-build` @ ca753e87497b25809d391ae9bdc73a40368d607d. Commits (fast-forward):
+  ab4137b (tests, docstrings, docs), 00a6c18 (re-saved runs), then this report commit.
+- Checker: yahir-rig `origin/master` = 75bab418753ab3659bf39a43aa164bed5a4025b0 (contains e6bac18c: `git merge-base
+  --is-ancestor e6bac18c HEAD` true), read-only, clean. `docs/triage/precheck-redruns.py` sha256
+  `b385c8655fac104e9a02ea685fdb99624c25fa7c2604a2eb80916576518ba77b`. `YAHIR_RIG=/home/user/yahir-rig` for every plan script.
+- yahir-gsd not needed (no plan checker, D-2861).
+
+### Items
+| # | change (file:line) | re-saved run: exit, FAILED ids, E line |
+|---|---|---|
+| F1 R6 | `tests/test_panel_final_bind.py:466-478` (setup_hook) and `:516-524` (summon): `pytest.raises(TypeError)` replaced by `try/except Exception`; nothing raised -> `pytest.fail("DID NOT RAISE TypeError at <door>")`; another type -> `pytest.fail(f"expected TypeError at <door>, got {type}: {exc}")` | R6 (e1513f5): exit 1, `24 failed, 569 deselected`, all 24 params (same id set); [setup_hook-*] `E Failed: DID NOT RAISE TypeError at setup_hook`, [summon-*] `E Failed: DID NOT RAISE TypeError at summon`, S1-S4 `the bad view was bound at <site>: N edit(s)` unchanged. MP7: exit 1, `26 failed, 671 passed` (same id set as ca753e87); `R6[setup_hook-plain-view]` `E Failed: expected TypeError at setup_hook, got AttributeError: 'View' object has no attribute '_owner'`; `R6[summon-plain-view]` `E Failed: expected TypeError at summon, got AttributeError: ...`; R42 red by assertion as before |
+| F1 R54 | `tests/test_panel_final_bind.py:1270-1271` new `except Exception` after the `(TypeError, ValueError)` refusal: outcome `raised <Type>`; `:1278-1288` the hits assertion (still first) names the outcome, then `pytest.fail(f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, got {type}: {text}")` | R54 (e1513f5): exit 1, `20 failed, 573 deselected`, all 20 params, reasons unchanged (`refused for another reason` x10, `at cue: edited` x4, `: registered` x3, `: posted` x3). MP15: exit 1, `38 failed, 659 passed` (same id set); `R54[PanelKit-class-property-setup_hook]` `E Failed: class-property PanelKit at setup_hook: expected a TypeError or ValueError refusal, got AttributeError: '_SpoofPanel' object has no attribute 'build_render_view'`, `[...-summon]` the same at summon; the other 18 R54 params red by assertion as before |
+| marker rule | no saved row's marker broke: R6's `DID NOT RAISE` pattern is kept in the new no-raise message; R54 reasons on e1513f5 unchanged | — |
+| F2 | `yahir_reusable_bot/discord/panelkit.py`: module docstring `:32-35`; `__init__` comment `:438-440`; `PanelKit.owner` `:490-493`; `build_render_view` `:740-742` and `:756-757`; `_safe_error_edit` comment `:793-797`. Each now says every hub bind (setup_hook's add_view, summon's post, every re-render) is a `PanelCloneView` of the panel and the panel itself is never `add_view`-registered. No anchor-kept line touched (`anchor-sweep.sh --build` 153/153 ok) | — |
+| F3 | `CHANGELOG.md:43` one Breaking line (after "Every hub bind passes a `PanelCloneView`"); `EXTENSION-GUIDE.md:209` one §6 paragraph (before "Out of model"): items added with `panel.add_item(x)` are no longer bound by any hub bind; use a contributor; a tap on such an item on a v0.3.1-posted, un-re-rendered message is dropped by discord.py with no log | — |
+| re-saves | R rows of the one changed test file (21 red: R1-R9, R11, R12a, R12b, R17, R50-R52, R54, R56-R59; 5 guards: R10, R12c, R13, R14, R53) from a fresh worktree of 6b2a811 (library e1513f5) with ab4137b's tests; all 26 MP runs (each runs all five plan test files) from fresh worktrees of ab4137b, each with ONE layer removed | every R run: same exit, counts and FAILED-id set as at ca753e87. Every MP run: same summary counts and the SAME FAILED-id set as the run committed at ca753e87 (26/26 compared) |
+
+MP mutants: rebuilt again from the plan's MP row text (not committed; outside the allowed file set) with one script,
+each accepted only when its run reproduced the committed counts and FAILED-id set. 25 matched on the first try; MP14a
+again needed the `_CLONE_OWNERS` holder removed too (first try 13/683 with R10/R58's `_force_owner` lever extras; rebuilt,
+11/685, same ids), as at §B.
+
+### Gates (at 00a6c18; this report commit changes only planning docs)
+| gate | result |
+|---|---|
+| `redruns.sh check` (all rows) | exit 0, `# 60 red row(s), 21 guard row(s) selected, 0 failing` |
+| `precheck-redruns.py check 261202-1na-PLAN.md --build --root .` | exit 0, `60 rows, 0 failing, 0 build` |
+| same checker at ca753e87 (before) | exit 1, `60 rows, 2 failing, 0 build`: `MP7: ... red-runs/MP7.txt exit 1 is a crash (AttributeError in a test)` and the same for MP15 (exactly the triager's two) |
+| `selftest.sh 554305fb` | exit 0, 53 `ok`, `# selftest: every planted failure caught, every control clean` (no control needed a change) |
+| plan suite, 3 doc_drift ids deselected | exit 0, `999 passed, 3 deselected` (unchanged count) |
+| `uv run --frozen pytest -q` | `3 failed, 999 passed` (the same 3 mirror-only test_doc_drift ids) |
+| `anchor-sweep.sh --build` | exit 0, `# 153 sed rows, 0 failing; mode: --build (real files)` |
+| `change-list.sh` | exit 0, `# 18 files covered, 0 omission(s)` |
+| `uv run ruff check` | `Found 24 errors.`, unchanged from ca753e87 (changed test file: `All checks passed!`) |
+| `uv run python scripts/pyright_baseline.py` | exit 1, `13 diagnostic(s) this run, 12 in the committed baseline`, 1 NEW = the known channels/reporting.py reportArgumentType; unchanged |
+| `uv run pytest tests/test_import_hygiene.py` | 10 passed |
+| plan seal | 261202-1na-PLAN.md not touched |
+| gitleaks `detect --source . --log-opts=ca753e87..HEAD` | see "gitleaks" below |
+
+### New head
+The head of `cloud/hub-fix-fr069-070-v2-build` after this report commit (the commit after 00a6c18) is the new v0.4.0
+candidate (library identical in code to 0583213; panelkit.py docstrings/comments changed). NOT tagged, version not
+bumped; tag, public repo and consumer repins stay the owner's steps (ECOSYSTEM §3).
+
+### Deviations
+1. R54's `pytest.fail` runs after the hits assertion (as §B's R50), so the row keeps its "hits asserted first" order;
+   the hits message now also names the outcome (`... hits=[...] (raised AttributeError at setup_hook)`), so a wrong
+   type is named whichever assertion fires first.
+2. R6's no-raise branch uses `pytest.fail("DID NOT RAISE TypeError at <door>")` so the row's `DID NOT RAISE` marker
+   still matches on e1513f5 (marker rule, item 3; no marker edited).
+3. Re-saved every R row of the changed test file (26) and all 26 MPs, wider than the four named runs, so every saved
+   run matches the committed tests (item 4).
+4. MP mutants rebuilt from the plan text again; MP14a needed the holder removal (above).
+
+### S-489 wording check
+`grep -iE 'bypass|rogue|hostile|attack|exploit|malicious'` over the `+` lines of `git diff ca753e87..HEAD` (red-runs
+excluded): 0 hits in the tests, docstrings, docs and question file; the one hit is this report's own quoted grep pattern.
+
+### Questions
+1 owner-level question, CF-Q1 (MP7 also crashes the unlisted R22[bad-clone]; recommendation: leave it in this unit),
+appended to `.planning/quick/261202-1na-fr069-070-v2-final-panelkit/QUESTIONS-build.md`.
+
+### Wall time and tokens
+- Start 21:28Z (gitleaks first), runs and gates done ~21:47Z, report and push ~21:50Z: about 25 min end to end
+  (the 26 MP worktrees took ~10 min).
+- No subagents were spawned; the orchestrator's own token count is not visible.
+
+### gitleaks
+`gitleaks detect --source . --log-opts=ca753e87..HEAD` at 27cbb4a: exit 0, `3 commits scanned`, `no leaks found`;
+re-run before the push over 4 commits (this line's commit included). The pushed head (the commit that adds this
+section, after 27cbb4a) is the v0.4.0 candidate.

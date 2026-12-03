@@ -46,7 +46,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1003: AssertionError
+tests/test_panel_final_bind.py:1017: AssertionError
 ___________ test_clone_owner_is_fixed_on_every_write_route[a-assign] ___________
 
 route = 'a-assign'
@@ -100,7 +100,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1079: AssertionError
+tests/test_panel_final_bind.py:1093: AssertionError
 ________ test_clone_owner_is_fixed_on_every_write_route[a-owner-assign] ________
 
 route = 'a-owner-assign'
@@ -159,9 +159,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1084: AssertionError
+tests/test_panel_final_bind.py:1098: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:21:54 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:44:34 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 ____________ test_clone_owner_is_fixed_on_every_write_route[b-del] _____________
 
 route = 'b-del'
@@ -216,7 +216,7 @@ E       AssertionError: b-del: the clone's owner changed: the clone has no attri
 E       assert None is <PanelKit timeout=None children=2>
 E        +  where None = getattr(<PanelCloneView timeout=None children=2>, '_owner', None)
 
-tests/test_panel_final_bind.py:1080: AssertionError
+tests/test_panel_final_bind.py:1094: AssertionError
 _________ test_clone_owner_is_fixed_on_every_write_route[b-del-owner] __________
 
 route = 'b-del-owner'
@@ -275,9 +275,9 @@ E
 E             - TypeError
 E             + AttributeError
 
-tests/test_panel_final_bind.py:1084: AssertionError
+tests/test_panel_final_bind.py:1098: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:21:54 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:44:34 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 ______ test_clone_owner_is_fixed_on_every_write_route[b-del-then-assign] _______
 
 route = 'b-del-then-assign'
@@ -331,7 +331,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1079: AssertionError
+tests/test_panel_final_bind.py:1093: AssertionError
 _______ test_clone_owner_is_fixed_on_every_write_route[c-object-setattr] _______
 
 route = 'c-object-setattr'
@@ -385,7 +385,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1079: AssertionError
+tests/test_panel_final_bind.py:1093: AssertionError
 _ test_clone_owner_is_fixed_on_every_write_route[c-object-delattr-then-setattr] _
 
 route = 'c-object-delattr-then-setattr'
@@ -439,7 +439,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1079: AssertionError
+tests/test_panel_final_bind.py:1093: AssertionError
 _________ test_clone_owner_is_fixed_on_every_write_route[d-vars-write] _________
 
 route = 'd-vars-write'
@@ -493,7 +493,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1079: AssertionError
+tests/test_panel_final_bind.py:1093: AssertionError
 ________ test_clone_owner_is_fixed_on_every_write_route[d-dict-update] _________
 
 route = 'd-dict-update'
@@ -547,7 +547,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1079: AssertionError
+tests/test_panel_final_bind.py:1093: AssertionError
 ___________ test_clone_owner_is_fixed_on_every_write_route[f-reinit] ___________
 
 route = 'f-reinit'
@@ -601,7 +601,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1079: AssertionError
+tests/test_panel_final_bind.py:1093: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_after_construction
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[a-assign]
@@ -614,6 +614,11 @@ FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[d-vars-write]
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[d-dict-update]
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[f-reinit]
-11 failed, 685 passed in 29.91s
+11 failed, 685 passed in 28.57s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+   Building yahir-reusable-bot @ file:///tmp/claude-0/wt-MP14a-2
+      Built yahir-reusable-bot @ file:///tmp/claude-0/wt-MP14a-2
+Installed 31 packages in 96ms
 exit: 1

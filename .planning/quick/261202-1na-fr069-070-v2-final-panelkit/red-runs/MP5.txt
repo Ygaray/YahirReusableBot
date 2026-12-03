@@ -124,7 +124,7 @@ target = 'clone@registration', name = '_BaseView__timeout_task_impl'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -171,7 +171,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__class__] _
 
 target = 'clone@registration', name = '__class__'
@@ -228,7 +228,7 @@ target = 'clone@registration', name = '__class__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -275,7 +275,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__delattr__] _
 
 target = 'clone@registration', name = '__delattr__'
@@ -332,7 +332,7 @@ target = 'clone@registration', name = '__delattr__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -379,7 +379,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__dict__] _
 
 target = 'clone@registration', name = '__dict__'
@@ -436,7 +436,7 @@ target = 'clone@registration', name = '__dict__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -483,7 +483,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__dir__] _
 
 target = 'clone@registration', name = '__dir__'
@@ -540,7 +540,7 @@ target = 'clone@registration', name = '__dir__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -587,7 +587,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__eq__] _
 
 target = 'clone@registration', name = '__eq__'
@@ -644,7 +644,7 @@ target = 'clone@registration', name = '__eq__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -691,7 +691,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__format__] _
 
 target = 'clone@registration', name = '__format__'
@@ -748,7 +748,7 @@ target = 'clone@registration', name = '__format__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -795,7 +795,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__ge__] _
 
 target = 'clone@registration', name = '__ge__'
@@ -852,7 +852,7 @@ target = 'clone@registration', name = '__ge__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -899,7 +899,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__getattribute__] _
 
 target = 'clone@registration', name = '__getattribute__'
@@ -956,7 +956,7 @@ target = 'clone@registration', name = '__getattribute__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -1003,7 +1003,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__getstate__] _
 
 target = 'clone@registration', name = '__getstate__'
@@ -1060,7 +1060,7 @@ target = 'clone@registration', name = '__getstate__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -1107,7 +1107,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__gt__] _
 
 target = 'clone@registration', name = '__gt__'
@@ -1164,7 +1164,7 @@ target = 'clone@registration', name = '__gt__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -1211,7 +1211,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__hash__] _
 
 target = 'clone@registration', name = '__hash__'
@@ -1268,7 +1268,7 @@ target = 'clone@registration', name = '__hash__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -1315,7 +1315,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__init__] _
 
 target = 'clone@registration', name = '__init__'
@@ -1372,7 +1372,7 @@ target = 'clone@registration', name = '__init__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -1419,7 +1419,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__init_subclass__] _
 
 target = 'clone@registration', name = '__init_subclass__'
@@ -1476,7 +1476,7 @@ target = 'clone@registration', name = '__init_subclass__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -1523,7 +1523,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__le__] _
 
 target = 'clone@registration', name = '__le__'
@@ -1580,7 +1580,7 @@ target = 'clone@registration', name = '__le__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -1627,7 +1627,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__lt__] _
 
 target = 'clone@registration', name = '__lt__'
@@ -1684,7 +1684,7 @@ target = 'clone@registration', name = '__lt__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -1731,7 +1731,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__ne__] _
 
 target = 'clone@registration', name = '__ne__'
@@ -1788,7 +1788,7 @@ target = 'clone@registration', name = '__ne__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -1835,7 +1835,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__reduce__] _
 
 target = 'clone@registration', name = '__reduce__'
@@ -1892,7 +1892,7 @@ target = 'clone@registration', name = '__reduce__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -1939,7 +1939,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__reduce_ex__] _
 
 target = 'clone@registration', name = '__reduce_ex__'
@@ -1996,7 +1996,7 @@ target = 'clone@registration', name = '__reduce_ex__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -2043,7 +2043,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__repr__] _
 
 target = 'clone@registration', name = '__repr__'
@@ -2100,7 +2100,7 @@ target = 'clone@registration', name = '__repr__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -2147,7 +2147,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__setattr__] _
 
 target = 'clone@registration', name = '__setattr__'
@@ -2204,7 +2204,7 @@ target = 'clone@registration', name = '__setattr__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -2251,7 +2251,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__sizeof__] _
 
 target = 'clone@registration', name = '__sizeof__'
@@ -2308,7 +2308,7 @@ target = 'clone@registration', name = '__sizeof__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -2355,7 +2355,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__str__] _
 
 target = 'clone@registration', name = '__str__'
@@ -2412,7 +2412,7 @@ target = 'clone@registration', name = '__str__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -2459,7 +2459,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__subclasshook__] _
 
 target = 'clone@registration', name = '__subclasshook__'
@@ -2516,7 +2516,7 @@ target = 'clone@registration', name = '__subclasshook__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -2563,7 +2563,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-__weakref__] _
 
 target = 'clone@registration', name = '__weakref__'
@@ -2620,7 +2620,7 @@ target = 'clone@registration', name = '__weakref__'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -2667,7 +2667,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_add_count] _
 
 target = 'clone@registration', name = '_add_count'
@@ -2724,7 +2724,7 @@ target = 'clone@registration', name = '_add_count'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -2771,7 +2771,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_dispatch_item] _
 
 target = 'clone@registration', name = '_dispatch_item'
@@ -2828,7 +2828,7 @@ target = 'clone@registration', name = '_dispatch_item'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -2875,7 +2875,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_dispatch_timeout] _
 
 target = 'clone@registration', name = '_dispatch_timeout'
@@ -2932,7 +2932,7 @@ target = 'clone@registration', name = '_dispatch_timeout'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -2979,7 +2979,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_get_snapshot] _
 
 target = 'clone@registration', name = '_get_snapshot'
@@ -3036,7 +3036,7 @@ target = 'clone@registration', name = '_get_snapshot'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -3083,7 +3083,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_get_snapshot_diff] _
 
 target = 'clone@registration', name = '_get_snapshot_diff'
@@ -3140,7 +3140,7 @@ target = 'clone@registration', name = '_get_snapshot_diff'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -3187,7 +3187,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_init_children] _
 
 target = 'clone@registration', name = '_init_children'
@@ -3244,7 +3244,7 @@ target = 'clone@registration', name = '_init_children'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -3291,7 +3291,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_is_layout] _
 
 target = 'clone@registration', name = '_is_layout'
@@ -3348,7 +3348,7 @@ target = 'clone@registration', name = '_is_layout'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -3395,7 +3395,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_owner] _
 
 target = 'clone@registration', name = '_owner'
@@ -3452,7 +3452,7 @@ target = 'clone@registration', name = '_owner'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -3499,7 +3499,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_refresh] _
 
 target = 'clone@registration', name = '_refresh'
@@ -3556,7 +3556,7 @@ target = 'clone@registration', name = '_refresh'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -3603,7 +3603,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_refresh_timeout] _
 
 target = 'clone@registration', name = '_refresh_timeout'
@@ -3660,7 +3660,7 @@ target = 'clone@registration', name = '_refresh_timeout'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -3707,7 +3707,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_scheduled_task] _
 
 target = 'clone@registration', name = '_scheduled_task'
@@ -3764,7 +3764,7 @@ target = 'clone@registration', name = '_scheduled_task'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -3811,7 +3811,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_snapshot] _
 
 target = 'clone@registration', name = '_snapshot'
@@ -3868,7 +3868,7 @@ target = 'clone@registration', name = '_snapshot'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -3915,7 +3915,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_start_listening_from_store] _
 
 target = 'clone@registration', name = '_start_listening_from_store'
@@ -3972,7 +3972,7 @@ target = 'clone@registration', name = '_start_listening_from_store'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -4019,7 +4019,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_swap_item] _
 
 target = 'clone@registration', name = '_swap_item'
@@ -4076,7 +4076,7 @@ target = 'clone@registration', name = '_swap_item'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -4123,7 +4123,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-add_item] _
 
 target = 'clone@registration', name = 'add_item'
@@ -4180,7 +4180,7 @@ target = 'clone@registration', name = 'add_item'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -4227,7 +4227,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-children] _
 
 target = 'clone@registration', name = 'children'
@@ -4284,7 +4284,7 @@ target = 'clone@registration', name = 'children'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -4331,7 +4331,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-clear_items] _
 
 target = 'clone@registration', name = 'clear_items'
@@ -4388,7 +4388,7 @@ target = 'clone@registration', name = 'clear_items'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -4435,7 +4435,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-find_item] _
 
 target = 'clone@registration', name = 'find_item'
@@ -4492,7 +4492,7 @@ target = 'clone@registration', name = 'find_item'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -4539,7 +4539,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-from_message] _
 
 target = 'clone@registration', name = 'from_message'
@@ -4596,7 +4596,7 @@ target = 'clone@registration', name = 'from_message'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -4643,7 +4643,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-has_components_v2] _
 
 target = 'clone@registration', name = 'has_components_v2'
@@ -4700,7 +4700,7 @@ target = 'clone@registration', name = 'has_components_v2'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -4747,7 +4747,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-interaction_check] _
 
 target = 'clone@registration', name = 'interaction_check'
@@ -4804,7 +4804,7 @@ target = 'clone@registration', name = 'interaction_check'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -4851,7 +4851,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-is_dispatchable] _
 
 target = 'clone@registration', name = 'is_dispatchable'
@@ -4908,7 +4908,7 @@ target = 'clone@registration', name = 'is_dispatchable'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -4955,7 +4955,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-is_dispatching] _
 
 target = 'clone@registration', name = 'is_dispatching'
@@ -5012,7 +5012,7 @@ target = 'clone@registration', name = 'is_dispatching'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -5059,7 +5059,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-is_finished] _
 
 target = 'clone@registration', name = 'is_finished'
@@ -5116,7 +5116,7 @@ target = 'clone@registration', name = 'is_finished'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -5163,7 +5163,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-is_persistent] _
 
 target = 'clone@registration', name = 'is_persistent'
@@ -5220,7 +5220,7 @@ target = 'clone@registration', name = 'is_persistent'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -5267,7 +5267,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-on_error] _
 
 target = 'clone@registration', name = 'on_error'
@@ -5324,7 +5324,7 @@ target = 'clone@registration', name = 'on_error'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -5371,7 +5371,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-on_timeout] _
 
 target = 'clone@registration', name = 'on_timeout'
@@ -5428,7 +5428,7 @@ target = 'clone@registration', name = 'on_timeout'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -5475,7 +5475,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-owner] _
 
 target = 'clone@registration', name = 'owner'
@@ -5532,7 +5532,7 @@ target = 'clone@registration', name = 'owner'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -5579,7 +5579,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-remove_item] _
 
 target = 'clone@registration', name = 'remove_item'
@@ -5636,7 +5636,7 @@ target = 'clone@registration', name = 'remove_item'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -5683,7 +5683,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-stop] _
 
 target = 'clone@registration', name = 'stop'
@@ -5740,7 +5740,7 @@ target = 'clone@registration', name = 'stop'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -5787,7 +5787,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-timeout] _
 
 target = 'clone@registration', name = 'timeout'
@@ -5844,7 +5844,7 @@ target = 'clone@registration', name = 'timeout'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -5891,7 +5891,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-to_components] _
 
 target = 'clone@registration', name = 'to_components'
@@ -5948,7 +5948,7 @@ target = 'clone@registration', name = 'to_components'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -5995,7 +5995,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-total_children_count] _
 
 target = 'clone@registration', name = 'total_children_count'
@@ -6052,7 +6052,7 @@ target = 'clone@registration', name = 'total_children_count'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -6099,7 +6099,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-wait] _
 
 target = 'clone@registration', name = 'wait'
@@ -6156,7 +6156,7 @@ target = 'clone@registration', name = 'wait'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -6203,7 +6203,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-walk_children] _
 
 target = 'clone@registration', name = 'walk_children'
@@ -6260,7 +6260,7 @@ target = 'clone@registration', name = 'walk_children'
 >       what, got = asyncio.run(_main())
                     ^^^^^^^^^^^^^^^^^^^^
 
-tests/test_panel_final_bind.py:727: 
+tests/test_panel_final_bind.py:741: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.13/asyncio/runners.py:196: in run
     return runner.run(main)
@@ -6307,7 +6307,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE TypeError
 
-tests/test_panel_final_bind.py:713: Failed
+tests/test_panel_final_bind.py:727: Failed
 _________ test_clone_owner_is_fixed_on_every_write_route[d-vars-write] _________
 
 route = 'd-vars-write'
@@ -6368,9 +6368,9 @@ E
 E             - refused at registration
 E             + registered
 
-tests/test_panel_final_bind.py:1086: AssertionError
+tests/test_panel_final_bind.py:1100: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:19:27 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:35:01 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 ________ test_clone_owner_is_fixed_on_every_write_route[d-dict-update] _________
 
 route = 'd-dict-update'
@@ -6431,9 +6431,9 @@ E
 E             - refused at registration
 E             + registered
 
-tests/test_panel_final_bind.py:1086: AssertionError
+tests/test_panel_final_bind.py:1100: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:19:27 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:35:01 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 ______ test_the_registration_hook_is_never_shadowed[PanelKit-vars-write] _______
 
 cls = 'PanelKit', route = 'vars-write'
@@ -6474,7 +6474,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1311: AssertionError
+tests/test_panel_final_bind.py:1334: AssertionError
 ___ test_the_registration_hook_is_never_shadowed[PanelCloneView-vars-write] ____
 
 cls = 'PanelCloneView', route = 'vars-write'
@@ -6515,7 +6515,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1311: AssertionError
+tests/test_panel_final_bind.py:1334: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_r3_instance_walk_children_patch[clone-dict-write]
 FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[clone@registration-_BaseView__timeout_task_impl]
@@ -6582,6 +6582,6 @@ FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_on_every_write_route[d-dict-update]
 FAILED tests/test_panel_final_bind.py::test_the_registration_hook_is_never_shadowed[PanelKit-vars-write]
 FAILED tests/test_panel_final_bind.py::test_the_registration_hook_is_never_shadowed[PanelCloneView-vars-write]
-65 failed, 632 passed in 42.39s
+65 failed, 632 passed in 34.20s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

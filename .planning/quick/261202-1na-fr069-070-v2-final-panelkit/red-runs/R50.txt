@@ -37,9 +37,9 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1003: AssertionError
+tests/test_panel_final_bind.py:1017: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_after_construction
-1 failed, 592 deselected in 0.22s
+1 failed, 592 deselected in 0.21s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1
