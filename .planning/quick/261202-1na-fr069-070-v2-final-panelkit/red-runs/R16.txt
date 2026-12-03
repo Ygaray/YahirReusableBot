@@ -1,0 +1,46 @@
+$ uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel _______
+
+    def test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel():
+        """A PanelKit built off-loop (no stop future) and returned by the factory: summon posts a
+        clone of it built on the running loop (E1), so a tap under the new message id is
+        scheduled, not silently dropped, and the posted view is a PanelCloneView it owns."""
+        hits: list[int] = []
+        offloop = _panel(hits)  # built with NO running loop
+    
+        async def _main() -> tuple[int, Any]:
+            client = build_client(on_message=_noop, view=_panel())
+            ch = _channel(client)
+            await _summon(ch, lambda: offloop)
+            store = client._connection._view_store
+            scheduled: list[Any] = []
+            original = store.add_task
+    
+            def _count(task: Any) -> None:
+                scheduled.append(task)
+                original(task)
+    
+            store.add_task = _count
+            store.dispatch_view(2, PROBE_ID, _tap(OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return len(scheduled), ch.sent[0]
+    
+        tasks, sent = asyncio.run(_main())
+        assert tasks == 1, "ViewStore dropped the tap: the summoned view cannot dispatch"
+        assert hits == [OPERATOR_ID]
+>       assert type(sent) is PanelCloneView, f"ch.sent[0] is {type(sent).__name__}"
+E       AssertionError: ch.sent[0] is PanelKit
+E       assert <class 'yahir_reusable_bot.discord.panelkit.PanelKit'> is PanelCloneView
+E        +  where <class 'yahir_reusable_bot.discord.panelkit.PanelKit'> = type(<PanelKit timeout=None children=2>)
+
+tests/test_panel_gate_one_door.py:517: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED tests/test_panel_gate_one_door.py::test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel
+1 failed, 21 deselected in 0.21s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

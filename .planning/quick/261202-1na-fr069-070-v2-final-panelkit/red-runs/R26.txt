@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k test_guard_a_plain_panelkit_is_accepted_at_both_doors_and_still_gated
+..                                                                       [100%]
+2 passed, 20 deselected in 0.16s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

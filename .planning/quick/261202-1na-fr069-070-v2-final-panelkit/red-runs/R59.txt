@@ -1,0 +1,133 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_a_self_bind_of_a_panel_built_off_the_loop_is_refused
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_____ test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[add_view] ______
+
+route = 'add_view'
+
+    @pytest.mark.parametrize("route", ["add_view", "store_view", "clone"])
+    def test_a_self_bind_of_a_panel_built_off_the_loop_is_refused(route: str) -> None:
+        hits: list[int] = []
+        panel = PanelKit(**_panel_kwargs(hits))  # built with NO running loop (FR-070 composition root)
+        clone = None
+        if route == "clone":
+            clone = PanelCloneView(panel)  # exact class, exact owner, built with NO running loop
+            clone.add_item(_Probe(hits))
+    
+        async def _main() -> tuple[str, str, dict]:
+            client = build_client(on_message=_noop, view=_panel())  # another, on-loop panel
+            store = _store(client)
+            text = ""
+            try:
+                if route == "add_view":
+                    store.add_view(panel, SELF_BIND_ID)
+                elif route == "store_view":
+                    client._connection.store_view(panel, SELF_BIND_ID)  # what edit_message(view=) calls
+                else:
+                    client.add_view(clone, message_id=SELF_BIND_ID)
+                outcome = "registered"
+            except ValueError as exc:
+                outcome, text = "refused at registration", str(exc)
+            store.dispatch_view(2, PROBE_ID, _tap(OPERATOR_ID, PROBE_ID, SELF_BIND_ID))
+            await _drain()
+            return outcome, text, _filed(store, SELF_BIND_ID)
+    
+        outcome, text, filed = asyncio.run(_main())
+>       assert outcome == "refused at registration", f"off-loop self-bind via {route}: {outcome}"
+E       AssertionError: off-loop self-bind via add_view: registered
+E       assert 'registered' == 'refused at registration'
+E         
+E         - refused at registration
+E         + registered
+
+tests/test_panel_final_bind.py:1404: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+____ test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[store_view] _____
+
+route = 'store_view'
+
+    @pytest.mark.parametrize("route", ["add_view", "store_view", "clone"])
+    def test_a_self_bind_of_a_panel_built_off_the_loop_is_refused(route: str) -> None:
+        hits: list[int] = []
+        panel = PanelKit(**_panel_kwargs(hits))  # built with NO running loop (FR-070 composition root)
+        clone = None
+        if route == "clone":
+            clone = PanelCloneView(panel)  # exact class, exact owner, built with NO running loop
+            clone.add_item(_Probe(hits))
+    
+        async def _main() -> tuple[str, str, dict]:
+            client = build_client(on_message=_noop, view=_panel())  # another, on-loop panel
+            store = _store(client)
+            text = ""
+            try:
+                if route == "add_view":
+                    store.add_view(panel, SELF_BIND_ID)
+                elif route == "store_view":
+                    client._connection.store_view(panel, SELF_BIND_ID)  # what edit_message(view=) calls
+                else:
+                    client.add_view(clone, message_id=SELF_BIND_ID)
+                outcome = "registered"
+            except ValueError as exc:
+                outcome, text = "refused at registration", str(exc)
+            store.dispatch_view(2, PROBE_ID, _tap(OPERATOR_ID, PROBE_ID, SELF_BIND_ID))
+            await _drain()
+            return outcome, text, _filed(store, SELF_BIND_ID)
+    
+        outcome, text, filed = asyncio.run(_main())
+>       assert outcome == "refused at registration", f"off-loop self-bind via {route}: {outcome}"
+E       AssertionError: off-loop self-bind via store_view: registered
+E       assert 'registered' == 'refused at registration'
+E         
+E         - refused at registration
+E         + registered
+
+tests/test_panel_final_bind.py:1404: AssertionError
+_______ test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[clone] _______
+
+route = 'clone'
+
+    @pytest.mark.parametrize("route", ["add_view", "store_view", "clone"])
+    def test_a_self_bind_of_a_panel_built_off_the_loop_is_refused(route: str) -> None:
+        hits: list[int] = []
+        panel = PanelKit(**_panel_kwargs(hits))  # built with NO running loop (FR-070 composition root)
+        clone = None
+        if route == "clone":
+            clone = PanelCloneView(panel)  # exact class, exact owner, built with NO running loop
+            clone.add_item(_Probe(hits))
+    
+        async def _main() -> tuple[str, str, dict]:
+            client = build_client(on_message=_noop, view=_panel())  # another, on-loop panel
+            store = _store(client)
+            text = ""
+            try:
+                if route == "add_view":
+                    store.add_view(panel, SELF_BIND_ID)
+                elif route == "store_view":
+                    client._connection.store_view(panel, SELF_BIND_ID)  # what edit_message(view=) calls
+                else:
+                    client.add_view(clone, message_id=SELF_BIND_ID)
+                outcome = "registered"
+            except ValueError as exc:
+                outcome, text = "refused at registration", str(exc)
+            store.dispatch_view(2, PROBE_ID, _tap(OPERATOR_ID, PROBE_ID, SELF_BIND_ID))
+            await _drain()
+            return outcome, text, _filed(store, SELF_BIND_ID)
+    
+        outcome, text, filed = asyncio.run(_main())
+>       assert outcome == "refused at registration", f"off-loop self-bind via {route}: {outcome}"
+E       AssertionError: off-loop self-bind via clone: registered
+E       assert 'registered' == 'refused at registration'
+E         
+E         - refused at registration
+E         + registered
+
+tests/test_panel_final_bind.py:1404: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[add_view]
+FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[store_view]
+FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[clone]
+3 failed, 590 deselected in 0.25s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

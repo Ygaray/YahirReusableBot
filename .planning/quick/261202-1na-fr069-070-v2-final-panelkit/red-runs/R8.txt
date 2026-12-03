@@ -1,0 +1,62 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_f3_summon_refuses_a_stopped_factory_panel_before_any_io
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____ test_f3_summon_refuses_a_stopped_factory_panel_before_any_io[on-loop] _____
+
+built = 'on-loop'
+
+    @pytest.mark.parametrize("built", ["on-loop", "off-loop"])
+    def test_f3_summon_refuses_a_stopped_factory_panel_before_any_io(built: str) -> None:
+        calls: list[str] = []
+        pre: Any = None
+        if built == "off-loop":
+            pre = PanelKit(**_kwargs([]))  # built with NO running loop
+            pre.stop()  # stopped off-loop
+    
+        async def _main() -> None:
+            panel = pre
+            if panel is None:
+                panel = PanelKit(**_kwargs([]))  # built ON the loop
+                panel.stop()
+            client = build_client(on_message=_noop, view=_panel())
+            await _summon_on(_RecChan(_store(client), calls), lambda: panel)
+    
+>       with pytest.raises(ValueError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_panel_final_bind.py:565: Failed
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+____ test_f3_summon_refuses_a_stopped_factory_panel_before_any_io[off-loop] ____
+
+built = 'off-loop'
+
+    @pytest.mark.parametrize("built", ["on-loop", "off-loop"])
+    def test_f3_summon_refuses_a_stopped_factory_panel_before_any_io(built: str) -> None:
+        calls: list[str] = []
+        pre: Any = None
+        if built == "off-loop":
+            pre = PanelKit(**_kwargs([]))  # built with NO running loop
+            pre.stop()  # stopped off-loop
+    
+        async def _main() -> None:
+            panel = pre
+            if panel is None:
+                panel = PanelKit(**_kwargs([]))  # built ON the loop
+                panel.stop()
+            client = build_client(on_message=_noop, view=_panel())
+            await _summon_on(_RecChan(_store(client), calls), lambda: panel)
+    
+>       with pytest.raises(ValueError) as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_panel_final_bind.py:565: Failed
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_f3_summon_refuses_a_stopped_factory_panel_before_any_io[on-loop]
+FAILED tests/test_panel_final_bind.py::test_f3_summon_refuses_a_stopped_factory_panel_before_any_io[off-loop]
+2 failed, 591 deselected in 0.27s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

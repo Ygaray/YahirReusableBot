@@ -1,0 +1,48 @@
+$ uv run --frozen pytest -q tests/test_gateway_offloop_view.py -k test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing _____
+
+    def test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing():
+        """Edge (plan-check finding 3, review r1 C3; v2 E1): a panel built on ANOTHER loop (now
+        closed) is handed to ``setup_hook`` on this loop. v2 binds a clone built on this loop, so
+        the tap dispatches with no arming task at all: no "view arming wait ended" log and no
+        unretrieved-task error. Every reference to the client, the panel and the coroutine is
+        dropped and ``gc.collect()`` runs BEFORE the assert, so a leaked task would report through
+        the loop's exception handler and turn this row red."""
+        hits: list[int] = []
+    
+        async def _build() -> PanelKit:
+            return _panel(hits)
+    
+        panel = asyncio.run(_build())  # loop A (now closed)
+        client: Any = build_client(on_message=_noop, view=panel)
+        errors: list[Any] = []
+    
+        async def _main() -> int:
+            asyncio.get_running_loop().set_exception_handler(lambda loop, ctx: errors.append(ctx))
+            return await _setup_and_tap(client)  # loop B
+    
+        with capture_logs() as logs:
+            tasks = asyncio.run(_main())
+        client = panel = None  # panel -> ViewStore -> client -> arming task
+        del _main
+        gc.collect()
+        assert tasks == 1
+        assert hits == [1]
+        assert errors == [], [e.get("message") for e in errors]
+        arming = [e for e in logs if e["event"] == "view arming wait ended"]
+>       assert len(arming) == 0, f"arming log present: {arming}"
+E       AssertionError: arming log present: [{'error': 'RuntimeError("Task <Task pending name=\'view-arm-401e497ddcef09636fe91047179f7df0\' coro=<BaseView.wait() running at /tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/wt-task1/.venv/lib/python3.13/site-packages/discord/ui/view.py:703> cb=[set.discard(), _arm_view_on_running_loop.<locals>._consume() at /tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb3308f51d/scratchpad/wt-task1/yahir_reusable_bot/discord/gateway.py:245]> got Future <Future pending> attached to a different loop")', 'event': 'view arming wait ended', 'log_level': 'debug'}]
+E       assert 1 == 0
+E        +  where 1 = len([{'error': 'RuntimeError("Task <Task pending name=\'view-arm-401e497ddcef09636fe91047179f7df0\' coro=<BaseView.wait() ... got Future <Future pending> attached to a different loop")', 'event': 'view arming wait ended', 'log_level': 'debug'}])
+
+tests/test_gateway_offloop_view.py:241: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED tests/test_gateway_offloop_view.py::test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing
+1 failed, 7 deselected in 0.21s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

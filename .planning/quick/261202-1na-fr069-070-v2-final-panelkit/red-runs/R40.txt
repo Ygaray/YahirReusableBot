@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_the_bind_site_list_is_pinned
+.                                                                        [100%]
+1 passed, 70 deselected in 0.05s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

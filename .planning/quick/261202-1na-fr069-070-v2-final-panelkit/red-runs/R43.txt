@@ -1,0 +1,31 @@
+$ uv run --frozen pytest -q tests/test_panel_view_sites.py -k "test_the_whole_guard_is_clean_on_the_package or test_the_scratch_copy_of_the_package_is_clean"
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________________ test_the_whole_guard_is_clean_on_the_package _________________
+
+    def test_the_whole_guard_is_clean_on_the_package() -> None:
+>       assert guard_violations(PKG_ROOT) == []
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:634: AssertionError
+________________ test_the_scratch_copy_of_the_package_is_clean _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-10/test_the_scratch_copy_of_the_p0')
+
+    def test_the_scratch_copy_of_the_package_is_clean(tmp_path: Path) -> None:
+>       assert guard_violations(_scratch_pkg(tmp_path)) == []
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:887: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_view_sites.py::test_the_whole_guard_is_clean_on_the_package
+FAILED tests/test_panel_view_sites.py::test_the_scratch_copy_of_the_package_is_clean
+2 failed, 69 deselected in 0.98s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

@@ -1,0 +1,18 @@
+$ uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_every_bind_site_is_a_direct_bindable_call
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_every_bind_site_is_a_direct_bindable_call ________________
+
+    def test_every_bind_site_is_a_direct_bindable_call() -> None:
+>       assert view_site_violations(PKG_ROOT) == []
+E       AssertionError: assert ['discord/gat... view=self.b'] == []
+E         
+E         Left contains 6 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:603: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_view_sites.py::test_every_bind_site_is_a_direct_bindable_call
+1 failed, 70 deselected in 0.11s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

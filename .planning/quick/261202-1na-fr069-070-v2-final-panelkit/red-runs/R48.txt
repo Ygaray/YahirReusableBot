@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_a_rogue_file_makes_the_guard_red
+............................                                             [100%]
+28 passed, 43 deselected in 12.03s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

@@ -1,0 +1,57 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_r3_f1_build_render_view_class_override_never_binds_a_plain_view
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_r3_f1_build_render_view_class_override_never_binds_a_plain_view _____
+
+    def test_r3_f1_build_render_view_class_override_never_binds_a_plain_view() -> None:
+        hits: list[int] = []
+        other_hits: list[int] = []
+    
+        async def _main() -> str:
+            try:
+    
+                class _Sub(PanelKit):
+                    def build_render_view(self, *, disabled: bool = False) -> Any:
+                        v = discord.ui.View(timeout=None)
+                        v.add_item(_Probe(other_hits))
+                        return v
+    
+            except TypeError:
+                return "refused at class definition"
+            panel = _Sub(**_panel_kwargs(hits))
+            client = build_client(on_message=_noop, view=panel)
+            store = _store(client)
+            try:
+                await client.setup_hook()
+            except TypeError:
+                return "refused at setup_hook"
+            tap = _CmdInteraction(_User(OPERATOR_ID))
+            await panel.on_command(tap, "status")  # the hub's cue bind site
+            for edit in tap.response.edits:
+                store.add_view(edit["view"], MESSAGE_ID)  # what edit_message(view=) does after the HTTP edit
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return "registered"
+    
+        outcome = asyncio.run(_main())
+>       assert other_hits == [], (
+            "non-operator reached the item via the hub's cue bind of an overridden "
+            f"build_render_view: hits={other_hits}"
+        )
+E       AssertionError: non-operator reached the item via the hub's cue bind of an overridden build_render_view: hits=[222]
+E       assert [222] == []
+E         
+E         Left contains one more item: 222
+E         Use -v to get more diff
+
+tests/test_panel_final_bind.py:221: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:13:51 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_r3_f1_build_render_view_class_override_never_binds_a_plain_view
+1 failed, 592 deselected in 0.97s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

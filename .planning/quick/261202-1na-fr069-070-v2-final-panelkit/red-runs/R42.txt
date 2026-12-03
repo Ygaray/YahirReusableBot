@@ -1,0 +1,18 @@
+$ uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check _
+
+    def test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check() -> None:
+>       assert helper_violations(PKG_ROOT) == []
+E       AssertionError: assert ['panelkit._b...ire_panelkit'] == []
+E         
+E         Left contains 3 more items, first extra item: 'panelkit._bindable missing'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:617: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_view_sites.py::test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check
+1 failed, 70 deselected in 0.08s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

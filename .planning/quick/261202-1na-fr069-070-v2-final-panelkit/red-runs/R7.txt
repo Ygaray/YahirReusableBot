@@ -1,0 +1,76 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_hub_binds_only_clones_owned_by_the_panel
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+__________ test_hub_binds_only_clones_owned_by_the_panel[setup_hook] ___________
+
+site = 'setup_hook'
+
+    @pytest.mark.parametrize("site", ["setup_hook", "summon", "cue", "success"])
+    def test_hub_binds_only_clones_owned_by_the_panel(site: str) -> None:
+        async def _main() -> tuple[Any, Any]:
+            if site == "setup_hook":
+                panel = _panel()
+                client = build_client(on_message=_noop, view=panel)
+                await client.setup_hook()
+                item = _filed(_store(client)).get((2, PROBE_ID))
+                return panel, getattr(item, "view", None)
+            if site == "summon":
+                panel = _panel()
+                client = build_client(on_message=_noop, view=_panel())
+                ch = _Channel(client)
+                await _summon(ch, lambda: panel)
+                return panel, ch.sent[0]
+            panel = _cmd_panel(hits=[])
+            tap = _CmdInteraction(_User(OPERATOR_ID))
+            await panel.on_command(tap, "status")
+            bound = tap.response.edits[0]["view"] if site == "cue" else tap.original_edits[-1]["view"]
+            return panel, bound
+    
+        panel, bound = asyncio.run(_main())
+>       assert bound is not panel, f"{site} bound the PanelKit itself"
+E       AssertionError: setup_hook bound the PanelKit itself
+E       assert <PanelKit timeout=None children=2> is not <PanelKit timeout=None children=2>
+
+tests/test_panel_final_bind.py:540: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:13:58 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+____________ test_hub_binds_only_clones_owned_by_the_panel[summon] _____________
+
+site = 'summon'
+
+    @pytest.mark.parametrize("site", ["setup_hook", "summon", "cue", "success"])
+    def test_hub_binds_only_clones_owned_by_the_panel(site: str) -> None:
+        async def _main() -> tuple[Any, Any]:
+            if site == "setup_hook":
+                panel = _panel()
+                client = build_client(on_message=_noop, view=panel)
+                await client.setup_hook()
+                item = _filed(_store(client)).get((2, PROBE_ID))
+                return panel, getattr(item, "view", None)
+            if site == "summon":
+                panel = _panel()
+                client = build_client(on_message=_noop, view=_panel())
+                ch = _Channel(client)
+                await _summon(ch, lambda: panel)
+                return panel, ch.sent[0]
+            panel = _cmd_panel(hits=[])
+            tap = _CmdInteraction(_User(OPERATOR_ID))
+            await panel.on_command(tap, "status")
+            bound = tap.response.edits[0]["view"] if site == "cue" else tap.original_edits[-1]["view"]
+            return panel, bound
+    
+        panel, bound = asyncio.run(_main())
+>       assert bound is not panel, f"{site} bound the PanelKit itself"
+E       AssertionError: summon bound the PanelKit itself
+E       assert <PanelKit timeout=None children=2> is not <PanelKit timeout=None children=2>
+
+tests/test_panel_final_bind.py:540: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_hub_binds_only_clones_owned_by_the_panel[setup_hook]
+FAILED tests/test_panel_final_bind.py::test_hub_binds_only_clones_owned_by_the_panel[summon]
+2 failed, 2 passed, 589 deselected in 0.28s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

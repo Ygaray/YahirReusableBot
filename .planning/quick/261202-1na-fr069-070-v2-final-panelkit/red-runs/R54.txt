@@ -1,0 +1,1564 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_a_type_made_past_finality_is_refused_at_every_door
+FFFFFFFFFFFFFFFFFFFF                                                     [100%]
+=================================== FAILURES ===================================
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-setup_hook] _
+
+cls = 'PanelKit', kind = 'mixin', site = 'setup_hook'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+        if site == "summon":
+            assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
+        if site == "cue":
+            assert edits == []
+            return
+        want = (
+            REGISTER_TEXT if site == "registration"
+            else DOOR_TYPE_TEXT if cls == "PanelKit" else BIND_TEXT
+        )
+>       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
+E       AssertionError: mixin PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.'
+E       assert None
+E        +  where None = <function search at 0x7f7bec918040>('a PanelKit \\(the operator-gated panel view\\); got _', 'build_client: view must be a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.')
+E        +    where <function search at 0x7f7bec918040> = re.search
+
+tests/test_panel_final_bind.py:1269: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:38 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.' error_type=TypeError
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-summon] _
+
+cls = 'PanelKit', kind = 'mixin', site = 'summon'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+        if site == "summon":
+            assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
+        if site == "cue":
+            assert edits == []
+            return
+        want = (
+            REGISTER_TEXT if site == "registration"
+            else DOOR_TYPE_TEXT if cls == "PanelKit" else BIND_TEXT
+        )
+>       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
+E       AssertionError: mixin PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.'
+E       assert None
+E        +  where None = <function search at 0x7f7bec918040>('a PanelKit \\(the operator-gated panel view\\); got _', 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.')
+E        +    where <function search at 0x7f7bec918040> = re.search
+
+tests/test_panel_final_bind.py:1269: AssertionError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-cue] __
+
+cls = 'PanelKit', kind = 'mixin', site = 'cue'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+>       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+E       AssertionError: mixin PanelKit at cue: edited
+E       assert 'edited' == 'refused at cue'
+E         
+E         - refused at cue
+E         + edited
+
+tests/test_panel_final_bind.py:1259: AssertionError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-registration] _
+
+cls = 'PanelKit', kind = 'mixin', site = 'registration'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+        if site == "summon":
+            assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
+        if site == "cue":
+            assert edits == []
+            return
+        want = (
+            REGISTER_TEXT if site == "registration"
+            else DOOR_TYPE_TEXT if cls == "PanelKit" else BIND_TEXT
+        )
+>       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
+E       AssertionError: mixin PanelKit at registration refused for another reason: "_PastFinalPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered."
+E       assert None
+E        +  where None = <function search at 0x7f7bec918040>('only an exact PanelKit or PanelCloneView registers', "_PastFinalPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
+E        +    where <function search at 0x7f7bec918040> = re.search
+
+tests/test_panel_final_bind.py:1269: AssertionError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-setup_hook] _
+
+cls = 'PanelKit', kind = 'bases', site = 'setup_hook'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+        if site == "summon":
+            assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
+        if site == "cue":
+            assert edits == []
+            return
+        want = (
+            REGISTER_TEXT if site == "registration"
+            else DOOR_TYPE_TEXT if cls == "PanelKit" else BIND_TEXT
+        )
+>       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
+E       AssertionError: bases PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.'
+E       assert None
+E        +  where None = <function search at 0x7f7bec918040>('a PanelKit \\(the operator-gated panel view\\); got _', 'build_client: view must be a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.')
+E        +    where <function search at 0x7f7bec918040> = re.search
+
+tests/test_panel_final_bind.py:1269: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:38 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.' error_type=TypeError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-summon] _
+
+cls = 'PanelKit', kind = 'bases', site = 'summon'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+        if site == "summon":
+            assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
+        if site == "cue":
+            assert edits == []
+            return
+        want = (
+            REGISTER_TEXT if site == "registration"
+            else DOOR_TYPE_TEXT if cls == "PanelKit" else BIND_TEXT
+        )
+>       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
+E       AssertionError: bases PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.'
+E       assert None
+E        +  where None = <function search at 0x7f7bec918040>('a PanelKit \\(the operator-gated panel view\\); got _', 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.')
+E        +    where <function search at 0x7f7bec918040> = re.search
+
+tests/test_panel_final_bind.py:1269: AssertionError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-cue] __
+
+cls = 'PanelKit', kind = 'bases', site = 'cue'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+>       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+E       AssertionError: bases PanelKit at cue: edited
+E       assert 'edited' == 'refused at cue'
+E         
+E         - refused at cue
+E         + edited
+
+tests/test_panel_final_bind.py:1259: AssertionError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-registration] _
+
+cls = 'PanelKit', kind = 'bases', site = 'registration'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+        if site == "summon":
+            assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
+        if site == "cue":
+            assert edits == []
+            return
+        want = (
+            REGISTER_TEXT if site == "registration"
+            else DOOR_TYPE_TEXT if cls == "PanelKit" else BIND_TEXT
+        )
+>       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
+E       AssertionError: bases PanelKit at registration refused for another reason: "_RebasedPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered."
+E       assert None
+E        +  where None = <function search at 0x7f7bec918040>('only an exact PanelKit or PanelCloneView registers', "_RebasedPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
+E        +    where <function search at 0x7f7bec918040> = re.search
+
+tests/test_panel_final_bind.py:1269: AssertionError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-class-property-setup_hook] _
+
+cls = 'PanelKit', kind = 'class-property', site = 'setup_hook'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+        if site == "summon":
+            assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
+        if site == "cue":
+            assert edits == []
+            return
+        want = (
+            REGISTER_TEXT if site == "registration"
+            else DOOR_TYPE_TEXT if cls == "PanelKit" else BIND_TEXT
+        )
+>       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
+E       AssertionError: class-property PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.'
+E       assert None
+E        +  where None = <function search at 0x7f7bec918040>('a PanelKit \\(the operator-gated panel view\\); got _', 'build_client: view must be a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.')
+E        +    where <function search at 0x7f7bec918040> = re.search
+
+tests/test_panel_final_bind.py:1269: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:38 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.' error_type=TypeError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-class-property-summon] _
+
+cls = 'PanelKit', kind = 'class-property', site = 'summon'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+        if site == "summon":
+            assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
+        if site == "cue":
+            assert edits == []
+            return
+        want = (
+            REGISTER_TEXT if site == "registration"
+            else DOOR_TYPE_TEXT if cls == "PanelKit" else BIND_TEXT
+        )
+>       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
+E       AssertionError: class-property PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.'
+E       assert None
+E        +  where None = <function search at 0x7f7bec918040>('a PanelKit \\(the operator-gated panel view\\); got _', 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.')
+E        +    where <function search at 0x7f7bec918040> = re.search
+
+tests/test_panel_final_bind.py:1269: AssertionError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-setup_hook] _
+
+cls = 'PanelCloneView', kind = 'mixin', site = 'setup_hook'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+>       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+E       AssertionError: mixin PanelCloneView at setup_hook: registered
+E       assert 'registered' == 'refused at setup_hook'
+E         
+E         - refused at setup_hook
+E         + registered
+
+tests/test_panel_final_bind.py:1259: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 17:14:38 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 17:14:38 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-summon] _
+
+cls = 'PanelCloneView', kind = 'mixin', site = 'summon'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+>       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+E       AssertionError: mixin PanelCloneView at summon: posted
+E       assert 'posted' == 'refused at summon'
+E         
+E         - refused at summon
+E         + posted
+
+tests/test_panel_final_bind.py:1259: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:38 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-cue] _
+
+cls = 'PanelCloneView', kind = 'mixin', site = 'cue'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+>       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+E       AssertionError: mixin PanelCloneView at cue: edited
+E       assert 'edited' == 'refused at cue'
+E         
+E         - refused at cue
+E         + edited
+
+tests/test_panel_final_bind.py:1259: AssertionError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-registration] _
+
+cls = 'PanelCloneView', kind = 'mixin', site = 'registration'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+        if site == "summon":
+            assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
+        if site == "cue":
+            assert edits == []
+            return
+        want = (
+            REGISTER_TEXT if site == "registration"
+            else DOOR_TYPE_TEXT if cls == "PanelKit" else BIND_TEXT
+        )
+>       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
+E       AssertionError: mixin PanelCloneView at registration refused for another reason: "_PastFinalClone: the panel's operator gate is replaced (interaction_check). Nothing was registered."
+E       assert None
+E        +  where None = <function search at 0x7f7bec918040>('only an exact PanelKit or PanelCloneView registers', "_PastFinalClone: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
+E        +    where <function search at 0x7f7bec918040> = re.search
+
+tests/test_panel_final_bind.py:1269: AssertionError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-setup_hook] _
+
+cls = 'PanelCloneView', kind = 'bases', site = 'setup_hook'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+>       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+E       AssertionError: bases PanelCloneView at setup_hook: registered
+E       assert 'registered' == 'refused at setup_hook'
+E         
+E         - refused at setup_hook
+E         + registered
+
+tests/test_panel_final_bind.py:1259: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 17:14:38 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 17:14:38 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-summon] _
+
+cls = 'PanelCloneView', kind = 'bases', site = 'summon'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+>       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+E       AssertionError: bases PanelCloneView at summon: posted
+E       assert 'posted' == 'refused at summon'
+E         
+E         - refused at summon
+E         + posted
+
+tests/test_panel_final_bind.py:1259: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:38 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-cue] _
+
+cls = 'PanelCloneView', kind = 'bases', site = 'cue'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+>       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+E       AssertionError: bases PanelCloneView at cue: edited
+E       assert 'edited' == 'refused at cue'
+E         
+E         - refused at cue
+E         + edited
+
+tests/test_panel_final_bind.py:1259: AssertionError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-registration] _
+
+cls = 'PanelCloneView', kind = 'bases', site = 'registration'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+        if site == "summon":
+            assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
+        if site == "cue":
+            assert edits == []
+            return
+        want = (
+            REGISTER_TEXT if site == "registration"
+            else DOOR_TYPE_TEXT if cls == "PanelKit" else BIND_TEXT
+        )
+>       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
+E       AssertionError: bases PanelCloneView at registration refused for another reason: "_RebasedClone: the panel's operator gate is replaced (interaction_check). Nothing was registered."
+E       assert None
+E        +  where None = <function search at 0x7f7bec918040>('only an exact PanelKit or PanelCloneView registers', "_RebasedClone: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
+E        +    where <function search at 0x7f7bec918040> = re.search
+
+tests/test_panel_final_bind.py:1269: AssertionError
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-setup_hook] _
+
+cls = 'PanelCloneView', kind = 'class-property', site = 'setup_hook'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+>       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+E       AssertionError: class-property PanelCloneView at setup_hook: registered
+E       assert 'registered' == 'refused at setup_hook'
+E         
+E         - refused at setup_hook
+E         + registered
+
+tests/test_panel_final_bind.py:1259: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 17:14:38 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 17:14:38 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+_ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-summon] _
+
+cls = 'PanelCloneView', kind = 'class-property', site = 'summon'
+
+    @pytest.mark.parametrize("cls,kind,site", _R54)
+    def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str, site: str) -> None:
+        hits: list[int] = []
+        calls: list[str] = []
+        original = PanelKit.build_render_view
+    
+        async def _main(mp: pytest.MonkeyPatch) -> tuple[str, str, list[dict]]:
+            client = build_client(on_message=_noop, view=PanelKit(**_panel_kwargs([])))
+            store = _store(client)
+            good = PanelKit(**_panel_kwargs(hits))
+            if cls == "PanelKit":
+                subject: Any = _bad_panel(kind, hits)
+                if site == "cue":  # the R6 lever: a clone of `good`, its owner forced to the subject
+    
+                    def _lever(self: Any, *, disabled: bool = False) -> Any:
+                        c = original(good, disabled=disabled)
+                        _force_owner(c, self)
+                        return c
+    
+                    mp.setattr(PanelKit, "build_render_view", _lever)
+            else:
+                subject = _bad_clone(kind, good, hits)
+                if site in ("setup_hook", "summon", "cue"):  # the R6 lever returns the subject
+                    mp.setattr(PanelKit, "build_render_view", lambda self, *, disabled=False: subject)
+            text, edits = "", []
+            try:
+                if site == "setup_hook":
+                    door = build_client(on_message=_noop, view=subject if cls == "PanelKit" else good)
+                    store = _store(door)
+                    await door.setup_hook()
+                    outcome = "registered"
+                elif site == "summon":
+                    ch = _RecChan(store, calls)
+                    await _summon_on(ch, lambda: subject if cls == "PanelKit" else good)
+                    outcome = "posted"
+                elif site == "cue":  # an out-of-model caller runs the panel's command path
+                    tap = _CmdInteraction(_User(OPERATOR_ID))
+                    await (subject if cls == "PanelKit" else good).on_command(tap, "status")
+                    edits = tap.response.edits + tap.original_edits
+                    for e in edits:
+                        try:
+                            store.add_view(e["view"], MESSAGE_ID)
+                        except TypeError:
+                            pass
+                    outcome = "edited" if edits else "refused at cue"
+                else:
+                    store.add_view(subject, SELF_BIND_ID)
+                    outcome = "registered"
+            except (TypeError, ValueError) as err:
+                outcome, text = f"refused at {site}", str(err)
+            mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
+            store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
+            await _drain()
+            return outcome, text, edits
+    
+        with pytest.MonkeyPatch.context() as mp:
+            outcome, text, edits = asyncio.run(_main(mp))
+        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+>       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
+E       AssertionError: class-property PanelCloneView at summon: posted
+E       assert 'posted' == 'refused at summon'
+E         
+E         - refused at summon
+E         + posted
+
+tests/test_panel_final_bind.py:1259: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:38 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-setup_hook]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-summon]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-cue]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-registration]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-setup_hook]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-summon]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-cue]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-registration]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-class-property-setup_hook]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-class-property-summon]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-setup_hook]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-summon]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-cue]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-registration]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-setup_hook]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-summon]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-cue]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-registration]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-setup_hook]
+FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-summon]
+20 failed, 573 deselected in 0.70s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

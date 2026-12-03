@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_panel_view_sites.py -k "test_the_row_can_fail_on_an_ungated_view or test_only_a_direct_bindable_call_is_accepted"
+.................                                                        [100%]
+17 passed, 54 deselected in 0.08s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

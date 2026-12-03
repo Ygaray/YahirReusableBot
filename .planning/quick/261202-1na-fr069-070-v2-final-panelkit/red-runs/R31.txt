@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_panelkit_dynamic_item_refusal.py
+...                                                                      [100%]
+3 passed in 0.17s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

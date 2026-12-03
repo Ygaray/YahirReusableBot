@@ -1,0 +1,667 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_a_cooperative_subclass_definition_is_refused
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                               [100%]
+=================================== FAILURES ===================================
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-empty] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = 'empty'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-interaction_check] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = 'interaction_check'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override interaction_check: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-on_error] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = 'on_error'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override on_error: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-_scheduled_task] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = '_scheduled_task'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _scheduled_task: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-_dispatch_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = '_dispatch_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _dispatch_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-_start_listening_from_store] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = '_start_listening_from_store'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _start_listening_from_store: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-add_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+form = 'class-stmt', body = 'add_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override add_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+___ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-empty] ___
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = 'empty'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-interaction_check] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = 'interaction_check'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override interaction_check: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-on_error] __
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = 'on_error'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override on_error: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-_scheduled_task] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = '_scheduled_task'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _scheduled_task: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-_dispatch_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = '_dispatch_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _dispatch_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-_start_listening_from_store] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = '_start_listening_from_store'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _start_listening_from_store: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-add_item] __
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'type()'
+body = 'add_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override add_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+___ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-empty] ____
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = 'empty'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-interaction_check] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = 'interaction_check'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override interaction_check: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+__ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-on_error] __
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = 'on_error'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override on_error: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-_scheduled_task] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = '_scheduled_task'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _scheduled_task: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-_dispatch_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = '_dispatch_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _dispatch_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-_start_listening_from_store] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = '_start_listening_from_store'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _start_listening_from_store: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+__ test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-add_item] __
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, form = 'mixin'
+body = 'add_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override add_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-empty] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'class-stmt', body = 'empty'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-interaction_check] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'class-stmt', body = 'interaction_check'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override interaction_check: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-on_error] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'class-stmt', body = 'on_error'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override on_error: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-_scheduled_task] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'class-stmt', body = '_scheduled_task'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _scheduled_task: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-_dispatch_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'class-stmt', body = '_dispatch_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _dispatch_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-_start_listening_from_store] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'class-stmt', body = '_start_listening_from_store'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _start_listening_from_store: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-add_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'class-stmt', body = 'add_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override add_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-empty] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'type()', body = 'empty'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-interaction_check] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'type()', body = 'interaction_check'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override interaction_check: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-on_error] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'type()', body = 'on_error'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override on_error: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-_scheduled_task] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'type()', body = '_scheduled_task'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _scheduled_task: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-_dispatch_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'type()', body = '_dispatch_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _dispatch_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-_start_listening_from_store] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'type()', body = '_start_listening_from_store'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _start_listening_from_store: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-add_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'type()', body = 'add_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override add_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-empty] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'mixin', body = 'empty'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests/test_panel_final_bind.py:383: Failed
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-interaction_check] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'mixin', body = 'interaction_check'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override interaction_check: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-on_error] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'mixin', body = 'on_error'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override on_error: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-_scheduled_task] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'mixin', body = '_scheduled_task'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _scheduled_task: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-_dispatch_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'mixin', body = '_dispatch_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _dispatch_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-_start_listening_from_store] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'mixin', body = '_start_listening_from_store'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override _start_listening_from_store: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+_ test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-add_item] _
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+form = 'mixin', body = 'add_item'
+
+    @pytest.mark.parametrize("cls,form,body", _R5_CASES)
+    def test_a_cooperative_subclass_definition_is_refused(cls: type, form: str, body: str) -> None:
+        ns: dict[str, Any] = {} if body == "empty" else {body: lambda self, *a: None}
+>       with pytest.raises(TypeError, match="is final") as err:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'is final'
+E         Actual message: "_S may not override add_item: the panel's operator gate, error backstop and the dispatch path that runs them are fixed, so every tap passes PanelKit.interaction_check. Subclass without replacing them."
+
+tests/test_panel_final_bind.py:383: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-empty]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-interaction_check]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-on_error]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-_scheduled_task]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-_dispatch_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-_start_listening_from_store]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-add_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-empty]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-interaction_check]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-on_error]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-_scheduled_task]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-_dispatch_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-_start_listening_from_store]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-type()-add_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-empty]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-interaction_check]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-on_error]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-_scheduled_task]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-_dispatch_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-_start_listening_from_store]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelKit-mixin-add_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-empty]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-interaction_check]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-on_error]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-_scheduled_task]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-_dispatch_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-_start_listening_from_store]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-class-stmt-add_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-empty]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-interaction_check]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-on_error]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-_scheduled_task]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-_dispatch_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-_start_listening_from_store]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-type()-add_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-empty]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-interaction_check]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-on_error]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-_scheduled_task]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-_dispatch_item]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-_start_listening_from_store]
+FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-add_item]
+42 failed, 551 deselected in 1.13s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

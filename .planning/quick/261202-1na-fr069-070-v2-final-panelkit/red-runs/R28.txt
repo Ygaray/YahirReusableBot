@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k test_guard_a_dynamic_item_slipped_into_the_panel_is_never_filed
+..                                                                       [100%]
+2 passed, 20 deselected in 0.24s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

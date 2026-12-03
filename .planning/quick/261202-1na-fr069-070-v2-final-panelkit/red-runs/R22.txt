@@ -1,0 +1,135 @@
+$ uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k test_setup_hook_logs_the_refusal_at_critical_then_reraises
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+__ test_setup_hook_logs_the_refusal_at_critical_then_reraises[shadowed-panel] __
+
+bad = 'shadowed-panel'
+
+    @pytest.mark.parametrize("bad", ["plain-view", "stopped-panel", "shadowed-panel", "bad-clone"])
+    def test_setup_hook_logs_the_refusal_at_critical_then_reraises(bad: str):
+        """[shadowed-panel]: a dict-written ``build_render_view`` on the panel (refused by the door
+        check); [bad-clone]: ``PanelKit.build_render_view`` class-patched to return a plain View
+        (the test lever, Out of model 1; refused by the bind check)."""
+    
+        async def _main() -> tuple[BaseException, list[dict[str, Any]]]:
+            if bad == "plain-view":
+                view: Any = discord.ui.View(timeout=None)
+            else:
+                view = _panel()
+            if bad == "stopped-panel":
+                view.stop()
+            if bad == "shadowed-panel":
+                view.__dict__["build_render_view"] = view.build_render_view
+            client = build_client(on_message=_noop, view=view)
+            with capture_logs() as logs:
+                with pytest.raises((TypeError, ValueError)) as err:
+                    await client.setup_hook()
+            return err.value, logs
+    
+        with pytest.MonkeyPatch.context() as mp:
+            if bad == "bad-clone":
+                mp.setattr(
+                    PanelKit, "build_render_view",
+                    lambda self, *, disabled=False: discord.ui.View(timeout=None),
+                )
+>           exc, logs = asyncio.run(_main())
+                        ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_panel_gate_one_door.py:552: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def _main() -> tuple[BaseException, list[dict[str, Any]]]:
+        if bad == "plain-view":
+            view: Any = discord.ui.View(timeout=None)
+        else:
+            view = _panel()
+        if bad == "stopped-panel":
+            view.stop()
+        if bad == "shadowed-panel":
+            view.__dict__["build_render_view"] = view.build_render_view
+        client = build_client(on_message=_noop, view=view)
+        with capture_logs() as logs:
+>           with pytest.raises((TypeError, ValueError)) as err:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE any of (TypeError, ValueError)
+
+tests/test_panel_gate_one_door.py:542: Failed
+____ test_setup_hook_logs_the_refusal_at_critical_then_reraises[bad-clone] _____
+
+bad = 'bad-clone'
+
+    @pytest.mark.parametrize("bad", ["plain-view", "stopped-panel", "shadowed-panel", "bad-clone"])
+    def test_setup_hook_logs_the_refusal_at_critical_then_reraises(bad: str):
+        """[shadowed-panel]: a dict-written ``build_render_view`` on the panel (refused by the door
+        check); [bad-clone]: ``PanelKit.build_render_view`` class-patched to return a plain View
+        (the test lever, Out of model 1; refused by the bind check)."""
+    
+        async def _main() -> tuple[BaseException, list[dict[str, Any]]]:
+            if bad == "plain-view":
+                view: Any = discord.ui.View(timeout=None)
+            else:
+                view = _panel()
+            if bad == "stopped-panel":
+                view.stop()
+            if bad == "shadowed-panel":
+                view.__dict__["build_render_view"] = view.build_render_view
+            client = build_client(on_message=_noop, view=view)
+            with capture_logs() as logs:
+                with pytest.raises((TypeError, ValueError)) as err:
+                    await client.setup_hook()
+            return err.value, logs
+    
+        with pytest.MonkeyPatch.context() as mp:
+            if bad == "bad-clone":
+                mp.setattr(
+                    PanelKit, "build_render_view",
+                    lambda self, *, disabled=False: discord.ui.View(timeout=None),
+                )
+>           exc, logs = asyncio.run(_main())
+                        ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_panel_gate_one_door.py:552: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.13/asyncio/runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def _main() -> tuple[BaseException, list[dict[str, Any]]]:
+        if bad == "plain-view":
+            view: Any = discord.ui.View(timeout=None)
+        else:
+            view = _panel()
+        if bad == "stopped-panel":
+            view.stop()
+        if bad == "shadowed-panel":
+            view.__dict__["build_render_view"] = view.build_render_view
+        client = build_client(on_message=_noop, view=view)
+        with capture_logs() as logs:
+>           with pytest.raises((TypeError, ValueError)) as err:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE any of (TypeError, ValueError)
+
+tests/test_panel_gate_one_door.py:542: Failed
+=========================== short test summary info ============================
+FAILED tests/test_panel_gate_one_door.py::test_setup_hook_logs_the_refusal_at_critical_then_reraises[shadowed-panel]
+FAILED tests/test_panel_gate_one_door.py::test_setup_hook_logs_the_refusal_at_critical_then_reraises[bad-clone]
+2 failed, 2 passed, 18 deselected in 0.33s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

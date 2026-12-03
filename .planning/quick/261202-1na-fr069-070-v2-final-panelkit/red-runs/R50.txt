@@ -1,0 +1,43 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_clone_owner_is_fixed_after_construction
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_clone_owner_is_fixed_after_construction _________________
+
+    def test_clone_owner_is_fixed_after_construction() -> None:
+        hits: list[int] = []
+        state: dict[str, Any] = {}
+    
+        async def _main() -> str:
+            panel = PanelKit(**_kwargs([lambda sel: [_Probe(hits)]]))  # operator 111
+            other = PanelKit(**{**_kwargs([]), "operator_id": NON_OPERATOR_ID})  # operator 222
+            clone = panel.build_render_view()
+            store = discord.ui.view.ViewStore.__new__(discord.ui.view.ViewStore)
+            store.__init__(None)
+            store.add_view(clone, MESSAGE_ID)
+            outcome = "accepted"
+            try:
+                clone._owner = other
+            except TypeError:
+                outcome = "refused at assignment"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            state.update(panel=panel, clone=clone)
+            return outcome
+    
+        outcome = asyncio.run(_main())
+>       assert hits == [], (
+            "non-operator reached the panel's item through a clone whose _owner was swapped after "
+            f"bind: hits={hits}"
+        )
+E       AssertionError: non-operator reached the panel's item through a clone whose _owner was swapped after bind: hits=[222]
+E       assert [222] == []
+E         
+E         Left contains one more item: 222
+E         Use -v to get more diff
+
+tests/test_panel_final_bind.py:1001: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_clone_owner_is_fixed_after_construction
+1 failed, 592 deselected in 0.28s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

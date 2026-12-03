@@ -1,0 +1,82 @@
+$ uv run --frozen pytest -q tests/test_gateway_offloop_view.py -k "test_stopped_view_fails_loudly_at_setup_hook or test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived"
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________________ test_stopped_view_fails_loudly_at_setup_hook _________________
+
+    def test_stopped_view_fails_loudly_at_setup_hook():
+        """Edge (plan-check finding 1; F3 in v2): a view already stopped can never dispatch. The
+        door refuses it with ``ValueError`` and its own text (no longer discord.py's
+        ``'View is already finished.'``): nothing is registered, a tap does nothing."""
+        hits: list[int] = []
+    
+        async def _main() -> tuple[str, int]:
+            panel = _panel(hits)  # built ON the loop so stop() actually finishes it
+            panel.stop()
+            client = build_client(on_message=_noop, view=panel)
+            store = client._connection._view_store
+            try:
+                await client.setup_hook()
+            except ValueError as exc:
+                store.dispatch_view(2, PROBE_ID, _Interaction())
+                for _ in range(5):
+                    await asyncio.sleep(0)
+                return str(exc), len(store._views)
+            return "registered", len(store._views)
+    
+        text, filed = asyncio.run(_main())
+>       assert text == (
+            "build_client: view must be a PanelKit that is not finished (stop() ran); "
+            "got a finished PanelKit. Nothing was registered or posted."
+        )
+E       AssertionError: assert 'View is already finished.' == 'build_client...ed or posted.'
+E         
+E         - build_client: view must be a PanelKit that is not finished (stop() ran); got a finished PanelKit. Nothing was registered or posted.
+E         + View is already finished.
+
+tests/test_gateway_offloop_view.py:175: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:23 [critical ] persistent view refused at setup_hook error='View is already finished.' error_type=ValueError
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+_______ test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived ________
+
+    def test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived():
+        """Review r1 C2: ``stop()`` on a view built off-loop cannot resolve its (absent) stop
+        future, so discord.py's ``is_finished()`` stays False. The decision: refuse it. A stopped
+        ``PanelKit`` reports ``is_finished()`` True however it was stopped, so the door (F3)
+        raises ``ValueError`` with its own text; nothing is registered, a tap does nothing."""
+        hits: list[int] = []
+        panel = _panel(hits)  # built with NO running loop
+        panel.stop()  # also off-loop
+        client = build_client(on_message=_noop, view=panel)
+        store = client._connection._view_store
+    
+        async def _main() -> str:
+            try:
+                await _setup_and_tap(client)
+            except ValueError as exc:
+                store.dispatch_view(2, PROBE_ID, _Interaction())
+                for _ in range(5):
+                    await asyncio.sleep(0)
+                return f"refused: {exc}"
+            return "armed (revived)"
+    
+>       assert asyncio.run(_main()) == (
+            "refused: build_client: view must be a PanelKit that is not finished (stop() ran); "
+            "got a finished PanelKit. Nothing was registered or posted."
+        )
+E       AssertionError: assert 'refused: Vie...ady finished.' == 'refused: bui...ed or posted.'
+E         
+E         - refused: build_client: view must be a PanelKit that is not finished (stop() ran); got a finished PanelKit. Nothing was registered or posted.
+E         + refused: View is already finished.
+
+tests/test_gateway_offloop_view.py:204: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:23 [critical ] persistent view refused at setup_hook error='View is already finished.' error_type=ValueError
+=========================== short test summary info ============================
+FAILED tests/test_gateway_offloop_view.py::test_stopped_view_fails_loudly_at_setup_hook
+FAILED tests/test_gateway_offloop_view.py::test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived
+2 failed, 6 deselected in 0.27s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

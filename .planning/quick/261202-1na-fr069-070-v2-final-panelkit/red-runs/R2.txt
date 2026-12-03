@@ -1,0 +1,55 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_r3_codex_walk_children_class_override_never_files_an_unlisted_view
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_r3_codex_walk_children_class_override_never_files_an_unlisted_view ____
+
+    def test_r3_codex_walk_children_class_override_never_files_an_unlisted_view() -> None:
+        other_hits: list[int] = []
+        holder: dict[str, Any] = {}
+    
+        async def _main() -> str:
+            plain = discord.ui.View(timeout=None)  # built on the running loop (dispatchable)
+            plain.add_item(_Probe(other_hits))
+            holder["plain"] = plain
+            try:
+    
+                class _Sub(PanelKit):
+                    def walk_children(self) -> Any:
+                        yield from holder["plain"].children
+    
+            except TypeError:
+                return "refused at class definition"
+            panel = _Sub(**_kwargs([]))
+            client = build_client(on_message=_noop, view=panel)
+            store = _store(client)
+            try:
+                await client.setup_hook()
+                outcome = "registered"
+            except TypeError:
+                outcome = "refused at setup_hook"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return outcome
+    
+        outcome = asyncio.run(_main())
+>       assert other_hits == [], (
+            "non-operator reached an unlisted View's item filed through an overridden "
+            f"walk_children: hits={other_hits}"
+        )
+E       AssertionError: non-operator reached an unlisted View's item filed through an overridden walk_children: hits=[222]
+E       assert [222] == []
+E         
+E         Left contains one more item: 222
+E         Use -v to get more diff
+
+tests/test_panel_final_bind.py:257: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:13:52 [info     ] persistent view registered     custom_ids=['mk:cmd:status']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_r3_codex_walk_children_class_override_never_files_an_unlisted_view
+1 failed, 592 deselected in 0.22s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

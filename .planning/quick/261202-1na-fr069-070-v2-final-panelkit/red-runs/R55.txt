@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_no_bind_method_used_as_a_value_in_the_package
+.                                                                        [100%]
+1 passed, 70 deselected in 0.06s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

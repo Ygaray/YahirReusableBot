@@ -1,0 +1,96 @@
+$ uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced
+.FF.                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched] _
+
+how = 'subclass-then-patched'
+
+    @pytest.mark.parametrize("how", HOWS)
+    def test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced(how: str):
+        hits: list[int] = []
+    
+        async def _main() -> str:
+            panel = _gate_replaced_panel(how, hits)
+            if isinstance(panel, str):
+                return panel
+            client = build_client(on_message=_noop, view=panel)
+            store = client._connection._view_store
+            try:
+                await client.setup_hook()
+            except TypeError as exc:
+                _no_identity(str(exc))
+                outcome = "refused at setup_hook"
+            else:
+                outcome = "registered"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return outcome
+    
+        outcome = asyncio.run(_main())
+        assert hits == [], f"non-operator reached the probe through a replaced gate: {hits}"
+        expected = {
+            "class-override": "refused at class definition",
+            "subclass-then-patched": "refused at class definition",
+            "instance-attribute": "refused at assignment",
+            "instance-dict-write": "refused at setup_hook",
+        }[how]
+>       assert outcome == expected
+E       AssertionError: assert 'refused at setup_hook' == 'refused at class definition'
+E         
+E         - refused at class definition
+E         + refused at setup_hook
+
+tests/test_panel_gate_one_door.py:325: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:24 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got _Patched with interaction_check replaced. Nothing was registered or posted.' error_type=TypeError
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+_ test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute] _
+
+how = 'instance-attribute'
+
+    @pytest.mark.parametrize("how", HOWS)
+    def test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced(how: str):
+        hits: list[int] = []
+    
+        async def _main() -> str:
+            panel = _gate_replaced_panel(how, hits)
+            if isinstance(panel, str):
+                return panel
+            client = build_client(on_message=_noop, view=panel)
+            store = client._connection._view_store
+            try:
+                await client.setup_hook()
+            except TypeError as exc:
+                _no_identity(str(exc))
+                outcome = "refused at setup_hook"
+            else:
+                outcome = "registered"
+            store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
+            await _drain()
+            return outcome
+    
+        outcome = asyncio.run(_main())
+        assert hits == [], f"non-operator reached the probe through a replaced gate: {hits}"
+        expected = {
+            "class-override": "refused at class definition",
+            "subclass-then-patched": "refused at class definition",
+            "instance-attribute": "refused at assignment",
+            "instance-dict-write": "refused at setup_hook",
+        }[how]
+>       assert outcome == expected
+E       AssertionError: assert 'refused at setup_hook' == 'refused at assignment'
+E         
+E         - refused at assignment
+E         + refused at setup_hook
+
+tests/test_panel_gate_one_door.py:325: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:24 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got PanelKit with interaction_check replaced. Nothing was registered or posted.' error_type=TypeError
+=========================== short test summary info ============================
+FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched]
+FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[instance-attribute]
+2 failed, 2 passed, 18 deselected in 0.20s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

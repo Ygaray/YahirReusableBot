@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_panel_view_sites.py -k "test_only_the_gated_view_classes_subclass_discord_view or test_no_unresolved_base_and_no_opaque_double_star_in_the_package or test_resolvable_non_view_bases_and_literal_double_star_stay_clean"
+.....                                                                    [100%]
+5 passed, 66 deselected in 1.79s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

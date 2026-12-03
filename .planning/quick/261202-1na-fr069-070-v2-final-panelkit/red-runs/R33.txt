@@ -1,0 +1,34 @@
+$ uv run --frozen pytest -q tests/test_summon_panel_factory_type.py -k test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before _____
+
+    def test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before() -> None:
+        """v2 (E1): the posted view is a PanelCloneView owned by the factory's panel, built on the
+        running loop; pin, delete and operator feedback are unchanged."""
+        old = _Msg()
+        fresh = _Msg()
+        channel = _Channel([old], fresh)
+        calls: list[str] = []
+        built: list[PanelKit] = []
+    
+        def factory() -> PanelKit:
+            built.append(make_panel())
+            return built[-1]
+    
+        _run(channel, factory, calls)
+    
+        assert len(built) == 1
+        assert len(channel.sends) == 1
+        sent = channel.sends[0]["view"]
+>       assert type(sent) is PanelCloneView, f"sends[0]['view'] is {type(sent).__name__}"
+E       AssertionError: sends[0]['view'] is PanelKit
+E       assert <class 'yahir_reusable_bot.discord.panelkit.PanelKit'> is PanelCloneView
+E        +  where <class 'yahir_reusable_bot.discord.panelkit.PanelKit'> = type(<PanelKit timeout=None children=1>)
+
+tests/test_summon_panel_factory_type.py:152: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_summon_panel_factory_type.py::test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before
+1 failed, 3 deselected in 0.20s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

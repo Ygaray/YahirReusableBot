@@ -1,0 +1,33 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_both_classes_are_typing_final
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________________ test_both_classes_are_typing_final[PanelKit] _________________
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
+
+    @pytest.mark.parametrize("cls", [PanelKit, PanelCloneView], ids=["PanelKit", "PanelCloneView"])
+    def test_both_classes_are_typing_final(cls: type) -> None:
+>       assert getattr(cls, "__final__", False) is True, f"{cls.__name__}.__final__ is not True"
+E       AssertionError: PanelKit.__final__ is not True
+E       assert False is True
+E        +  where False = getattr(<class 'yahir_reusable_bot.discord.panelkit.PanelKit'>, '__final__', False)
+
+tests/test_panel_final_bind.py:1112: AssertionError
+______________ test_both_classes_are_typing_final[PanelCloneView] ______________
+
+cls = <class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>
+
+    @pytest.mark.parametrize("cls", [PanelKit, PanelCloneView], ids=["PanelKit", "PanelCloneView"])
+    def test_both_classes_are_typing_final(cls: type) -> None:
+>       assert getattr(cls, "__final__", False) is True, f"{cls.__name__}.__final__ is not True"
+E       AssertionError: PanelCloneView.__final__ is not True
+E       assert False is True
+E        +  where False = getattr(<class 'yahir_reusable_bot.discord.panelkit.PanelCloneView'>, '__final__', False)
+
+tests/test_panel_final_bind.py:1112: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_both_classes_are_typing_final[PanelKit]
+FAILED tests/test_panel_final_bind.py::test_both_classes_are_typing_final[PanelCloneView]
+2 failed, 591 deselected in 0.24s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

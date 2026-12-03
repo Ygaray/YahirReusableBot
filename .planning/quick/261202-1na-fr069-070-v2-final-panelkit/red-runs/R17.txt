@@ -1,0 +1,36 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_no_view_task_outlives_setup_hook_or_three_summons
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_no_view_task_outlives_setup_hook_or_three_summons ____________
+
+    def test_no_view_task_outlives_setup_hook_or_three_summons() -> None:
+        async def _main() -> list[str]:
+            client = build_client(on_message=_noop, view=_panel())
+            await client.setup_hook()
+            for _ in range(3):
+                await _summon(_Channel(client), lambda: _panel())
+            await _drain()
+            return [
+                t.get_name() for t in asyncio.all_tasks()
+                if t.get_name().startswith("view-arm-") and not t.done()
+            ]
+    
+        pending = asyncio.run(_main())
+>       assert pending == [], f"{len(pending)} pending view-arm-* task(s)"
+E       AssertionError: 4 pending view-arm-* task(s)
+E       assert ['view-arm-16...a81e49559f0f'] == []
+E         
+E         Left contains 4 more items, first extra item: 'view-arm-16a6fb6b2571fe9b478b8088074f331f'
+E         Use -v to get more diff
+
+tests/test_panel_final_bind.py:972: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-03 17:14:21 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_no_view_task_outlives_setup_hook_or_three_summons
+1 failed, 592 deselected in 0.23s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

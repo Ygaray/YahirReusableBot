@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_summon_panel_factory_type.py -k test_non_panelkit_factory_is_refused_before_any_write
+...                                                                      [100%]
+3 passed, 1 deselected in 0.17s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

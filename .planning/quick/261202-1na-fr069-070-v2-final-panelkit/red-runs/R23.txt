@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k "test_i_panel_add_item_dynamic_then_setup_hook_never_reaches_the_dynamic_callback or test_ii_clone_add_item_dynamic_then_bound_never_reaches_the_dynamic_callback or test_ii_registration_point_refuses_a_dynamic_item_that_skipped_add_item"
+....                                                                     [100%]
+4 passed, 18 deselected in 0.19s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

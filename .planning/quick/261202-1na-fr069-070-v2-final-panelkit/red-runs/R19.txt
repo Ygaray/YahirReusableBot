@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_gateway_offloop_view.py -k "test_onloop_view_still_dispatches_after_setup_hook or test_offloop_panelkit_tap_through_build_client_still_dispatches_after_refusal_rule"
+..                                                                       [100%]
+2 passed, 6 deselected in 0.17s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

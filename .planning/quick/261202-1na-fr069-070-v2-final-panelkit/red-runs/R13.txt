@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_premise_normal_operation_sets_no_shadowing_instance_attribute
+.                                                                        [100%]
+1 passed, 592 deselected in 0.19s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

@@ -1,0 +1,223 @@
+$ uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_an_in_place_bypass_makes_the_guard_red
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+__________ test_an_in_place_bypass_makes_the_guard_red[S1-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_0')
+mutant = 'S1-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S2-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_1')
+mutant = 'S2-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S3-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_2')
+mutant = 'S3-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S4-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_3')
+mutant = 'S4-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S5-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_4')
+mutant = 'S5-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+__________ test_an_in_place_bypass_makes_the_guard_red[S6-unwrapped] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_5')
+mutant = 'S6-unwrapped'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+________ test_an_in_place_bypass_makes_the_guard_red[extra-site-added] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_6')
+mutant = 'extra-site-added'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+_ test_an_in_place_bypass_makes_the_guard_red[helper-clone-type-clause-removed] _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_7')
+mutant = 'helper-clone-type-clause-removed'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+___ test_an_in_place_bypass_makes_the_guard_red[helper-exact-type-reverted] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_8')
+mutant = 'helper-exact-type-reverted'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+___ test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed] ___
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_9')
+mutant = 'helper-owner-clause-removed'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+_____ test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_10')
+mutant = 'setup_hook-door-removed'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+_______ test_an_in_place_bypass_makes_the_guard_red[summon-door-removed] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11/test_an_in_place_bypass_makes_11')
+mutant = 'summon-door-removed'
+
+    @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
+    def test_an_in_place_bypass_makes_the_guard_red(tmp_path: Path, mutant: str) -> None:
+        pkg = _scratch_pkg(tmp_path)
+        control = guard_violations(pkg)
+>       assert control == []  # (1) the unmutated scratch copy is clean
+        ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['discord/gat...=self.b', ...] == []
+E         
+E         Left contains 9 more items, first extra item: 'discord/gateway.py:173: client.add_view(panel)'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:908: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S1-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S2-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S3-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S4-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S5-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[S6-unwrapped]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[extra-site-added]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-clone-type-clause-removed]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-exact-type-reverted]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed]
+FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[summon-door-removed]
+12 failed, 59 deselected in 5.79s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1
