@@ -83,6 +83,6 @@ tests/test_tap_context.py:359: Failed
 FAILED tests/test_tap_context.py::test_h12_finish_none_removes_the_slot_buttons[first]
 FAILED tests/test_tap_context.py::test_h12_finish_none_removes_the_slot_buttons[after-ack]
 FAILED tests/test_tap_context.py::test_h12_finish_none_removes_the_slot_buttons[other-items]
-3 failed, 157 deselected in 0.26s
+3 failed, 161 deselected in 0.72s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

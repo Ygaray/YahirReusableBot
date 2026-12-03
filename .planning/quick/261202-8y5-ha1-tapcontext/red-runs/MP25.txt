@@ -13,7 +13,7 @@ E       assert 'event attribute on_disconnect: installed by build_client, now mi
 
 tests/test_registration_proof.py:245: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:36 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 22:09:09 [info     ] persistent view registered     custom_ids=['gx:go']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -44,11 +44,6 @@ WARNING  discord.state:state.py:238 Guilds intent seems to be disabled. This may
 =========================== short test summary info ============================
 FAILED tests/test_registration_proof.py::test_j6_missing_hub_on_attribute - A...
 FAILED tests/test_registration_proof.py::test_j8_missing_listener - Assertion...
-2 failed, 22 deselected in 0.58s
+2 failed, 23 deselected in 0.74s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP25
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP25
-Installed 31 packages in 410ms
 exit: 1

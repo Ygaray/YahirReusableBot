@@ -24,6 +24,6 @@ E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord
 tests/test_tap_context.py:359: Failed
 =========================== short test summary info ============================
 FAILED tests/test_tap_context.py::test_h11_finish_after_an_ephemeral_reply_is_refused
-1 failed, 159 deselected in 0.19s
+1 failed, 163 deselected in 0.61s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

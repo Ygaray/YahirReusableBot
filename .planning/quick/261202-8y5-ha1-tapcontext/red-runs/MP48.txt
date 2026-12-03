@@ -4,8 +4,8 @@ $ uv run --frozen pytest -q tests/test_registration_proof.py -k test_j12_fresh_f
 ____________________ test_j12_fresh_fails_closed[str-names] ____________________
 
 param = 'str-names'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f21fa25f360>, <test_registration_proof.LoopThread object at 0x7f21fa25de00>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f21fa240d10>
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f902adc35c0>, <test_registration_proof.LoopThread object at 0x7f902adc1cd0>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f902ad54f30>
 
     @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
     def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
@@ -63,12 +63,12 @@ E       assert not ['__format__', '__format__', '__format__', '__format__']
 
 tests/test_registration_proof.py:430: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:41:35 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 22:10:13 [info     ] persistent view registered     custom_ids=['gx:go']
 ___________________ test_j12_fresh_fails_closed[str-sorted] ____________________
 
 param = 'str-sorted'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f21fa1dccb0>, <test_registration_proof.LoopThread object at 0x7f21fa30f890>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f21fa2e7850>
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f902ae71010>, <test_registration_proof.LoopThread object at 0x7f902ae279b0>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f902ada3b50>
 
     @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
     def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
@@ -126,15 +126,10 @@ E       assert not ['__lt__', '__format__', '__format__', '__format__']
 
 tests/test_registration_proof.py:430: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:41:35 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 22:10:13 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[str-names]
 FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[str-sorted]
-2 failed, 4 passed, 18 deselected in 1.31s
+2 failed, 4 passed, 19 deselected in 1.51s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP48
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP48
-Installed 31 packages in 306ms
 exit: 1

@@ -43,17 +43,12 @@ E        +  where 0 = len([])
 
 tests/test_tap_context.py:1272: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:00 [info     ] persistent view registered     custom_ids=[]
+2026-12-03 22:08:29 [info     ] persistent view registered     custom_ids=[]
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED tests/test_tap_context.py::test_h7_canonical_mode_builds_all_slots_without_labels
-1 failed, 159 deselected in 0.67s
+1 failed, 163 deselected in 0.82s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP11
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP11
-Installed 31 packages in 283ms
 exit: 1

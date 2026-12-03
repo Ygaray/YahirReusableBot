@@ -15,7 +15,7 @@ ____________ test_h9_tap_context_after_the_callback_is_closed[kept] ____________
 >       sk = _slots()
              ^^^^^^^^
 
-tests/test_tap_context.py:1370: 
+tests/test_tap_context.py:1476: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
     def _slots() -> Any:
@@ -42,7 +42,7 @@ _ test_h9_tap_context_after_the_callback_is_closed[token-rewritten-unhashable] _
 >       sk = _slots()
              ^^^^^^^^
 
-tests/test_tap_context.py:1370: 
+tests/test_tap_context.py:1476: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
     def _slots() -> Any:
@@ -69,7 +69,7 @@ __ test_h9_tap_context_after_the_callback_is_closed[token-rewritten-restored] __
 >       sk = _slots()
              ^^^^^^^^
 
-tests/test_tap_context.py:1370: 
+tests/test_tap_context.py:1476: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
     def _slots() -> Any:
@@ -96,7 +96,7 @@ _______ test_h9_tap_context_after_the_callback_is_closed[token-deleted] ________
 >       sk = _slots()
              ^^^^^^^^
 
-tests/test_tap_context.py:1370: 
+tests/test_tap_context.py:1476: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
     def _slots() -> Any:
@@ -114,6 +114,6 @@ FAILED tests/test_tap_context.py::test_h9_tap_context_after_the_callback_is_clos
 FAILED tests/test_tap_context.py::test_h9_tap_context_after_the_callback_is_closed[token-rewritten-unhashable]
 FAILED tests/test_tap_context.py::test_h9_tap_context_after_the_callback_is_closed[token-rewritten-restored]
 FAILED tests/test_tap_context.py::test_h9_tap_context_after_the_callback_is_closed[token-deleted]
-4 failed, 156 deselected in 0.28s
+4 failed, 160 deselected in 0.78s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

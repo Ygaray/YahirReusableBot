@@ -4,7 +4,7 @@ FF                                                                       [100%]
 ___________ test_j1_clean_after_setup_hook_and_none_before[setup-ok] ___________
 
 param = 'setup-ok'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fdb21ae9550>, <test_registration_proof.LoopThread object at 0x7fdb22aa7380>, <PanelKit timeout=None children=1>)
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f29ee765a90>, <test_registration_proof.LoopThread object at 0x7f29efb2d7f0>, <PanelKit timeout=None children=1>)
 
     @pytest.mark.parametrize("param", ["setup-ok", "refused-setup"])
     def test_j1_clean_after_setup_hook_and_none_before(param: str, bot: Bot) -> None:
@@ -31,7 +31,7 @@ WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be 
 ________ test_j1_clean_after_setup_hook_and_none_before[refused-setup] _________
 
 param = 'refused-setup'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fdb21a9b610>, <test_registration_proof.LoopThread object at 0x7fdb22b0ce10>, <PanelKit timeout=None children=1>)
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f29ee7bbd90>, <test_registration_proof.LoopThread object at 0x7f29efabf4d0>, <PanelKit timeout=None children=1>)
 
     @pytest.mark.parametrize("param", ["setup-ok", "refused-setup"])
     def test_j1_clean_after_setup_hook_and_none_before(param: str, bot: Bot) -> None:
@@ -55,6 +55,6 @@ tests/test_registration_proof.py:44: Failed
 =========================== short test summary info ============================
 FAILED tests/test_registration_proof.py::test_j1_clean_after_setup_hook_and_none_before[setup-ok]
 FAILED tests/test_registration_proof.py::test_j1_clean_after_setup_hook_and_none_before[refused-setup]
-2 failed, 22 deselected in 0.18s
+2 failed, 23 deselected in 0.63s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

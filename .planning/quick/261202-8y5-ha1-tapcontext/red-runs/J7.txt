@@ -48,6 +48,6 @@ tests/test_registration_proof.py:44: Failed
 =========================== short test summary info ============================
 FAILED tests/test_registration_proof.py::test_j7_extra_listener[wait-for] - F...
 FAILED tests/test_registration_proof.py::test_j7_extra_listener[extra-events]
-2 failed, 22 deselected in 0.17s
+2 failed, 23 deselected in 0.57s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

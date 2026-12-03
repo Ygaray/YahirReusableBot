@@ -123,14 +123,9 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:977: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:41:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 22:10:09 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 =========================== short test summary info ============================
 FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[globals-check-records]
-1 failed, 9 passed, 150 deselected in 0.56s
+1 failed, 9 passed, 154 deselected in 0.72s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP47
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP47
-Installed 31 packages in 258ms
 exit: 1

@@ -50,10 +50,10 @@ E             Use -v to get more diff
 
 tests/test_tap_context.py:652: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:41:22 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
-2026-12-03 20:41:22 [error    ] panel view on_error backstop   custom_id=gx:s:1
+2026-12-03 22:09:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:09:58 [error    ] panel view on_error backstop   custom_id=gx:s:1
 Traceback (most recent call last):
-  File "/tmp/ha1-MP43/yahir_reusable_bot/discord/slots.py", line 384, in _run_tap
+  File "/tmp/ha1-MP43/yahir_reusable_bot/discord/slots.py", line 406, in _run_tap
     await on_tap(tap, index)
   File "/tmp/ha1-MP43/tests/test_tap_context.py", line 628, in on_tap
     raise ValueError("synthetic app failure")
@@ -64,12 +64,12 @@ During handling of the above exception, another exception occurred:
 Traceback (most recent call last):
   File "/tmp/ha1-MP43/.venv/lib/python3.13/site-packages/discord/ui/view.py", line 598, in _scheduled_task
     await item.callback(interaction)
-  File "/tmp/ha1-MP43/yahir_reusable_bot/discord/slots.py", line 422, in callback
+  File "/tmp/ha1-MP43/yahir_reusable_bot/discord/slots.py", line 444, in callback
     await _run_tap(self._on_tap, tap, self._index)
-  File "/tmp/ha1-MP43/yahir_reusable_bot/discord/slots.py", line 386, in _run_tap
+  File "/tmp/ha1-MP43/yahir_reusable_bot/discord/slots.py", line 408, in _run_tap
     _quiet_log("slot on_tap raised", index, exc)
     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/ha1-MP43/yahir_reusable_bot/discord/slots.py", line 71, in _quiet_log
+  File "/tmp/ha1-MP43/yahir_reusable_bot/discord/slots.py", line 93, in _quiet_log
     _log.warning(event, detail=detail, error=None if exc is None else _name_of(type(exc)))
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/tmp/ha1-MP43/tests/test_tap_context.py", line 612, in warning
@@ -77,11 +77,6 @@ Traceback (most recent call last):
 RuntimeError: synthetic: the app's log processor failed on 'slot on_tap raised'
 =========================== short test summary info ============================
 FAILED tests/test_tap_context.py::test_r7_exception_leaving_on_tap[log-raises]
-1 failed, 1 passed, 158 deselected in 0.62s
+1 failed, 1 passed, 162 deselected in 0.61s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP43
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP43
-Installed 31 packages in 361ms
 exit: 1

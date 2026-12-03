@@ -18,7 +18,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:08 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -39,7 +39,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:08 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _____________________ test_r3_exception_context[ack-http] ______________________
 
 case = 'ack-http'
@@ -57,7 +57,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:08 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _____________ test_r3_exception_context[finish_after_ack-deleted] ______________
 
 case = 'finish_after_ack-deleted'
@@ -75,7 +75,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:08 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _______________ test_r3_exception_context[finish_after_ack-http] _______________
 
 case = 'finish_after_ack-http'
@@ -93,7 +93,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:08 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _______________ test_r3_exception_context[finish_first-deleted] ________________
 
 case = 'finish_first-deleted'
@@ -111,7 +111,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:08 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _________________ test_r3_exception_context[finish_first-http] _________________
 
 case = 'finish_first-http'
@@ -129,7 +129,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:09 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _________________ test_r3_exception_context[reply_before-http] _________________
 
 case = 'reply_before-http'
@@ -147,7 +147,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:09 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _________________ test_r3_exception_context[reply_after-http] __________________
 
 case = 'reply_after-http'
@@ -165,7 +165,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:09 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________________ test_r3_exception_context[ack-bindrefused] __________________
 
 case = 'ack-bindrefused'
@@ -183,7 +183,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:09 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ___________ test_r3_exception_context[finish_after_ack-bindrefused] ____________
 
 case = 'finish_after_ack-bindrefused'
@@ -201,7 +201,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:09 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _____________ test_r3_exception_context[finish_first-bindrefused] ______________
 
 case = 'finish_first-bindrefused'
@@ -219,7 +219,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:09 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _______________ test_r3_exception_context[reply_before-deleted] ________________
 
 case = 'reply_before-deleted'
@@ -237,7 +237,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:09 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ________________ test_r3_exception_context[reply_after-deleted] ________________
 
 case = 'reply_after-deleted'
@@ -255,7 +255,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:547: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:42 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:09 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED tests/test_tap_context.py::test_r3_exception_context[ack-responded] - ...
 FAILED tests/test_tap_context.py::test_r3_exception_context[ack-deleted] - As...
@@ -271,11 +271,6 @@ FAILED tests/test_tap_context.py::test_r3_exception_context[finish_after_ack-bin
 FAILED tests/test_tap_context.py::test_r3_exception_context[finish_first-bindrefused]
 FAILED tests/test_tap_context.py::test_r3_exception_context[reply_before-deleted]
 FAILED tests/test_tap_context.py::test_r3_exception_context[reply_after-deleted]
-14 failed, 6 passed, 140 deselected in 0.87s
+14 failed, 6 passed, 144 deselected in 1.21s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP3
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP3
-Installed 31 packages in 141ms
 exit: 1

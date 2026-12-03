@@ -7,7 +7,7 @@ _______________ test_g4_two_taps_get_their_own_clone_and_message _______________
 >       sk = _slots()
              ^^^^^^^^
 
-tests/test_tap_context.py:1597: 
+tests/test_tap_context.py:1703: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
     def _slots() -> Any:
@@ -22,6 +22,6 @@ E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord
 tests/test_tap_context.py:359: Failed
 =========================== short test summary info ============================
 FAILED tests/test_tap_context.py::test_g4_two_taps_get_their_own_clone_and_message
-1 failed, 159 deselected in 0.19s
+1 failed, 163 deselected in 0.97s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

@@ -53,7 +53,7 @@ E       assert ('view' in {'content': 'card from before a restart', 'embed': Non
 
 tests/test_tap_context.py:1229: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:09:04 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -109,7 +109,7 @@ E       assert ('view' in {'content': 'card from before a restart', 'embed': Non
 
 tests/test_tap_context.py:1229: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:09:04 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_h12_finish_none_removes_the_slot_buttons[other-items] __________
 
 param = 'other-items'
@@ -162,16 +162,11 @@ E       assert ('view' in {'content': 'card from before a restart', 'embed': Non
 
 tests/test_tap_context.py:1229: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:32 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:o:1']
+2026-12-03 22:09:04 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:o:1']
 =========================== short test summary info ============================
 FAILED tests/test_tap_context.py::test_h12_finish_none_removes_the_slot_buttons[first]
 FAILED tests/test_tap_context.py::test_h12_finish_none_removes_the_slot_buttons[after-ack]
 FAILED tests/test_tap_context.py::test_h12_finish_none_removes_the_slot_buttons[other-items]
-3 failed, 157 deselected in 0.66s
+3 failed, 161 deselected in 0.70s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP23
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP23
-Installed 31 packages in 388ms
 exit: 1

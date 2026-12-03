@@ -1,5 +1,5 @@
 $ uv run --frozen pytest -q tests/test_tap_context.py -k test_g2_walker_follows_every_named_edge_and_no_excluded_edge
 .                                                                        [100%]
-1 passed, 159 deselected in 0.15s
+1 passed, 163 deselected in 0.15s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 0

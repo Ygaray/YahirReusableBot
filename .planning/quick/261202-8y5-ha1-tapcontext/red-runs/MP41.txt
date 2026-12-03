@@ -55,26 +55,21 @@ E
 E             Left contains 2 more items, first extra item: 'send_message'
 E             Use -v to get more diff)
 
-tests/test_tap_context.py:1322: AssertionError
+tests/test_tap_context.py:1428: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:41:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
-2026-12-03 20:41:17 [error    ] panel view on_error backstop   custom_id=gx:s:1
+2026-12-03 22:09:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:09:52 [error    ] panel view on_error backstop   custom_id=gx:s:1
 Traceback (most recent call last):
   File "/tmp/ha1-MP41/.venv/lib/python3.13/site-packages/discord/ui/view.py", line 598, in _scheduled_task
     await item.callback(interaction)
-  File "/tmp/ha1-MP41/yahir_reusable_bot/discord/slots.py", line 424, in callback
+  File "/tmp/ha1-MP41/yahir_reusable_bot/discord/slots.py", line 446, in callback
     tap = _open_tap(interaction, kit)
-  File "/tmp/ha1-MP41/yahir_reusable_bot/discord/slots.py", line 367, in _open_tap
+  File "/tmp/ha1-MP41/yahir_reusable_bot/discord/slots.py", line 389, in _open_tap
     tap = TapContext(int(interaction.user.id), int(interaction.message.id))
                                                    ^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: 'NoneType' object has no attribute 'id'
 =========================== short test summary info ============================
 FAILED tests/test_tap_context.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[message-none]
-1 failed, 2 passed, 157 deselected in 0.61s
+1 failed, 2 passed, 161 deselected in 0.73s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP41
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP41
-Installed 31 packages in 328ms
 exit: 1

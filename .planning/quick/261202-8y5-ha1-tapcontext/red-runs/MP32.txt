@@ -72,22 +72,22 @@ E
 E         Left contains 4 more items, first extra item: 'e.__traceback__[0:_scheduled_task].f_locals[interaction] -> FakeInteraction'
 E         Use -v to get more diff
 
-tests/test_tap_context.py:1420: AssertionError
+tests/test_tap_context.py:1526: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
-2026-12-03 20:40:55 [error    ] panel view on_error backstop   custom_id=gx:s:1
+2026-12-03 22:09:29 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:09:29 [error    ] panel view on_error backstop   custom_id=gx:s:1
 Traceback (most recent call last):
   File "/tmp/ha1-MP32/.venv/lib/python3.13/site-packages/discord/ui/view.py", line 598, in _scheduled_task
     await item.callback(interaction)
-  File "/tmp/ha1-MP32/yahir_reusable_bot/discord/slots.py", line 425, in callback
+  File "/tmp/ha1-MP32/yahir_reusable_bot/discord/slots.py", line 447, in callback
     await _run_tap(self._on_tap, tap, self._index)
-  File "/tmp/ha1-MP32/yahir_reusable_bot/discord/slots.py", line 391, in _run_tap
+  File "/tmp/ha1-MP32/yahir_reusable_bot/discord/slots.py", line 413, in _run_tap
     _TAP_STATE.pop(tap._token, None)
     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
-  File "/tmp/ha1-MP32/tests/test_tap_context.py", line 1387, in __hash__
+  File "/tmp/ha1-MP32/tests/test_tap_context.py", line 1493, in __hash__
     return self._fail()
            ~~~~~~~~~~^^
-  File "/tmp/ha1-MP32/tests/test_tap_context.py", line 1381, in _fail
+  File "/tmp/ha1-MP32/tests/test_tap_context.py", line 1487, in _fail
     raise RuntimeError("synthetic: a method of the app's _token value")
 RuntimeError: synthetic: a method of the app's _token value
 __ test_h9_tap_context_after_the_callback_is_closed[token-rewritten-restored] __
@@ -160,12 +160,12 @@ __ test_h9_tap_context_after_the_callback_is_closed[token-rewritten-restored] __
 E       AssertionError: H9: a TapContext used after on_tap returned still edited the message (case token-rewritten-restored)
 E       assert [('edit_messa...children=2>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'late', 'embed': <discord.embeds.Embed object at 0x7f7050fc56c0>, 'view': <PanelCloneView timeout=None children=2>})
+E         Left contains one more item: ('edit_message', {'content': 'late', 'embed': <discord.embeds.Embed object at 0x7f3b890adb40>, 'view': <PanelCloneView timeout=None children=2>})
 E         Use -v to get more diff
 
-tests/test_tap_context.py:1425: AssertionError
+tests/test_tap_context.py:1531: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:09:29 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _______ test_h9_tap_context_after_the_callback_is_closed[token-deleted] ________
 
     @pytest.mark.usefixtures("_h9_case")
@@ -239,16 +239,16 @@ E
 E         Left contains 2 more items, first extra item: ('send_message', {'content': 'Sorry — something went wrong.', 'ephemeral': True})
 E         Use -v to get more diff
 
-tests/test_tap_context.py:1425: AssertionError
+tests/test_tap_context.py:1531: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
-2026-12-03 20:40:55 [error    ] panel view on_error backstop   custom_id=gx:s:1
+2026-12-03 22:09:29 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:09:29 [error    ] panel view on_error backstop   custom_id=gx:s:1
 Traceback (most recent call last):
   File "/tmp/ha1-MP32/.venv/lib/python3.13/site-packages/discord/ui/view.py", line 598, in _scheduled_task
     await item.callback(interaction)
-  File "/tmp/ha1-MP32/yahir_reusable_bot/discord/slots.py", line 425, in callback
+  File "/tmp/ha1-MP32/yahir_reusable_bot/discord/slots.py", line 447, in callback
     await _run_tap(self._on_tap, tap, self._index)
-  File "/tmp/ha1-MP32/yahir_reusable_bot/discord/slots.py", line 391, in _run_tap
+  File "/tmp/ha1-MP32/yahir_reusable_bot/discord/slots.py", line 413, in _run_tap
     _TAP_STATE.pop(tap._token, None)
                    ^^^^^^^^^^
 AttributeError: 'yahir_reusable_bot.discord.slots.TapContext' object has no attribute '_token'
@@ -256,11 +256,6 @@ AttributeError: 'yahir_reusable_bot.discord.slots.TapContext' object has no attr
 FAILED tests/test_tap_context.py::test_h9_tap_context_after_the_callback_is_closed[token-rewritten-unhashable]
 FAILED tests/test_tap_context.py::test_h9_tap_context_after_the_callback_is_closed[token-rewritten-restored]
 FAILED tests/test_tap_context.py::test_h9_tap_context_after_the_callback_is_closed[token-deleted]
-3 failed, 1 passed, 156 deselected in 0.64s
+3 failed, 1 passed, 160 deselected in 0.77s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP32
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP32
-Installed 31 packages in 289ms
 exit: 1

@@ -4,8 +4,8 @@ FFFFFF                                                                   [100%]
 _____________________ test_j12_fresh_fails_closed[timeout] _____________________
 
 param = 'timeout'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fbfce2e9550>, <test_registration_proof.LoopThread object at 0x7fbfcf2a7380>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbfce0ecfc0>
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f7724f69a90>, <test_registration_proof.LoopThread object at 0x7f77264557f0>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7724fadba0>
 
     @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
     def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
@@ -35,8 +35,8 @@ WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be 
 _____________________ test_j12_fresh_fails_closed[stopped] _____________________
 
 param = 'stopped'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fbfce29b610>, <test_registration_proof.LoopThread object at 0x7fbfcf30ce10>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbfce0ec3e0>
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f7724fbfd90>, <test_registration_proof.LoopThread object at 0x7f772638f4d0>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7724facd60>
 
     @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
     def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
@@ -63,8 +63,8 @@ tests/test_registration_proof.py:44: Failed
 _____________________ test_j12_fresh_fails_closed[raises] ______________________
 
 param = 'raises'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fbfce15c910>, <test_registration_proof.LoopThread object at 0x7fbfcf30d090>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbfce100170>
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f7725105090>, <test_registration_proof.LoopThread object at 0x7f772638f750>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7724fe29f0>
 
     @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
     def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
@@ -91,8 +91,8 @@ tests/test_registration_proof.py:44: Failed
 ___________________ test_j12_fresh_fails_closed[body-raises] ___________________
 
 param = 'body-raises'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fbfce0ee8b0>, <test_registration_proof.LoopThread object at 0x7fbfce0edcd0>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbfce2aa360>
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f7724faf360>, <test_registration_proof.LoopThread object at 0x7f7724fae780>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f77250f8e20>
 
     @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
     def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
@@ -119,8 +119,8 @@ tests/test_registration_proof.py:44: Failed
 ____________________ test_j12_fresh_fails_closed[str-names] ____________________
 
 param = 'str-names'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fbfce0ef820>, <test_registration_proof.LoopThread object at 0x7fbfce0edf30>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbfce2aa9c0>
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f77250c83e0>, <test_registration_proof.LoopThread object at 0x7f7724fae9e0>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f77250f9480>
 
     @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
     def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
@@ -147,8 +147,8 @@ tests/test_registration_proof.py:44: Failed
 ___________________ test_j12_fresh_fails_closed[str-sorted] ____________________
 
 param = 'str-sorted'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fbfce103530>, <test_registration_proof.LoopThread object at 0x7fbfce102b10>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbfce189d50>
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f7724f36210>, <test_registration_proof.LoopThread object at 0x7f7724f357f0>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7724fb7c50>
 
     @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
     def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
@@ -179,6 +179,6 @@ FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[raises]
 FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[body-raises]
 FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[str-names]
 FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[str-sorted]
-6 failed, 18 deselected in 0.21s
+6 failed, 19 deselected in 0.93s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

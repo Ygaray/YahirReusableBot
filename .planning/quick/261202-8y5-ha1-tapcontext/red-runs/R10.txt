@@ -302,6 +302,6 @@ FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[self-cau
 FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[int-arg-over-limit]
 FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[globals-check-raises]
 FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[globals-check-records]
-10 failed, 150 deselected in 0.45s
+10 failed, 154 deselected in 1.11s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

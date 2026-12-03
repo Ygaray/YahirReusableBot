@@ -44,12 +44,12 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:646: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
-2026-12-03 20:39:52 [error    ] panel view on_error backstop   custom_id=gx:s:1
+2026-12-03 22:08:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:21 [error    ] panel view on_error backstop   custom_id=gx:s:1
 Traceback (most recent call last):
   File "/tmp/ha1-MP7/.venv/lib/python3.13/site-packages/discord/ui/view.py", line 598, in _scheduled_task
     await item.callback(interaction)
-  File "/tmp/ha1-MP7/yahir_reusable_bot/discord/slots.py", line 427, in callback
+  File "/tmp/ha1-MP7/yahir_reusable_bot/discord/slots.py", line 449, in callback
     await self._on_tap(tap, self._index)
   File "/tmp/ha1-MP7/tests/test_tap_context.py", line 628, in on_tap
     raise ValueError("synthetic app failure")
@@ -100,12 +100,12 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:646: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:39:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
-2026-12-03 20:39:52 [error    ] panel view on_error backstop   custom_id=gx:s:1
+2026-12-03 22:08:21 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:21 [error    ] panel view on_error backstop   custom_id=gx:s:1
 Traceback (most recent call last):
   File "/tmp/ha1-MP7/.venv/lib/python3.13/site-packages/discord/ui/view.py", line 598, in _scheduled_task
     await item.callback(interaction)
-  File "/tmp/ha1-MP7/yahir_reusable_bot/discord/slots.py", line 427, in callback
+  File "/tmp/ha1-MP7/yahir_reusable_bot/discord/slots.py", line 449, in callback
     await self._on_tap(tap, self._index)
   File "/tmp/ha1-MP7/tests/test_tap_context.py", line 628, in on_tap
     raise ValueError("synthetic app failure")
@@ -113,11 +113,6 @@ ValueError: synthetic app failure
 =========================== short test summary info ============================
 FAILED tests/test_tap_context.py::test_r7_exception_leaving_on_tap[on-tap-raises]
 FAILED tests/test_tap_context.py::test_r7_exception_leaving_on_tap[log-raises]
-2 failed, 158 deselected in 0.66s
+2 failed, 162 deselected in 0.77s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP7
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP7
-Installed 31 packages in 228ms
 exit: 1

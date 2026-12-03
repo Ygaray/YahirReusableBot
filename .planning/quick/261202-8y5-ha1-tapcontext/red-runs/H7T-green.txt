@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k "test_h7_a_build_outside_the_tap_render_is_canonical or test_h7_canonical_mode_builds_all_slots_without_labels"
+.....                                                                    [100%]
+5 passed, 159 deselected in 0.23s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

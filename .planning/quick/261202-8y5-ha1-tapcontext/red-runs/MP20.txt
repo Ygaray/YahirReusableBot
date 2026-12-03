@@ -123,7 +123,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:977: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:25 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 22:08:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -249,7 +249,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:977: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:25 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 22:08:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 ______________ test_r10_kit_inputs_on_the_tap_render[labels-map] _______________
 
 param = 'labels-map'
@@ -372,7 +372,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:977: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:25 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 22:08:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 _______________ test_r10_kit_inputs_on_the_tap_render[emoji-map] _______________
 
 param = 'emoji-map'
@@ -495,7 +495,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:977: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:25 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 22:08:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 _______________ test_r10_kit_inputs_on_the_tap_render[rows-map] ________________
 
 param = 'rows-map'
@@ -618,7 +618,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:977: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:25 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 22:08:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 ______________ test_r10_kit_inputs_on_the_tap_render[contributor] ______________
 
 param = 'contributor'
@@ -741,7 +741,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:977: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:25 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 22:08:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 __________ test_r10_kit_inputs_on_the_tap_render[int-arg-over-limit] ___________
 
 param = 'int-arg-over-limit'
@@ -864,7 +864,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:977: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:25 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 22:08:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 _________ test_r10_kit_inputs_on_the_tap_render[globals-check-raises] __________
 
 param = 'globals-check-raises'
@@ -987,7 +987,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:977: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:25 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 22:08:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 _________ test_r10_kit_inputs_on_the_tap_render[globals-check-records] _________
 
 param = 'globals-check-records'
@@ -1110,7 +1110,7 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:977: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:25 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 22:08:55 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 =========================== short test summary info ============================
 FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[registry]
 FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[command-names]
@@ -1121,11 +1121,6 @@ FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[contribu
 FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[int-arg-over-limit]
 FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[globals-check-raises]
 FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[globals-check-records]
-9 failed, 1 passed, 150 deselected in 0.82s
+9 failed, 1 passed, 154 deselected in 0.97s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP20
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP20
-Installed 31 packages in 346ms
 exit: 1

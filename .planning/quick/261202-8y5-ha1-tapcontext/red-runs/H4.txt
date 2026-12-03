@@ -542,6 +542,6 @@ FAILED tests/test_tap_context.py::test_h4_failures_become_one_text_only_tap_erro
 FAILED tests/test_tap_context.py::test_h4_failures_become_one_text_only_tap_error[ack_embedkey-refused]
 FAILED tests/test_tap_context.py::test_h4_failures_become_one_text_only_tap_error[ack_embedvalue-refused]
 FAILED tests/test_tap_context.py::test_h4_failures_become_one_text_only_tap_error[ack_embeddepth-refused]
-20 failed, 140 deselected in 0.90s
+20 failed, 144 deselected in 1.43s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

@@ -129,11 +129,11 @@ param = 'describe-int-over-limit'
         )
 E       AssertionError: R9: the failure app code caught is not exactly TapError: ['ValueError']
 E       assert ([ValueError('Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit')] and False)
-E        +  where False = all(<generator object test_r9_app_object_methods_on_the_tap_path.<locals>.<genexpr> at 0x7f584e69a7a0>)
+E        +  where False = all(<generator object test_r9_app_object_methods_on_the_tap_path.<locals>.<genexpr> at 0x7fa13576eb20>)
 
 tests/test_tap_context.py:815: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:41:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:09:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r10_kit_inputs_on_the_tap_render[int-arg-over-limit] ___________
 
 param = 'int-arg-over-limit'
@@ -254,15 +254,10 @@ E         Use -v to get more diff
 
 tests/test_tap_context.py:975: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:41:00 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 22:09:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 =========================== short test summary info ============================
 FAILED tests/test_tap_context.py::test_r9_app_object_methods_on_the_tap_path[describe-int-over-limit]
 FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[int-arg-over-limit]
-2 failed, 15 passed, 143 deselected in 0.75s
+2 failed, 15 passed, 147 deselected in 0.85s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP34
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP34
-Installed 31 packages in 381ms
 exit: 1

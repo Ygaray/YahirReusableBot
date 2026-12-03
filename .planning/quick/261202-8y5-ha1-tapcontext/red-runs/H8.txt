@@ -13,7 +13,7 @@ param = 'plain-view'
 >       sk = _slots()
              ^^^^^^^^
 
-tests/test_tap_context.py:1287: 
+tests/test_tap_context.py:1393: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
     def _slots() -> Any:
@@ -38,7 +38,7 @@ param = 'message-none'
 >       sk = _slots()
              ^^^^^^^^
 
-tests/test_tap_context.py:1287: 
+tests/test_tap_context.py:1393: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
     def _slots() -> Any:
@@ -63,7 +63,7 @@ param = 'user-none'
 >       sk = _slots()
              ^^^^^^^^
 
-tests/test_tap_context.py:1287: 
+tests/test_tap_context.py:1393: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
     def _slots() -> Any:
@@ -80,6 +80,6 @@ tests/test_tap_context.py:359: Failed
 FAILED tests/test_tap_context.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[plain-view]
 FAILED tests/test_tap_context.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[message-none]
 FAILED tests/test_tap_context.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[user-none]
-3 failed, 157 deselected in 0.29s
+3 failed, 161 deselected in 0.69s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

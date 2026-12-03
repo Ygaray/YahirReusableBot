@@ -3,7 +3,7 @@ F                                                                        [100%]
 =================================== FAILURES ===================================
 _____________________ test_j10_fresh_sees_a_later_mutation _____________________
 
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f9ba342d550>, <test_registration_proof.LoopThread object at 0x7f9ba4617380>, <PanelKit timeout=None children=1>)
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fd17135da90>, <test_registration_proof.LoopThread object at 0x7fd1727d17f0>, <PanelKit timeout=None children=1>)
 
     def test_j10_fresh_sees_a_later_mutation(bot: Any) -> None:
 >       _reg()
@@ -26,6 +26,6 @@ WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED tests/test_registration_proof.py::test_j10_fresh_sees_a_later_mutation
-1 failed, 23 deselected in 0.16s
+1 failed, 24 deselected in 0.66s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

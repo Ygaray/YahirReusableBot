@@ -4,8 +4,8 @@ FF                                                                       [100%]
 _____________ test_j11_fresh_reads_on_the_bot_loop[worker-thread] ______________
 
 param = 'worker-thread'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f0630f1d550>, <test_registration_proof.LoopThread object at 0x7f0631f37380>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0630f20fc0>
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fc5d5655a90>, <test_registration_proof.LoopThread object at 0x7fc5d6ad57f0>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc5d56c1ba0>
 
     @pytest.mark.parametrize("param", ["worker-thread", "loop-thread"])
     def test_j11_fresh_reads_on_the_bot_loop(param: str, bot: Any, monkeypatch: Any) -> None:
@@ -31,8 +31,8 @@ WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be 
 ______________ test_j11_fresh_reads_on_the_bot_loop[loop-thread] _______________
 
 param = 'loop-thread'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f0630ecf610>, <test_registration_proof.LoopThread object at 0x7f0631f9ce10>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0630f203e0>
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fc5d5703d90>, <test_registration_proof.LoopThread object at 0x7fc5d6a1f4d0>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc5d56c0d60>
 
     @pytest.mark.parametrize("param", ["worker-thread", "loop-thread"])
     def test_j11_fresh_reads_on_the_bot_loop(param: str, bot: Any, monkeypatch: Any) -> None:
@@ -55,6 +55,6 @@ tests/test_registration_proof.py:44: Failed
 =========================== short test summary info ============================
 FAILED tests/test_registration_proof.py::test_j11_fresh_reads_on_the_bot_loop[worker-thread]
 FAILED tests/test_registration_proof.py::test_j11_fresh_reads_on_the_bot_loop[loop-thread]
-2 failed, 22 deselected in 0.17s
+2 failed, 23 deselected in 0.63s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

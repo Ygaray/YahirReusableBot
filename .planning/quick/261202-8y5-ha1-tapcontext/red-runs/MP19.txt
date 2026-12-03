@@ -42,12 +42,12 @@ shape = 'wrong-length'
 E       AssertionError: H5: the labels result wrong-length was not refused by its rule before any edit: calls=['edit_message'] errors=[]
 E       assert ([('edit_messa...children=1>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f458edd25f0>, 'view': <PanelCloneView timeout=None children=1>})
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f7a8fb58ca0>, 'view': <PanelCloneView timeout=None children=1>})
 E         Use -v to get more diff)
 
 tests/test_tap_context.py:1126: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:22 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _______________________ test_h5_labels_shape[not-a-list] _______________________
 
 shape = 'not-a-list'
@@ -94,8 +94,8 @@ E        +  where 1 = len(['TapContext.ack failed: TypeError: slot_contributor: 
 
 tests/test_tap_context.py:1126: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:22 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
-2026-12-03 20:40:22 [warning  ] slot labels raised             detail=9 error=TypeError
+2026-12-03 22:08:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:52 [warning  ] slot labels raised             detail=9 error=TypeError
 ____________________ test_h5_labels_shape[entry-not-tuple] _____________________
 
 shape = 'entry-not-tuple'
@@ -137,12 +137,12 @@ shape = 'entry-not-tuple'
 E       AssertionError: H5: the labels result entry-not-tuple was not refused by its rule before any edit: calls=['edit_message'] errors=[]
 E       assert ([('edit_messa...children=1>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f458ed44310>, 'view': <PanelCloneView timeout=None children=1>})
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f7a8ef53c70>, 'view': <PanelCloneView timeout=None children=1>})
 E         Use -v to get more diff)
 
 tests/test_tap_context.py:1126: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:22 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ____________________ test_h5_labels_shape[primary-not-bool] ____________________
 
 shape = 'primary-not-bool'
@@ -184,12 +184,12 @@ shape = 'primary-not-bool'
 E       AssertionError: H5: the labels result primary-not-bool was not refused by its rule before any edit: calls=['edit_message'] errors=[]
 E       assert ([('edit_messa...children=1>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f458ed47b50>, 'view': <PanelCloneView timeout=None children=1>})
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f7a8eb04dc0>, 'view': <PanelCloneView timeout=None children=1>})
 E         Use -v to get more diff)
 
 tests/test_tap_context.py:1126: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:22 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ______________________ test_h5_labels_shape[empty-label] _______________________
 
 shape = 'empty-label'
@@ -231,12 +231,12 @@ shape = 'empty-label'
 E       AssertionError: H5: the labels result empty-label was not refused by its rule before any edit: calls=['edit_message'] errors=[]
 E       assert ([('edit_messa...children=1>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f458ed47f40>, 'view': <PanelCloneView timeout=None children=1>})
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f7a8eb049d0>, 'view': <PanelCloneView timeout=None children=1>})
 E         Use -v to get more diff)
 
 tests/test_tap_context.py:1126: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:22 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _____________________ test_h5_labels_shape[label-over-80] ______________________
 
 shape = 'label-over-80'
@@ -278,12 +278,12 @@ shape = 'label-over-80'
 E       AssertionError: H5: the labels result label-over-80 was not refused by its rule before any edit: calls=['edit_message'] errors=[]
 E       assert ([('edit_messa...children=1>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f458e8d4310>, 'view': <PanelCloneView timeout=None children=1>})
+E         Left contains one more item: ('edit_message', {'content': 'x', 'embed': <discord.embeds.Embed object at 0x7f7a8eb04430>, 'view': <PanelCloneView timeout=None children=1>})
 E         Use -v to get more diff)
 
 tests/test_tap_context.py:1126: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:22 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 22:08:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED tests/test_tap_context.py::test_h5_labels_shape[wrong-length] - Assert...
 FAILED tests/test_tap_context.py::test_h5_labels_shape[not-a-list] - Assertio...
@@ -291,11 +291,6 @@ FAILED tests/test_tap_context.py::test_h5_labels_shape[entry-not-tuple] - Ass...
 FAILED tests/test_tap_context.py::test_h5_labels_shape[primary-not-bool] - As...
 FAILED tests/test_tap_context.py::test_h5_labels_shape[empty-label] - Asserti...
 FAILED tests/test_tap_context.py::test_h5_labels_shape[label-over-80] - Asser...
-6 failed, 1 passed, 153 deselected in 0.73s
+6 failed, 1 passed, 157 deselected in 0.74s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP19
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP19
-Installed 31 packages in 372ms
 exit: 1

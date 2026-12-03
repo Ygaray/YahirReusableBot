@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_registration_proof.py -k "test_j14_entries_are_sorted_by_name_within_each_kind"
+.                                                                        [100%]
+1 passed, 24 deselected in 0.17s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

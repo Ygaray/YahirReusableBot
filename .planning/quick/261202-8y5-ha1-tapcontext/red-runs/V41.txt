@@ -1,5 +1,5 @@
 $ uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_every_bind_site_is_a_direct_bindable_call
 .                                                                        [100%]
-1 passed, 70 deselected in 0.07s
+1 passed, 70 deselected in 0.10s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 0

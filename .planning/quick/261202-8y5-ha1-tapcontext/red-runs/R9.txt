@@ -184,6 +184,6 @@ FAILED tests/test_tap_context.py::test_r9_app_object_methods_on_the_tap_path[lab
 FAILED tests/test_tap_context.py::test_r9_app_object_methods_on_the_tap_path[exception-str-raises]
 FAILED tests/test_tap_context.py::test_r9_app_object_methods_on_the_tap_path[describe-int-over-limit]
 FAILED tests/test_tap_context.py::test_r9_app_object_methods_on_the_tap_path[name-str-subclass]
-7 failed, 153 deselected in 0.38s
+7 failed, 157 deselected in 1.24s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

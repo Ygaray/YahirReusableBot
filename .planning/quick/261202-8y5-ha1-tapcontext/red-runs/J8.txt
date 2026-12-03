@@ -23,6 +23,6 @@ E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord
 tests/test_registration_proof.py:44: Failed
 =========================== short test summary info ============================
 FAILED tests/test_registration_proof.py::test_j8_missing_listener - Failed: M...
-1 failed, 23 deselected in 0.16s
+1 failed, 24 deselected in 0.68s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

@@ -4,8 +4,8 @@ F.                                                                       [100%]
 _____________ test_j11_fresh_reads_on_the_bot_loop[worker-thread] ______________
 
 param = 'worker-thread'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f6bbef097f0>, <test_registration_proof.LoopThread object at 0x7f6bc02457f0>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6bbee36060>
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fa44c96dbe0>, <test_registration_proof.LoopThread object at 0x7fa44dda97f0>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa44c9a62c0>
 
     @pytest.mark.parametrize("param", ["worker-thread", "loop-thread"])
     def test_j11_fresh_reads_on_the_bot_loop(param: str, bot: Any, monkeypatch: Any) -> None:
@@ -33,10 +33,10 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6bbee36060>
             assert out == [[]], f"J11: fresh=True from a worker thread: {out!r}"
 >           assert seen == [lt.ident], (
                 f"J11: the proof read client state on a thread other than the bot loop's: ran on {seen!r}, loop {lt.ident!r}")
-E           AssertionError: J11: the proof read client state on a thread other than the bot loop's: ran on [140100731307712], loop 140100739700416
-E           assert [140100731307712] == [140100739700416]
+E           AssertionError: J11: the proof read client state on a thread other than the bot loop's: ran on [140343626598080], loop 140343634990784
+E           assert [140343626598080] == [140343634990784]
 E             
-E             At index 0 diff: 140100731307712 != 140100739700416
+E             At index 0 diff: 140343626598080 != 140343634990784
 E             Use -v to get more diff
 
 tests/test_registration_proof.py:356: AssertionError
@@ -44,14 +44,9 @@ tests/test_registration_proof.py:356: AssertionError
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:39 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 22:09:12 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED tests/test_registration_proof.py::test_j11_fresh_reads_on_the_bot_loop[worker-thread]
-1 failed, 1 passed, 22 deselected in 0.63s
+1 failed, 1 passed, 23 deselected in 0.61s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP26
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP26
-Installed 31 packages in 346ms
 exit: 1

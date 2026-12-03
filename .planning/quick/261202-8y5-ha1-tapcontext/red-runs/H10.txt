@@ -209,6 +209,6 @@ FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_argument
 FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[custom-id-over-100]
 FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[labels-not-callable]
 FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[on-tap-sync]
-9 failed, 151 deselected in 0.42s
+9 failed, 155 deselected in 0.95s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

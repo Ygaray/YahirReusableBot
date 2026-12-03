@@ -4,8 +4,8 @@ F.....                                                                   [100%]
 _____________________ test_j12_fresh_fails_closed[timeout] _____________________
 
 param = 'timeout'
-bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f39930857f0>, <test_registration_proof.LoopThread object at 0x7f399440d7f0>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f399309a060>
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f7ca6d59be0>, <test_registration_proof.LoopThread object at 0x7f7ca81557f0>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7ca6dc62c0>
 
     @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
     def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
@@ -62,14 +62,9 @@ tests/test_registration_proof.py:476: AssertionError
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 20:40:41 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 22:09:15 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[timeout]
-1 failed, 5 passed, 18 deselected in 1.35s
+1 failed, 5 passed, 19 deselected in 1.50s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
-Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
-Creating virtual environment at: .venv
-   Building yahir-reusable-bot @ file:///tmp/ha1-MP27
-      Built yahir-reusable-bot @ file:///tmp/ha1-MP27
-Installed 31 packages in 324ms
 exit: 1
