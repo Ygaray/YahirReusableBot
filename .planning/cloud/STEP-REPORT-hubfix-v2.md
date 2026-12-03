@@ -1828,10 +1828,10 @@ property, second-run check gone"), then matched (11/685, same ids, 696 collected
 | `uv run python scripts/pyright_baseline.py` | 13 this run vs 12 baseline, 1 NEW = the known channels/reporting.py reportArgumentType; unchanged |
 | `uv run pytest tests/test_import_hygiene.py` | 10 passed |
 | plan seal | 261202-1na-PLAN.md not touched |
-| gitleaks `detect --source . --log-opts=9e615d73..HEAD` | see the line below (run before the push) |
+| gitleaks `detect --source . --log-opts=9e615d73..HEAD` | exit 0, `2 commits scanned`, `no leaks found` (at cca68b9); re-run before the push over 3 commits, same result |
 
 ### New head
-The head of `cloud/hub-fix-fr069-070-v2-build` after this report commit is the new v0.4.0 candidate (library
+The head of `cloud/hub-fix-fr069-070-v2-build` after this report commit (the commit after cca68b9, which this line records) is the new v0.4.0 candidate (library
 identical to 0583213/9e615d73; only tests, saved runs, selftest.sh and docs changed). NOT tagged, version not bumped;
 tag, public repo and consumer repins stay the owner's steps (ECOSYSTEM §3).
 
@@ -1854,5 +1854,5 @@ excluded): 0 hits.
 0 owner-level questions (no QUESTIONS-build.md written).
 
 ### Wall time and tokens
-- Start 18:11Z (gitleaks first), runs and gates done ~18:40Z, report and push ~18:45Z: about 35 min.
+- Start 18:11Z (gitleaks first), runs and gates done ~18:22Z, report and push ~18:25Z: about 15 min of work plus run time (~25 min end to end).
 - No subagents were spawned; the orchestrator's own token count is not visible.
