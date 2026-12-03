@@ -1050,8 +1050,19 @@ def test_clone_owner_is_fixed_on_every_write_route(route: str) -> None:
             write(clone, other)
         except Exception as exc:  # recorded, asserted below
             outcome = type(exc).__name__
+        dispatched: list[asyncio.Task[None]] = []
+        add_task = store.add_task
+
+        def _keep(task: asyncio.Task[None]) -> None:
+            dispatched.append(task)
+            add_task(task)
+
+        store.add_task = _keep
         store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
         await _drain()
+        for task in dispatched:  # retrieve a tap that failed closed (no unretrieved-task log)
+            if task.done() and not task.cancelled():
+                task.exception()
         state.update(panel=panel, clone=clone)
         if kind == "dict":
             try:
