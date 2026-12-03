@@ -14,6 +14,11 @@ plumbing an app wires its own cosmetics + ``render`` into:
   a cooperative mixin), every check also requires the exact class, and the hub binds only clones.
 - :class:`BotThread` + :func:`build_client` — the gateway thread+own-loop + persistent-view
   registration + the create-before-delete summon orchestration.
+- :func:`slot_contributor` + :class:`TapContext` + :class:`TapError` — operator-gated slot buttons; on_tap
+  gets a ``TapContext`` that hands app code no discord.py object, and every failure is one text-only
+  ``TapError`` (HA-1).
+- :func:`registration_proof` + :meth:`BotThread.registration_mismatches` — what build_client did not install
+  (or installed and is now gone or changed), as text, compared for equality with its record (HA-2).
 
 Every name re-exported here is generic adapter vocabulary; the module names no app domain
 concept and bakes no marker literal of its own — the app supplies those at its composition
@@ -24,13 +29,19 @@ from __future__ import annotations
 
 from yahir_reusable_bot.discord.gateway import BotThread, build_client, summon_panel
 from yahir_reusable_bot.discord.panelkit import PanelCloneView, PanelKit
+from yahir_reusable_bot.discord.registration import registration_proof
 from yahir_reusable_bot.discord.selection import SelectedContext
+from yahir_reusable_bot.discord.slots import TapContext, TapError, slot_contributor
 
 __all__ = [
     "BotThread",
     "build_client",
     "PanelCloneView",
     "PanelKit",
+    "registration_proof",
     "SelectedContext",
+    "slot_contributor",
     "summon_panel",
+    "TapContext",
+    "TapError",
 ]

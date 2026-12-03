@@ -214,6 +214,10 @@ def test_module_imports_with_app_blocked():
     ``yahir_reusable_bot`` so other tests re-import cleanly.
     """
     blocker = _AppBlocker()
+    # Restore the modules other tests already imported once the purge ran (quick 261202-8y5): a test that imports a
+    # hub module lazily in its body must get the SAME module objects (and so the same classes, compared by exact
+    # type) as the names it imported at collection time.
+    loaded = {k: v for k, v in sys.modules.items() if k.startswith(MODULE)}
     sys.meta_path.insert(0, blocker)
     try:
         pkg = importlib.import_module(MODULE)
@@ -223,6 +227,7 @@ def test_module_imports_with_app_blocked():
         sys.meta_path.remove(blocker)
         for key in [k for k in sys.modules if k.startswith(MODULE)]:
             del sys.modules[key]
+        sys.modules.update(loaded)
 
 
 def test_selfproof_isolated_import_catches_app_import():

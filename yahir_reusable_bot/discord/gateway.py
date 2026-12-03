@@ -44,6 +44,7 @@ import discord
 import structlog
 
 from yahir_reusable_bot.discord.panelkit import PanelKit, _bindable, _require_panelkit
+from yahir_reusable_bot.discord.registration import _keep_proof, _mismatches, _record_installed
 
 __all__ = [
     "BotThread",
@@ -180,6 +181,7 @@ def build_client(
             "persistent view registered",
             custom_ids=[getattr(c, "custom_id", None) for c in clone.children],
         )
+        _keep_proof(client)  # HA-2: the setup_hook result, kept for BotThread.registration_mismatches()
 
     @client.event
     async def on_ready() -> None:
@@ -211,6 +213,7 @@ def build_client(
     async def on_message(message: discord.Message) -> None:
         await _dispatch_message(message)
 
+    _record_installed(client, view)  # HA-2: what build_client installed, recorded as it returns
     return client
 
 
@@ -456,6 +459,20 @@ class BotThread:
         that policy decision belongs to the consumer (D-21).
         """
         return self._death_reason
+
+    def registration_mismatches(self, *, fresh: bool = False, timeout: float = 2.0) -> list[str] | None:
+        """What ``build_client`` did not install, or installed and is now gone or changed (HA-2, D-71).
+
+        - ``None`` before ``setup_hook`` kept a result (or for a client ``build_client`` did not build, or one whose
+          ``setup_hook`` the app replaced, or a ``setup_hook`` v2's checks refused).
+        - ``fresh=False`` (the default): a COPY of the result ``setup_hook`` kept as its last step (``[]`` = clean,
+          else one text entry per mismatch).
+        - ``fresh=True``: the proof re-run ON the bot loop (never on the caller's thread), waiting at most
+          ``timeout`` seconds; ``None`` before ``setup_hook`` as above. Only ``fresh is True`` re-runs it.
+        - Fail closed: a timeout, a stopped loop, a bad ``timeout`` or a proof that raised is ONE
+          ``proof unavailable: ...`` entry, never ``[]``. It never raises.
+        """
+        return _mismatches(self._client, self._loop, fresh, timeout)
 
     def stop(self, timeout: float = 5.0) -> None:
         """Stop the bot: schedule ``client.close()`` cross-thread, then join.
