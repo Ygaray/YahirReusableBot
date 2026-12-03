@@ -1539,3 +1539,5 @@ no host path.
 gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x64) first; its sha256 matched
 `gitleaks_8.30.1_checksums.txt`, and `gitleaks version` printed 8.30.1. `gitleaks detect --source .
 --log-opts=9ecfb11..HEAD` runs before the push; result below.
+Result: `gitleaks detect --source . --log-opts=9ecfb11..HEAD` at 30d328b: 2 commits scanned, no leaks found (exit 0);
+re-run over 9ecfb11..HEAD after this report-only commit before the fast-forward push.
