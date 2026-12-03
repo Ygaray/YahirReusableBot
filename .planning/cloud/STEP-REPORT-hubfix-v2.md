@@ -1,4 +1,4 @@
-RESULT: DONE
+RESULT: PARTIAL (review r2 fold: all 11 items folded; round 11 checker 0 BLOCKER, 1 WARNING (R11-01), 5 INFO; plan NOT re-sealed, seal not forced)
 
 # Step report — hub fix FR-069/FR-070 v2 (final PanelKit, redesign-lite), quick 261202-1na
 
@@ -1365,3 +1365,95 @@ gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x6
 `gitleaks detect --source . --log-opts=15d2c84..HEAD` ran before each push: c2fe1c0 had no leaks (pushed as a
 fast-forward).
 Result: no leaks found over 15d2c84..HEAD (c2fe1c0 and the round 10 report/seal commit). Push: fast-forward of `cloud/hub-fix-fr069-070-v2` only; no other branch (the inputs branch is not pushed), no tag, no PR, no merge. Next step (owner-gated): execute the sealed plan (estimated 10.25-13 h); R9-01/R9-02 and R10-01/R10-02 are optional INFO advisories.
+
+## Review r2 fold
+
+One planner revision for the 11 lead-approved follow-ups of plan review round 2 (codex RV-003419, claude RV-003423,
+both PASS at 7ef5eb1), then one fresh plan-checker round (round 11). Planning docs, scripts and probes only:
+`git diff 7ef5eb1..HEAD` on `yahir_reusable_bot/` and `tests/` is empty. Branch `cloud/hub-fix-fr069-070-v2`,
+fast-forward from 7ef5eb1: 3f2a321 (the fold + both verdicts saved verbatim under `review-r2/`; pushed after a clean
+gitleaks), then the commit carrying this report, PLAN-CHECK.md round 11 and PLAN-CHECK-r11.md. yahir-rig b3de07a
+read-only (only docs/triage/precheck-redruns.py). yahir-gsd origin/personal 53c2638, `npm ci` + `npm run build:lib`
+local only. D-2815 (exact types) stands.
+
+### Result
+**PARTIAL.** All 11 items are folded and the checker confirmed each one closed as scoped. The round 11 checker (opus,
+fresh) returned **ISSUES FOUND: 0 BLOCKER, 1 WARNING, 5 INFO**, so the seal was NOT forced. R11-01 (WARNING) is a
+consequence of this fold's own Task 1 (e) wording (the door rule's reported line) leaving four count/pass predictions
+stale (R42, R43, R49, Lesson 1); no gate fails because the markers still match. Open items are recorded in
+PLAN-CHECK.md (round 11) and PLAN-CHECK-r11.md.
+
+### Finding -> where it is held (plan 3f2a321)
+| Finding | Where | Red run |
+|---|---|---|
+| RV-003423/F1 | MP4c marker narrowed to `R12b[panel@summon]` (l.392); new R12b target `owner@registration` (l.364); new anchor A-47 (l.574, mandated `_refuse_shadows(owner)  # owner@registration (R12b, MP20)`); new MP20 (l.410) | R12b[owner@registration] on e1513f5: 62/68 params red `DID NOT RAISE TypeError`, the 6 gate names green as predicted; MP20 stand-in 68 failed, check 0; control not red |
+| RV-003423/F2 | R54 (l.382) and Task 1 (b') match the shared tail `a PanelKit \(the operator-gated panel view\); got _` at both doors | the 6 PanelKit door params still red ("refused for another reason"; e1513f5 text reads "with its own operator gate") |
+| RV-003423/F6 | MP7 predicts/lists `R6[setup_hook-plain-view] R6[summon-plain-view] R42` (l.395); MP18 per class `R56[PanelKit-vars-write] R56[PanelCloneView-vars-write]` (l.408); door rule reports the line of `_bindable`'s owner-argument assignment (Task 1 (e) l.278, R49 l.378); "nothing broader" counts `type: ignore\|pyright:` over the three library files (l.289) | wording/markers only (see R11-01) |
+| RV-003419/F1 = RV-003423/F6 (3rd bullet) | new R58 (l.385, anchor T-54): exact clone, owner forced to a non-chaining PanelKit subclass, registered -> refused; new MP21 (l.411) reverts only A-37 to `isinstance`, marker R58; truth 1, How-skipped l.905, A-37 note | R58 on e1513f5: `owner-mixin at registration: registered`; MP21 stand-in 1 failed (R58), check 0 |
+| RV-003423/F3(b) | change 13 (l.498), Task 3, new EXTENSION-GUIDE line X-17 (l.678): contributors run again at each door | docs only |
+| RV-003419/F3 = RV-003423/F5 | How-skipped route g (l.914): INTO an exact class is Out of model 5/9; l.905 qualifier includes the registration point; R5 test renamed `test_a_cooperative_subclass_definition_is_refused` (l.357, R29, T-42 l.638, Mandated signature); effort basis 54 R saves + 26 MP worktrees = 80 (l.951+) | wording only |
+| RV-003423/F3(a) (D-2827) | ONE check, last statement of `_assert_registrable`: a view with no stop future (`_BaseView__stopped`) is refused with an identity-free ValueError naming the fix (re-render with `self.view.owner.build_render_view()` or build on the running loop); nothing filed. Mandated lines + anchors A-48..A-50 (l.575-577); Design l.116, truth 8, threat model, stays/goes, Task 2, change 13; X-4 now replaced (l.665), new X-16 (l.677), CHANGELOG Breaking C-10 (l.661); new R59 `[add_view / store_view]` (l.386, T-55); new MP22 (l.412) | R59 on e1513f5: `off-loop self-bind via <route>: registered`; MP22 stand-in 2 failed, check 0. Checker confirmed against discord.py 2.7.1: every self-bind route (Client.add_view, send, edit_message, edit_original_response, followups, webhooks) converges on `ViewStore.add_view` -> the hook; no false refusal of on-loop clones |
+| Cluster 3 (D-2840; RV-003419/F2 = RV-003423/F4) | change 16 (l.501) and Task 3: the grep is a convenience; a double it misses fails LOUDLY with TypeError at a door in the repin test run, before the tag. No grep spelling added. New selftest.sh part 5 (9 missed spellings: qualified, spaced, positional, patch.object autospec) | grep finds 0/9, compact control found; 19 passed against the package; door-open plant fails 18; package-check control works |
+
+Revision log entry "review r2 fold" (l.1111); Self-check line updated. New probe files:
+`red-probes/test_review_r2_probe.py`, `red-probes/review-r2-probe-output-e1513f5.txt`,
+`red-probes/review-r2-redrun-sim-e1513f5.txt`.
+
+### Script outputs (fold head 3f2a321; YAHIR_RIG=/home/user/yahir-rig; run by planner, orchestrator and checker)
+| Script | Exit | Key line |
+|---|---|---|
+| anchor-sweep.sh (plan mode) | 0 | `# 153 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)` |
+| anchor-sweep.sh --build (unbuilt head, must FAIL) | 1 | `# 153 sed rows, 110 failing; mode: --build (real files)` (59 new + 51 replaced) |
+| simulated correct build (e1513f5 worktree + 105 Mandated lines over 12 files, 51 replaced OLD lines removed), --build | 0 | `# 153 sed rows, 0 failing` (planner and checker independently; worktrees removed) |
+| change-list.sh | 0 | `# 17 files covered, 0 omission(s)` |
+| selftest.sh (HEAD 3f2a321, orchestrator) | 0 | 53 ok; `# selftest: every planted failure caught, every control clean` |
+| precheck-redruns.py check <plan> --json | 0 | `{"q2": [], "rows": 60, "build": 60}` |
+| redruns.sh check (unbuilt, must FAIL) | 1 | `# 60 red row(s), 21 guard row(s) selected, 81 failing` |
+| redruns.sh / selftest.sh, YAHIR_RIG unset | 2 | fails loudly |
+| review-r2 probe on e1513f5 | 1 | 81 cases: 71 failed, 10 passed (checker: ids identical to the saved output) |
+| R12b/R58/R59 save + check (scratch) | 0 | 0 failing |
+| MP20 / MP21 / MP22 stand-ins | 1 / 1 / 1 | 68 / 1 / 2 failed; control (full prototype) 0 failed, `exit 0: not red` for each |
+| ruff on the new probe | 0 | All checks passed |
+
+### S-489 grep
+`grep -iE 'bypass|rogue|hostile|attack|exploit|malicious'` over the `+` lines of `git diff 7ef5eb1..3f2a321` (leaving
+out `review-r2/`): one hit in the plan, the inherited e1513f5 identifier `test_an_in_place_bypass_makes_the_guard_red`
+on R49's extended row (kept since fold c), plus check-inputs.txt's own line naming the pattern. No hit in the new probe
+files or in selftest.sh. PLAN-CHECK-r11.md names only that same identifier.
+
+### Checker verdict (round 11, **opus**, fresh): ISSUES FOUND
+0 BLOCKER, 1 WARNING, 5 INFO (full text in `PLAN-CHECK-r11.md`; summary in `PLAN-CHECK.md`):
+- **R11-01 WARNING:** Task 1 (e)'s door rule reports the door's `def` line when a door has no `_bindable` assignment
+  (true at e1513f5), adding 2 violations there: R42's "the door half passes", R43/R49's "7 violations" (now 9) and
+  Lesson 1 are stale; "(`panel`)" can read as a fixed name. Markers still match; no gate fails.
+- **R11-02 INFO:** pin `_BaseView__stopped` by name in R14[offloop-no-future] (A-48's `getattr` expression).
+- **R11-03 INFO:** change 16's "at a door" is narrower than the behaviour (`PanelCloneView(owner)` fails at construction).
+- **R11-04 INFO:** selftest part 5 shows the door refusal only on the unbuilt library; no task re-runs it on the build.
+- **R11-05 INFO:** the pre-tag consumer check does not cover D-2827's runtime break (a consumer's off-loop self-bind).
+- **R11-06 INFO:** R59 does not drive `Client.add_view` itself (it converges at `client.py:3201`).
+
+### Seal
+Not re-sealed (1 WARNING; not forced). GSD gate (only `*.lock` and `.gsd-plan-check*` excluded via .git/info/exclude):
+new `plan-open` attempt f3a08ec2…, which removed the round 10 seal file; `plan-check-record` cycle 1 `--begin`, then
+`--finish` with verdict `issues` (0 blockers, 1 warning); `plan-seal` NOT run. The deletion of the stale round 10
+seal file (`.planning/quick/261202-1na-fr069-070-v2-final-panelkit/.gsd-stage-plan.done.json`, which digested the
+7ef5eb1-era plan) is committed with this report, so no seal that the plan no longer matches stays in the tree. The
+gate's `.gsd-stage-plan.open.json` (attempt state with a local process id) is left uncommitted.
+
+### Plan size and estimate
+- 1150 lines (was 1060), 266,910 bytes, 3 tasks.
+- 81 table rows (60 red-first: 34 R + 26 MP; 21 guards); 80 saved run files (54 R + 26 MP); 153 anchor rows (43 kept,
+  59 new, 51 replaced); 105 Mandated lines over 12 files.
+- **Estimated build time: 10.75-13.75 h** (was 10.25-13 h).
+
+### Wall time and tokens
+- Wall time: started 14:55Z (gitleaks installed and `gitleaks version` = 8.30.1 confirmed first); planner returned
+  about 15:15Z; fold pushed 15:17Z; checker verdict about 15:27Z; report about 15:30Z (about 35 min).
+- Planner agent (opus, general-purpose, fresh): 359,162 tokens, 74 tool uses, 1,143 s.
+- Checker agent (opus, general-purpose, fresh): 235,879 tokens, 63 tool uses, 563 s.
+- The orchestrator's own count is not visible.
+
+### gitleaks
+gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x64) before the fold work; its sha256
+matched `gitleaks_8.30.1_checksums.txt`, and `gitleaks version` printed 8.30.1. `gitleaks detect --source .
+--log-opts=7ef5eb1..HEAD` ran before each push: 3f2a321 had no leaks (pushed as a fast-forward).

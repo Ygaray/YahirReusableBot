@@ -1,4 +1,4 @@
-# PLAN-CHECK — quick 261202-1na (round 9 after review r1 fold c: PASSED, 0 BLOCKER, 0 WARNING, 2 INFO — sealed)
+# PLAN-CHECK — quick 261202-1na (round 11 after review r2 fold: ISSUES FOUND, 0 BLOCKER, 1 WARNING, 5 INFO — NOT sealed)
 
 | Round | Checker | Verdict | Open after round |
 |---|---|---|---|
@@ -10,9 +10,11 @@
 | 6 | fresh gsd-plan-checker (**opus**), scope = the round 5 fold (40ab456..34556c0) | PASSED: 0 BLOCKER, 0 WARNING, 5 INFO (N-1..N-5) | clean; sealed (seal superseded by the review r1 fold) |
 | 7 | fresh gsd-plan-checker (**opus**), scope = the review r1 fold (918260f..c1ed0e4) | ISSUES FOUND: 1 BLOCKER (R7-01), 2 WARNING (R7-02, R7-03), 2 INFO (R7-04, R7-05) | fixed by review r1 fold b (R7-03 partly; see R8-01) |
 | 8 | fresh gsd-plan-checker (**opus**), scope = review r1 fold b (1e240be..e6e88da) | ISSUES FOUND: 0 BLOCKER, 1 WARNING (R8-01), 2 INFO (R8-02, R8-03) | fixed by review r1 fold c |
-| 9 | fresh gsd-plan-checker (**opus**), scope = review r1 fold c (7659472..b6fe1d5) | PASSED: 0 BLOCKER, 0 WARNING, 2 INFO (R9-01, R9-02) | **clean; sealed** |
+| 9 | fresh gsd-plan-checker (**opus**), scope = review r1 fold c (7659472..b6fe1d5) | PASSED: 0 BLOCKER, 0 WARNING, 2 INFO (R9-01, R9-02) | clean; sealed (superseded) |
+| 10 | fresh gsd-plan-checker (**opus**), scope = item-check fold d (15d2c84..c2fe1c0) | PASSED: 0 BLOCKER, 0 WARNING, 2 INFO (R10-01, R10-02) | clean; sealed (superseded by the review r2 fold) |
+| 11 | fresh gsd-plan-checker (**opus**), scope = review r2 fold (7ef5eb1..3f2a321) | ISSUES FOUND: 0 BLOCKER, 1 WARNING (R11-01), 5 INFO (R11-02..R11-06) | **open; seal NOT forced** |
 
-Full verdicts: `PLAN-CHECK-r1.md`, `PLAN-CHECK-r2.md`, `PLAN-CHECK-r3.md`, `PLAN-CHECK-r4.md`, `PLAN-CHECK-r5.md`, `PLAN-CHECK-r6.md`, `PLAN-CHECK-r7.md`, `PLAN-CHECK-r8.md`, `PLAN-CHECK-r9.md`. Round 3 was a one-step close-out ordered
+Full verdicts: `PLAN-CHECK-r1.md`, `PLAN-CHECK-r2.md`, `PLAN-CHECK-r3.md`, `PLAN-CHECK-r4.md`, `PLAN-CHECK-r5.md`, `PLAN-CHECK-r6.md`, `PLAN-CHECK-r7.md`, `PLAN-CHECK-r8.md`, `PLAN-CHECK-r9.md`, `PLAN-CHECK-r10.md`, `PLAN-CHECK-r11.md`. Round 3 was a one-step close-out ordered
 by the owner (one planner revision + one fresh check). The check was not clean, so the seal was NOT forced.
 GSD gate (cloud session, files excluded from git): a new `plan-open` attempt; `plan-check-record` cycle 3 finished
 with verdict `issues` (0 blockers, 1 warning); `plan-seal` not run.
@@ -126,3 +128,27 @@ GSD gate (cloud session; only `*.lock` and `.gsd-plan-check*` excluded from git)
 `plan-check-record` cycle 1 `--begin`, then `--finish` with verdict `passed` (0 blockers, 0 warnings); `plan-seal
 --exit-kind plan-phase` outcome `not_required` (quick task), check `checked`/`passed`; the seal file
 `.gsd-stage-plan.done.json` is committed from now on (S12-Q1 = 1).
+
+## Round 11 (review r2 fold: RV-003419, RV-003423; D-2827, D-2840) — open items, seal NOT forced
+All 11 lead-approved items are closed as scoped (checker re-ran every script, its own simulated build 153/153, the
+review-r2 probe on e1513f5 with ids identical to the saved output, and the MP20-MP22 stand-ins plus their control).
+The D-2827 check was verified against discord.py 2.7.1 `ui/view.py`: no false refusal of on-loop clones (setup_hook's
+persistent clone included, `stop()` never resets the future), and every self-bind route converges on
+`ViewStore.add_view` -> the registration hook. Open:
+- **R11-01 (WARNING):** the fold's new door rule (Task 1 (e)) reports the door's `def` line when a door has no
+  `_bindable` assignment, which is the case at e1513f5; read as written it adds 2 violations there. Stale as a result:
+  R42's "the door half passes", R43's and R49's "7 violations" (now 9), Lesson 1's "R43 with the 7 scoped
+  violations"; "(`panel`)" can read as a fixed name. Markers still match, so no gate fails. Fix: state the rule's
+  output for a door with no `_bindable` call; align R42, R43, R49, Lesson 1.
+- **R11-02 (INFO):** no R14 premise param names `_BaseView__stopped`; have R14[offloop-no-future] assert A-48's
+  `getattr` expression.
+- **R11-03 (INFO):** change 16 says a missed double fails "at a door"; for `PanelCloneView(owner)` (change 12, X-14)
+  it fails at construction.
+- **R11-04 (INFO):** selftest part 5 shows the door refusal only on the unbuilt e1513f5 library (via the method
+  compare v2 deletes); no task re-runs `selftest.sh <fix sha>` on the build.
+- **R11-05 (INFO):** the pre-tag consumer check covers test doubles only, not D-2827's runtime break (a consumer's own
+  self-bind of an off-loop panel).
+- **R11-06 (INFO):** R59 does not drive `Client.add_view` (named by C-10/X-16); it converges at `client.py:3201`.
+GSD gate (cloud session; only `*.lock` and `.gsd-plan-check*` excluded from git): new `plan-open` attempt f3a08ec2…
+(it removed the round 10 seal file, so the committed seal is deleted with this round); `plan-check-record` cycle 1
+`--begin`, then `--finish` with verdict `issues` (0 blockers, 1 warning); `plan-seal` NOT run.
