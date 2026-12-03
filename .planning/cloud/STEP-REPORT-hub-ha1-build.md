@@ -1,4 +1,4 @@
-RESULT: DONE (build: HA-1 + HA-2 built on v2 candidate ca753e87; verifier passed 9/9; 3 gate deviations: N-32/N-33 by the no-bump order, 1 change-list omission of a v2 file, selftest's unbuilt-head controls inverted by the build)
+RESULT: DONE (code r1 fold: v2 fold head 5dbdc2e3 merged with no conflict; F1 fixed by construction (H7T red-first, MP50), F2/F3 guide fixes, J14 pins the proof's entry order; all saved rows and MP1-MP50 check clean; verifier passed 9/9; deviations: anchor N-12 also fails by the F1 ruling (HAF-Q1), plus the known N-32/N-33, HAB-Q2 omission and selftest D-8)
 
 # Step report: execute the sealed hub HA-1 + HA-2 plan (quick 261202-8y5), cloud build
 
@@ -173,3 +173,187 @@ No deviation changes a claim, the threat model or the public API.
 
 ## Not done (human-gated, ECOSYSTEM §3)
 No version bump and no tag. No consumer was touched, and nothing was pushed to the public YahirReusableBot repo. Next, after HAB-Q1: bump to 0.5.0 and cut v0.5.0 (HA-1 and HA-2 share the tag). Then repin GsdAlertBot: `[tool.uv.sources]` → `uv lock --upgrade` → `uv sync` → deploy, with the consumer's re-check at its repin gate (fold-r3-bc A1).
+
+## Code r1 fold + v2 rebase (D-2883)
+
+Review r1 at 64c48e69 passed in both lanes (RV-003454, RV-003455). The lead's ruling D-2883 asked for one cloud run:
+merge v2's fold head, fold the claude lane's F1-F3, and add the D-9 known-deviation line. There is no r2. The sealed
+plan is not edited (`git diff 64c48e69 HEAD -- 261202-8y5-PLAN.md` is empty). The version is not bumped and nothing
+is tagged.
+
+### HEADs and tools
+| what | value |
+|---|---|
+| start head | 64c48e698fae89fe5cf6a70a9319dbdddb0ca7d4 |
+| v2 fold head merged | 5dbdc2e339e9305199559de65f17803d0b2e4baf |
+| yahir-rig clone HEAD | 75bab418753ab3659bf39a43aa164bed5a4025b0 (= origin/master, contains e6bac18); read-only, `YAHIR_RIG=/home/user/yahir-rig` exported for every plan script |
+| precheck-redruns.py sha256 | b385c8655fac104e9a02ea685fdb99624c25fa7c2604a2eb80916576518ba77b |
+| yahir-gsd | 53c2638326c3a2bdb50379b7d9667204054b9af5 (origin/personal); `npm ci` and `npm run build:lib` ran locally, rc 0; only its agents/gsd-verifier.md was used |
+| gitleaks | 8.30.1 from the official linux x64 tarball; sha256 551f6fc8…f2470eb matched the release checksums (`sha256sum -c` OK); `gitleaks version` printed `8.30.1` before any other step |
+| **new HA candidate** | **the head of `cloud/hub-ha1-tapcontext-build` that holds this section** (the code is final at d4ee2e9; later commits are docs and runs) |
+
+Commits (64c48e69..head):
+| sha | what |
+|---|---|
+| b18bd4e | `merge v2 code r1 fold 5dbdc2e339e9305199559de65f17803d0b2e4baf (D-2883, D-2820)` |
+| d414194 | F1 RED: the H7 twin cases (tests/test_tap_context.py) |
+| c8c66b7 | F1 fix (slots.py) |
+| ec24b33 | F3 RED: J14 (tests/test_registration_proof.py) |
+| d4ee2e9 | F3 fix (registration.py) |
+| 6a302d5 | guide: F2, F3 (item 7, entry order) and the F1 paragraph |
+| 237028c | FOLD-code-r1.md, mp-edits.py and every re-saved run (98 files) |
+| facd9cf | QUESTIONS-build.md HAF-Q1 |
+| (this) | F2 errno wording (verifier INFO-1), VERIFICATION-fold-r1.md, this report |
+
+### Step 0: the merge
+`git merge --no-ff 5dbdc2e3` onto 64c48e69 produced b18bd4e with **no conflicts** (58 files: v2's red-runs and
+planning files, CHANGELOG.md +1 line, EXTENSION-GUIDE.md +2 lines, tests/test_panel_final_bind.py, panelkit.py). Both
+sides are intact: v2's v0.4.0 "Items added to the panel itself are not bound" lines are present, and so are HA's
+0.5.0 section and the §6 subsections.
+- Full suite with the 3 doc_drift ids deselected: `1183 passed, 3 deselected`, exit 0.
+- v2's test files (test_gateway_offloop_view, test_panel_final_bind, test_panel_gate_one_door, test_panel_view_sites,
+  test_panelkit_clone_gate, test_summon_panel_factory_type): `732 passed`.
+
+### F1: a build outside the TapContext render is canonical (by construction)
+- **Tests** (d414194): `tests/test_tap_context.py:1287` `test_h7_a_build_outside_the_tap_render_is_canonical`, one new
+  case set of H7 with 4 parameters:
+  - (a) `task-from-labels-on-ack`: `labels` starts a task during the ack's render.
+  - (a) `callback-from-labels-on-ack`: the same with a plain `loop.call_soon` callback. This is a third case, added
+    because the fix names that path.
+  - (a) `task-from-contributor-on-finish-none`: another contributor starts the task during `finish(view=None)`.
+  - (b) `in-render-control`: the ack's own clone follows `labels`, and the `finish(view=None)` clone has no slot button.
+- **Red run** `red-runs/H7T.txt`, saved on d414194 before the fix: exit 1, `3 failed, 1 passed`.
+  - FAILED: the 3 (a) ids; (b) passed in the same run.
+  - First E line: `AssertionError: H7 (task-from-labels-on-ack): a build started during the tap render, run later, is not canonical: ['one', 'two']`.
+  - The finish-none case fails with `… is not canonical: []`.
+- **Fix** (c8c66b7):
+  - `slots.py:69`: `_TAP_RENDER: ContextVar[tuple[asyncio.Task[Any] | None, str] | None]` (default None).
+  - `slots.py:72-86`: `_render_mode()` returns the mode only when `asyncio.current_task()` IS the stored task. Any
+    other task, or a plain callback (current task None), gets `"canonical"`.
+  - `slots.py:330`: `_render` sets `(asyncio.current_task(), mode)` and keeps the reset in `finally`.
+  - `slots.py:505`: `contribute` reads `_render_mode()`.
+  - The module docstring and the comment are updated. The truth-1 wording is unchanged, since the claim now holds as
+    written.
+- **Green:** `red-runs/H7T-green.txt` (H7 and H7T): exit 0, `5 passed`.
+- **MP50** (remove the task check, compare the mode only): `red-runs/MP50.txt`, exit 1, `3 failed, 1 passed`. The 3
+  FAILED ids are the (a) cases, and the E line is the same as the red run's.
+- **Guide** :260-264: the mode holds the task that set it, and a task or callback started during the render builds
+  canonical (H7).
+
+### F2: retries (guide only)
+- `EXTENSION-GUIDE.md:313-319` now says the hub adds no retry of its own.
+- It says discord.py's `AsyncWebhookAdapter.request` (`create_interaction_response`,
+  `edit_original_interaction_response`, `execute_webhook`) retries up to 5 attempts in three cases:
+  - a 5xx, after 1/3/5/7/9 s, about 25 s in the worst case;
+  - a proxied 429, after `retry_after`;
+  - a connection reset reported as errno 54/10054 (macOS/Windows; Linux's 104 is not retried). This condition comes
+    from the verifier's INFO-1 and was checked against the installed discord.py 2.7.1.
+- So a TapError for a 5xx can come about 25 s late, and an edit that landed can still surface as a TapError (or a
+  retried followup can post twice).
+
+### F3: §6 item 7 and the proof's entry order
+- `EXTENSION-GUIDE.md:421`: "its items 1-9".
+- **J14** (ec24b33), `tests/test_registration_proof.py:513` `test_j14_entries_are_sorted_by_name_within_each_kind`:
+  - It plants 3 views, 4 event-attribute entries (extra, extra, missing, changed) and 2 listeners, in an order that is
+    not sorted.
+  - It asserts the kinds come out in the stated order and are sorted by name within each kind.
+  - Red run `red-runs/J14.txt` on ec24b33: exit 1, `1 failed`; FAILED `test_j14_entries_are_sorted_by_name_within_each_kind`.
+  - First E line: `AssertionError: J14: the proof's entries are not sorted by name within each kind: {'view store': [... persistent ..., ... 9999 ..., ... 1111 ...], ..., 'event attribute': ['on_alpha', 'on_zeta', 'on_disconnect', 'on_message'], ...}`.
+- **Fix** (d4ee2e9):
+  - `registration.py:137`: `_diff` walks `sorted(set(current) | set(recorded))` and emits extra, missing or changed
+    per name, so the three are interleaved in name order.
+  - `registration.py:187`: `out.sort()` sorts the view-store entries by text, before the dynamic-items entry.
+  - All the strings sorted are exact strs, so no app method runs.
+- **Green:** `red-runs/J14-green.txt`, exit 0, `1 passed`.
+- **Guide** `:439-442` states that exact order.
+
+### Where the new rows live, and how they are checked
+- The rows are in `.planning/quick/261202-8y5-ha1-tapcontext/FOLD-code-r1.md`, in the plan's table format:
+  - red rows H7T, MP50, J14;
+  - guard rows H7T-green, J14-green.
+- Both checkers read that file directly:
+  - `PLAN=<FOLD> redruns.sh check`: `# 3 red row(s), 2 guard row(s) selected, 0 failing`, exit 0.
+  - `precheck-redruns.py check <FOLD> --build --root .`: `3 rows, 0 failing, 0 build`, exit 0.
+- **Every MP edit is now kept** in `mp-edits.py` as exact (file, old, new) edits, MP1-MP50. This answers the build's
+  INFO-1. Each edit applies exactly once to the fold head.
+
+### Re-saved runs (the changed test files, and slots.py)
+- **MP1-MP49:** re-made on the fold head 6a302d5, one fresh `git worktree` per MP with only that MP's edit.
+  - Each worktree used its own offline `.venv`; `import yahir_reusable_bot` resolved under /tmp/ha1-MPn.
+  - MP9 (V41) was re-made too, because V41 scans slots.py.
+  - All 49 exit 1, red on their listed rows. First E lines match the build's list above, for example:
+    - MP11 `H7: setup_hook filed 0 slot buttons, not 9`
+    - MP25 `J6: … not reported: []`
+    - MP46 `R10: … recorded[2] …`
+    - MP49 `G4: … (0, 1)`
+  - `redruns.sh check '^MP'`: `# 49 red row(s) … 0 failing`.
+- **Task-1 red rows** (R1-R10, H1-H12, G4, S1, J1-J13, S2):
+  - Re-saved in a worktree of the fold head with `yahir_reusable_bot/` restored to 5dbdc2e3 and slots.py/registration.py
+    removed, i.e. the unbuilt head with the committed tests.
+  - All exit 1 with the plan's ModuleNotFoundError assertion reasons.
+- **Guards:** G1, G2, G3, V36 and V41 re-saved at the fold head, exit 0.
+- `git worktree list` afterwards shows the main tree only.
+
+### Gates at the new head
+| gate | command | exit | output |
+|---|---|---|---|
+| suite | `uv run --frozen pytest -q` with the 3 doc_drift ids deselected | 0 | `1188 passed, 3 deselected` (1183 + 4 H7T + 1 J14); without the deselect: `3 failed, 1188 passed` (the known 3) |
+| ruff | `uv run ruff check` | 1 | `Found 93 errors.`, unchanged from 64c48e69; the changed .py files and mp-edits.py: `All checks passed!` |
+| import hygiene | `uv run --frozen pytest -q tests/test_import_hygiene.py` | 0 | `10 passed` |
+| pyright | `uv run python scripts/pyright_baseline.py` | — | `13 diagnostic(s) this run, 12 in the committed baseline`; the 1 NEW is the known channels/reporting.py reportArgumentType (unchanged) |
+| red runs | `redruns.sh check` (all rows) | 0 | `# 154 red row(s), 11 guard row(s) selected, 0 failing` |
+| precheck | `precheck-redruns.py check 261202-8y5-PLAN.md --build --root .` | 0 | `154 rows, 0 failing, 0 build` |
+| fold rows | the two FOLD checks above | 0 / 0 | 3 red and 2 guard, 0 failing / `3 rows, 0 failing, 0 build` |
+| anchors | `anchor-sweep.sh --build` | 1 | `# 143 sed rows, 3 failing`: N-32, N-33 (D-2875) **and N-12** (D-10 below) |
+| change list | `change-list.sh` | 1 | `OMISSION tests/test_panel_final_bind.py`, `# 18 files covered, 1 omission(s)`. This is the HAB-Q2 omission only; the merge brings in no new omission (v2's fold changes that same file) |
+| selftest | `selftest.sh` | 1 | 52 `ok` lines for planted failures; the same 4 WRONG lines as at 64c48e69 (D-8: the two unbuilt-head `--build` controls, change list, unbuilt redruns check) |
+| wording | grep for bypass\|rogue\|hostile\|attack\|exploit\|malicious on lines added since b18bd4e | — | 0 hits |
+| gitleaks | `gitleaks detect --source . --log-opts=64c48e69..HEAD` | 0 | `no leaks found` (before each push) |
+
+No plan checker ran (D-2861).
+
+### Verifier (one fresh GSD verifier pass, opus; no loop)
+**passed, 9/9** (`.planning/quick/261202-8y5-ha1-tapcontext/261202-8y5-VERIFICATION-fold-r1.md`).
+- It re-ran H7T at d414194 and J14 at ec24b33, and both were red by their stated assertions.
+- It re-made MP50, MP25 and MP33 itself, and each matched its saved run.
+- It confirmed that the merge kept both sides and that the sealed plan's diff is empty.
+
+INFO notes, none blocking:
+1. F2 wording: a connection reset is retried only for errno 54/10054. **Fixed in this run** (guide :317).
+2. The ContextVar pair keeps a strong reference to the finished rendering task while a task started during the render
+   lives. Negligible.
+3. If several view-store fields are unreadable, their fail-closed entries come out in field order. That needs patched
+   ViewStore internals (Out of model 1). Left as is.
+4. ruff 93 is pre-existing.
+5. The pyright NEW is pre-existing.
+6. HEAD moved by the docs-only HAF-Q1 commit during the check.
+7. Accepting N-12 rests on HAF-Q1.
+
+### Deviations
+- **D-9 (known, D-2875):** the 0.5.0 bump is the owner's tag step; it also moves uv.lock's project version (uv.lock:840, yahir-reusable-bot 0.4.0); anchors N-32/N-33 fail by that ruling only.
+- **D-10 (fold, by the ruling):** the F1 fix replaces the sealed plan's mandated N-12 line
+  (`_TAP_RENDER: ContextVar[str] = ContextVar("_TAP_RENDER", default="canonical")`), so `anchor-sweep.sh --build` also
+  fails N-12. The new line is covered by H7T and MP50. HAF-Q1.
+- **D-11 (scope, minor):**
+  - H7T has a third (a) case (a plain loop callback), because the fix names that path.
+  - Beyond "rows whose test file changed", MP9, V36 and V41 were also re-saved, because they scan slots.py, which the
+    fold changed.
+  - The Task-1 red rows were re-saved in a reconstructed unbuilt tree, not at the original Task-1 commit.
+- No deviation changes a claim, the threat model or the public API.
+
+### Questions
+1, appended to QUESTIONS-build.md under "Proceeding on the recommendations unless you say":
+- HAF-Q1: accept N-12 as failing by the D-2883 ruling.
+
+### Time and tokens
+- Wall time: 21:58Z (gitleaks first) to about 22:25Z, about 27 minutes.
+- Tokens:
+
+| agent | tokens | tool uses | duration |
+|---|---|---|---|
+| verifier (opus) | 103,962 | 41 | 6.3 min |
+| orchestrator (this session) | not visible to me | — | — |
+
+### Not done (human-gated, ECOSYSTEM §3)
+- No version bump, no tag, no consumer touched, no PR.
+- Nothing pushed to the public repo or to any branch other than this one.

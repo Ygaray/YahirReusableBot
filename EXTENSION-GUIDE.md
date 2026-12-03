@@ -314,9 +314,9 @@ unless you were already handling an exception when you called (Out of model 5). 
 webhook adapter (`AsyncWebhookAdapter.request`, which carries every tap call: `create_interaction_response`,
 `edit_original_interaction_response` and `execute_webhook`) does retry, up to 5 attempts: a 5xx after a 1, 3, 5, 7
 and 9 second back-off (about 25 s in the worst case), a 429 that came through Discord's proxy after its `retry_after`,
-and a connection reset. So a `TapError` for a 5xx can arrive about 25 s after the call, and an edit or reply that
-Discord applied before answering 5xx can still surface as a `TapError` (or, on a retried followup, post twice). Every
-bind passes v2's bind
+and a connection reset reported as errno 54 or 10054 (macOS / Windows; Linux's ECONNRESET, 104, is not retried).
+So a `TapError` for a 5xx can arrive about 25 s after the call, and an edit or reply that Discord applied before
+answering 5xx can still surface as a `TapError` (or, on a retried followup, post twice). Every bind passes v2's bind
 check `_bindable(clone, kit)` (sites S7 ack, S8 finish after a response, S9 finish as the first response), so the kit's
 gate owns every later tap on the card. A failed call files nothing (discord.py files a view only after a successful
 edit), so the previous bind for that message stays filed and gated.
