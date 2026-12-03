@@ -8,7 +8,9 @@ The tap-path contract (D-2818, every item mandatory): app code (the ``labels`` a
 ``from None`` outside any ``except`` block from a frame that holds no discord object. Every bind passes v2's
 ``_bindable(clone, kit)`` (sites S7, S8, S9), so the kit's gate owns every tap.
 
-The three render modes (``_TAP_RENDER``, set only by ``_render`` around one synchronous ``build_render_view`` call):
+The three render modes (``_TAP_RENDER``, set only by ``_render`` around one synchronous ``build_render_view`` call,
+and read only by the task that set it: a task or loop callback started during the render copies the context but is
+not that render, so it gets the canonical build):
 
 - ``"canonical"`` (the default: the PanelKit ctor, setup_hook's and summon's clones, the kit's own re-renders): all
   ``count`` slots, labelled ``1..count``, secondary; ``labels`` is not called.
@@ -32,6 +34,7 @@ Out of model (named, not claimed; the full list, items 1-14, is in EXTENSION-GUI
 
 from __future__ import annotations
 
+import asyncio
 import inspect
 import itertools
 import typing
@@ -59,9 +62,28 @@ _FAILED = object()
 SlotLabels = Callable[[SelectedContext[Any]], Sequence[tuple[str, bool] | None]]
 OnTap = Callable[["TapContext", int], Awaitable[None]]
 
-# Set only while a TapContext builds its clone: "labels" -> the contributor reads ``labels`` (rendering); "none" ->
-# it returns no item (finish(view=None)); every other build sees the default "canonical".
-_TAP_RENDER: ContextVar[str] = ContextVar("_TAP_RENDER", default="canonical")
+# Set only while a TapContext builds its clone, as (the rendering task, mode): "labels" -> the contributor reads
+# ``labels`` (rendering); "none" -> it returns no item (finish(view=None)). The mode counts only in the task that set
+# it: asyncio copies the context into every task and callback started during the render, and those are not the
+# render (code r1 F1, D-2883). Every other build sees the canonical mode.
+_TAP_RENDER: ContextVar[tuple[asyncio.Task[Any] | None, str] | None] = ContextVar("_TAP_RENDER", default=None)
+
+
+def _render_mode() -> str:
+    """The mode of the build running now: the TapContext render's mode when this is that render's own task, else
+    ``"canonical"`` (no render, or a task / plain loop callback started during one: ``current_task()`` differs or
+    is None)."""
+    held = _TAP_RENDER.get()
+    if held is None:
+        return "canonical"
+    task, mode = held
+    try:
+        current = asyncio.current_task()
+    except RuntimeError:  # no running loop: not a render
+        return "canonical"
+    if task is None or current is not task:
+        return "canonical"
+    return mode
 
 
 def _quiet_log(event: str, detail: object, exc: BaseException | None = None) -> None:
@@ -305,7 +327,7 @@ def _embed(embed: Any) -> discord.Embed | None:
 
 
 def _render(kit: PanelKit, disabled: bool, mode: str) -> PanelCloneView:
-    token = _TAP_RENDER.set(mode)
+    token = _TAP_RENDER.set((asyncio.current_task(), mode))
     try:
         return kit.build_render_view(disabled=disabled)
     finally:
@@ -480,7 +502,7 @@ def slot_contributor(
         raise TypeError("slot_contributor: on_tap must be an async def")
 
     def contribute(selection: SelectedContext[Any]) -> list[discord.ui.Item[Any]]:
-        mode = _TAP_RENDER.get()
+        mode = _render_mode()
         if mode == "none":
             return []
         if mode == "labels":
