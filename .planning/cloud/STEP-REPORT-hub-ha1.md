@@ -1,4 +1,6 @@
-RESULT: DONE (item-check fold: r11 (cd5546d) applies the lead's 2-line fix (str.__str__ copy in _name_of, tb = None before the _detach walk) with R9 name-str-subclass / R10 globals-check-records, red variants name_uncopied / tb_kept, MP45 / MP46, the Out of model 3 -> 14 sentence and the :637 nit; fresh check round ic1 PASSED (0 BLOCKER, 0 WARNING, 5 INFO); plan sealed, seal file committed)
+RESULT: PARTIAL (r2 fold: r12 (efc4e15) folds all 8 refs (7 fixes) per D-2868 and every script/probe/model run is as required, but the one plan-check pass r2c1 found ISSUES (0 BLOCKER, 3 WARNING, 3 INFO: R2C1-01 G4 per-tap state not red-first, R2C1-02 OOM3 sentence too wide, R2C1-03 guide section 6 pointers); not sealed, not forced, attempt aborted; open items go to the triager's item check)
+
+(Previous first line, item-check fold: RESULT: DONE (item-check fold: r11 (cd5546d) applies the lead's 2-line fix (str.__str__ copy in _name_of, tb = None before the _detach walk) with R9 name-str-subclass / R10 globals-check-records, red variants name_uncopied / tb_kept, MP45 / MP46, the Out of model 3 -> 14 sentence and the :637 nit; fresh check round ic1 PASSED (0 BLOCKER, 0 WARNING, 5 INFO); plan sealed, seal file committed). Superseded by the r2 review fold below.)
 
 (Previous first line, C1 fold: RESULT: DONE (C1 fold: r10 (3fc8e0b) applies the cut-first _detach fix and C1-02..C1-04 per D-2859, names app code deliberately written against the boundary as a non-gating known limit (Out of model 14); fresh check round c2 PASSED (0 BLOCKER, 0 WARNING, 3 INFO); plan sealed, seal file committed). Superseded by the item-check fold below.)
 
@@ -917,3 +919,111 @@ Start 17:45Z; r11 committed ~17:58Z; ic1 done and sealed 18:05Z; report ~18:10Z 
 | planner r11 | opus | 237,106 | 66 | 9.9 min |
 | checker ic1 | opus | 144,674 | 39 | 5.7 min |
 | total | | 381,780 | 105 | |
+
+## r2 review fold (r12)
+
+Scheduled step: ONE planner revision (r12) of exactly the 8 refs (7 fixes) the review lead ruled (D-2868) on plan
+review round 2 at 00313bd8 (codex RV-003448 PASS, claude RV-003449 PASS, follow-ups only), the plan scripts and the
+lead's model on the r12 sketch, ONE fresh plan-checker pass (D-2861, no revise or re-check loop), seal only if clean.
+Plan only: no library code, no tests under `tests/`. Inputs saved verbatim under
+`.planning/quick/261202-8y5-ha1-tapcontext/review-r2/` (`triage-plan-r2.md`, `verdict-plan-r2-codex.md`,
+`verdict-plan-r2-claude.md`); the ruling is quoted verbatim in `BRIEF-R2.md` (planner) and `CHECKER-BRIEF-R2.md`.
+
+### Result
+PARTIAL. r12 (efc4e15) folds the 8 refs; every script exits as required; the lead's model on r12 prints exactly
+`run-fix.txt`. The one checker pass r2c1 returned ISSUES FOUND (0 BLOCKER, 3 WARNING, 3 INFO), so the plan is NOT
+sealed: not forced, the open items are in `PLAN-CHECK.md`, the attempt is aborted, and the findings go to the
+triager's item check (no r3 run here, per D-2861).
+
+### HEADs
+- YahirReusableBot-cloud `cloud/hub-ha1-tapcontext`, fast-forward from 00313bd8: f68b71e (review-r2 inputs +
+  `BRIEF-R2.md`); 1b5d190 (`CHECKER-BRIEF-R2.md`); efc4e15 r12; the next commit (the pushed HEAD)
+  carries `PLAN-CHECK-r2c1.md`, `PLAN-CHECK.md`, the r11 seal deletion and this report.
+- yahir-rig: master e6bac18c98ea85ac59c7e0f89afdbeaaa3a47af4 (read-only; `docs/triage/precheck-redruns.py` with the
+  T-6620 crash rule and D-2862 listed-row selection; `YAHIR_RIG` exported for every plan script).
+- yahir-gsd: origin/personal 53c2638326c3a2bdb50379b7d9667204054b9af5 (`npm ci` + `npm run build:lib` local only;
+  gsd-core 1.13.0).
+
+### Refs -> what changed (plan lines at efc4e15) and red run
+| ref | changed | red run |
+|---|---|---|
+| RV-003449/F1 | Probe `_NameKey.__eq__` also records `sys.exc_info()[2]` (None on contract). Sketch variant `cut_after` (two `try`s, walk first, cut second). Row PR10f :612; MP47 :747 (reason `recorded\[3\]\.tb_frame\.f_locals\[state\]`); Design :204-208, clause map :343, T-HA1-07 :1209. | `red-probes/runs/R10-cut_after.txt`: exit 1, 1 failed, `R10: a discord object reached app code through an exception a kit input recorded: ['recorded[3].tb_frame.f_locals[state].interaction -> FakeInteraction', 'recorded[3].tb_frame.f_locals[state].kit -> PanelKit']` |
+| RV-003449/F3 | Truth :34 and Design :204-208 restated: links cut before the walk, the walk may run app code; a recorded exception reaches no discord object and not `_attempt`'s frame (what R10 asserts). | n/a (text) |
+| RV-003449/F2 + RV-003448/F2 | Task 3 :523: EXTENSION-GUIDE §6 copies Out of model 1-8 and 14 (with 9-13 in the HA-2 subsection: all 14). OOM header :761-762 and Task 2 checklist :514 agree: the slots.py docstring names items 1-5, 7, 8, 14, one line each, pointing to §6. N-70 reads "cuts the three links, then clears the finished hub frames". | n/a (text) |
+| RV-003448/F1 | G3/G4 reclassified as post-GREEN guards (no sketch mutants): moved to the guard table :756-757; (B) note :656-658; PG3/PG4 :643-644; Task 1 check `redruns.sh check '^(R\|H\|G[12]\|S\|V\|J)'` :503-507; Task 2 saves them green :512-517; Sizing :1218-1219. (Checker: R2C1-01.) | n/a (guards) |
+| RV-003449/F4 | Out of model 3 :788-792: one sentence putting a BaseException from app code the hub runs (formatting, the frame check's `__eq__`, a log processor) under item 14; steps catch `Exception` only, no catch widened (cancellation propagates). Item 2: "a raising one's `Exception` stops in `_quiet_log`; a BaseException: item 3". Truth :33 and runtime guarantee :225-226 name how they hold and Out of model 3/14. (Checker: R2C1-02.) | n/a (text) |
+| RV-003449/F5 | `proof_sketch.py`: `_class_name` holds the `str.__str__` copy, `_type_name` returns `_class_name(type(obj))`. J12 case `str-names` (filed view class and the exception class its `__format__` raises both str-subclass names). Variant `name_uncopied`; PJ12e :635; J12 :722; MP48 :748 (reason `J12: building the proof\x27s text ran a method of a class name`); N-135/N-136 :1007-1008 + two Mandated lines; HA-2 text :454-455, ask map :480, T-HA2-02. | `red-probes/runs/J12-name_uncopied.txt`: exit 1, 1 failed, `J12: building the proof's text ran a method of a class name (str-names): ['__format__', '__format__', '__format__', '__format__']` |
+| RV-003449/F6 | Out of model 9 :805-807, reason only: a `type(item).__mro__` dict scan could find such a class without running its code, but the ask fixes the proof's four kinds (none a class scan) and such a class is item 14. | n/a (text) |
+| side effect | All 74 existing probe runs re-saved (probe line numbers moved); every quoted first E line equals its file; PJ11's nondeterministic thread ids updated. | |
+
+Revision log :1258 maps each ref ("detail: review-r2/ + this log"). Totals: 92 build rows (48 MPs), 143 anchors, 123
+Mandated lines.
+
+### Script outputs (orchestrator re-run at efc4e15; r2c1 re-ran them equal; full outputs in check-inputs.txt)
+- `anchor-sweep.sh` plan mode: exit 0, `# 143 sed rows, 0 failing; mode: plan (...)`; `--build`: exit 1, `# 143 sed rows, 133 failing` (by design).
+- `change-list.sh`: exit 0, `# 14 files covered, 0 omission(s)`.
+- `selftest.sh`: exit 0, `# selftest: every planted failure caught, every control clean`.
+- `redruns.sh check '^P'`: exit 0, `# 65 red row(s), 6 guard row(s) selected, 0 failing` (all rows: exit 1, 92 failing, by design).
+- `python3 $YAHIR_RIG/docs/triage/precheck-redruns.py check <PLAN> --json` (rig e6bac18): exit 0, `{"q2": [], "rows": 151, "build": 86}`.
+- `boundary_probe.py` (contract): exit 0, `# contract: 0 cell(s) not as the plan states: []`; `walk_first` / `describe_unsliced` exit 1 (by design). No new cell.
+- Full HA-1 probe file: before (r11) 431 cases, 161 failed, 270 passed; after **441 cases, 162 failed, 279 passed**; `-k contract` 156 passed (unchanged).
+  HA-2 probe file: before 61 cases, 23 failed, 38 passed; after **71 cases, 24 failed, 47 passed** (22 contract).
+
+### model.py on the r12 sketch (`python3 -I review-ic-r10/model/model.py <copy dir>`; exit 0)
+Byte-identical to `review-ic-r10/model/run-fix.txt` (as in the r11 section above): 0 real walker hits; the only hit is
+the known stub artifact `f_locals[frame].f_locals[kit]` (Out of model 1).
+
+### Check round r2c1 (fresh, general-purpose, model opus, read agents/gsd-plan-checker.md first; one pass)
+VERDICT: ISSUES FOUND (0 BLOCKER, 3 WARNING, 3 INFO) (`PLAN-CHECK-r2c1.md`). F1, F3, F5, F6 hold (cut_after red only
+on its own assertion; contract's recorded exc_info traceback None, confirmed; J12 red under `name_uncopied` and also
+when only `_type_name` is reverted). Model byte-equal; all scripts as above; all 71 P rows re-run equal to saved; S-489
+grep clean. C2-02 / IC1-03 (N-70) closed.
+- R2C1-01 WARNING: G4's post-GREEN reclassification reason is false; per-tap state isolation is red-first nowhere (a scratch one-token variant reddens only G4, by IndexError). Fix: variant `one_token`, an assertion in G4 before it indexes, saved red `G4-one_token.txt` as PG4b, MP49; at minimum correct the (B) note.
+- R2C1-02 WARNING: Out of model 3's new sentence ("any app code the hub runs on the tap path") also covers on_tap and the kit inputs, whose cancellation item 3 keeps legitimate. Fix: "app code the hub calls inside its own steps raises on purpose (...)".
+- R2C1-03 WARNING: the Out of model items copied into EXTENSION-GUIDE §6 keep pointers that do not resolve there (item 7 -> the plan's v2-checks table; item 6 "section HA-2"; HA-1's item numbers beside v2's own 1-8 list). Fix: reword the copies, add a list heading.
+- R2C1-04 INFO: truth :34 "nothing reaches `_attempt`'s frame" holds on the walk's edges (`f_back` excluded, Out of model 2); optional qualifier.
+- R2C1-05 INFO: plan +5,328 bytes, top of the ~3-5 KB allowance (recurs IC1-01).
+- R2C1-06 INFO: J12 `str-names` files one entry, so `sorted` is not exercised; holds by construction.
+
+### Seal
+NOT SEALED (D-2861: not forced). GSD gate: plan-open attempt 08fc30f4c77fdce53bdd1b93a0ce28a3 (removed the r11 seal),
+plan-check-record cycle 1 begin (over efc4e15) / finish `issues` (0 blockers, 3 warnings), plan-abort with the r2c1
+reason; plan-seal not run, so there is no seal file to commit (no seal path / sha256). The r11 seal file
+`.gsd-stage-plan.done.json` is deleted in this commit (its digest no longer matches r12; plan sha256 now
+b5753e6c872ceb57329695e0ad932b431b17372fc8d6cb060cd5a05492cc481c). `.git/info/exclude` holds only `*.lock` and
+`.gsd-plan-check*`; the attempt's open record was consumed by the abort (never committed).
+
+### Plan size and hours
+`261202-8y5-PLAN.md`: 1,262 lines, 202,396 bytes (r11: 1,237 / 197,068; +5.3 KB, four literal rows). About 3,000 changed
+product/test/doc lines plus ~12,000 lines of evidence. Build 13.25-13.75 agent-hours (was 12.75-13.25; Task 2 ~7.75 h
+for two more MPs and the G3/G4 saves, Task 3 ~1.5 h for the longer guide list).
+
+### Questions
+None new at owner level (nothing appended to QUESTIONS-hub-ha1.md). The three warnings are text/row fixes inside the
+ruling's scope, for the triager's item check.
+
+### Deviations
+1. Not sealed: the single checker pass found 3 WARNINGs; per D-2861 no revise or re-check loop was run.
+2. G3/G4 went the reclassify route (the planner's call); r2c1 contests G4's stated reason (R2C1-01).
+3. Planner doubt for the build: J12's `_no_name_method_ran` must run after the `except` block (as in the probe), or
+   pytest formats the str-subclass name while reporting.
+
+### S-489 wording grep
+`bypass|rogue|hostile|attack|exploit|malicious|leak` over every added plan/probe line and the new runs: 0 hits; r2c1
+grep of the planner's files: 0 hits. Hits only in the verbatim review inputs and briefs quoting the rule.
+
+### gitleaks
+gitleaks 8.30.1 from the official GitHub release tarball (linux x64), sha256 551f6fc8...f2470eb checked OK against
+`gitleaks_8.30.1_checksums.txt`; `gitleaks version` -> 8.30.1 before any fold work. `gitleaks detect --source .
+--log-opts=00313bd8..HEAD`: `no leaks found` before each push (checker brief, efc4e15) and again on the commit carrying
+this report.
+
+### Wall time
+Start 18:55Z; r12 committed ~19:13Z; r2c1 done ~19:22Z; report ~19:23Z (~28 min).
+
+### Tokens (subagents, as reported by the harness; the orchestrator's own count is not visible)
+| agent | model | tokens | tool uses | wall |
+|---|---|---|---|---|
+| planner r12 | opus | 293,501 | 71 | 14.3 min |
+| checker r2c1 | opus | 176,090 | 47 | 8.6 min |
+| total | | 469,591 | 118 | |
