@@ -263,6 +263,7 @@ modified by that plan.
 | # | Description | Date | Commit | Status | Directory |
 |---|-------------|------|--------|--------|-----------|
 | 261201-u0l | fix FR-069 clone-view gate bypass and FR-070 off-loop view dispatch drop | 2026-12-02 | 008b77f | Verified (review r2 folded; 0.4.0 bumped, not tagged) | [261201-u0l-fix-fr-069-clone-view-gate-bypass-and-fr](./quick/261201-u0l-fix-fr-069-clone-view-gate-bypass-and-fr/) |
+| 261202-1na | FR-069/FR-070 v2: final PanelKit/PanelCloneView, one bind check at every hub bind, clone everywhere (D-2794) | 2026-12-03 | 0583213 | Built (v0.4.0 candidate; not tagged) | [261202-1na-fr069-070-v2-final-panelkit](./quick/261202-1na-fr069-070-v2-final-panelkit/) |
 
 ## Blockers
 

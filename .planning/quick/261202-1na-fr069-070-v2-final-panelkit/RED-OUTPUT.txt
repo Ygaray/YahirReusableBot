@@ -1,0 +1,480 @@
+# RED-OUTPUT — quick 261202-1na (FR-069/FR-070 v2, D-2794)
+# An index of the saved runs in red-runs/ plus the AST guard's mutant reports. Each R and MP entry
+# below is derived from its saved file (the "$ " command line, the "exit:" line, the pytest summary,
+# the FAILED ids and the first "E " line of each failure section; memory addresses stripped).
+# The saved files themselves are the evidence; redruns.sh check re-reads them against the plan.
+
+## Section 1 — the R rows (54 files, red-runs/R*.txt; Task 1, commits 0d0bbc5 + 6b2a811, saved in b67d3b3)
+## Each R file is the row's Task 1 command run in a worktree of e1513f5 plus the Task 1 tests.
+## A red row shows exit 1, its FAILED ids and the red reason (its E-lines); a green guard shows
+## exit 0 and passes on e1513f5 by design (its red side is proven by a mutant, Section 2 or 3).
+
+R1	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_r3_f1_build_render_view_class_override_never_binds_a_plain_view
+    exit: 1; 1 failed, 592 deselected in 0.97s
+    FAILED test_r3_f1_build_render_view_class_override_never_binds_a_plain_view
+    reason: AssertionError: non-operator reached the item via the hub's cue bind of an overridden build_render_view: hits=[222]
+R2	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_r3_codex_walk_children_class_override_never_files_an_unlisted_view
+    exit: 1; 1 failed, 592 deselected in 0.22s
+    FAILED test_r3_codex_walk_children_class_override_never_files_an_unlisted_view
+    reason: AssertionError: non-operator reached an unlisted View's item filed through an overridden walk_children: hits=[222]
+R3	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_r3_instance_walk_children_patch
+    exit: 1; 4 failed, 589 deselected in 0.31s
+    FAILED test_r3_instance_walk_children_patch [4: panel-assign, panel-dict-write, clone-assign, clone-dict-write]
+    reason: AssertionError: non-operator reached an unlisted View's item via an instance walk_children patch: hits=[222]
+R4	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_r3_instance_build_render_view_patch
+    exit: 1; 2 failed, 591 deselected in 0.34s
+    FAILED test_r3_instance_build_render_view_patch [2: assign, dict-write]
+    reason: AssertionError: non-operator reached the item via an instance build_render_view patch: hits=[222]
+    reason: AssertionError: non-operator reached the item via a dict-written build_render_view: hits=[222]
+R5	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_a_cooperative_subclass_definition_is_refused
+    exit: 1; 42 failed, 551 deselected in 1.13s
+    FAILED test_a_cooperative_subclass_definition_is_refused [42: PanelKit-class-stmt-empty, PanelKit-class-stmt-interaction_check, PanelKit-class-stmt-on_error, PanelKit-class-stmt-_scheduled_task, PanelKit-class-stmt-_dispatch_item, PanelKit-class-stmt-_start_listening_from_store, PanelKit-class-stmt-add_item, PanelKit-type()-empty, PanelKit-type()-interaction_check, PanelKit-type()-on_error, PanelKit-type()-_scheduled_task, PanelKit-type()-_dispatch_item, PanelKit-type()-_start_listening_from_store, PanelKit-type()-add_item, PanelKit-mixin-empty, PanelKit-mixin-interaction_check, PanelKit-mixin-on_error, PanelKit-mixin-_scheduled_task, PanelKit-mixin-_dispatch_item, PanelKit-mixin-_start_listening_from_store, PanelKit-mixin-add_item, PanelCloneView-class-stmt-empty, PanelCloneView-class-stmt-interaction_check, PanelCloneView-class-stmt-on_error, PanelCloneView-class-stmt-_scheduled_task, PanelCloneView-class-stmt-_dispatch_item, PanelCloneView-class-stmt-_start_listening_from_store, PanelCloneView-class-stmt-add_item, PanelCloneView-type()-empty, PanelCloneView-type()-interaction_check, PanelCloneView-type()-on_error, PanelCloneView-type()-_scheduled_task, PanelCloneView-type()-_dispatch_item, PanelCloneView-type()-_start_listening_from_store, PanelCloneView-type()-add_item, PanelCloneView-mixin-empty, PanelCloneView-mixin-interaction_check, PanelCloneView-mixin-on_error, PanelCloneView-mixin-_scheduled_task, PanelCloneView-mixin-_dispatch_item, PanelCloneView-mixin-_start_listening_from_store, PanelCloneView-mixin-add_item]
+    reason: Failed: DID NOT RAISE TypeError
+    reason: AssertionError: Regex pattern did not match.
+R6	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_every_bind_site_refuses_a_wrong_view_before_any_io
+    exit: 1; 24 failed, 569 deselected in 0.83s
+    FAILED test_every_bind_site_refuses_a_wrong_view_before_any_io [24: cue-plain-view, cue-foreign-owner-clone, cue-clone-with-dynamic-item, cue-clone-with-instance-shadow, error_message-plain-view, error_message-foreign-owner-clone, error_message-clone-with-dynamic-item, error_message-clone-with-instance-shadow, success-plain-view, success-foreign-owner-clone, success-clone-with-dynamic-item, success-clone-with-instance-shadow, safe_error_edit-plain-view, safe_error_edit-foreign-owner-clone, safe_error_edit-clone-with-dynamic-item, safe_error_edit-clone-with-instance-shadow, setup_hook-plain-view, setup_hook-foreign-owner-clone, setup_hook-clone-with-dynamic-item, setup_hook-clone-with-instance-shadow, summon-plain-view, summon-foreign-owner-clone, summon-clone-with-dynamic-item, summon-clone-with-instance-shadow]
+    reason: AssertionError: the bad view was bound at cue: 2 edit(s)
+    reason: AssertionError: the bad view was bound at error_message: 1 edit(s)
+    reason: AssertionError: the bad view was bound at success: 1 edit(s)
+    reason: AssertionError: the bad view was bound at safe_error_edit: 1 edit(s)
+    reason: Failed: DID NOT RAISE TypeError
+R7	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_hub_binds_only_clones_owned_by_the_panel
+    exit: 1; 2 failed, 2 passed, 589 deselected in 0.28s
+    FAILED test_hub_binds_only_clones_owned_by_the_panel [2: setup_hook, summon]
+    reason: AssertionError: setup_hook bound the PanelKit itself
+    reason: AssertionError: summon bound the PanelKit itself
+R8	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_f3_summon_refuses_a_stopped_factory_panel_before_any_io
+    exit: 1; 2 failed, 591 deselected in 0.27s
+    FAILED test_f3_summon_refuses_a_stopped_factory_panel_before_any_io [2: on-loop, off-loop]
+    reason: Failed: DID NOT RAISE ValueError
+R9	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_stop_ends_the_panel_on_every_bound_clone
+    exit: 1; 3 failed, 590 deselected in 0.28s
+    FAILED test_stop_ends_the_panel_on_every_bound_clone [3: operator, none, missing]
+    reason: AssertionError: a tap reached the callback after panel.stop(): hits=[111]
+    reason: AssertionError: expected 2 'panel reject (stopped)' logs, got events ['persistent view registered', 'panel reject (no user)']
+R10	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_registration_point_refuses_a_clone_whose_owner_is_not_a_panelkit
+    exit: 0; 1 passed, 592 deselected in 0.19s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R11	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_panelclone_refuses_a_non_panelkit_owner_at_construction
+    exit: 1; 3 failed, 590 deselected in 0.25s
+    FAILED test_panelclone_refuses_a_non_panelkit_owner_at_construction [3: plain-view, none, object]
+    reason: Failed: DID NOT RAISE TypeError
+R12a	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_assigning_a_class_method_name_on_an_instance_is_refused
+    exit: 1; 111 failed, 482 deselected in 3.08s
+    FAILED test_assigning_a_class_method_name_on_an_instance_is_refused [111: PanelKit-_BaseView__timeout_task_impl, PanelKit-__delattr__, PanelKit-__dir__, PanelKit-__eq__, PanelKit-__format__, PanelKit-__ge__, PanelKit-__getattribute__, PanelKit-__getstate__, PanelKit-__gt__, PanelKit-__hash__, PanelKit-__init__, PanelKit-__init_subclass__, PanelKit-__le__, PanelKit-__lt__, PanelKit-__ne__, PanelKit-__reduce__, PanelKit-__reduce_ex__, PanelKit-__repr__, PanelKit-__setattr__, PanelKit-__sizeof__, PanelKit-__str__, PanelKit-__subclasshook__, PanelKit-_add_count, PanelKit-_assert_layout, PanelKit-_assert_layout_children, PanelKit-_build_children, PanelKit-_build_clone_view, PanelKit-_build_command_buttons, PanelKit-_dispatch_item, PanelKit-_dispatch_timeout, PanelKit-_get_snapshot, PanelKit-_get_snapshot_diff, PanelKit-_init_children, PanelKit-_is_layout, PanelKit-_refresh, PanelKit-_refresh_timeout, PanelKit-_safe_error_edit, PanelKit-_scheduled_task, PanelKit-_start_listening_from_store, PanelKit-_swap_item, PanelKit-add_item, PanelKit-build_render_view, PanelKit-clear_items, PanelKit-find_item, PanelKit-from_message, PanelKit-has_components_v2, PanelKit-interaction_check, PanelKit-is_dispatchable, PanelKit-is_dispatching, PanelKit-is_finished, PanelKit-is_owned_panel, PanelKit-is_persistent, PanelKit-on_command, PanelKit-on_error, PanelKit-on_timeout, PanelKit-remove_item, PanelKit-stop, PanelKit-to_components, PanelKit-wait, PanelKit-walk_children, PanelCloneView-_BaseView__timeout_task_impl, PanelCloneView-__delattr__, PanelCloneView-__dir__, PanelCloneView-__eq__, PanelCloneView-__format__, PanelCloneView-__ge__, PanelCloneView-__getattribute__, PanelCloneView-__getstate__, PanelCloneView-__gt__, PanelCloneView-__hash__, PanelCloneView-__init__, PanelCloneView-__init_subclass__, PanelCloneView-__le__, PanelCloneView-__lt__, PanelCloneView-__ne__, PanelCloneView-__reduce__, PanelCloneView-__reduce_ex__, PanelCloneView-__repr__, PanelCloneView-__setattr__, PanelCloneView-__sizeof__, PanelCloneView-__str__, PanelCloneView-__subclasshook__, PanelCloneView-_add_count, PanelCloneView-_dispatch_item, PanelCloneView-_dispatch_timeout, PanelCloneView-_get_snapshot, PanelCloneView-_get_snapshot_diff, PanelCloneView-_init_children, PanelCloneView-_is_layout, PanelCloneView-_refresh, PanelCloneView-_refresh_timeout, PanelCloneView-_scheduled_task, PanelCloneView-_start_listening_from_store, PanelCloneView-_swap_item, PanelCloneView-add_item, PanelCloneView-clear_items, PanelCloneView-find_item, PanelCloneView-from_message, PanelCloneView-has_components_v2, PanelCloneView-interaction_check, PanelCloneView-is_dispatchable, PanelCloneView-is_dispatching, PanelCloneView-is_finished, PanelCloneView-is_persistent, PanelCloneView-on_error, PanelCloneView-on_timeout, PanelCloneView-remove_item, PanelCloneView-stop, PanelCloneView-to_components, PanelCloneView-wait, PanelCloneView-walk_children]
+    reason: Failed: DID NOT RAISE TypeError
+R12b	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_a_dict_written_shadow_fails_closed_at_the_next_bind
+    exit: 1; 307 failed, 24 passed, 262 deselected in 15.02s
+    FAILED test_a_dict_written_shadow_fails_closed_at_the_next_bind [307: panel@setup_hook-_BaseView__timeout_task_impl, panel@setup_hook-__class__, panel@setup_hook-__delattr__, panel@setup_hook-__dict__, panel@setup_hook-__dir__, panel@setup_hook-__eq__, panel@setup_hook-__format__, panel@setup_hook-__ge__, panel@setup_hook-__getattribute__, panel@setup_hook-__getstate__, panel@setup_hook-__gt__, panel@setup_hook-__hash__, panel@setup_hook-__init__, panel@setup_hook-__init_subclass__, panel@setup_hook-__le__, panel@setup_hook-__lt__, panel@setup_hook-__ne__, panel@setup_hook-__reduce__, panel@setup_hook-__reduce_ex__, panel@setup_hook-__repr__, panel@setup_hook-__setattr__, panel@setup_hook-__sizeof__, panel@setup_hook-__str__, panel@setup_hook-__subclasshook__, panel@setup_hook-__weakref__, panel@setup_hook-_add_count, panel@setup_hook-_assert_layout, panel@setup_hook-_assert_layout_children, panel@setup_hook-_build_children, panel@setup_hook-_build_clone_view, panel@setup_hook-_build_command_buttons, panel@setup_hook-_dispatch_timeout, panel@setup_hook-_get_snapshot, panel@setup_hook-_get_snapshot_diff, panel@setup_hook-_init_children, panel@setup_hook-_is_layout, panel@setup_hook-_refresh, panel@setup_hook-_refresh_timeout, panel@setup_hook-_safe_error_edit, panel@setup_hook-_snapshot, panel@setup_hook-_swap_item, panel@setup_hook-build_render_view, panel@setup_hook-children, panel@setup_hook-clear_items, panel@setup_hook-find_item, panel@setup_hook-from_message, panel@setup_hook-has_components_v2, panel@setup_hook-is_dispatchable, panel@setup_hook-is_dispatching, panel@setup_hook-is_finished, panel@setup_hook-is_owned_panel, panel@setup_hook-is_persistent, panel@setup_hook-on_command, panel@setup_hook-on_timeout, panel@setup_hook-owner, panel@setup_hook-remove_item, panel@setup_hook-stop, panel@setup_hook-timeout, panel@setup_hook-to_components, panel@setup_hook-total_children_count, panel@setup_hook-wait, panel@setup_hook-walk_children, panel@summon-_BaseView__timeout_task_impl, panel@summon-__class__, panel@summon-__delattr__, panel@summon-__dict__, panel@summon-__dir__, panel@summon-__eq__, panel@summon-__format__, panel@summon-__ge__, panel@summon-__getattribute__, panel@summon-__getstate__, panel@summon-__gt__, panel@summon-__hash__, panel@summon-__init__, panel@summon-__init_subclass__, panel@summon-__le__, panel@summon-__lt__, panel@summon-__ne__, panel@summon-__reduce__, panel@summon-__reduce_ex__, panel@summon-__repr__, panel@summon-__setattr__, panel@summon-__sizeof__, panel@summon-__str__, panel@summon-__subclasshook__, panel@summon-__weakref__, panel@summon-_add_count, panel@summon-_assert_layout, panel@summon-_assert_layout_children, panel@summon-_build_children, panel@summon-_build_clone_view, panel@summon-_build_command_buttons, panel@summon-_dispatch_timeout, panel@summon-_get_snapshot, panel@summon-_get_snapshot_diff, panel@summon-_init_children, panel@summon-_is_layout, panel@summon-_refresh, panel@summon-_refresh_timeout, panel@summon-_safe_error_edit, panel@summon-_snapshot, panel@summon-_swap_item, panel@summon-build_render_view, panel@summon-children, panel@summon-clear_items, panel@summon-find_item, panel@summon-from_message, panel@summon-has_components_v2, panel@summon-is_dispatchable, panel@summon-is_dispatching, panel@summon-is_finished, panel@summon-is_owned_panel, panel@summon-is_persistent, panel@summon-on_command, panel@summon-on_timeout, panel@summon-owner, panel@summon-remove_item, panel@summon-stop, panel@summon-timeout, panel@summon-to_components, panel@summon-total_children_count, panel@summon-wait, panel@summon-walk_children, panel@on_command-_BaseView__timeout_task_impl, panel@on_command-__class__, panel@on_command-__delattr__, panel@on_command-__dict__, panel@on_command-__dir__, panel@on_command-__eq__, panel@on_command-__format__, panel@on_command-__ge__, panel@on_command-__getattribute__, panel@on_command-__getstate__, panel@on_command-__gt__, panel@on_command-__hash__, panel@on_command-__init__, panel@on_command-__init_subclass__, panel@on_command-__le__, panel@on_command-__lt__, panel@on_command-__ne__, panel@on_command-__reduce__, panel@on_command-__reduce_ex__, panel@on_command-__repr__, panel@on_command-__setattr__, panel@on_command-__sizeof__, panel@on_command-__str__, panel@on_command-__subclasshook__, panel@on_command-__weakref__, panel@on_command-_add_count, panel@on_command-_assert_layout, panel@on_command-_assert_layout_children, panel@on_command-_build_children, panel@on_command-_build_clone_view, panel@on_command-_build_command_buttons, panel@on_command-_dispatch_item, panel@on_command-_dispatch_timeout, panel@on_command-_get_snapshot, panel@on_command-_get_snapshot_diff, panel@on_command-_init_children, panel@on_command-_is_layout, panel@on_command-_refresh, panel@on_command-_refresh_timeout, panel@on_command-_safe_error_edit, panel@on_command-_scheduled_task, panel@on_command-_snapshot, panel@on_command-_start_listening_from_store, panel@on_command-_swap_item, panel@on_command-add_item, panel@on_command-build_render_view, panel@on_command-children, panel@on_command-clear_items, panel@on_command-find_item, panel@on_command-from_message, panel@on_command-has_components_v2, panel@on_command-interaction_check, panel@on_command-is_dispatchable, panel@on_command-is_dispatching, panel@on_command-is_finished, panel@on_command-is_owned_panel, panel@on_command-is_persistent, panel@on_command-on_command, panel@on_command-on_error, panel@on_command-on_timeout, panel@on_command-owner, panel@on_command-remove_item, panel@on_command-stop, panel@on_command-timeout, panel@on_command-to_components, panel@on_command-total_children_count, panel@on_command-wait, panel@on_command-walk_children, clone@registration-_BaseView__timeout_task_impl, clone@registration-__class__, clone@registration-__delattr__, clone@registration-__dict__, clone@registration-__dir__, clone@registration-__eq__, clone@registration-__format__, clone@registration-__ge__, clone@registration-__getattribute__, clone@registration-__getstate__, clone@registration-__gt__, clone@registration-__hash__, clone@registration-__init__, clone@registration-__init_subclass__, clone@registration-__le__, clone@registration-__lt__, clone@registration-__ne__, clone@registration-__reduce__, clone@registration-__reduce_ex__, clone@registration-__repr__, clone@registration-__setattr__, clone@registration-__sizeof__, clone@registration-__str__, clone@registration-__subclasshook__, clone@registration-__weakref__, clone@registration-_add_count, clone@registration-_dispatch_timeout, clone@registration-_get_snapshot, clone@registration-_get_snapshot_diff, clone@registration-_init_children, clone@registration-_is_layout, clone@registration-_refresh, clone@registration-_refresh_timeout, clone@registration-_snapshot, clone@registration-_swap_item, clone@registration-children, clone@registration-clear_items, clone@registration-find_item, clone@registration-from_message, clone@registration-has_components_v2, clone@registration-is_dispatchable, clone@registration-is_dispatching, clone@registration-is_finished, clone@registration-is_persistent, clone@registration-on_timeout, clone@registration-owner, clone@registration-remove_item, clone@registration-stop, clone@registration-timeout, clone@registration-to_components, clone@registration-total_children_count, clone@registration-wait, clone@registration-walk_children, owner@registration-_BaseView__timeout_task_impl, owner@registration-__class__, owner@registration-__delattr__, owner@registration-__dict__, owner@registration-__dir__, owner@registration-__eq__, owner@registration-__format__, owner@registration-__ge__, owner@registration-__getattribute__, owner@registration-__getstate__, owner@registration-__gt__, owner@registration-__hash__, owner@registration-__init__, owner@registration-__init_subclass__, owner@registration-__le__, owner@registration-__lt__, owner@registration-__ne__, owner@registration-__reduce__, owner@registration-__reduce_ex__, owner@registration-__repr__, owner@registration-__setattr__, owner@registration-__sizeof__, owner@registration-__str__, owner@registration-__subclasshook__, owner@registration-__weakref__, owner@registration-_add_count, owner@registration-_assert_layout, owner@registration-_assert_layout_children, owner@registration-_build_children, owner@registration-_build_clone_view, owner@registration-_build_command_buttons, owner@registration-_dispatch_timeout, owner@registration-_get_snapshot, owner@registration-_get_snapshot_diff, owner@registration-_init_children, owner@registration-_is_layout, owner@registration-_refresh, owner@registration-_refresh_timeout, owner@registration-_safe_error_edit, owner@registration-_snapshot, owner@registration-_swap_item, owner@registration-build_render_view, owner@registration-children, owner@registration-clear_items, owner@registration-find_item, owner@registration-from_message, owner@registration-has_components_v2, owner@registration-is_dispatchable, owner@registration-is_dispatching, owner@registration-is_finished, owner@registration-is_owned_panel, owner@registration-is_persistent, owner@registration-on_command, owner@registration-on_timeout, owner@registration-owner, owner@registration-remove_item, owner@registration-stop, owner@registration-timeout, owner@registration-to_components, owner@registration-total_children_count, owner@registration-wait, owner@registration-walk_children]
+    reason: Failed: DID NOT RAISE TypeError
+    reason: AssertionError: panel@on_command: edits not empty after a dict-written shadow of _BaseView__timeout_task_impl
+    reason: AssertionError: panel@on_command: edits not empty after a dict-written shadow of __class__
+    reason: AssertionError: panel@on_command: edits not empty after a dict-written shadow of __delattr__
+    reason: AssertionError: panel@on_command: edits not empty after a dict-written shadow of __dict__
+    reason: AssertionError: panel@on_command: edits not empty after a dict-written shadow of __dir__
+    reason: (+63 more distinct E-lines in R12b.txt, the same message per parameter)
+R12c	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_data_descriptor_assignment_is_forwarded_not_shadowed
+    exit: 0; 1 passed, 592 deselected in 0.20s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R13	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_premise_normal_operation_sets_no_shadowing_instance_attribute
+    exit: 0; 1 passed, 592 deselected in 0.19s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R14	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_premise_discord_py_2_7_1
+    exit: 0; 12 passed, 581 deselected in 0.21s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R15	uv run --frozen pytest -q tests/test_gateway_offloop_view.py -k test_offloop_panelkit_tap_is_scheduled_and_reaches_callback
+    exit: 1; 1 failed, 7 deselected in 0.25s
+    FAILED test_offloop_panelkit_tap_is_scheduled_and_reaches_callback
+    reason: AssertionError: the None-map item's view is PanelKit
+R16	uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel
+    exit: 1; 1 failed, 21 deselected in 0.21s
+    FAILED test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel
+    reason: AssertionError: ch.sent[0] is PanelKit
+R17	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_no_view_task_outlives_setup_hook_or_three_summons
+    exit: 1; 1 failed, 592 deselected in 0.23s
+    FAILED test_no_view_task_outlives_setup_hook_or_three_summons
+    reason: AssertionError: 4 pending view-arm-* task(s)
+R18	uv run --frozen pytest -q tests/test_gateway_offloop_view.py -k test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing
+    exit: 1; 1 failed, 7 deselected in 0.21s
+    FAILED test_view_built_on_a_foreign_loop_still_dispatches_and_leaks_nothing
+    reason: AssertionError: arming log present: [{'error': 'RuntimeError("Task <Task pending name=\'view-arm-401e497ddcef09636fe91047179f7df0\' coro=<BaseView.wait() running at /tmp/claude-0/-home-user/37aef81f-98fb-5a39-a3fc-78bb33
+R19	uv run --frozen pytest -q tests/test_gateway_offloop_view.py -k "test_onloop_view_still_dispatches_after_setup_hook or test_offloop_panelkit_tap_through_build_client_still_dispatches_after_refusal_rule"
+    exit: 0; 2 passed, 6 deselected in 0.17s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R20	uv run --frozen pytest -q tests/test_gateway_offloop_view.py -k "test_stopped_view_fails_loudly_at_setup_hook or test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived"
+    exit: 1; 2 failed, 6 deselected in 0.27s
+    FAILED test_stopped_view_fails_loudly_at_setup_hook
+    FAILED test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived
+    reason: AssertionError: assert 'View is already finished.' == 'build_client...ed or posted.'
+    reason: AssertionError: assert 'refused: Vie...ady finished.' == 'refused: bui...ed or posted.'
+R21	uv run --frozen pytest -q tests/test_gateway_offloop_view.py -k test_setup_hook_refuses_a_plain_view_before_add_view
+    exit: 0; 2 passed, 6 deselected in 0.14s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R22	uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k test_setup_hook_logs_the_refusal_at_critical_then_reraises
+    exit: 1; 2 failed, 2 passed, 18 deselected in 0.33s
+    FAILED test_setup_hook_logs_the_refusal_at_critical_then_reraises [2: shadowed-panel, bad-clone]
+    reason: Failed: DID NOT RAISE any of (TypeError, ValueError)
+R23	uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k "test_i_panel_add_item_dynamic_then_setup_hook_never_reaches_the_dynamic_callback or test_ii_clone_add_item_dynamic_then_bound_never_reaches_the_dynamic_callback or test_ii_registration_point_refuses_a_dynamic_item_that_skipped_add_item"
+    exit: 0; 4 passed, 18 deselected in 0.19s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R24	uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced
+    exit: 1; 2 failed, 2 passed, 18 deselected in 0.20s
+    FAILED test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced [2: subclass-then-patched, instance-attribute]
+    reason: AssertionError: assert 'refused at setup_hook' == 'refused at class definition'
+    reason: AssertionError: assert 'refused at setup_hook' == 'refused at assignment'
+R25	uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced
+    exit: 1; 2 failed, 2 passed, 18 deselected in 0.24s
+    FAILED test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced [2: subclass-then-patched, instance-attribute]
+    reason: AssertionError: assert 'refused at summon' == 'refused at class definition'
+    reason: AssertionError: assert 'refused at summon' == 'refused at assignment'
+R26	uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k test_guard_a_plain_panelkit_is_accepted_at_both_doors_and_still_gated
+    exit: 0; 2 passed, 20 deselected in 0.16s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R27	uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k test_guard_a_container_holding_a_dynamic_item_is_refused
+    exit: 0; 1 passed, 21 deselected in 0.17s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R28	uv run --frozen pytest -q tests/test_panel_gate_one_door.py -k test_guard_a_dynamic_item_slipped_into_the_panel_is_never_filed
+    exit: 0; 2 passed, 20 deselected in 0.24s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R30	uv run --frozen pytest -q tests/test_panelkit_clone_gate.py
+    exit: 0; 35 passed in 0.22s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R31	uv run --frozen pytest -q tests/test_panelkit_dynamic_item_refusal.py
+    exit: 0; 3 passed in 0.17s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R32	uv run --frozen pytest -q tests/test_summon_panel_factory_type.py -k test_non_panelkit_factory_is_refused_before_any_write
+    exit: 0; 3 passed, 1 deselected in 0.17s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R33	uv run --frozen pytest -q tests/test_summon_panel_factory_type.py -k test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before
+    exit: 1; 1 failed, 3 deselected in 0.20s
+    FAILED test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before
+    reason: AssertionError: sends[0]['view'] is PanelKit
+R34	uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_the_scan_sees_the_package
+    exit: 0; 1 passed, 70 deselected in 0.13s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R35	uv run --frozen pytest -q tests/test_panel_view_sites.py -k "test_only_the_gated_view_classes_subclass_discord_view or test_no_unresolved_base_and_no_opaque_double_star_in_the_package or test_resolvable_non_view_bases_and_literal_double_star_stay_clean"
+    exit: 0; 5 passed, 66 deselected in 1.79s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R36	uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_no_view_key_outside_a_literal_double_star_in_the_package
+    exit: 0; 1 passed, 70 deselected in 0.09s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R40	uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_the_bind_site_list_is_pinned
+    exit: 0; 1 passed, 70 deselected in 0.05s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R41	uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_every_bind_site_is_a_direct_bindable_call
+    exit: 1; 1 failed, 70 deselected in 0.11s
+    FAILED test_every_bind_site_is_a_direct_bindable_call
+    reason: AssertionError: assert ['discord/gat... view=self.b'] == []
+R42	uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check
+    exit: 1; 1 failed, 70 deselected in 0.08s
+    FAILED test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check
+    reason: AssertionError: assert ['panelkit._b...ire_panelkit'] == []
+R43	uv run --frozen pytest -q tests/test_panel_view_sites.py -k "test_the_whole_guard_is_clean_on_the_package or test_the_scratch_copy_of_the_package_is_clean"
+    exit: 1; 2 failed, 69 deselected in 0.98s
+    FAILED test_the_whole_guard_is_clean_on_the_package
+    FAILED test_the_scratch_copy_of_the_package_is_clean
+    reason: AssertionError: assert ['discord/gat...=self.b', ...] == []
+R44	uv run --frozen pytest -q tests/test_panel_view_sites.py -k "test_the_row_can_fail_on_an_ungated_view or test_only_a_direct_bindable_call_is_accepted"
+    exit: 0; 17 passed, 54 deselected in 0.08s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R48	uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_a_rogue_file_makes_the_guard_red
+    exit: 0; 28 passed, 43 deselected in 12.03s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R49	uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_an_in_place_bypass_makes_the_guard_red
+    exit: 1; 12 failed, 59 deselected in 5.79s
+    FAILED test_an_in_place_bypass_makes_the_guard_red [12: S1-unwrapped, S2-unwrapped, S3-unwrapped, S4-unwrapped, S5-unwrapped, S6-unwrapped, extra-site-added, helper-clone-type-clause-removed, helper-exact-type-reverted, helper-owner-clause-removed, setup_hook-door-removed, summon-door-removed]
+    reason: AssertionError: assert ['discord/gat...=self.b', ...] == []
+R50	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_clone_owner_is_fixed_after_construction
+    exit: 1; 1 failed, 592 deselected in 0.28s
+    FAILED test_clone_owner_is_fixed_after_construction
+    reason: AssertionError: non-operator reached the panel's item through a clone whose _owner was swapped after bind: hits=[222]
+R51	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_clone_owner_is_fixed_on_every_write_route
+    exit: 1; 10 failed, 583 deselected in 0.39s
+    FAILED test_clone_owner_is_fixed_on_every_write_route [10: a-assign, a-owner-assign, b-del, b-del-owner, b-del-then-assign, c-object-setattr, c-object-delattr-then-setattr, d-vars-write, d-dict-update, f-reinit]
+    reason: AssertionError: a-assign: non-operator reached the panel's item after the owner write: hits=[222]
+    reason: AssertionError: a-owner-assign: expected TypeError at the write, got AttributeError
+    reason: AttributeError: 'PanelCloneView' object has no attribute '_owner'. Did you mean: 'owner'?
+    reason: AssertionError: b-del-owner: expected TypeError at the write, got AttributeError
+    reason: AssertionError: b-del-then-assign: non-operator reached the panel's item after the owner write: hits=[222]
+    reason: AssertionError: c-object-setattr: non-operator reached the panel's item after the owner write: hits=[222]
+    reason: (+4 more distinct E-lines in R51.txt, the same message per parameter)
+R52	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_both_classes_are_typing_final
+    exit: 1; 2 failed, 591 deselected in 0.24s
+    FAILED test_both_classes_are_typing_final [2: PanelKit, PanelCloneView]
+    reason: AssertionError: PanelKit.__final__ is not True
+    reason: AssertionError: PanelCloneView.__final__ is not True
+R53	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_premise_finality_hooks_can_be_skipped
+    exit: 0; 6 passed, 587 deselected in 0.19s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R54	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_a_type_made_past_finality_is_refused_at_every_door
+    exit: 1; 20 failed, 573 deselected in 0.70s
+    FAILED test_a_type_made_past_finality_is_refused_at_every_door [20: PanelKit-mixin-setup_hook, PanelKit-mixin-summon, PanelKit-mixin-cue, PanelKit-mixin-registration, PanelKit-bases-setup_hook, PanelKit-bases-summon, PanelKit-bases-cue, PanelKit-bases-registration, PanelKit-class-property-setup_hook, PanelKit-class-property-summon, PanelCloneView-mixin-setup_hook, PanelCloneView-mixin-summon, PanelCloneView-mixin-cue, PanelCloneView-mixin-registration, PanelCloneView-bases-setup_hook, PanelCloneView-bases-summon, PanelCloneView-bases-cue, PanelCloneView-bases-registration, PanelCloneView-class-property-setup_hook, PanelCloneView-class-property-summon]
+    reason: AssertionError: mixin PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or p
+    reason: AssertionError: mixin PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was regist
+    reason: AssertionError: mixin PanelKit at cue: edited
+    reason: AssertionError: mixin PanelKit at registration refused for another reason: "_PastFinalPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered."
+    reason: AssertionError: bases PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or pos
+    reason: AssertionError: bases PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was register
+    reason: (+14 more distinct E-lines in R54.txt, the same message per parameter)
+R55	uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_no_bind_method_used_as_a_value_in_the_package
+    exit: 0; 1 passed, 70 deselected in 0.06s
+    green guard (no red reason: the row passes on e1513f5 by design)
+R56	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_the_registration_hook_is_never_shadowed
+    exit: 1; 4 failed, 589 deselected in 0.30s
+    FAILED test_the_registration_hook_is_never_shadowed [4: PanelKit-vars-write, PanelKit-assign, PanelCloneView-vars-write, PanelCloneView-assign]
+    reason: AssertionError: vars-write: non-operator reached the item past the registration point: hits=[222]
+    reason: AssertionError: assert 'registered' == 'refused at assignment'
+R57	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_panelclone_init_refuses_a_type_made_past_finality
+    exit: 1; 2 failed, 591 deselected in 0.27s
+    FAILED test_panelclone_init_refuses_a_type_made_past_finality [2: clone-mixin, owner-mixin]
+    reason: AssertionError: clone-mixin at construction: constructed
+    reason: AssertionError: owner-mixin at construction: constructed
+R58	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality
+    exit: 1; 1 failed, 592 deselected in 0.24s
+    FAILED test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality
+    reason: AssertionError: owner-mixin at registration: registered
+R59	uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_a_self_bind_of_a_panel_built_off_the_loop_is_refused
+    exit: 1; 3 failed, 590 deselected in 0.25s
+    FAILED test_a_self_bind_of_a_panel_built_off_the_loop_is_refused [3: add_view, store_view, clone]
+    reason: AssertionError: off-loop self-bind via add_view: registered
+    reason: AssertionError: off-loop self-bind via store_view: registered
+    reason: AssertionError: off-loop self-bind via clone: registered
+
+## Section 2 — the mutation proofs (26 files, red-runs/MP*.txt; Task 2, fix 0583213, saved in 711f37e)
+## Each MP file is the five v2 test files run in a worktree of the fix commit with ONE layer removed.
+## "layer removed" is the edit; the counts are the file's pytest summary; FAILED lists each failing
+## test function with its number of failing parameters.
+
+MP1	layer removed: PanelKit.__init_subclass__: the TypeError raise replaced by super().__init_subclass__()
+    exit: 1; 27 failed, 670 passed
+    FAILED test_r3_f1_build_render_view_class_override_never_binds_a_plain_view x1
+    FAILED test_r3_codex_walk_children_class_override_never_files_an_unlisted_view x1
+    FAILED test_a_cooperative_subclass_definition_is_refused x21
+    FAILED test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced x2
+    FAILED test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced x2
+MP2	layer removed: PanelCloneView.__init_subclass__: the TypeError raise replaced by super().__init_subclass__()
+    exit: 1; 21 failed, 676 passed
+    FAILED test_a_cooperative_subclass_definition_is_refused x21
+MP3	layer removed: both __setattr__ methods (PanelKit, PanelCloneView) deleted
+    exit: 1; 114 failed, 583 passed
+    FAILED test_r3_instance_walk_children_patch x2
+    FAILED test_r3_instance_build_render_view_patch x1
+    FAILED test_assigning_a_class_method_name_on_an_instance_is_refused x109
+    FAILED test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced x1
+    FAILED test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced x1
+MP4a	layer removed: _require_panelkit: `_refuse_shadows(view)` deleted
+    exit: 1; 1 failed, 696 passed
+    FAILED test_r3_instance_build_render_view_patch x1
+MP4b	layer removed: _bindable: the owner-shadow line (`_refuse_shadows(owner)`) deleted
+    exit: 1; 68 failed, 629 passed
+    FAILED test_a_dict_written_shadow_fails_closed_at_the_next_bind x68
+MP4c	layer removed: both MP4a and MP4b
+    exit: 1; 138 failed, 559 passed
+    FAILED test_r3_instance_build_render_view_patch x1
+    FAILED test_a_dict_written_shadow_fails_closed_at_the_next_bind x136
+    FAILED test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced x1
+MP5	layer removed: _assert_registrable: `_refuse_shadows(view)` deleted
+    exit: 1; 65 failed, 632 passed
+    FAILED test_r3_instance_walk_children_patch x1
+    FAILED test_a_dict_written_shadow_fails_closed_at_the_next_bind x60
+    FAILED test_clone_owner_is_fixed_on_every_write_route x2
+    FAILED test_the_registration_hook_is_never_shadowed x2
+MP6	layer removed: _bindable: `view._owner is owner and` deleted
+    exit: 1; 21 failed, 676 passed
+    FAILED test_every_bind_site_refuses_a_wrong_view_before_any_io x6
+    FAILED test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check x1
+    FAILED test_the_whole_guard_is_clean_on_the_package x1
+    FAILED test_the_scratch_copy_of_the_package_is_clean x1
+    FAILED test_an_in_place_bypass_makes_the_guard_red x12
+MP7	layer removed: _bindable: `type(view) is PanelCloneView and` deleted
+    exit: 1; 26 failed, 671 passed
+    FAILED test_every_bind_site_refuses_a_wrong_view_before_any_io x2
+    FAILED test_a_type_made_past_finality_is_refused_at_every_door x8
+    FAILED test_setup_hook_logs_the_refusal_at_critical_then_reraises x1
+    FAILED test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check x1
+    FAILED test_the_whole_guard_is_clean_on_the_package x1
+    FAILED test_the_scratch_copy_of_the_package_is_clean x1
+    FAILED test_an_in_place_bypass_makes_the_guard_red x12
+MP8	layer removed: PanelKit.interaction_check: the stopped check deleted
+    exit: 1; 3 failed, 694 passed
+    FAILED test_stop_ends_the_panel_on_every_bound_clone x3
+MP9	layer removed: _require_panelkit: the is_finished() ValueError deleted
+    exit: 1; 5 failed, 692 passed
+    FAILED test_f3_summon_refuses_a_stopped_factory_panel_before_any_io x2
+    FAILED test_setup_hook_logs_the_refusal_at_critical_then_reraises x1
+    FAILED test_stopped_view_fails_loudly_at_setup_hook x1
+    FAILED test_view_stopped_off_loop_is_refused_at_setup_hook_not_revived x1
+MP10	layer removed: setup_hook binds the panel itself (no clone)
+    exit: 1; 22 failed, 675 passed
+    FAILED test_hub_binds_only_clones_owned_by_the_panel x1
+    FAILED test_stop_ends_the_panel_on_every_bound_clone x3
+    FAILED test_premise_normal_operation_sets_no_shadowing_instance_attribute x1
+    FAILED test_offloop_panelkit_tap_is_scheduled_and_reaches_callback x1
+    FAILED test_offloop_panelkit_tap_through_build_client_still_dispatches_after_refusal_rule x1
+    FAILED test_every_bind_site_is_a_direct_bindable_call x1
+    FAILED test_the_whole_guard_is_clean_on_the_package x1
+    FAILED test_the_scratch_copy_of_the_package_is_clean x1
+    FAILED test_an_in_place_bypass_makes_the_guard_red x12
+MP11	layer removed: summon_panel binds the panel itself (no clone)
+    exit: 1; 18 failed, 679 passed
+    FAILED test_hub_binds_only_clones_owned_by_the_panel x1
+    FAILED test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel x1
+    FAILED test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before x1
+    FAILED test_every_bind_site_is_a_direct_bindable_call x1
+    FAILED test_the_whole_guard_is_clean_on_the_package x1
+    FAILED test_the_scratch_copy_of_the_package_is_clean x1
+    FAILED test_an_in_place_bypass_makes_the_guard_red x12
+MP12	layer removed: PanelCloneView.__init__: the exact-type clause deleted
+    exit: 1; 5 failed, 692 passed
+    FAILED test_panelclone_refuses_a_non_panelkit_owner_at_construction x3
+    FAILED test_panelclone_init_refuses_a_type_made_past_finality x2
+MP13	layer removed: _assert_registrable: the owner check deleted
+    exit: 1; 2 failed, 695 passed
+    FAILED test_registration_point_refuses_a_clone_whose_owner_is_not_a_panelkit x1
+    FAILED test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality x1
+MP14a	layer removed: the clone owner held as a plain attribute (no _CLONE_OWNERS property)
+    exit: 1; 11 failed, 685 passed
+    FAILED test_clone_owner_is_fixed_after_construction x1
+    FAILED test_clone_owner_is_fixed_on_every_write_route x10
+MP14b	layer removed: the owner property's setter and deleter removed
+    exit: 1; 8 failed, 689 passed
+    FAILED test_clone_owner_is_fixed_after_construction x1
+    FAILED test_clone_owner_is_fixed_on_every_write_route x7
+MP14c	layer removed: PanelCloneView.__init__: the second-run check removed
+    exit: 1; 1 failed, 696 passed
+    FAILED test_clone_owner_is_fixed_on_every_write_route x1
+MP15	layer removed: every exact-type check back to isinstance
+    exit: 1; 38 failed, 659 passed
+    FAILED test_a_type_made_past_finality_is_refused_at_every_door x20
+    FAILED test_panelclone_init_refuses_a_type_made_past_finality x2
+    FAILED test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality x1
+    FAILED test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check x1
+    FAILED test_the_whole_guard_is_clean_on_the_package x1
+    FAILED test_the_scratch_copy_of_the_package_is_clean x1
+    FAILED test_an_in_place_bypass_makes_the_guard_red x12
+MP16	layer removed: _bindable: `_refuse_shadows(view)` deleted
+    exit: 1; 5 failed, 692 passed
+    FAILED test_every_bind_site_refuses_a_wrong_view_before_any_io x5
+MP17	layer removed: _bindable: the DynamicItem walk deleted
+    exit: 1; 5 failed, 692 passed
+    FAILED test_every_bind_site_refuses_a_wrong_view_before_any_io x5
+MP18	layer removed: the registration hook as a plain method (not a data descriptor)
+    exit: 1; 2 failed, 697 passed
+    FAILED test_the_registration_hook_is_never_shadowed x2
+MP19	layer removed: PanelCloneView.__init__: the A-39 exact-type clause back to isinstance
+    exit: 1; 2 failed, 695 passed
+    FAILED test_panelclone_init_refuses_a_type_made_past_finality x2
+MP20	layer removed: _assert_registrable: the A-47 owner-shadow line deleted
+    exit: 1; 68 failed, 629 passed
+    FAILED test_a_dict_written_shadow_fails_closed_at_the_next_bind x68
+MP21	layer removed: _assert_registrable: the A-37 exact owner check back to isinstance
+    exit: 1; 1 failed, 696 passed
+    FAILED test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality x1
+MP22	layer removed: _assert_registrable: the off-loop check (D-2827) deleted
+    exit: 1; 3 failed, 694 passed
+    FAILED test_a_self_bind_of_a_panel_built_off_the_loop_is_refused x3
+
+## Section 3 — the AST guard's mutants (tests/test_panel_view_sites.py)
+## Each mutant copies the built package into a scratch dir and applies ONE change; below is every
+## violation the whole guard (guard_violations) adds for it. Derived at the Task 3 head by a scratch
+## script calling the test module's own helpers (IN_PLACE_EDITS, ROGUE_FILES, _scratch_pkg,
+## guard_violations, _loc), the same steps as the two tests. The in-place mutants are row R49;
+## the scratch-file mutants are row R48. On e1513f5 R49 was red (red-runs/R49.txt: 12 failed).
+
+## 3a — in-place edits (test_an_in_place_bypass_makes_the_guard_red; one line of the built tree each)
+S1-unwrapped	(discord/panelkit.py)
+    discord/panelkit.py:676: interaction.response.edit_message(content=_FETCHING_CUE, view=self.build_render_
+S2-unwrapped	(discord/panelkit.py)
+    discord/panelkit.py:684: interaction.edit_original_response(content=outcome.error_message, embed=None, vi
+S3-unwrapped	(discord/panelkit.py)
+    discord/panelkit.py:694: interaction.edit_original_response(content=None, embed=self._render(outcome.repl
+S4-unwrapped	(discord/panelkit.py)
+    discord/panelkit.py:797: interaction.edit_original_response(content=_ERROR_REPLY, embed=None, view=self.b
+S5-unwrapped	(discord/gateway.py)
+    discord/gateway.py:168: client.add_view(clone)
+S6-unwrapped	(discord/gateway.py)
+    discord/gateway.py:295: channel.send(embed=idle_embed, view=clone)
+extra-site-added	(discord/gateway.py)
+    discord/gateway.py:168: bind site discord/gateway.py:setup_hook:add_view is not in EXPECTED_BIND_SITES
+helper-clone-type-clause-removed	(discord/panelkit.py)
+    discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)
+helper-exact-type-reverted	(discord/panelkit.py)
+    discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView', 'type(owner) is PanelKit'], isinstance=True, raises=True)
+helper-owner-clause-removed	(discord/panelkit.py)
+    discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['view._owner is owner'], isinstance=False, raises=True)
+setup_hook-door-removed	(discord/gateway.py)
+    discord/gateway.py:166: registration door setup_hook binds panel without _require_panelkit
+summon-door-removed	(discord/gateway.py)
+    discord/gateway.py:283: registration door summon_panel binds panel without _require_panelkit
+
+## 3b — scratch files (test_a_rogue_file_makes_the_guard_red; one added module each)
+aliased-View-base	(discord/rogue.py)
+    discord/rogue.py:3: view subclass yahir_reusable_bot.discord.rogue.R
+assignment-alias-PanelKit-base	(discord/rogue.py)
+    discord/rogue.py:5: unresolved base PK of class S
+assignment-alias-View-base	(discord/rogue.py)
+    discord/rogue.py:5: unresolved base V of class R
+bind-method-alias-call	(rogue.py)
+    rogue.py:2: bind method used as a value: client.add_view
+bind-method-functools-partial	(rogue.py)
+    rogue.py:4: bind method used as a value: client.add_view
+bind-method-getattr-string	(rogue.py)
+    rogue.py:2: bind method used as a value: 'add_view'
+bind-method-loop-call_soon	(rogue.py)
+    rogue.py:2: bind method used as a value: client.add_view
+bind-method-store_view-alias	(rogue.py)
+    rogue.py:2: bind method used as a value: state.store_view
+discord-module-opaque-double-star	(rogue.py)
+    rogue.py:4: non-literal ** kw
+double-star-computed-key	(discord/rogue.py)
+    discord/rogue.py:5: non-literal ** {key: discord.ui.View()}
+    discord/rogue.py:4: "view" constant outside a literal **{...}
+double-star-name	(discord/rogue.py)
+    discord/rogue.py:5: non-literal ** kw
+    discord/rogue.py:4: "view" constant outside a literal **{...}
+double-star-pairs-call	(discord/rogue.py)
+    discord/rogue.py:4: non-literal ** dict([('view', discord.ui.View())])
+    discord/rogue.py:4: "view" constant outside a literal **{...}
+keyword-add_view-param	(discord/rogue.py)
+    discord/rogue.py:2: client.add_view(view=x)
+    discord/rogue.py:2: bind site discord/rogue.py:f:add_view is not in EXPECTED_BIND_SITES
+local-_bindable-shadow	(discord/rogue.py)
+    discord/rogue.py:7: r.edit_message(view=_bindable(discord.ui.View(), None))
+    discord/rogue.py:7: bind site discord/rogue.py:f:edit_message is not in EXPECTED_BIND_SITES
+local-build_render_view	(discord/rogue.py)
+    discord/rogue.py:7: r.edit_message(view=build_render_view())
+    discord/rogue.py:7: bind site discord/rogue.py:f:edit_message is not in EXPECTED_BIND_SITES
+local-panel_factory	(discord/rogue.py)
+    discord/rogue.py:7: ch.send(view=panel_factory())
+    discord/rogue.py:7: bind site discord/rogue.py:f:send is not in EXPECTED_BIND_SITES
+module-alias-View-base	(discord/rogue.py)
+    discord/rogue.py:3: view subclass yahir_reusable_bot.discord.rogue.U
+new-site-through-imported-_bindable	(discord/rogue.py)
+    discord/rogue.py:4: bind site discord/rogue.py:f:edit_message is not in EXPECTED_BIND_SITES
+positional-add_view-View()	(discord/rogue.py)
+    discord/rogue.py:4: client.add_view(discord.ui.View())
+    discord/rogue.py:4: bind site discord/rogue.py:f:add_view is not in EXPECTED_BIND_SITES
+positional-add_view-param	(discord/rogue.py)
+    discord/rogue.py:2: client.add_view(x)
+    discord/rogue.py:2: bind site discord/rogue.py:f:add_view is not in EXPECTED_BIND_SITES
+relative-subclass-of-PanelCloneView	(discord/rogue.py)
+    discord/rogue.py:3: view subclass yahir_reusable_bot.discord.rogue.T
+self-in-a-non-panelkit-class	(discord/rogue.py)
+    discord/rogue.py:8: r.edit_message(view=self.build_render_view())
+    discord/rogue.py:8: bind site discord/rogue.py:f:edit_message is not in EXPECTED_BIND_SITES
+shadowed-helper	(discord/rogue.py)
+    discord/rogue.py:7: r.edit_message(view=_require_panelkit(discord.ui.View(), 'd'))
+    discord/rogue.py:7: bind site discord/rogue.py:f:edit_message is not in EXPECTED_BIND_SITES
+store_view-keyword	(discord/rogue.py)
+    discord/rogue.py:2: state.store_view(view=x, message_id=1)
+    discord/rogue.py:2: bind site discord/rogue.py:f:store_view is not in EXPECTED_BIND_SITES
+subclass-of-PanelKit	(discord/rogue.py)
+    discord/rogue.py:3: view subclass yahir_reusable_bot.discord.rogue.S
+untyped-receiver-build_render_view	(discord/rogue.py)
+    discord/rogue.py:2: r.edit_message(view=x.build_render_view())
+    discord/rogue.py:2: bind site discord/rogue.py:f:edit_message is not in EXPECTED_BIND_SITES
+view-key-assembled-for-a-forward	(rogue.py)
+    rogue.py:2: "view" constant outside a literal **{...}
+view-key-subscript-store	(rogue.py)
+    rogue.py:3: "view" constant outside a literal **{...}

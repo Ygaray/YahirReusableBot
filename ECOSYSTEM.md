@@ -193,6 +193,7 @@ solid.
 
 - The hub uses **semver git tags** (`v0.1.0`, `v0.2.0`, …). Tags are **immutable** — a re-cut is a
   new version number. A backward-incompatible change is a **major** bump.
+  While the hub is 0.x, a backward-incompatible change bumps the MINOR (0.3.x -> 0.4.0), per semver's 0.x rule; from 1.0 it bumps the major.
 - Each consumer pins **one tag** and repins on its own cadence. One hub release does not force all
   consumers to move at once.
 - The full, ordered ritual lives consumer-side in `deploy/REPIN-RITUAL.md` (WeatherBot's is the

@@ -140,11 +140,18 @@ and later taps run the `interaction_check` / `on_error` of the view that owns th
 and error backstop delegate to the panel — the ONE operator gate, the ONE backstop. A contributor
 that edits the message itself (e.g. a select re-rendering on change) must attach this view, never
 a hand-built `discord.ui.View(...)`, which would leave every control open to any user after that
-edit. Inside a callback, re-render with `self.view.owner.build_render_view()`: it works whether
-`self.view` is a clone or the canonical `PanelKit` (after a summon or a restart the tapped item
-belongs to the panel itself; `PanelKit.owner` is the panel). **Call `build_render_view()` on the
-bot loop** (inside a callback, or in code awaited from one): off the running loop it raises
-`RuntimeError`, because a view built off-loop would be bound to the message yet drop every tap.
+edit. On every message the HUB binds (the first post, every re-render, also after a summon or a
+restart) `self.view` in a panel callback is a `PanelCloneView`. On a consumer's own bind of the
+`PanelKit` (`client.add_view(panel)`, `edit_message(view=panel)`) of a panel built on the running
+loop it is the `PanelKit`, still gated by its own `interaction_check`; such a bind of a panel
+built off the loop is refused (FR-070 below). Inside a callback, re-render with
+`self.view.owner.build_render_view()`: `self.view.owner` reaches the panel on both
+(`PanelKit.owner` is the panel). A clone's owner is fixed at construction: `owner` / `_owner` is
+read-only, so a set, a delete, `object.__setattr__` / `object.__delattr__` or a second
+`__init__` raises `TypeError`, and a `vars()` / `__dict__` write changes no read and is refused
+at the next bind. **Call `build_render_view()` on the bot loop** (inside a callback, or in code
+awaited from one): off the running loop it raises `RuntimeError`, because a view built off-loop
+would be bound to the message yet drop every tap.
 
 **Every registration door takes a `PanelKit` only.** A plain `discord.ui.View` has discord.py's
 default allow-all `interaction_check`, so the hub refuses it at each door with `TypeError`
@@ -153,28 +160,63 @@ backstop): `summon_panel`'s `panel_factory()` result (a plain View, a `PanelClon
 non-view — refused before anything is posted, pinned or deleted) and `build_client(view=...)`
 (refused in `setup_hook` before `add_view`; logged at CRITICAL, then re-raised). Since v0.4.0
 both are typed `PanelKit`, so your type checker flags a wrong view too. The doors validate the
-WHOLE view, not only its type. **The gate is fixed:** a `PanelKit` subclass may add behaviour,
-but it may not override `interaction_check`, `on_error`, `_scheduled_task`, `_dispatch_item`,
-`_start_listening_from_store` or `add_item` (refused at class definition; a gate patched on the
-class later or on the instance is refused at the doors). **No `discord.ui.DynamicItem`
+WHOLE view, not only its type. **`PanelKit` and `PanelCloneView` are final:** defining a subclass
+(class statement, `type()` or a cooperative mixin) raises `TypeError` at class definition, and
+both classes carry `@typing.final`, so pyright flags a subclass. Every check also requires the
+EXACT class (`type(x) is PanelKit` / `type(view) is PanelCloneView`), so an object of a class
+made past `__init_subclass__` (a base whose `__init_subclass__` does not chain, a `__bases__`
+reassignment, a `__class__` property) is refused at both doors and at every hub bind, and at the
+registration point only when its class keeps the hub's hook; a `__class__`-property object or a
+class whose body replaces the hook is your own view (Out of model 3). **Migration:** compose the
+panel through its contributors (`ItemContributor`), the injected `dispatch` / `render`, or a
+wrapper object that holds the `PanelKit`, and move any subclass override there. An instance
+attribute that replaces a class method is refused at assignment and at every bind, and the
+registration hook cannot be replaced on the instance. **Every hub bind is checked:** the doors
+and every re-render the hub makes bind a fresh `PanelCloneView` from the panel's
+`build_render_view()`, passed through one bind check immediately before the Discord call. It
+raises `TypeError` (nothing sent, nothing filed) unless the view is exactly a `PanelCloneView`
+owned by that panel, the panel is exactly a `PanelKit`, neither carries an instance attribute
+shadowing a class method or property, and no child is a `DynamicItem`. **Stopped panel:**
+`PanelKit.stop()` ends the panel: every bound clone rejects every tap (log
+`panel reject (stopped)`, no ephemeral), and a stopped panel is refused at `setup_hook` and at
+`summon_panel` with `ValueError` (nothing registered or posted). **No `discord.ui.DynamicItem`
 anywhere:** discord.py dispatches dynamic items through a global pattern map that runs only the
 item's own check, never the panel's gate, so a contributor that returns one (even inside a
 container), `add_item` on the panel or on a clone (also `self.view.add_item(...)` in a
-callback), either door, and the registration point (`ViewStore.add_view`, reached by every
-`add_view` / `send(view=)` / `edit_message(view=)` of a hub view) all raise `TypeError`. What
-stays out of the hub's reach is a view you build and bind yourself: never pass a hand-built
-`discord.ui.View` to `edit_message`, and never register `DynamicItem`s on the bot's client whose
-template could match the panel's custom ids.
+callback), either door, every hub bind and the registration point (`ViewStore.add_view`,
+reached by every `add_view` / `send(view=)` / `edit_message(view=)` of a hub view) all raise
+`TypeError`. The hub's own binds refuse before any HTTP call; your own `edit_message(view=...)`
+refused at the registration point is refused after discord.py's HTTP edit: the message shows
+the new components, the refused view is not filed, and the previous bind for that message stays
+filed, so taps go to the previous, still-gated view. What stays out of the hub's reach is a view
+you build and bind yourself: never pass a hand-built `discord.ui.View` to `edit_message`, and
+never register `DynamicItem`s on the bot's client whose template could match the panel's custom
+ids.
 
-**Building the panel before the loop runs is fine (FR-070).** You may construct the `PanelKit` in
-a sync composition root and pass it to `build_client(view=...)`: `setup_hook` arms the view on
-the bot's running loop (public `View.wait()`) before `add_view`, so taps dispatch. A view that is
-already finished (`is_finished()`) is not armed and makes `add_view` raise `ValueError` at
-startup (logged at CRITICAL); `summon_panel` arms its factory's panel the same way before posting
-it, so a factory may return a panel built off-loop; a `PanelKit` is finished once `stop()` ran, even when it was built and stopped with no
-loop running. Build a fresh view for each client run: the arming `wait()` task is cancelled when
-that run's loop shuts down, which finishes the view, so reusing it on a later run fails loudly the
-same way.
+**Test doubles:** a `MagicMock(spec=PanelKit)`, `MagicMock(spec_set=PanelKit)` or `create_autospec(PanelKit, instance=True)` (or the same of `PanelCloneView`) is not the exact class, so `build_client(view=...)` at `setup_hook`, `summon_panel`, `PanelCloneView(owner)` and every hub bind refuse it with `TypeError` (new in 0.4.0); pass a real `PanelKit`.
+
+**Building the panel before the loop runs (FR-070): fine at the hub's doors, refused on a self-bind.** You may construct the `PanelKit` in
+a sync composition root and pass it to `build_client(view=...)`, or return it from a
+`panel_factory`: `setup_hook` and `summon_panel` each build a fresh `PanelCloneView` from it on
+the bot's running loop and bind that, so taps dispatch; no arming and no background task is
+created. A panel is finished once `stop()` ran, even when it was built and stopped with no loop
+running, and a finished panel is refused at both doors with `ValueError` (at `setup_hook` logged
+at CRITICAL).
+Binding such a panel yourself (`client.add_view(panel)`, `edit_message(view=panel)`), or a `PanelCloneView` you constructed with no running loop (`client.add_view(clone)`), is refused with `ValueError` at the registration point (discord.py would drop every tap on a view built with no running loop); on `edit_message` or `send` that point comes after discord.py's HTTP edit, so the message already shows the view's components and the previous bind for it stays filed. Re-render with `self.view.owner.build_render_view()` and bind that, or build the panel on the running loop.
+
+**Contributors run again at each door:** `setup_hook` and `summon_panel` call `build_render_view()`, so every contributor runs once per door call as well as on every re-render, not only at construction; return fresh items each time (Out of model 7).
+
+**Out of model (the hub does not claim these):**
+
+1. Patching the hub's or discord.py's CLASSES or the hub's module-private state at runtime (`PanelKit.x = ...`, `PanelCloneView.x = ...` incl. `PanelCloneView._owner`/`owner` (owner route e), `discord.ui.View.x = ...`, `ViewStore` internals, `panelkit._CLONE_OWNERS[clone] = ...`). The test suite uses this only as a lever (R6, R22, R10, R54).
+2. Writing `vars(view)` / `object.__setattr__` / `__dict__` AFTER the last bind: a shadowed METHOD written after the last bind stays live on every clone already filed (setup_hook's None-map clone included) for the life of the process, because a refused bind never unfiles what is filed (F4); each later hub bind of that panel or clone is refused (a `CmdButton` tap then stops at S1's refusal, with no edit), but a contributor item's own callback still runs behind the shadowed gate. This item does NOT cover a clone's owner: which writes change a filed clone's owner? None of (a) set, (b) delete, (c) `object.__setattr__`/`object.__delattr__`, (f) a second `__init__` (each raises `TypeError`, R50, R51) or (d) a `vars()`/`__dict__` write (no effect on the read, refused at the next bind, R51[d]); only item 1 (class or module-state patching) and item 5 (`__class__`) remain. Nor the registration hook: a `vars()` entry under its name changes no read (B2, R56).
+3. A consumer binding its own plain `discord.ui.View` (a `__class__`-property object is one: its class is a plain View subclass, so View's own hook runs), or its own object of a class made past finality whose CLASS replaces `_start_listening_from_store` (the registration point then never runs for it; no hub site binds it, R54), or registering its own `DynamicItem`s (`add_dynamic_items`) whose template matches the panel ids.
+4. Item code: a contributor's own `Item` subclass is consumer code, and whatever it overrides on discord.py's dispatch path is not claimed: `view` or `_update_view`, which pick the view whose gate a tap meets (ui/view.py:1083, ui/item.py:177-179, 206-207), `_refresh_state` or `_run_checks`, which run before the gate (ui/view.py:589-591), or any other method or property of the item that discord.py calls while dispatching; and direct mutation of private discord.py state (`view._children`, `store._views`).
+5. `__class__` reassignment (owner route g): to any class other than exactly `PanelKit`/`PanelCloneView` it fails the exact-type checks at the next bind (fails closed); after the last bind it is case 2; INTO exactly `PanelKit` or `PanelCloneView` it is item 9.
+6. Dynamic code outside the static guard (`exec`, code generated at runtime in the hub, a keyword name built at runtime such as `{k: v}` with `k` computed and splatted from a module that imports no discord.py — the static rule 4b catches every `"view"` constant and rule 1b every `"add_view"`/`"store_view"` constant, not computed strings); `type("S", (PanelKit,), {})` is NOT out of model — it runs `__init_subclass__` and is refused (R5); nor is a class that skips that hook (a non-chaining base, a `__bases__` reassignment, a `__class__` property): the exact types refuse its objects at both doors and every hub bind (R54), and at the registration point when its class keeps the hub's hook (item 3 names the rest).
+7. Re-pointing a panel item: discord.py dispatches a tap through `item.view` (ui/view.py:1079-1085) and the public `View.add_item(item)` re-points it (ui/view.py:471, ui/item.py:206-207), so a panel item object that is also added to another view (a consumer's plain View, or another panel's clone through a contributor that returns a cached item) is gated by that other view. The contract: an item object belongs to ONE hub view, and a contributor returns NEW items on every call (the fresh-items rule of the panelkit module docstring is a security rule, not only a liveness rule); the hub builds its own `CmdButton`s fresh for every view.
+8. Writing the panel's plain-data fields `_operator_id` or `_stop_requested` (or any other hub-private `_` field): they stay writable by design (plain data, not descriptors, so the MRO rule does not cover them), and a write retargets the allowlist or un-stops the panel on every filed clone. They are hub-private; a consumer never writes them.
+9. An object of the exact class not built by its `__init__` (`object.__new__(PanelKit)`, directly or from a metaclass `__call__`; `copy.copy(panel)`; `__class__` assignment INTO the class, e.g. `view.__class__ = PanelKit`) passes the exact-type checks and is the consumer's own panel: the hub claims only that its gate is `PanelKit`'s (every method is the class's own, and an instance shadow is refused at every check), and its `_operator_id` is whatever the consumer put there (item 8). Two side effects are named, not claimed: an uninitialised one fails closed by `AttributeError` at the first read of unset state (`is_finished()` in `_require_panelkit`, before any Discord call), which is outside `setup_hook`'s CRITICAL log (that log records only `TypeError`/`ValueError`; the error still propagates and nothing is registered or posted); and a copy of a panel built off the loop is not stopped by the original's `stop()`. A `PanelCloneView` made the same way has owner `None` and is refused at `_bindable` and at the registration point (Lesson 12).
 
 ## 7. Secret redaction — insertion seams into a consumer's own logging (SEAM-08, implemented)
 

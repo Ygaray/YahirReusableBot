@@ -12,3 +12,7 @@
   The cost: inside a callback on any message the hub binds, `self.view` is a clone, so a consumer must call
   `self.view.owner` to reach the panel (this already works on both; a consumer's own bind of the PanelKit
   still gives the PanelKit, change 13).
+  **Status: proceeding on (a)**, built in 0583213. Later rulings narrowed it without changing the choice: the
+  predicate uses exact types (`type(view) is PanelCloneView`, `type(owner) is PanelKit`; T-6429, D-2815), and a
+  consumer's own bind of the PanelKit gives the PanelKit only for a panel built on the running loop; one built off
+  the loop is refused with `ValueError` at the registration point (D-2827, change 13).

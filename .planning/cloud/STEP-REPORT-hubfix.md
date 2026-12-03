@@ -262,3 +262,79 @@ Start 2026-12-02T00:08:24Z. Report written 00:20Z (about 12 minutes). The push f
 
 ### Tokens visible
 No subagents ran in this step. The orchestrator's own token count is not visible to it.
+
+## v2 (D-2794)
+
+Quick 261202-1na: `PanelKit` and `PanelCloneView` final, one bind check at every hub bind, the doors bind a clone built
+on the running loop (FR-070 with no arming). Base e1513f5; plan sealed at 554305f; branch
+`cloud/hub-fix-fr069-070-v2-build`. Summary: `.planning/quick/261202-1na-fr069-070-v2-final-panelkit/261202-1na-SUMMARY.md`.
+
+### Commits
+- 0d0bbc5 test: v2 red rows (finality, one bind check, shadow, F3, stop gate, AST pin)
+- 6b2a811 test: R51 red run retrieves the dispatched tap task (deviation 1)
+- b67d3b3 test: saved red and guard runs on e1513f5 (`red-runs/R*.txt`, 54 files)
+- 0583213 fix: final PanelKit/PanelCloneView, one bind check at all six sites, clone everywhere
+- 711f37e test: saved mutation-proof runs (`red-runs/MP*.txt`, 26 files)
+- this commit, docs: CHANGELOG 0.4.0, EXTENSION-GUIDE §6, ECOSYSTEM §7 0.x rule, RED-OUTPUT.txt, QUESTIONS.md,
+  SUMMARY, this section, the STATE.md row
+
+### Gates (before 554305f -> after, Task 3 head)
+- Suite: 3 failed, 376 passed -> 999 passed, 3 deselected (the 3 pre-existing `test_doc_drift` ids, deselected by id;
+  run alone they still fail, the same 3).
+- ruff: 24 errors -> 24 errors (no Python touched in Task 3).
+- Import hygiene: 10 passed -> 10 passed.
+- pyright baseline: 13 vs 12 (1 known NEW, `channels/reporting.py`) -> 13 vs 12, the same 1 known NEW.
+- `anchor-sweep.sh --build`: 153 rows, 0 failing. `redruns.sh check`: 60 red rows, 21 guard rows, 0 failing.
+  `change-list.sh`: 18 files, 0 omissions. `grep -c "is final" CHANGELOG.md`: 1.
+
+### Consumer-visible changes, v0.3.1 -> 0.4.0 (v2; verbatim from the plan)
+1. **FR-069:** non-operators are rejected on every panel message the hub binds; a non-operator tap gets the identity-free ephemeral "This panel is in use by someone else." plus the reject log; bot / user-less taps are rejected silently with a log; a raising callback reaches `PanelKit.on_error`.
+2. **New public API:** `PanelKit.build_render_view(disabled=False) -> PanelCloneView`, `PanelCloneView` (with `.owner`), `PanelKit.owner`, exported from `yahir_reusable_bot.discord`.
+3. **`_build_clone_view`** returns a gated `PanelCloneView` and is deprecated (docs only).
+4. **`build_render_view()` off the running loop** raises `RuntimeError`.
+5. **`summon_panel` refuses a non-`PanelKit` `panel_factory()` result** with `TypeError` before any Discord I/O (text unchanged and pinned).
+6. **`summon_panel` calls the factory, the door check and the bind check first**, before the pin scan.
+7. **`summon_panel` posts a fresh `PanelCloneView` built on the bot loop, never the factory's `PanelKit`.** An off-loop-built panel dispatches; no background task is created per summon (r2 kept one `View.wait()` task per summon for the process life; v2 removes it).
+8. **`build_client(view=...)` refuses a non-`PanelKit`** in `setup_hook` (`TypeError`); `build_client` itself does not raise; refusals are logged at CRITICAL (`persistent view refused at setup_hook`) and re-raised (`death_reason() == "crashed"` under `BotThread`).
+9. **`setup_hook` registers a `PanelCloneView` built on the running loop** (FR-070), not the `PanelKit`; no arming task.
+10. **`PanelKit.stop()` ends the panel:** every bound clone rejects every tap (log `panel reject (stopped)`, no ephemeral), and a stopped panel is refused at `setup_hook` AND at `summon_panel` with `ValueError` "<door> a PanelKit that is not finished (stop() ran); got a finished PanelKit. Nothing was registered or posted." (the `setup_hook` text was discord.py's `View is already finished.`).
+11. **No `DynamicItem` anywhere in the panel** (contributors incl. containers, `add_item` on the panel and on a clone, every hub bind, the registration point). Corrected wording: the hub's own binds refuse BEFORE any HTTP call. A consumer's own `edit_message(view=...)` refused at the registration point is refused AFTER discord.py's HTTP edit (discord.py stores after the request): the message shows the new components, the refused view is not filed, and the PREVIOUS bind for that message stays registered in the `ViewStore`, so taps go to the previous, still-gated view (fails closed).
+12. **`PanelKit` and `PanelCloneView` are final** (replaces "the gate is fixed"): defining a subclass raises `TypeError` at class definition, i.e. at import of the consumer module (class statement, `type()` or a cooperative mixin), and every hub check requires the EXACT class (`type(x) is PanelKit` / `type(view) is PanelCloneView`), so an object whose class skipped that hook (a base whose `__init_subclass__` does not chain, a `__bases__` reassignment, a `__class__` property) is refused at both doors and at every hub bind (R54), and at the registration point when its class keeps the hub's hook (a `__bases__`-rebased or non-chaining-mixin subclass inherits it); a `__class__`-property object (a plain View) or a class whose body replaces the hook runs View's own hook and is the consumer's own view (Out of model 3). A test double of either class (`MagicMock(spec=PanelKit)`, `MagicMock(spec_set=PanelKit)`, `create_autospec(PanelKit, instance=True)`, the same for `PanelCloneView`) is not the exact class either, so `setup_hook`, `summon_panel`, `PanelCloneView(owner)` and every hub bind refuse it (`TypeError`; e1513f5's `isinstance` accepted it; review r1 fold b, R7-05); an instance attribute that replaces a class method is refused at assignment and at every bind, and the registration hook cannot be replaced on the instance (R56). Migration: move subclass behaviour into contributors (`ItemContributor`), the injected `dispatch` / `render`, or a wrapper object that holds the `PanelKit`. Not claimed: class patching; a shadow written after the last bind (it stays live on the clones already filed, since a refused bind never unfiles them); an item object shared with another view, and writes to the hub-private fields (Out of model 7, 8); and the rest of the Out of model list.
+13. **Every hub bind passes a `PanelCloneView`, so on every message the hub binds `self.view` in a panel callback is a `PanelCloneView`** (also after a restart or a summon; R7, R15, R16, R33). Exception, named: a consumer that binds the `PanelKit` itself (`client.add_view(panel)`, `edit_message(view=panel)`) gets the `PanelKit` as `self.view` on that message, still gated by the panel's own `interaction_check` (R23 [panel]). Reach the panel with `self.view.owner`, which works on both (`PanelKit.owner` is the panel). **New (D-2827):** such a self-bind of a `PanelKit` built OFF the event loop (no stop future now that the arming is gone; discord.py would drop every tap on it silently), or of a `PanelCloneView` the consumer constructed off the loop (`client.add_view(clone)`; review r3 seal pass, RV-003436 F1, R59[clone]), is refused at the registration point with an identity-free `ValueError` that names the fix (re-render with `self.view.owner.build_render_view()`, or build the panel on the running loop); nothing is filed (R59, MP22). On `edit_message` or `send` that point comes after discord.py's HTTP edit, as in change 11: the message already shows the view's components and the previous bind for it stays filed (review r3 seal pass, RV-003438 F1). **Contributors run again at each door** (review r2 fold, RV-003423 F3b): `setup_hook` and `summon_panel` call `build_render_view()`, so every contributor runs once per door call as well as on every re-render, not only at construction (R7); return fresh items each time (Out of model 7).
+14. **`PanelCloneView(owner)` refuses a non-`PanelKit` owner** at construction (`TypeError`), and its owner is fixed afterwards: `owner`/`_owner` is read-only; set, delete, `object.__setattr__`/`object.__delattr__` and a second `__init__` raise `TypeError`; a `vars()`/`__dict__` write changes nothing and is refused at the next bind (R50, R51). Not claimed: class patching and the hub's module-private state (Out of model 1), and `__class__` reassignment (Out of model 5).
+15. **Annotations narrowed:** `build_client(view: PanelKit)`, `PanelFactory = Callable[[], PanelKit]`; both classes are `@typing.final`, so pyright flags a subclass.
+16. **Version 0.4.0:** in 0.x a breaking change bumps the MINOR (ECOSYSTEM §7). Tag, WeatherBot repin and deploy are human-gated; not done here. Pre-tag consumer check (R7-05, R8-03): grep each consumer's tests for `spec=PanelKit`, `spec=PanelCloneView`, `spec_set=PanelKit`, `spec_set=PanelCloneView`, `create_autospec(PanelKit` and `create_autospec(PanelCloneView` (change 12's test doubles): `grep -rnE 'spec(_set)?=Panel(Kit|CloneView)|create_autospec\(Panel(Kit|CloneView)' tests/`. The grep is a convenience, not a complete list (D-2840): a consumer test double the grep misses fails LOUDLY with a `TypeError` where it is first checked, in the consumer's repin test run (ECOSYSTEM §6 step 4: after the tag, before the deploy; the fix is in the consumer's tests, so the tag stands): passed as the owner of `PanelCloneView(owner)` it fails at construction, before any door (change 12, X-14); any other missed double fails at a door (`setup_hook` or `summon_panel`) (seal pass, R11-03; selftest.sh part 5: qualified, spaced, positional and `patch.object` autospec spellings, each refused at both doors).
+
+### Out of model
+Stated verbatim (9 items) in EXTENSION-GUIDE.md §6 "Out of model (the hub does not claim these)" and pointed to from
+the CHANGELOG: class or module-state patching (1); writes after the last bind (2); a consumer's own plain View, a
+class past finality whose class replaces the hook, or its own `DynamicItem`s (3); item code (4); `__class__`
+reassignment (5); dynamic code outside the static guard (6); an item object shared with another view (7); the
+hub-private plain-data fields `_operator_id` / `_stop_requested` (8); an object of the exact class not built by its
+`__init__` (9).
+
+### Deviations
+1. **Task 1 extra commit 6b2a811:** the R51 red run now retrieves the dispatched tap task's exception, so the
+   failed-closed tap leaves no unretrieved-task ERROR log line. Test-only.
+2. **Task 1 test mechanics:** `MonkeyPatch.context()` is the patching lever in R6, R54 and R22 (their signatures take
+   no fixture); `PanelCloneView` is imported on a separate line in `tests/test_panel_gate_one_door.py`; R35's third
+   snippet gains `import discord`; R44/R48 snippets carry their setup. No claim or red reason changed.
+3. **Task 3 CHANGELOG placement:** the C-4 line ("Every hub bind passes a `PanelCloneView`") replaces "Gate overrides
+   are forbidden" (under Security) and sits under "Breaking (security)" next to the finality item.
+4. **Task 3 QUESTIONS.md:** a status line added to V2-Q1 (proceeding on (a); exact types; D-2827).
+5. **Task 3 RED-OUTPUT §3** derived at the Task 3 head with the test module's own helpers, not from a saved run.
+
+### Human-gated (ECOSYSTEM §3; not done)
+Tag `v0.4.0` -> WeatherBot repin -> deploy. Pre-tag consumer check: in each consumer's tests (WeatherBot today) run
+`grep -rnE 'spec(_set)?=Panel(Kit|CloneView)|create_autospec\(Panel(Kit|CloneView)' tests/` (`spec=` / `spec_set=` of
+`PanelKit` or `PanelCloneView`, `create_autospec(PanelKit` / `create_autospec(PanelCloneView`). Each hit is a test
+double the exact types now refuse; migrate it to a real `PanelKit` in that consumer's repin (ECOSYSTEM §6 step 4:
+after the tag, before the deploy; the tag stands). The grep is a convenience, not a complete list (D-2840): a double
+it misses (a qualified, spaced or positional spec, `patch.object(..., autospec=True)`) fails loudly with a
+`TypeError` where it is first checked in the consumer's repin test run: as the owner of `PanelCloneView(owner)` at
+construction, before any door; any other missed double at a door. Known limit (R11-05): a consumer's own self-bind
+of a `PanelKit` built off the event loop is refused at runtime (`ValueError`), not caught by this check.
+
+### gitleaks
+`gitleaks detect --source . --log-opts=e1513f5..HEAD` (8.30.1) before the Task 3 commit: 47 commits scanned, no
+leaks. Re-run after the Task 3 commit: see the commit report.
