@@ -23,6 +23,14 @@
 #           marker listed per param group with one group not red (review r1 fold b, R7-04); and
 #           YAHIR_RIG unset or naming a tree without precheck-redruns.py (both exit 2).
 #           part 2 also plants (review r1 fold C2) a scope cell naming `tests/test_reporting_hooks.py.bak`: no credit.
+#   part 5  (review r2 fold, D-2840: Q-748 = 1, narrow) the pre-tag consumer grep of change 16 is a convenience, not a
+#           complete list: a consumer test double it misses fails LOUDLY with the door's TypeError in the consumer's
+#           repin test run. A fixture consumer test file holds the missed spellings (module-qualified, spaced, positional,
+#           `patch.object(..., autospec=True)`): change 16's grep (read from the plan, not typed here) finds none of them
+#           (a compact-spelling control shows the grep itself works); run against this worktree's package (asserted), each
+#           double reaches `setup_hook` and `summon_panel` and is refused with the door's TypeError, summon before any
+#           channel call; a plant that opens the door (`_require_panelkit` returns its argument) makes the fixture fail.
+#           The interpreter is $SELFTEST_PY, default the main checkout's .venv/bin/python (the worktree has no venv).
 #           precheck-redruns.py comes from $YAHIR_RIG (read-only). NO default (review r1 fold): this script and
 #           redruns.sh exit 2 with a message when YAHIR_RIG is unset or the file is missing.
 # The worktree is removed on exit. usage: selftest.sh [REV]     (exit 1 if any case is not as expected)
@@ -312,6 +320,129 @@ expect "planted: green guard whose run exits 1"   1 "R3	guard	.*must end .exit: 
 # YAHIR_RIG has no default (review r1 fold): unset, or a tree without precheck-redruns.py, exits 2 with a message
 expect "planted: YAHIR_RIG unset"                 2 "YAHIR_RIG is not set" env -u YAHIR_RIG PLAN="$RP" ROOT="$RROOT" "$RR" check
 expect "planted: YAHIR_RIG without the precheck"  2 "no .*/docs/triage/precheck-redruns.py" env YAHIR_RIG="$TMP/no-rig" PLAN="$RP" ROOT="$RROOT" "$RR" check
+
+# ---- part 5: test doubles the change-16 grep misses fail loudly at a door (review r2 fold, D-2840)
+PY=${SELFTEST_PY:-$TOP/.venv/bin/python}
+CONS="$TMP/consumer/tests"; mkdir -p "$CONS"
+ERE=$(/usr/bin/python3 -I - "$PLAN" <<'PY'
+import re, sys
+line = next(l for l in open(sys.argv[1], encoding="utf-8") if l.startswith("16. **Version 0.4.0:**"))
+pats = re.findall(r"`grep -rnE '([^']+)' tests/`", line)
+print(pats[0] if len(pats) == 1 else "")
+PY
+)
+[ -n "$ERE" ] || { echo "WRONG  precondition: change 16 does not hold exactly one pre-tag grep"; fail=1; }
+cat > "$CONS/test_consumer_doubles.py" <<'PY'
+"""A consumer's tests (fixture): test doubles of the panel classes in spellings the change-16 grep misses."""
+from __future__ import annotations
+
+import asyncio
+import os
+import sys
+import types
+from typing import Any
+from unittest import mock
+from unittest.mock import MagicMock, Mock, NonCallableMagicMock, create_autospec, patch
+
+import discord
+import pytest
+
+import yahir_reusable_bot as pkg_root
+import yahir_reusable_bot.discord as discord_pkg
+from yahir_reusable_bot.discord import PanelCloneView, PanelKit, panelkit
+from yahir_reusable_bot.discord.gateway import build_client, summon_panel
+
+DOOR_TEXT = r"must (be|return) a PanelKit"
+
+
+def _double(spelling: str) -> Any:
+    if spelling == "qualified-spec":
+        return MagicMock(spec=panelkit.PanelKit)
+    if spelling == "qualified-autospec":
+        return create_autospec(discord_pkg.PanelCloneView, instance=True)
+    if spelling == "spaced-spec":
+        return MagicMock(spec = PanelKit)
+    if spelling == "spaced-spec_set":
+        return MagicMock(spec_set = PanelCloneView)
+    if spelling == "spaced-autospec":
+        return create_autospec( PanelKit, instance=True)
+    if spelling == "positional-Mock":
+        return Mock(PanelKit)
+    if spelling == "positional-NonCallableMagicMock":
+        return NonCallableMagicMock(PanelKit)
+    if spelling == "module-mock-qualified":
+        return mock.MagicMock(spec=discord_pkg.PanelKit)
+    with patch.object(sys.modules[__name__], "PanelKit", autospec=True) as factory:
+        return factory.return_value
+
+
+SPELLINGS = ["qualified-spec", "qualified-autospec", "spaced-spec", "spaced-spec_set", "spaced-autospec",
+             "positional-Mock", "positional-NonCallableMagicMock", "module-mock-qualified", "patch.object-autospec"]
+
+
+@pytest.fixture(autouse=True)
+def _door_open_plant(monkeypatch: pytest.MonkeyPatch) -> None:
+    if os.environ.get("FIXTURE_DOOR_OPEN"):
+        import yahir_reusable_bot.discord.gateway as gw
+        monkeypatch.setattr(gw, "_require_panelkit", lambda view, door: view)
+
+
+def test_the_package_under_test_is_the_selftest_worktree() -> None:
+    assert os.path.realpath(pkg_root.__file__).startswith(os.path.realpath(os.environ["FIXTURE_ROOT"]))
+
+
+async def _noop(message: Any) -> None:
+    return None
+
+
+@pytest.mark.parametrize("spelling", SPELLINGS)
+def test_setup_hook_refuses_the_double(spelling: str) -> None:
+    async def _main() -> None:
+        client = build_client(on_message=_noop, view=_double(spelling))
+        await client.setup_hook()
+
+    with pytest.raises(TypeError, match=DOOR_TEXT):
+        asyncio.run(_main())
+
+
+@pytest.mark.parametrize("spelling", SPELLINGS)
+def test_summon_refuses_the_double_before_any_discord_call(spelling: str) -> None:
+    calls: list[str] = []
+
+    class _Chan:
+        id = 5
+
+        def pins(self) -> Any:
+            calls.append("pins")
+            raise AssertionError("pins reached")
+
+        async def send(self, **kw: Any) -> Any:
+            calls.append("send")
+            raise AssertionError("send reached")
+
+    async def _cb(*a: Any) -> None:
+        calls.append("feedback")
+
+    async def _main() -> None:
+        await summon_panel(channel=_Chan(), bot_user=types.SimpleNamespace(id=1), idle_embed=discord.Embed(),
+                           panel_factory=lambda: _double(spelling), is_owned=lambda m: False,
+                           on_created=_cb, on_resummoned=_cb, on_strays_cleaned=_cb)
+
+    with pytest.raises(TypeError, match=DOOR_TEXT):
+        asyncio.run(_main())
+    assert calls == []
+PY
+printf 'from unittest.mock import MagicMock\nfrom yahir_reusable_bot.discord import PanelKit\n\nD = MagicMock(spec=PanelKit)\n' > "$TMP/consumer/control_compact.py"
+in_wt() { (cd "$WT" && "$@"); }
+expect "committed: change-16 grep misses every fixture spelling" 1 "" grep -rnE "$ERE" "$CONS"
+expect "control: change-16 grep finds the compact spelling"       0 "MagicMock\(spec=PanelKit\)" grep -rnE "$ERE" "$TMP/consumer/control_compact.py"
+if [ -x "$PY" ]; then
+  expect "committed: each missed double is refused at both doors (D-2840)" 0 "19 passed" in_wt env FIXTURE_ROOT="$WT" "$PY" -m pytest -q -p no:cacheprovider "$CONS/test_consumer_doubles.py"
+  expect "planted: a door that accepts the double fails the fixture"      1 "18 failed" in_wt env FIXTURE_DOOR_OPEN=1 FIXTURE_ROOT="$WT" "$PY" -m pytest -q -p no:cacheprovider "$CONS/test_consumer_doubles.py"
+  expect "control: the fixture asserts it runs this worktree's package"   1 "test_the_package_under_test_is_the_selftest_worktree" env FIXTURE_ROOT="$WT" "$PY" -m pytest -q -p no:cacheprovider "$CONS/test_consumer_doubles.py" -k test_the_package_under_test
+else
+  echo "WRONG  no interpreter at $PY (set SELFTEST_PY to a python with the repo's dependencies)"; fail=1
+fi
 
 [ $fail = 0 ] && echo "# selftest: every planted failure caught, every control clean" || echo "# selftest: FAILED"
 exit $fail

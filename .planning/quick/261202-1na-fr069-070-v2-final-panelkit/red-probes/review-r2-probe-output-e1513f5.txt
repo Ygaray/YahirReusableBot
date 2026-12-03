@@ -1,0 +1,156 @@
+# review r2 fold probe (RV-003423 F1/F2/F3a, RV-003419 F1), e1513f5 code: detached worktree of e1513f5 (git diff --quiet e1513f5 -- yahir_reusable_bot -> identical),
+# red-probes/test_review_r2_probe.py copied as tests/test_panel_final_bind.py and red-probes/test_fold_r1_probe.py as tests/test_fold_r1_probe.py, discord.py 2.7.1
+# uv run --frozen --no-sync pytest tests/test_panel_final_bind.py -q -rA -p no:cacheprovider     (R2_PROTO unset: e1513f5 as is)
+# reasons = first E-line of each failure section, memory addresses stripped; 71 failed, 10 passed in 2.26s
+PASSED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_dispatch_item]
+PASSED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_scheduled_task]
+PASSED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_start_listening_from_store]
+PASSED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-add_item]
+PASSED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-interaction_check]
+PASSED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-on_error]
+PASSED  test_e1513f5_fact_an_armed_offloop_panel_self_bind_dispatches
+PASSED  test_e1513f5_fact_an_unarmed_offloop_panel_self_bind_drops_every_tap_silently
+PASSED  test_F2_the_kept_door_type_text_matches_the_shared_tail_at_both_doors[setup_hook]
+PASSED  test_F2_the_kept_door_type_text_matches_the_shared_tail_at_both_doors[summon]
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_BaseView__timeout_task_impl]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__class__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__delattr__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__dict__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__dir__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__eq__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__format__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__ge__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__getattribute__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__getstate__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__gt__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__hash__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__init__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__init_subclass__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__le__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__lt__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__ne__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__reduce__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__reduce_ex__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__repr__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__setattr__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__sizeof__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__str__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__subclasshook__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__weakref__]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_add_count]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_assert_layout]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_assert_layout_children]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_build_children]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_build_clone_view]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_build_command_buttons]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_dispatch_timeout]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_get_snapshot]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_get_snapshot_diff]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_init_children]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_is_layout]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_refresh]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_refresh_timeout]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_safe_error_edit]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_snapshot]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_swap_item]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-build_render_view]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-children]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-clear_items]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-find_item]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-from_message]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-has_components_v2]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_dispatchable]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_dispatching]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_finished]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_owned_panel]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_persistent]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-on_command]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-on_timeout]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-owner]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-remove_item]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-stop]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-timeout]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-to_components]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-total_children_count]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-wait]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-walk_children]
+          Failed: DID NOT RAISE TypeError
+FAILED  test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality
+          AssertionError: owner-mixin at registration: registered
+FAILED  test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[add_view]
+          AssertionError: off-loop self-bind via add_view: registered
+FAILED  test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[store_view]
+          AssertionError: off-loop self-bind via store_view: registered
+FAILED  test_F2_R54_panelkit_door_params_under_the_shared_tail[setup_hook-mixin]
+          AssertionError: mixin PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.'
+FAILED  test_F2_R54_panelkit_door_params_under_the_shared_tail[setup_hook-bases]
+          AssertionError: bases PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.'
+FAILED  test_F2_R54_panelkit_door_params_under_the_shared_tail[setup_hook-class-property]
+          AssertionError: class-property PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.'
+FAILED  test_F2_R54_panelkit_door_params_under_the_shared_tail[summon-mixin]
+          AssertionError: mixin PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.'
+FAILED  test_F2_R54_panelkit_door_params_under_the_shared_tail[summon-bases]
+          AssertionError: bases PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.'
+FAILED  test_F2_R54_panelkit_door_params_under_the_shared_tail[summon-class-property]
+          AssertionError: class-property PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.'

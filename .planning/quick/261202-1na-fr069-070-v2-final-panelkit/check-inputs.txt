@@ -1,9 +1,10 @@
-# check inputs — item-check fold d (rig-triager item check of 15d2c84: N1, N2, N3), plan head = 15d2c84 + this fold's
-# working tree (the orchestrator commits it), base e1513f5, YAHIR_RIG=/home/user/yahir-rig (read-only). Every script
-# output below was re-run on this fold's tree. selftest.sh tests the scripts and plan AS COMMITTED (default REV = HEAD),
-# so it ran on a scratch commit object of this working tree incl. its new files (8b7b4735c2e4: a temporary index,
-# `git write-tree` + `git commit-tree`; no ref moved, nothing committed in this repository). §8 and §9 are kept from
-# folds b and c (records of those folds; their inputs did not change). §11 is new (N1's red runs on e1513f5).
+# check inputs — review r2 fold (plan reviews RV-003419 codex F1-F3 and RV-003423 claude F1-F6; lead-approved list of 11
+# items; D-2827, D-2840; D-2815 stands), plan head = 7ef5eb1 + this fold's working tree (the orchestrator commits it),
+# base e1513f5, YAHIR_RIG=/home/user/yahir-rig (read-only). Every script output below was re-run on this fold's tree.
+# selftest.sh tests the scripts and plan AS COMMITTED (default REV = HEAD), so it ran on a scratch commit object of this
+# working tree incl. its new files (7863f115140c: a temporary index, `git write-tree` + `git commit-tree`; no ref moved,
+# nothing committed in this repository). §8-§11 are kept from folds b, c and d (records of those folds; their inputs did
+# not change). §12 is new (this fold's red runs on e1513f5, the MP20-MP22 stand-ins and the S-489 grep).
 
 ## 1. anchor-sweep.sh (plan mode: base e1513f5 + mandated lines)
 ```
@@ -53,6 +54,10 @@ A-43	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
 A-44	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
 A-45	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
 A-46	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-47	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-48	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-49	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
+A-50	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
 G-1	yahir_reusable_bot/discord/gateway.py	1 changed	ok
 G-2	yahir_reusable_bot/discord/gateway.py	1 changed	ok
 G-3	yahir_reusable_bot/discord/gateway.py	1 changed	ok
@@ -125,6 +130,8 @@ T-50	tests/test_panel_view_sites.py	1 changed	ok
 T-51	tests/test_panel_view_sites.py	1 changed	ok
 T-52	tests/test_panel_view_sites.py	1 changed	ok
 T-53	tests/test_panel_final_bind.py	1 changed	ok
+T-54	tests/test_panel_final_bind.py	1 changed	ok
+T-55	tests/test_panel_final_bind.py	1 changed	ok
 C-1	CHANGELOG.md	1 changed	ok
 C-2	CHANGELOG.md	1 changed	ok
 C-3	CHANGELOG.md	1 changed	ok
@@ -134,6 +141,7 @@ C-6	CHANGELOG.md	1 changed	ok
 C-7	CHANGELOG.md	1 changed	ok
 C-8	CHANGELOG.md	1 changed	ok
 C-9	CHANGELOG.md	1 changed	ok
+C-10	CHANGELOG.md	1 changed	ok
 X-1	EXTENSION-GUIDE.md	1 changed	ok
 X-2	EXTENSION-GUIDE.md	1 changed	ok
 X-3	EXTENSION-GUIDE.md	1 changed	ok
@@ -149,170 +157,27 @@ X-12	EXTENSION-GUIDE.md	1 changed	ok
 X-13	EXTENSION-GUIDE.md	1 changed	ok
 X-14	EXTENSION-GUIDE.md	1 changed	ok
 X-15	EXTENSION-GUIDE.md	1 changed	ok
+X-16	EXTENSION-GUIDE.md	1 changed	ok
+X-17	EXTENSION-GUIDE.md	1 changed	ok
 E-1	ECOSYSTEM.md	1 changed	ok
 E-2	ECOSYSTEM.md	1 changed	ok
-# 144 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)
+# 153 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)
 exit 0
 ```
 
-## 2. anchor-sweep.sh --build (real files; this head is UNBUILT, so every new and replaced row fails: 50 new + 50 replaced)
+## 2. anchor-sweep.sh --build at this unbuilt head (must FAIL: every new and replaced row, 59 + 51)
 ```
-A-1	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
-A-2	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
-A-3	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-4	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-5	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-6	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
-A-7	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
-A-8	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-9	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-10	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
-A-11	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
-A-12	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
-A-13	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-14	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-15	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
-A-16	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
-A-17	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-18	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x2)
-A-19	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-20	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x2)
-A-21	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
-A-22	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
-A-23	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-24	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-25	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-26	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-27	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-28	yahir_reusable_bot/discord/panelkit.py	1 changed	ok
-A-29	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-30	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-31	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-32	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-33	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-34	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-35	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-36	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-37	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR (base line still present x1)
-A-38	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-39	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-40	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-41	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-42	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-43	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-44	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-45	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-A-46	yahir_reusable_bot/discord/panelkit.py	0 changed	ANCHOR
-G-1	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
-G-2	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
-G-3	yahir_reusable_bot/discord/gateway.py	1 changed	ok
-G-4	yahir_reusable_bot/discord/gateway.py	1 changed	ok
-G-5	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
-G-6	yahir_reusable_bot/discord/gateway.py	1 changed	ok
-G-7	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
-G-8	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
-G-9	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
-G-10	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
-G-11	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
-G-12	yahir_reusable_bot/discord/gateway.py	1 changed	ok
-G-13	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
-G-14	yahir_reusable_bot/discord/gateway.py	1 changed	ok
-G-15	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
-G-16	yahir_reusable_bot/discord/gateway.py	0 changed	ANCHOR (base line still present x1)
-I-1	yahir_reusable_bot/discord/__init__.py	1 changed	ok
-I-2	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
-I-3	yahir_reusable_bot/discord/__init__.py	0 changed	ANCHOR
-T-1	tests/test_panel_view_sites.py	1 changed	ok
-T-2	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
-T-3	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
-T-4	tests/test_panel_view_sites.py	1 changed	ok
-T-5	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
-T-6	tests/test_panel_view_sites.py	1 changed	ok
-T-7	tests/test_panel_view_sites.py	1 changed	ok
-T-8	tests/test_panel_view_sites.py	1 changed	ok
-T-9	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
-T-10	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
-T-11	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
-T-12	tests/test_panel_view_sites.py	1 changed	ok
-T-13	tests/test_panel_view_sites.py	1 changed	ok
-T-14	tests/test_panel_gate_one_door.py	1 changed	ok
-T-15	tests/test_panel_gate_one_door.py	1 changed	ok
-T-16	tests/test_panel_gate_one_door.py	1 changed	ok
-T-17	tests/test_panel_gate_one_door.py	1 changed	ok
-T-18	tests/test_panel_gate_one_door.py	0 changed	ANCHOR (base line still present x1)
-T-19	tests/test_panel_gate_one_door.py	1 changed	ok
-T-20	tests/test_panel_gate_one_door.py	0 changed	ANCHOR (base line still present x1)
-T-21	tests/test_panel_gate_one_door.py	0 changed	ANCHOR (base line still present x1)
-T-22	tests/test_panel_gate_one_door.py	0 changed	ANCHOR (base line still present x1)
-T-23	tests/test_panel_gate_one_door.py	0 changed	ANCHOR (base line still present x1)
-T-24	tests/test_panel_gate_one_door.py	0 changed	ANCHOR (base line still present x1)
-T-25	tests/test_panel_gate_one_door.py	1 changed	ok
-T-26	tests/test_gateway_offloop_view.py	1 changed	ok
-T-27	tests/test_gateway_offloop_view.py	1 changed	ok
-T-28	tests/test_gateway_offloop_view.py	0 changed	ANCHOR (base line still present x1)
-T-29	tests/test_gateway_offloop_view.py	1 changed	ok
-T-30	tests/test_summon_panel_factory_type.py	0 changed	ANCHOR (base line still present x1)
-T-31	tests/test_panelkit_clone_gate.py	0 changed	ANCHOR (base line still present x1)
-T-32	tests/test_panel_view_sites.py	1 changed	ok
-T-33	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
-T-34	tests/test_panel_view_sites.py	1 changed	ok
-T-35	tests/test_panel_view_sites.py	0 changed	ANCHOR (base line still present x1)
-T-36	tests/test_panel_view_sites.py	0 changed	ANCHOR
-T-37	tests/test_panel_view_sites.py	0 changed	ANCHOR
-T-38	tests/test_panel_view_sites.py	0 changed	ANCHOR
-T-39	tests/test_panel_view_sites.py	0 changed	ANCHOR
-T-40	tests/test_panel_view_sites.py	0 changed	ANCHOR
-T-41	tests/test_panel_view_sites.py	0 changed	ANCHOR
-T-42	tests/test_panel_final_bind.py	0 changed	ANCHOR
-T-43	tests/test_panel_final_bind.py	0 changed	ANCHOR
-T-44	tests/test_panel_final_bind.py	0 changed	ANCHOR
-T-45	tests/test_panel_final_bind.py	0 changed	ANCHOR
-T-46	tests/test_gateway_offloop_view.py	0 changed	ANCHOR
-T-47	tests/test_panel_final_bind.py	0 changed	ANCHOR
-T-48	tests/test_panel_final_bind.py	0 changed	ANCHOR
-T-49	tests/test_panel_final_bind.py	0 changed	ANCHOR
-T-50	tests/test_panel_view_sites.py	0 changed	ANCHOR
-T-51	tests/test_panel_view_sites.py	0 changed	ANCHOR
-T-52	tests/test_panel_view_sites.py	0 changed	ANCHOR
-T-53	tests/test_panel_final_bind.py	0 changed	ANCHOR
-C-1	CHANGELOG.md	1 changed	ok
-C-2	CHANGELOG.md	1 changed	ok
-C-3	CHANGELOG.md	0 changed	ANCHOR (base line still present x1)
-C-4	CHANGELOG.md	0 changed	ANCHOR (base line still present x1)
-C-5	CHANGELOG.md	1 changed	ok
-C-6	CHANGELOG.md	0 changed	ANCHOR (base line still present x1)
-C-7	CHANGELOG.md	1 changed	ok
-C-8	CHANGELOG.md	0 changed	ANCHOR
-C-9	CHANGELOG.md	0 changed	ANCHOR (base line still present x1)
-X-1	EXTENSION-GUIDE.md	1 changed	ok
-X-2	EXTENSION-GUIDE.md	1 changed	ok
-X-3	EXTENSION-GUIDE.md	0 changed	ANCHOR (base line still present x1)
-X-4	EXTENSION-GUIDE.md	1 changed	ok
-X-5	EXTENSION-GUIDE.md	0 changed	ANCHOR
-X-6	EXTENSION-GUIDE.md	0 changed	ANCHOR
-X-7	EXTENSION-GUIDE.md	0 changed	ANCHOR
-X-8	EXTENSION-GUIDE.md	0 changed	ANCHOR
-X-9	EXTENSION-GUIDE.md	0 changed	ANCHOR
-X-10	EXTENSION-GUIDE.md	0 changed	ANCHOR
-X-11	EXTENSION-GUIDE.md	0 changed	ANCHOR
-X-12	EXTENSION-GUIDE.md	0 changed	ANCHOR
-X-13	EXTENSION-GUIDE.md	0 changed	ANCHOR
-X-14	EXTENSION-GUIDE.md	0 changed	ANCHOR
-X-15	EXTENSION-GUIDE.md	0 changed	ANCHOR
-E-1	ECOSYSTEM.md	1 changed	ok
-E-2	ECOSYSTEM.md	0 changed	ANCHOR
-# 144 sed rows, 100 failing; mode: --build (real files)
+# 153 sed rows, 110 failing; mode: --build (real files)
 exit 1
 ```
 
-## 3. simulated correct build (detached worktree of e1513f5 under the planner's scratch dir; every Mandated line appended where
+## 3. simulated correct build (detached worktree of e1513f5 under /tmp; every Mandated line appended where
 ##    missing, every replaced OLD line removed (whole-line), then --build against it; worktree removed, `git worktree list` = main only)
 ```
-12 files mandated, 95 lines; 49 distinct OLD lines, 50 base lines removed
-# 144 sed rows, 0 failing; mode: --build (real files)
+simulated build: 105 mandated lines appended over 12 files; 51 replaced OLD lines removed
+# 153 sed rows, 0 failing; mode: --build (real files)
 exit 0
 ```
-The fold d rows in that run: A-13 ok, I-2 ok, I-3 ok, T-53 ok, C-3 ok, X-15 ok.
 
 ## 4. change-list.sh
 ```
@@ -379,9 +244,9 @@ double_star_violations	owner: tests.test_panel_view_sites	1 file(s)	tests/test_p
 exit 0
 ```
 
-## 5. selftest.sh (scratch commit object 8b7b473 of this working tree; its own throwaway detached worktree; 48 ok)
+## 5. selftest.sh (scratch commit object 7863f11 of this working tree; its own throwaway detached worktree; 53 ok)
 ```
-# selftest — scripts and plan as committed at 8b7b4735c2e4, detached worktree /tmp/tmp.drys8PDwKj/wt
+# selftest — scripts and plan as committed at 7863f115140c, detached worktree /tmp/tmp.vKJlnYsKGp/wt
 ok     committed: anchor sweep, plan mode (exit 0, shows /# [0-9]+ sed rows, 0 failing/)
 ok     committed: anchor sweep --build, unbuilt (exit 1, shows /A-29	.*ANCHOR/)
 ok     committed: change list (exit 0, shows / 0 omission/)
@@ -430,6 +295,11 @@ ok     planted: red row with no red marker (C1) (exit 1, shows /R5	red	no parsab
 ok     planted: green guard whose run exits 1 (exit 1, shows /R3	guard	.*must end .exit: 0./)
 ok     planted: YAHIR_RIG unset (exit 2, shows /YAHIR_RIG is not set/)
 ok     planted: YAHIR_RIG without the precheck (exit 2, shows /no .*/docs/triage/precheck-redruns.py/)
+ok     committed: change-16 grep misses every fixture spelling (exit 1)
+ok     control: change-16 grep finds the compact spelling (exit 0, shows /MagicMock\(spec=PanelKit\)/)
+ok     committed: each missed double is refused at both doors (D-2840) (exit 0, shows /19 passed/)
+ok     planted: a door that accepts the double fails the fixture (exit 1, shows /18 failed/)
+ok     control: the fixture asserts it runs this worktree's package (exit 1, shows /test_the_package_under_test_is_the_selftest_worktree/)
 # selftest: every planted failure caught, every control clean
 exit 0
 ```
@@ -440,18 +310,10 @@ selftest.sh: YAHIR_RIG is not set (export YAHIR_RIG=<yahir-rig clone>; no defaul
 exit 2
 ```
 
-## 6. precheck-redruns.py check PLAN --json (plan-time: every red cell is build, so this passes without files; 55 red-first rows)
+## 6. precheck-redruns.py check PLAN --json (plan-time: every red cell is build, so this passes without files; 60 red-first rows)
 ```
-{"q2": [], "rows": 55, "build": 55}
+{"q2": [], "rows": 60, "build": 60}
 exit 0
-```
-Note: the literal order `precheck-redruns.py check --json PLAN` exits 1 before reading anything (the script takes argv[2] as
-the plan, so it opens a file named '--json'); the supported order `check PLAN --json` is the one recorded above.
-```
-    found = list(rows(open(plan).read()))
-                      ^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '--json'
-exit 1
 ```
 
 ## 7. redruns.sh check (the build criterion; at this unbuilt head it FAILS: no saved file yet)
@@ -488,6 +350,8 @@ R52	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/
 R54	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R54.txt
 R56	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R56.txt
 R57	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R57.txt
+R58	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R58.txt
+R59	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R59.txt
 MP1	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP1.txt
 MP2	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP2.txt
 MP3	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP3.txt
@@ -511,6 +375,9 @@ MP16	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit
 MP17	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP17.txt
 MP18	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP18.txt
 MP19	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP19.txt
+MP20	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP20.txt
+MP21	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP21.txt
+MP22	red	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP22.txt
 R10	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R10.txt
 R12c	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R12c.txt
 R13	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R13.txt
@@ -532,7 +399,7 @@ R44	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelki
 R48	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R48.txt
 R53	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R53.txt
 R55	guard	no saved file at .planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R55.txt
-# 55 red row(s), 21 guard row(s) selected, 76 failing
+# 60 red row(s), 21 guard row(s) selected, 81 failing
 exit 1
 ```
 
@@ -634,7 +501,49 @@ redruns.sh check '^MP19$'                              -> MP19 red ... MP19.txt 
 ```
 ruff check red-probes/test_fold_d_probe.py: All checks passed.
 
-## redruns.sh list (what the build saves: 75 distinct files; R29 reuses R5's)
+## 12. review r2 fold red runs on e1513f5 (R12b[owner@registration], R58, R59), the MP20-MP22 stand-ins and their control
+Probe: red-probes/test_review_r2_probe.py (ruff: All checks passed). Full per-case output: red-probes/review-r2-probe-output-e1513f5.txt;
+save/check record: red-probes/review-r2-redrun-sim-e1513f5.txt. Summary:
+```
+# review r2 fold probe (RV-003423 F1/F2/F3a, RV-003419 F1), e1513f5 code: detached worktree of e1513f5 (git diff --quiet e1513f5 -- yahir_reusable_bot -> identical),
+# red-probes/test_review_r2_probe.py copied as tests/test_panel_final_bind.py and red-probes/test_fold_r1_probe.py as tests/test_fold_r1_probe.py, discord.py 2.7.1
+# uv run --frozen --no-sync pytest tests/test_panel_final_bind.py -q -rA -p no:cacheprovider     (R2_PROTO unset: e1513f5 as is)
+# reasons = first E-line of each failure section, memory addresses stripped; 71 failed, 10 passed in 2.26s
+R12b[owner@registration]: 62 FAILED (Failed: DID NOT RAISE TypeError), 6 PASSED (_dispatch_item, _scheduled_task, _start_listening_from_store, add_item, interaction_check, on_error)
+FAILED  test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality
+          AssertionError: owner-mixin at registration: registered
+FAILED  test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[add_view]
+          AssertionError: off-loop self-bind via add_view: registered
+FAILED  test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[store_view]
+          AssertionError: off-loop self-bind via store_view: registered
+FAILED  test_F2_R54_panelkit_door_params_under_the_shared_tail[setup_hook-mixin]
+          AssertionError: mixin PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.'
+FAILED  test_F2_R54_panelkit_door_params_under_the_shared_tail[setup_hook-bases]
+          AssertionError: bases PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.'
+FAILED  test_F2_R54_panelkit_door_params_under_the_shared_tail[setup_hook-class-property]
+          AssertionError: class-property PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.'
+FAILED  test_F2_R54_panelkit_door_params_under_the_shared_tail[summon-mixin]
+          AssertionError: mixin PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.'
+FAILED  test_F2_R54_panelkit_door_params_under_the_shared_tail[summon-bases]
+          AssertionError: bases PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.'
+FAILED  test_F2_R54_panelkit_door_params_under_the_shared_tail[summon-class-property]
+          AssertionError: class-property PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.'
+PASSED  test_e1513f5_fact_an_armed_offloop_panel_self_bind_dispatches
+PASSED  test_e1513f5_fact_an_unarmed_offloop_panel_self_bind_drops_every_tap_silently
+PASSED  test_F2_the_kept_door_type_text_matches_the_shared_tail_at_both_doors[setup_hook]
+PASSED  test_F2_the_kept_door_type_text_matches_the_shared_tail_at_both_doors[summon]
+
+redruns.sh save R12b/R58/R59 (scratch ROOT) + check '^(R12b|R58|R59)$': # 3 red row(s), 0 guard row(s) selected, 0 failing (exit 0)
+R2_PROTO=MP20/MP21/MP22 save + check '^MP2[0-2]$': # 3 red row(s), 0 guard row(s) selected, 0 failing (exit 0)
+  MP20: 68 failed (R12b[owner@registration] only), 79 passed; MP21: 1 failed (R58); MP22: 2 failed (R59[add_view], R59[store_view])
+R2_PROTO=control save + check '^MP2[0-2]$': exit 1, each file 147 passed / exit 0: not red, # 3 red row(s), 0 guard row(s) selected, 3 failing
+```
+
+S-489 grep: `grep -niE 'bypass|rogue|hostile|attack|exploit|malicious'` over the + lines of `git diff 7ef5eb1` (excluding
+review-r2/) and the three new red-probes files: 1 hit, the inherited e1513f5 identifier
+`test_an_in_place_bypass_makes_the_guard_red` in R49's row, which the fold extended (the identifier is kept, as since fold c).
+
+## redruns.sh list (what the build saves: 80 distinct files; R29 reuses R5's)
 ```
 R1	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R1.txt	red
 R2	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R2.txt	red
@@ -667,6 +576,8 @@ R52	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R52.txt	red
 R54	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R54.txt	red
 R56	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R56.txt	red
 R57	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R57.txt	red
+R58	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R58.txt	red
+R59	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R59.txt	red
 MP1	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP1.txt	red
 MP2	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP2.txt	red
 MP3	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP3.txt	red
@@ -690,6 +601,9 @@ MP16	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP16.txt	re
 MP17	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP17.txt	red
 MP18	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP18.txt	red
 MP19	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP19.txt	red
+MP20	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP20.txt	red
+MP21	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP21.txt	red
+MP22	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP22.txt	red
 R10	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R10.txt	guard
 R12c	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R12c.txt	guard
 R13	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/R13.txt	guard

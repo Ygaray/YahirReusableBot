@@ -1,0 +1,424 @@
+# review r2 fold: R12b[owner@registration], R58, R59 and stand-ins of MP20, MP21, MP22, run the way the build will
+# (redruns.sh save -> precheck-redruns.py save, CMD as ONE argument) in a detached e1513f5 worktree (library and tests/ ==
+# e1513f5) whose tests/test_panel_final_bind.py held ONLY red-probes/test_review_r2_probe.py (row tests under their row
+# names; R12b's file holds only the owner@registration target), red-probes/test_fold_r1_probe.py beside it; scratch ROOT,
+# so nothing was written under red-runs/ of this repo. MP stand-ins: env R2_PROTO=<MP> makes the probe's autouse fixture
+# patch e1513f5's _assert_registrable with the Task 2 prototype minus that MP's line (MP20: A-47 removed; MP21: A-37 as
+# isinstance; MP22: A-48 removed) and drop e1513f5's arming (v2 deletes it); R2_PROTO=control is the full prototype.
+# Each file was read back with `ROOT=<scratch> redruns.sh check '<ids>'` (result after each block). R12b and MP20 are
+# shown as header, FAILED summary and trailer (their 62 / 68 failure sections each read `Failed: DID NOT RAISE TypeError`).
+
+## R12b.txt (e1513f5)
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_a_dict_written_shadow_fails_closed_at_the_next_bind
+[... 0 failure sections, each E line: E       Failed: DID NOT RAISE TypeError ]
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_BaseView__timeout_task_impl]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__class__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__delattr__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__dict__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__dir__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__eq__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__format__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__ge__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__getattribute__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__getstate__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__gt__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__hash__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__init__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__init_subclass__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__le__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__lt__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__ne__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__reduce__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__reduce_ex__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__repr__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__setattr__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__sizeof__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__str__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__subclasshook__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__weakref__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_add_count]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_assert_layout]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_assert_layout_children]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_build_children]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_build_clone_view]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_build_command_buttons]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_dispatch_timeout]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_get_snapshot]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_get_snapshot_diff]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_init_children]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_is_layout]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_refresh]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_refresh_timeout]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_safe_error_edit]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_snapshot]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_swap_item]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-build_render_view]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-children]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-clear_items]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-find_item]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-from_message]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-has_components_v2]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_dispatchable]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_dispatching]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_finished]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_owned_panel]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_persistent]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-on_command]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-on_timeout]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-owner]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-remove_item]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-stop]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-timeout]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-to_components]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-total_children_count]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-wait]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-walk_children]
+62 failed, 6 passed, 13 deselected in 2.20s
+exit: 1
+
+## R58.txt (e1513f5)
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality _
+
+    def test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality() -> None:
+        async def _main() -> tuple[str, str, dict]:
+            hits: list[int] = []
+            good = PanelKit(**_panel_kwargs(hits))
+            client = build_client(on_message=_noop, view=good)
+            store = _store(client)
+            clone = good.build_render_view()  # an exact clone of an exact PanelKit
+            past = type("_P", (_Swallow, PanelKit), {})(**_panel_kwargs(hits))  # methods unchanged
+            r1._force_owner(clone, past)
+            text = ""
+            try:
+                store.add_view(clone, SELF_BIND_ID)
+                outcome = "registered"
+            except TypeError as exc:
+                outcome, text = "refused at registration", str(exc)
+            return outcome, text, _filed(store, SELF_BIND_ID)
+    
+        outcome, text, filed = asyncio.run(_main())
+>       assert outcome == "refused at registration", f"owner-mixin at registration: {outcome}"
+E       AssertionError: owner-mixin at registration: registered
+E       assert 'registered' == 'refused at registration'
+E         
+E         - refused at registration
+E         + registered
+
+tests/test_panel_final_bind.py:205: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality
+1 failed, 80 deselected in 0.23s
+exit: 1
+
+## R59.txt (e1513f5)
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py -k test_a_self_bind_of_a_panel_built_off_the_loop_is_refused
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____ test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[add_view] ______
+
+route = 'add_view'
+
+    @pytest.mark.parametrize("route", ["add_view", "store_view"])
+    def test_a_self_bind_of_a_panel_built_off_the_loop_is_refused(route: str) -> None:
+        hits: list[int] = []
+        panel = PanelKit(**_panel_kwargs(hits))  # built with NO running loop (FR-070 composition root)
+    
+        async def _main() -> tuple[str, str, dict]:
+            client = build_client(on_message=_noop, view=_panel())
+            store = _store(client)
+            text = ""
+            try:
+                if route == "add_view":
+                    store.add_view(panel, SELF_BIND_ID)
+                else:
+                    client._connection.store_view(panel, SELF_BIND_ID)
+                outcome = "registered"
+            except ValueError as exc:
+                outcome, text = "refused at registration", str(exc)
+            store.dispatch_view(2, PROBE_ID, _tap(OPERATOR_ID, PROBE_ID, SELF_BIND_ID))
+            await _drain()
+            return outcome, text, _filed(store, SELF_BIND_ID)
+    
+        outcome, text, filed = asyncio.run(_main())
+>       assert outcome == "refused at registration", f"off-loop self-bind via {route}: {outcome}"
+E       AssertionError: off-loop self-bind via add_view: registered
+E       assert 'registered' == 'refused at registration'
+E         
+E         - refused at registration
+E         + registered
+
+tests/test_panel_final_bind.py:242: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+____ test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[store_view] _____
+
+route = 'store_view'
+
+    @pytest.mark.parametrize("route", ["add_view", "store_view"])
+    def test_a_self_bind_of_a_panel_built_off_the_loop_is_refused(route: str) -> None:
+        hits: list[int] = []
+        panel = PanelKit(**_panel_kwargs(hits))  # built with NO running loop (FR-070 composition root)
+    
+        async def _main() -> tuple[str, str, dict]:
+            client = build_client(on_message=_noop, view=_panel())
+            store = _store(client)
+            text = ""
+            try:
+                if route == "add_view":
+                    store.add_view(panel, SELF_BIND_ID)
+                else:
+                    client._connection.store_view(panel, SELF_BIND_ID)
+                outcome = "registered"
+            except ValueError as exc:
+                outcome, text = "refused at registration", str(exc)
+            store.dispatch_view(2, PROBE_ID, _tap(OPERATOR_ID, PROBE_ID, SELF_BIND_ID))
+            await _drain()
+            return outcome, text, _filed(store, SELF_BIND_ID)
+    
+        outcome, text, filed = asyncio.run(_main())
+>       assert outcome == "refused at registration", f"off-loop self-bind via {route}: {outcome}"
+E       AssertionError: off-loop self-bind via store_view: registered
+E       assert 'registered' == 'refused at registration'
+E         
+E         - refused at registration
+E         + registered
+
+tests/test_panel_final_bind.py:242: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[add_view]
+FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[store_view]
+2 failed, 79 deselected in 0.29s
+exit: 1
+
+## redruns.sh check '^(R12b|R58|R59)$': # 3 red row(s), 0 guard row(s) selected, 0 failing (exit 0)
+
+## MP20.txt stand-in (A-47 removed)
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+[... 0 failure sections, each E line: E       Failed: DID NOT RAISE TypeError ]
+=========================== short test summary info ============================
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_BaseView__timeout_task_impl]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__class__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__delattr__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__dict__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__dir__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__eq__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__format__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__ge__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__getattribute__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__getstate__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__gt__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__hash__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__init__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__init_subclass__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__le__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__lt__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__ne__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__reduce__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__reduce_ex__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__repr__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__setattr__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__sizeof__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__str__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__subclasshook__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-__weakref__]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_add_count]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_assert_layout]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_assert_layout_children]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_build_children]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_build_clone_view]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_build_command_buttons]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_dispatch_item]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_dispatch_timeout]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_get_snapshot]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_get_snapshot_diff]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_init_children]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_is_layout]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_refresh]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_refresh_timeout]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_safe_error_edit]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_scheduled_task]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_snapshot]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_start_listening_from_store]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-_swap_item]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-add_item]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-build_render_view]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-children]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-clear_items]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-find_item]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-from_message]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-has_components_v2]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-interaction_check]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_dispatchable]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_dispatching]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_finished]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_owned_panel]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-is_persistent]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-on_command]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-on_error]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-on_timeout]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-owner]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-remove_item]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-stop]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-timeout]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-to_components]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-total_children_count]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-wait]
+FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[owner@registration-walk_children]
+68 failed, 79 passed, 8 skipped in 5.73s
+exit: 1
+
+## MP21.txt stand-in
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+....................................................................F..s [ 46%]
+s..ssssss............................................................... [ 92%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+_ test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality _
+
+    def test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality() -> None:
+        async def _main() -> tuple[str, str, dict]:
+            hits: list[int] = []
+            good = PanelKit(**_panel_kwargs(hits))
+            client = build_client(on_message=_noop, view=good)
+            store = _store(client)
+            clone = good.build_render_view()  # an exact clone of an exact PanelKit
+            past = type("_P", (_Swallow, PanelKit), {})(**_panel_kwargs(hits))  # methods unchanged
+            r1._force_owner(clone, past)
+            text = ""
+            try:
+                store.add_view(clone, SELF_BIND_ID)
+                outcome = "registered"
+            except TypeError as exc:
+                outcome, text = "refused at registration", str(exc)
+            return outcome, text, _filed(store, SELF_BIND_ID)
+    
+        outcome, text, filed = asyncio.run(_main())
+>       assert outcome == "refused at registration", f"owner-mixin at registration: {outcome}"
+E       AssertionError: owner-mixin at registration: registered
+E       assert 'registered' == 'refused at registration'
+E         
+E         - refused at registration
+E         + registered
+
+tests/test_panel_final_bind.py:205: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_panel_final_bind.py:253: e1513f5 fact
+SKIPPED [1] tests/test_panel_final_bind.py:272: e1513f5 fact
+SKIPPED [6] tests/test_panel_final_bind.py:318: e1513f5 red reason only
+FAILED tests/test_panel_final_bind.py::test_registration_point_refuses_a_clone_whose_owner_is_a_type_made_past_finality
+1 failed, 146 passed, 8 skipped in 3.73s
+exit: 1
+
+## MP22.txt stand-in
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+.....................................................................FFs [ 46%]
+s..ssssss............................................................... [ 92%]
+...........                                                              [100%]
+=================================== FAILURES ===================================
+_____ test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[add_view] ______
+
+route = 'add_view'
+
+    @pytest.mark.parametrize("route", ["add_view", "store_view"])
+    def test_a_self_bind_of_a_panel_built_off_the_loop_is_refused(route: str) -> None:
+        hits: list[int] = []
+        panel = PanelKit(**_panel_kwargs(hits))  # built with NO running loop (FR-070 composition root)
+    
+        async def _main() -> tuple[str, str, dict]:
+            client = build_client(on_message=_noop, view=_panel())
+            store = _store(client)
+            text = ""
+            try:
+                if route == "add_view":
+                    store.add_view(panel, SELF_BIND_ID)
+                else:
+                    client._connection.store_view(panel, SELF_BIND_ID)
+                outcome = "registered"
+            except ValueError as exc:
+                outcome, text = "refused at registration", str(exc)
+            store.dispatch_view(2, PROBE_ID, _tap(OPERATOR_ID, PROBE_ID, SELF_BIND_ID))
+            await _drain()
+            return outcome, text, _filed(store, SELF_BIND_ID)
+    
+        outcome, text, filed = asyncio.run(_main())
+>       assert outcome == "refused at registration", f"off-loop self-bind via {route}: {outcome}"
+E       AssertionError: off-loop self-bind via add_view: registered
+E       assert 'registered' == 'refused at registration'
+E         
+E         - refused at registration
+E         + registered
+
+tests/test_panel_final_bind.py:242: AssertionError
+____ test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[store_view] _____
+
+route = 'store_view'
+
+    @pytest.mark.parametrize("route", ["add_view", "store_view"])
+    def test_a_self_bind_of_a_panel_built_off_the_loop_is_refused(route: str) -> None:
+        hits: list[int] = []
+        panel = PanelKit(**_panel_kwargs(hits))  # built with NO running loop (FR-070 composition root)
+    
+        async def _main() -> tuple[str, str, dict]:
+            client = build_client(on_message=_noop, view=_panel())
+            store = _store(client)
+            text = ""
+            try:
+                if route == "add_view":
+                    store.add_view(panel, SELF_BIND_ID)
+                else:
+                    client._connection.store_view(panel, SELF_BIND_ID)
+                outcome = "registered"
+            except ValueError as exc:
+                outcome, text = "refused at registration", str(exc)
+            store.dispatch_view(2, PROBE_ID, _tap(OPERATOR_ID, PROBE_ID, SELF_BIND_ID))
+            await _drain()
+            return outcome, text, _filed(store, SELF_BIND_ID)
+    
+        outcome, text, filed = asyncio.run(_main())
+>       assert outcome == "refused at registration", f"off-loop self-bind via {route}: {outcome}"
+E       AssertionError: off-loop self-bind via store_view: registered
+E       assert 'registered' == 'refused at registration'
+E         
+E         - refused at registration
+E         + registered
+
+tests/test_panel_final_bind.py:242: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_panel_final_bind.py:253: e1513f5 fact
+SKIPPED [1] tests/test_panel_final_bind.py:272: e1513f5 fact
+SKIPPED [6] tests/test_panel_final_bind.py:318: e1513f5 red reason only
+FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[add_view]
+FAILED tests/test_panel_final_bind.py::test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[store_view]
+2 failed, 145 passed, 8 skipped in 3.45s
+exit: 1
+
+## redruns.sh check '^MP2[0-2]$' (stand-ins): # 3 red row(s), 0 guard row(s) selected, 0 failing (exit 0)
+
+## MP20.txt control (R2_PROTO=control: the full Task 2 prototype)
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+147 passed, 8 skipped in 3.65s
+exit: 0
+
+## MP21.txt control (R2_PROTO=control: the full Task 2 prototype)
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+147 passed, 8 skipped in 3.39s
+exit: 0
+
+## MP22.txt control (R2_PROTO=control: the full Task 2 prototype)
+$ uv run --frozen pytest -q tests/test_panel_final_bind.py tests/test_panel_gate_one_door.py tests/test_gateway_offloop_view.py tests/test_summon_panel_factory_type.py tests/test_panel_view_sites.py
+147 passed, 8 skipped in 3.51s
+exit: 0
+
+## redruns.sh check '^MP2[0-2]$' (controls), exit 1:
+MP20	red	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP20.txt exit 0: not red
+MP21	red	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP21.txt exit 0: not red
+MP22	red	.planning/quick/261202-1na-fr069-070-v2-final-panelkit/red-runs/MP22.txt exit 0: not red
+# 3 red row(s), 0 guard row(s) selected, 3 failing
