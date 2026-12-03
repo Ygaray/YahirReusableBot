@@ -1,4 +1,6 @@
-RESULT: DONE (B2-01 fold: r8 closes B2-01 and B2-02, entry-point sweep with no open gap; fresh check round b3 PASSED (0 BLOCKER, 0 WARNING, 3 INFO); plan re-sealed, seal file committed)
+RESULT: PARTIAL (r1 review fold: r9 (ecb2169) folds RV-003427 F1-F3 and RV-003429 F1-F7 with D-2834 as ruled, but the one fresh check round c1 found 1 BLOCKER of the F1 class (C1-01: _detach can stop before cutting the exception's links when an app frame's globals hold a key whose __eq__ raises); not fixed, not sealed; back to the lead)
+
+(Previous first line, B2-01 fold: RESULT: DONE (B2-01 fold: r8 closes B2-01 and B2-02, entry-point sweep with no open gap; fresh check round b3 PASSED (0 BLOCKER, 0 WARNING, 3 INFO); plan re-sealed, seal file committed). Superseded by the r1 review fold below.)
 
 (Previous first line, B1F-01 fold: RESULT: PARTIAL (B1F-01 fold: r7 closes B1F-01..04 (checker-verified), but the one fresh check round b2 found 0 BLOCKER, 1 WARNING (B2-01: _state_of reads an unset _token slot unguarded -> AttributeError, not TapError; pre-existing since r6); not sealed, not forced). Superseded by the B2-01 fold below.)
 (Previous first line, pre-check B1 fold: RESULT: PARTIAL (pre-check B1 fold: r6 closes B1's __weakref__ channel, Q2/Q1/OOM10 done, but the one fresh check round b1 found 1 BLOCKER (B1F-01: _run_tap pops by the app-writable _token); not sealed, not forced). Superseded by the B1F-01 fold below.)
@@ -555,3 +557,152 @@ Start 2026-12-02T16:32Z; r8 committed 16:47Z; b3 done and sealed 16:52Z; push ti
 | planner r8 | opus | 253,482 | 66 | 12.5 min |
 | checker b3 | opus | 110,070 | 34 | 4.1 min |
 | total | | 363,552 | 100 | |
+
+## r1 review fold
+
+Scheduled step: one planner revision (r9) folding host plan-review round 1 over the r8 seal: codex RV-003427 PASS
+(F1-F3 follow-ups) and claude RV-003429 FAIL (F1 blocks, F2-F6 follow-ups, F7 info). F1 is taken in the narrow shape
+ruled in D-2834 (Q-752 = 1). After r9: the plan scripts, ONE fresh plan-checker round (c1), and a re-seal only if c1 is
+clean. Plan only: no library code, no tests under `tests/`. Verdicts copied verbatim in the task dir's `REVIEW-r1.md`.
+Briefs: `BRIEF-R1.md` and `CHECKER-BRIEF-R1.md`.
+
+### Result
+PARTIAL. r9 holds every finding, the scripts pass, and c1 confirms F1 and all follow-ups held. But c1 found **C1-01, a
+BLOCKER in the F1 class**: a hub step past the TapError boundary (`_detach`) can stop early on an app-controlled value.
+As the step rules say, it is recorded, not fixed and not sealed, and it goes back to the lead. No second planner round.
+
+### HEADs
+- YahirReusableBot-cloud `cloud/hub-ha1-tapcontext`, fast-forward from e349102:
+  - 4b90134: `REVIEW-r1.md` and `BRIEF-R1.md`
+  - b500004: `CHECKER-BRIEF-R1.md`
+  - ecb2169: r9
+  - the next commit, which is the pushed HEAD: `PLAN-CHECK-c1.md`, the deletion of the stale r8 seal, and this report.
+- yahir-gsd: origin/personal (`npm ci` + `npm run build:lib` were local only).
+- yahir-rig: read-only; only `precheck-redruns.py` was used.
+
+### C1-01 (BLOCKER, F1 class; c1's words condensed; full text in `PLAN-CHECK-c1.md`)
+- **Where:** `_detach` (Design :195-201, sketch `tap_sketch.py:344-364`).
+- **What fails:** `_detach` runs one `try` that walks the frames first and cuts `__traceback__`, `__cause__` and
+  `__context__` only afterwards. `_is_hub_frame` runs `dict.get(frame.f_globals, "__name__")` on the app's frame. If
+  the app's globals hold a key whose hash equals `hash("__name__")` and whose `__eq__` raises, that read raises.
+  `_detach`'s `except` swallows it and the three cuts never run.
+- **Effect:** an exception a kit input recorded still reaches `_attempt`'s `state.interaction` and `state.kit`. The
+  app still gets the one fallback TapError, but R10's "no discord object from any recorded object" fails.
+- **Evidence:** c1's probe `/tmp/c1probe/probe_detach.py` gives `tb reset: [False]` and these walker hits:
+  - `recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction`
+  - `... f_locals[state].kit -> PanelKit`
+
+  The control, where `__eq__` returns False, is clean.
+- **c1's suggested fix (tested by c1 on a /tmp copy only):** cut the three links first, through `BaseException`'s
+  descriptors, then walk the saved tb under a separate `try`. The probe is then clean, `-k contract` gives 153 passed,
+  and the full probe gives 152 failed / 239 passed, the same as the saved totals. It also needs an R10 case, a sketch
+  variant saved red, an MP, a boundary_probe cell, and a reworded Design sentence ("never raises" -> cut first).
+- **Repeat class:** this is the fourth round in a row to find a tap-path step that does not hold past the boundary on
+  an app-controlled value (B1F-01, B2-01, RV-003429 F1, C1-01). r9's boundary sweep listed `_detach` as "own try
+  (existing)" and probed only a `__del__` that raises. That cell missed the frame check.
+
+### Findings -> where held in r9 (plan lines at ecb2169) and red run
+| finding | held in | red run (saved under red-probes/runs/; first failure) |
+|---|---|---|
+| RV-003429 F1 (D-2834) | `_attempt`: `_detach(exc)` first, then text under its own `try/except Exception` -> `_fallback` (`TapContext.<op> failed: <Name>`, name cut to 100, bare `TapContext.<op> failed` if even that fails); truth :33, key link :50, Design :189 (`_describe` "it can raise") and Runtime guarantee :217, clause map :333, Task 2 :501, N-65 :912, N-125/N-126 :965-966, Mandated :974; every "cannot raise" claim on `_describe` dropped; rows R10 `int-arg-over-limit`, R9 `describe-int-over-limit`; MP34 :716 | PR9d :590 `R9-describe_unguarded.txt`: `R9: the failure app code caught is not exactly TapError: ['ValueError']`; PR10c :595 `R10-describe_unguarded.txt`: `R10: the ack's failure is ['ValueError: Exceeds the limit (4300 digits) for integer string conversion; ...'], not ['TapError: TapContext.ack failed: LookupError']` |
+| boundary sweep gap (log calls) | every slots.py log through `_quiet_log` (N-127/N-128); `_run_tap` logs the class name only, no `exc_info`; R7 `log-raises`; MP43 :725 | PR7b :570 `R7-log_unguarded.txt`: `R7: a discord object reached app code through the traceback of the exception _run_tap's log raised: [...]` |
+| RV-003429 F2 | J1 `refused-setup` (stopped kit + plain View; both calls return None); HA-2 Design :421; MP35 (move `_keep_proof` first) | PJ1b :600 `J1-keep_first.txt`: `J1: a refused setup_hook kept a result: [('ValueError', [], []), ('TypeError', [], [])]` |
+| RV-003429 F3 | `state.clone` set only on ack and `"clone"` (N-129, Public surface :103); H2 `after-finish-none`; MP36 | PH2b :574 `H2-clone_any_finish.txt`: `H2: finish(view='clone') did not rebind the ack's clone (after-finish-none: it bound one with 0 item(s), the ack's has 2)` |
+| RV-003429 F4 | named in Out of model 9 (:775) rather than reported (such a class overrides the item protocol, so any report reads through the same override); claim narrowed :401, N-82 :935 | boundary cell `item-defines-_view` (the subclass's `_view` runs) |
+| RV-003427 F1 + RV-003429 F5 | `CASES` 11 -> 20 (Design :237): `_bindable` refused at S7/S8/S9, NotFound on both reply calls, `disabled` not exact bool, embed non-str key, embed value outside plain JSON, depth 33; H4 pins each prefix and no Discord call; H8 `message-none` / `user-none` (N-130); MP37-MP42; PR2 gains a second reason for the bind cases | PH4b :577 `H4-no_plain.txt`: `H4: unexpected text 'TapContext.finish failed: TypeError: finish(view=...) takes "clone" or None'`; PH8b :582 `H8-no_early_return.txt`: `H8: the callback did not return quietly for a tap with no message or no user (message-none): calls=['send_message', 'edit_original_response'] raised=[]` |
+| RV-003429 F7 | truth :33, Public surface :105, CHANGELOG bullet N-36 :883: "every failure of a call that matches the signature" | wording |
+| RV-003427 F2 | Rows (B) :637: a rule mapping each Task 1 row to its sketch runs / MPs; no importable skeleton (it would put library code in Task 1 and pass G3/G4 at once or need its own keep-red rule); rows with no MP named (H1, H3, H6, J3, J4, J7, J9, J10, J13: c1 checked) | per-row runs listed there |
+| RV-003427 F3 + RV-003429 F6 | Sizing :1172 re-derived from `wc -l`: about 2,800 product/test/doc lines; evidence counted separately (87 red-runs files, about 9,500 lines); saves 30 HA-1 + 14 HA-2; SUMMARY reports `git diff --numstat` | n/a |
+
+### Boundary sweep (planner probe `red-probes/boundary_probe.py`, saved `runs/boundary-contract.txt`: 11 cells, exit 0 on contract)
+| step after the boundary | status in r9 |
+|---|---|
+| `_attempt`'s except | brought under the guard (D-2834): `_detach` first, text under `try` -> `_fallback` (R10, R9, MP34) |
+| `_describe` | may raise; guarded by `_attempt` |
+| `_fallback` / `_name_of` | own `try`; C getter (a metaclass `__name__` property never runs) |
+| `_detach` | listed as "own try (existing)"; **c1 found it is not enough (C1-01): the frame check can end the try before the cuts** |
+| `_order_refusal` / `_state_of`, then `_surface`'s raise | exact-type guards (r8); the raise carries an exact str |
+| `_labels_result`'s except and its log | under `_quiet_log` (r9) |
+| `_run_tap`'s close and its log | pop by int token (r7); log under `_quiet_log`, name-only (r9: R7, MP43) |
+| callback refusal / early-return logs | under `_quiet_log` (r9) |
+| HA-2 `_keep_proof` | `registration_proof`'s own `try` |
+| Item subclass defining `_view` | named, Out of model 9 (F4) |
+
+### Script outputs (orchestrator re-run at ecb2169; c1 re-ran them equal; full outputs in check-inputs.txt)
+- `anchor-sweep.sh` plan mode: exit 0, `# 137 sed rows, 0 failing; mode: plan (...)`. With `--build`: exit 1,
+  `# 137 sed rows, 127 failing; mode: --build (real files)`. This fails by design.
+- `change-list.sh`: exit 0, `# 14 files covered, 0 omission(s)`.
+- `selftest.sh`: exit 0, `# selftest: every planted failure caught, every control clean`.
+- `redruns.sh check '^P'`: exit 0, `# 60 red row(s), 6 guard row(s) selected, 0 failing`. All rows: exit 1, 87 failing
+  (by design).
+- Room checker `python3 $YAHIR_RIG/docs/triage/precheck-redruns.py check <PLAN> --json`: exit 0,
+  `{"q2": [], "rows": 143, "build": 83}`.
+- New red runs on the sketch, each exit 1 with the first failures above: PR7b, PH2b, PH4b, PH8b, PR9d, PR10c, PJ1b. c1
+  re-ran all 66 probe rows equal to the saved files. MP34-MP43 are build-time rows; their reasons were matched against
+  the sketch runs.
+- Totals:
+  - HA-1 probe: 391 cases (239 passed, 152 failed); 40 red runs and 5 guard runs.
+  - HA-2 probe: 61 cases (38 passed, 23 failed).
+  - 43 MPs, 87 build rows, 137 anchors, 117 Mandated lines.
+- S-489 grep (`bypass|rogue|hostile|attack|exploit|malicious|leak`; task dir excluding the briefs, `REVIEW-r1.md` and
+  `PLAN-CHECK*`): 0 hits. The planner renamed one probe variable from `leaked` to `escaped`.
+
+### Check round c1 (fresh, general-purpose, model opus, read agents/gsd-plan-checker.md first)
+VERDICT: ISSUES FOUND (1 BLOCKER, 0 WARNING, 3 INFO) (`PLAN-CHECK-c1.md`).
+- **F1 held:** probed `LookupError(10**5000)` from a kit input and from the Discord call. The re-runs match the saved
+  runs.
+- **Follow-ups and totals:** all held; totals consistent.
+- **C1-01 BLOCKER, F1 class:** above.
+- **C1-02 INFO:** the boundary sweep's saved run is not a row in any table, so `redruns.sh` never reads it.
+- **C1-03 INFO:** text outside the fold was condensed for size (the r1-r8 log, script notes, the frames_probe
+  sentence); nothing was lost. The r9 log cites "detail in the step report" (this section), and the r4 pointer lacks
+  its commit (35ed215).
+- **C1-04 INFO:** `_fallback`'s 100-character cut and its bare second fallback appear only in the sketch, not in the
+  plan's text-format row.
+
+### Seal
+NOT sealed. GSD gate:
+- plan-open attempt 4aa421f5ea6f9020ca432ed1629d8f6d, which removed the r8 seal;
+- plan-check-record cycle 1 begin (over ecb2169), then finish `issues` (1/0);
+- plan-abort with the C1-01 reason; plan-seal was not run.
+
+The r8 seal file `.planning/quick/261202-8y5-ha1-tapcontext/.gsd-stage-plan.done.json` (sha256
+f20b7c08609b2f7e074aa45099f549e9e430b27556721c462b536168bf2398c5, the r8 plan's digest) is DELETED in this commit, as
+the B1 fold did. Its digest no longer matches r9, so keeping it would claim a seal that does not hold. There is no new
+seal path or sha256. `.git/info/exclude` holds only `*.lock` and `.gsd-plan-check*`. The aborted attempt left no open
+file.
+
+### Plan size and hours
+- `261202-8y5-PLAN.md`: 1,203 lines, 189,983 bytes (<= 190,000), sha256
+  384557033dfa89207924469e78d0bc2f181fa34e642107d43e6b7e9909134b0b.
+- The planner's first pass reached 198,278 bytes. I sent it back, in the same revision, to compress only text r9 had
+  added or rewritten.
+- About 2,800 product/test/doc lines, plus about 87 evidence files (about 9,500 lines).
+- Build 12-13 agent-hours, plus one code-review round after Task 2.
+
+### Deviations
+1. **Planner design choices beyond the letter of the ruling:**
+   - The sweep's log gap became `_quiet_log` and name-only logging in `_run_tap`.
+   - R10 now checks the failure text before its walks.
+   - R9's case asserts CPython's default int-digit limit is on.
+   - J1 `refused-setup` assumes v2 still refuses a plain View in `setup_hook`.
+   - PH4b's first failure comes from the `finish_view` case.
+2. The size pass was a resume of the same r9 planner, not a second planner round.
+3. Before c1, I pushed the fold brief, the checker brief and r9 to the branch, each after a clean gitleaks run.
+
+### gitleaks
+- Installed gitleaks 8.30.1 from the official GitHub release tarball (linux x64). The sha256 checked OK against
+  `gitleaks_8.30.1_checksums.txt`, and `gitleaks version` printed 8.30.1 before the fold work.
+- Each push ran `gitleaks detect --source . --log-opts=e349102..HEAD` first: `no leaks found` before b500004 and before
+  ecb2169. The final push's result is in the commit that carries this report; a finding would have stopped the push.
+
+### Wall time
+Started 14:44Z. r9 was committed at 15:14Z, and c1 finished and the attempt was aborted at 15:23Z (about 40 min to the
+report).
+
+### Tokens (subagents, as reported by the harness; the orchestrator's own count is not visible)
+| agent | model | tokens | tool uses | wall |
+|---|---|---|---|---|
+| planner r9 (incl. size-pass resume) | opus | 416,016 | 102 | 26.8 min |
+| checker c1 | opus | 192,339 | 54 | 8.6 min |
+| total | | 608,355 | 156 | |
