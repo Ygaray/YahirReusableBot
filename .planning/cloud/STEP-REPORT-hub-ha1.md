@@ -1,4 +1,5 @@
-RESULT: PARTIAL (item-check fold r13: r13 (aeea5e1) folds the 5 ruled items (R2C1-01 one_token/G4 assert/PG4b/MP49, R2C1-02 OOM3 sentence, R2C1-03 guide pointers, INFO 04, INFO 06 str-sorted) with every script/probe/model run as required and both new reds assertion reds, but the one plan-check pass ic12c1 found ISSUES (0 BLOCKER, 3 WARNING: IC12-01 Task 1 selector misses G4, IC12-02 guide copy names plan anchor N-118, IC12-03 OOM2 guide copy points to plan Design 'The walk'); not sealed, not forced, attempt aborted, no seal file)
+RESULT: DONE (forced seal D-2872: IC12-01 selector G[12]->G[124], IC12-02 guide copy names subsection "Registration proof (HA-2, 0.5.0)" not N-118, IC12-03 guide copy of OOM item 2 points at the walk in its own subsection; every plan script as required; plan-open 69c72fe7..., plan-seal exit 0 with check no_record (no checker pass, by ruling); seal file committed)
+(Previous first line, item-check fold r13: RESULT: PARTIAL (item-check fold r13: r13 (aeea5e1) folds the 5 ruled items (R2C1-01 one_token/G4 assert/PG4b/MP49, R2C1-02 OOM3 sentence, R2C1-03 guide pointers, INFO 04, INFO 06 str-sorted) with every script/probe/model run as required and both new reds assertion reds, but the one plan-check pass ic12c1 found ISSUES (0 BLOCKER, 3 WARNING: IC12-01 Task 1 selector misses G4, IC12-02 guide copy names plan anchor N-118, IC12-03 OOM2 guide copy points to plan Design 'The walk'); not sealed, not forced, attempt aborted, no seal file). Superseded by the forced seal (D-2872) below.)
 (Previous first line, r2 fold: RESULT: PARTIAL (r2 fold: r12 (efc4e15) folds all 8 refs (7 fixes) per D-2868 and every script/probe/model run is as required, but the one plan-check pass r2c1 found ISSUES (0 BLOCKER, 3 WARNING, 3 INFO: R2C1-01 G4 per-tap state not red-first, R2C1-02 OOM3 sentence too wide, R2C1-03 guide section 6 pointers); not sealed, not forced, attempt aborted; open items go to the triager's item check). Superseded by the item-check fold (r13) below.)
 
 (Previous first line, item-check fold: RESULT: DONE (item-check fold: r11 (cd5546d) applies the lead's 2-line fix (str.__str__ copy in _name_of, tb = None before the _detach walk) with R9 name-str-subclass / R10 globals-check-records, red variants name_uncopied / tb_kept, MP45 / MP46, the Out of model 3 -> 14 sentence and the :637 nit; fresh check round ic1 PASSED (0 BLOCKER, 0 WARNING, 5 INFO); plan sealed, seal file committed). Superseded by the r2 review fold below.)
@@ -1125,3 +1126,75 @@ Start 19:38Z; r13 committed ~19:51Z; ic12c1 done ~19:54Z; report ~19:56Z (~18 mi
 | planner r13 | opus | 176,771 | 57 | 8.8 min |
 | checker ic12c1 | opus | 149,034 | 24 | 4.1 min |
 | total | | 325,805 | 81 | |
+
+## Forced seal (D-2872)
+
+Scheduled step: apply exactly the lead's three mechanical fixes (IC12-01..03 from `PLAN-CHECK-ic12c1.md`) to r13
+(ae51fb6), re-run the plan scripts that read the edited lines, then seal through the GSD gate with NO checker pass, by
+ruling D-2872 ("Apply the 3 mechanical fixes ... then seal with NO further checker pass (forced seal, cite D-2872). The
+triager's narrow re-check covers it."). No library code, no tests, no planner, no plan checker.
+
+### Result
+DONE. All three fixes are in the plan; every script exits as required; sealed with `check: {outcome: no_record}`. The
+gate did not refuse a seal without a check cycle (it records `no_record` and seals), so no plan-check-record was
+written: no checker cycle is recorded for this attempt, and none ran.
+
+### HEADs
+- YahirReusableBot-cloud `cloud/hub-ha1-tapcontext`: fast-forward from ae51fb6; one commit (plan, PLAN-CHECK.md, seal
+  file, this report).
+- yahir-rig: master e8ae22d (read-only; `docs/triage/precheck-redruns.py`; `YAHIR_RIG` exported for every script).
+- yahir-gsd: origin/personal 53c2638 (`npm ci` + `npm run build:lib` local only; gsd-core 1.13.0).
+
+### Fixes -> plan lines (before at ae51fb6 / after)
+| fix | line(s) | before | after |
+|---|---|---|---|
+| IC12-01 | :505 `<verify>`, :507 `<done>` | `redruns.sh check '^(R|H|G[12]|S|V|J)'` | `redruns.sh check '^(R|H|G[124]|S|V|J)'` (both) |
+| IC12-02 | :523 Task 3 action, opener | `(items 1-14; N-118 continues it with 9-13)` | `(items 1-14; the subsection "Registration proof (HA-2, 0.5.0)" continues it with 9-13)` |
+| IC12-02 | :523 Task 3 action, item 6 | `HA-2's `registration_proof` (subsection N-118) has its own items 9-13` | `HA-2's `registration_proof` (subsection "Registration proof (HA-2, 0.5.0)") has its own items 9-13` (the guide heading N-118 writes, :1104) |
+| IC12-03 | :523 Task 3 action, section 6 list | `the TapContext surface and the three call/failure tables of this plan's Design` | `the TapContext surface, the walk (its included and excluded edges, from this plan's Design "The walk"; D-2872) and the three call/failure tables of this plan's Design` |
+| IC12-03 | :523 Task 3 action, re-pointed items | `... item 7's parenthetical reads "(v2's own Out of model list in this guide)",` | `... item 7's parenthetical reads "(v2's own Out of model list in this guide)" and item 2's parenthetical reads "(r6, B1; the walk, in this subsection)" (D-2872),` |
+| log | :1275-1278 (new) | none | `r13 + D-2872 (mechanical fixes after ic12c1, ...)` entry; counts and anchors unchanged |
+
+The plan's own Out of model item 2 (:782) is unchanged (only the guide copy is re-pointed). No anchor row, count,
+Mandated line or plan script changed (the edits touch no anchor text and no table cell). Plan: 1,278 lines, 205,233
+bytes (r13: 1,273 / 204,520; +713 B).
+
+### Scripts (at the fixed plan; YAHIR_RIG=/home/user/yahir-rig exported)
+| command | exit | count |
+|---|---|---|
+| `anchor-sweep.sh` (plan mode) | 0 | `# 143 sed rows, 0 failing; mode: plan` |
+| `anchor-sweep.sh --build` | 1 (by design) | `# 143 sed rows, 133 failing` |
+| `change-list.sh` | 0 | `# 14 files covered, 0 omission(s)` |
+| `selftest.sh` | 0 | `# selftest: every planted failure caught, every control clean` |
+| `redruns.sh check '^P'` | 0 | `# 66 red row(s), 6 guard row(s) selected, 0 failing` |
+| `redruns.sh check '^PG4'` | 0 | `# 1 red row(s), 1 guard row(s) selected, 0 failing` (PG4b's saved `runs/G4-one_token.txt`: exit 1, one FAILED id `[one_token]`, `E AssertionError: G4: two open taps did not each get one ack: response calls per tap=(0, 1)`: an assertion red) |
+| `redruns.sh check '^(R|H|G[124]|S|V|J)'` (Task 1's new selector) | 1 (by design: build files absent at the plan head) | `# 39 red row(s), 4 guard row(s) selected, 43 failing`; 43 rows = Task 1's 43 saved files, G4 now among them (`G4 red no saved file at .../red-runs/G4.txt`); the old selector picked 42 |
+| `redruns.sh check` (all rows) | 1 (by design) | `# 154 red row(s), 11 guard row(s) selected, 93 failing` |
+| `python3 $YAHIR_RIG/docs/triage/precheck-redruns.py check <PLAN> --json` | 0 | `{"q2": [], "rows": 154, "build": 88}` |
+
+### GSD gate (GSD_TEXT_MODE=1, `node /home/user/yahir-gsd/gsd-core/bin/gsd-tools.cjs`)
+- `milestone plan-open .planning/quick/261202-8y5-ha1-tapcontext --owner plan-phase`: exit 0,
+  `{"ok": true, "owner": "plan-phase", "attempt": "69c72fe71c7e77f1741eae31e84cc780", "run": "f1c7204ed7660e42f8672afc98babb47", "removed_seal": false, "cleared_stale_claim": false}`.
+- No `plan-check-record` (no checker ran; the gate did not ask for one).
+- `milestone plan-seal .planning/quick/261202-8y5-ha1-tapcontext --exit-kind plan-phase`: exit 0,
+  `{"ok": true, "mode": "not_required", "outcome": "not_required", "check": {"outcome": "no_record"}, "seal": "<repo>/.planning/quick/261202-8y5-ha1-tapcontext/.gsd-stage-plan.done.json"}`.
+  `no_record` is the honest state: sealed by ruling D-2872 with no checker pass after ic12c1.
+
+### Seal
+SEALED by ruling D-2872 (forced, no checker pass). Committed seal file
+`.planning/quick/261202-8y5-ha1-tapcontext/.gsd-stage-plan.done.json`, sha256
+7d9f84939ecb8c88367fd0badc1bdf51f72ed81efeaa348648a82ce27f19d666 (head_sha ae51fb6, plan digest
+c69220c3fd37c3fd2e663e3a9606577e336138876d6b27637be246e631d8d0ea = `sha256sum` of the plan; r13 was 766f8b72...d726f).
+Read before commit: stage/phase/exit kind, an mtime, head sha, timestamp, plan digest, review `not_required`, check
+`no_record`; no credential, no host path. `.git/info/exclude` holds only `*.lock` and `.gsd-plan-check*`; the attempt's
+open record was consumed by the seal (never committed). PLAN-CHECK.md carries the line "Sealed by ruling D-2872 (no
+checker pass after ic12c1; IC12-01..03 applied as mechanical fixes)."
+
+### Wording check (S-489)
+Added lines (plan, PLAN-CHECK.md, this section) grep -i for the six S-489 words: no hit.
+
+### Questions
+None (no HA-S13-Q1).
+
+### Wall time and tokens
+About 4 minutes wall (20:02-20:06 UTC). Token counts are not visible to this session.

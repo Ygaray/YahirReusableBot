@@ -1,5 +1,6 @@
 # Plan check summary: quick 261202-8y5 (HA-1 slot_contributor + TapContext, with HA-2 registration proof folded in)
 
+Sealed by ruling D-2872 (no checker pass after ic12c1; IC12-01..03 applied as mechanical fixes).
 STATUS: NOT SEALED. Item-check fold (r13, aeea5e1; the review lead's ruling on the 8906ad43 item check) check round ic12c1 (one pass, D-2861): ISSUES FOUND (0 BLOCKER, 3 WARNING, 0 INFO); attempt dc78e1e0911da115cc7e62bfb599b9b6 aborted, not forced. The five ruled items (R2C1-01/02/03, INFO 04/06) are in r13 and verified; open items (detail in PLAN-CHECK-ic12c1.md):
 - IC12-01 WARNING: Task 1 `<verify>`/`<done>` (:505, :507) keep `redruns.sh check '^(R|H|G[12]|S|V|J)'`, which does not select G4, now a Task 1 red-first row (43 files saved, 42 checked). Fix: `'^(R|H|G[124]|S|V|J)'` in both places.
 - IC12-02 WARNING: Task 3's guide copy (:523) names the plan-only anchor id "N-118" (list opener and item 6); EXTENSION-GUIDE.md has no N-118, so the pointer does not resolve in the guide. Fix: name the subsection heading `Registration proof (HA-2, 0.5.0)` instead.
