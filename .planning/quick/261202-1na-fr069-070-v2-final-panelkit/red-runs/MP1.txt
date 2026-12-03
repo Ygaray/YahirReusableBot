@@ -55,7 +55,7 @@ E         + refused at setup_hook
 
 tests/test_panel_final_bind.py:225: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:19 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got _Sub. Nothing was registered or posted.' error_type=TypeError
+2026-12-03 21:32:07 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got _Sub. Nothing was registered or posted.' error_type=TypeError
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -102,7 +102,7 @@ E         + refused at setup_hook
 
 tests/test_panel_final_bind.py:261: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:19 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got _Sub. Nothing was registered or posted.' error_type=TypeError
+2026-12-03 21:32:07 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got _Sub. Nothing was registered or posted.' error_type=TypeError
 _ test_a_cooperative_subclass_definition_is_refused[PanelKit-class-stmt-empty] _
 
 cls = <class 'yahir_reusable_bot.discord.panelkit.PanelKit'>
@@ -417,7 +417,7 @@ E         + refused at setup_hook
 
 tests/test_panel_gate_one_door.py:325: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:21 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got _Open. Nothing was registered or posted.' error_type=TypeError
+2026-12-03 21:32:08 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got _Open. Nothing was registered or posted.' error_type=TypeError
 _ test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched] _
 
 how = 'subclass-then-patched'
@@ -459,7 +459,7 @@ E         + refused at setup_hook
 
 tests/test_panel_gate_one_door.py:325: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:21 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got _Patched. Nothing was registered or posted.' error_type=TypeError
+2026-12-03 21:32:08 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit (the operator-gated panel view); got _Patched. Nothing was registered or posted.' error_type=TypeError
 _ test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[class-override] _
 
 how = 'class-override'
@@ -568,6 +568,6 @@ FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelk
 FAILED tests/test_panel_gate_one_door.py::test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched]
 FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[class-override]
 FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[subclass-then-patched]
-27 failed, 670 passed in 44.70s
+27 failed, 670 passed in 26.75s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

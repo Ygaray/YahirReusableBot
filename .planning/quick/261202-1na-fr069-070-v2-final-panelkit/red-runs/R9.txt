@@ -38,7 +38,7 @@ E
 E         Left contains one more item: 111
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:601: AssertionError
+tests/test_panel_final_bind.py:615: AssertionError
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -81,7 +81,7 @@ E       AssertionError: expected 2 'panel reject (stopped)' logs, got events ['p
 E       assert 0 == 2
 E        +  where 0 = len([])
 
-tests/test_panel_final_bind.py:603: AssertionError
+tests/test_panel_final_bind.py:617: AssertionError
 ____________ test_stop_ends_the_panel_on_every_bound_clone[missing] ____________
 
 user = 'missing'
@@ -121,11 +121,11 @@ E       AssertionError: expected 2 'panel reject (stopped)' logs, got events ['p
 E       assert 0 == 2
 E        +  where 0 = len([])
 
-tests/test_panel_final_bind.py:603: AssertionError
+tests/test_panel_final_bind.py:617: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_stop_ends_the_panel_on_every_bound_clone[operator]
 FAILED tests/test_panel_final_bind.py::test_stop_ends_the_panel_on_every_bound_clone[none]
 FAILED tests/test_panel_final_bind.py::test_stop_ends_the_panel_on_every_bound_clone[missing]
-3 failed, 590 deselected in 0.30s
+3 failed, 590 deselected in 0.24s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

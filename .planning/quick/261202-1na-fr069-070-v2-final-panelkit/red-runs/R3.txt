@@ -60,7 +60,7 @@ E         Use -v to get more diff
 
 tests/test_panel_final_bind.py:307: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:15 [info     ] persistent view registered     custom_ids=['mk:cmd:status']
+2026-12-03 21:30:25 [info     ] persistent view registered     custom_ids=['mk:cmd:status']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -123,7 +123,7 @@ E         Use -v to get more diff
 
 tests/test_panel_final_bind.py:307: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:15 [info     ] persistent view registered     custom_ids=['mk:cmd:status']
+2026-12-03 21:30:25 [info     ] persistent view registered     custom_ids=['mk:cmd:status']
 ______________ test_r3_instance_walk_children_patch[clone-assign] ______________
 
 variant = 'clone-assign'
@@ -245,6 +245,6 @@ FAILED tests/test_panel_final_bind.py::test_r3_instance_walk_children_patch[pane
 FAILED tests/test_panel_final_bind.py::test_r3_instance_walk_children_patch[panel-dict-write]
 FAILED tests/test_panel_final_bind.py::test_r3_instance_walk_children_patch[clone-assign]
 FAILED tests/test_panel_final_bind.py::test_r3_instance_walk_children_patch[clone-dict-write]
-4 failed, 589 deselected in 0.31s
+4 failed, 589 deselected in 0.25s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

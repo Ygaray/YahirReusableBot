@@ -47,49 +47,22 @@ site = 'setup_hook', bad = 'plain-view'
     
                 async def _setup() -> tuple[Any, list[dict], dict]:
                     client = build_client(on_message=_noop, view=_panel())
+                    seen: BaseException | None = None
                     with capture_logs() as logs:
-                        with pytest.raises(TypeError) as err:
+                        try:
                             await client.setup_hook()
-                    return err.value, logs, _store(client)._views
+                        except Exception as err:  # any type: a wrong one fails by assertion naming it, below
+                            seen = err
+                    return seen, logs, _store(client)._views
     
->               exc, logs, views = asyncio.run(_setup())
-                                   ^^^^^^^^^^^^^^^^^^^^^
+                exc, logs, views = asyncio.run(_setup())
+                if exc is None:
+                    pytest.fail("DID NOT RAISE TypeError at setup_hook")
+                if not isinstance(exc, TypeError):
+>                   pytest.fail(f"expected TypeError at setup_hook, got {type(exc).__name__}: {exc}")
+E                   Failed: expected TypeError at setup_hook, got AttributeError: 'View' object has no attribute '_owner'
 
-tests/test_panel_final_bind.py:471: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/usr/local/lib/python3.13/asyncio/runners.py:196: in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-/usr/local/lib/python3.13/asyncio/runners.py:119: in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-tests/test_panel_final_bind.py:468: in _setup
-    await client.setup_hook()
-yahir_reusable_bot/discord/gateway.py:167: in setup_hook
-    clone = _bindable(panel.build_render_view(), panel)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-view = <View timeout=None children=1>
-owner = <PanelKit timeout=None children=2>
-
-    def _bindable(view: object, owner: object) -> PanelCloneView:
-        """THE one bind check (D-2794 item 2): every hub bind passes its view through this,
-        immediately before the Discord call (``edit_message`` / ``edit_original_response`` /
-        ``send`` / ``client.add_view``). The view must be exactly a ``PanelCloneView`` owned by
-        ``owner``, which must be exactly a ``PanelKit``; neither may carry an instance shadow of a
-        class descriptor, and no child may be a ``DynamicItem``. Raises ``TypeError``
-        (identity-free) before any Discord call; returns ``view`` unchanged."""
-        if type(owner) is PanelKit:
-            _refuse_shadows(owner)
->       if not (view._owner is owner and type(owner) is PanelKit):
-                ^^^^^^^^^^^
-E       AttributeError: 'View' object has no attribute '_owner'
-
-yahir_reusable_bot/discord/panelkit.py:825: AttributeError
+tests/test_panel_final_bind.py:478: Failed
 __ test_every_bind_site_refuses_a_wrong_view_before_any_io[summon-plain-view] __
 
 site = 'summon', bad = 'plain-view'
@@ -127,12 +100,19 @@ site = 'summon', bad = 'plain-view'
     
                 async def _setup() -> tuple[Any, list[dict], dict]:
                     client = build_client(on_message=_noop, view=_panel())
+                    seen: BaseException | None = None
                     with capture_logs() as logs:
-                        with pytest.raises(TypeError) as err:
+                        try:
                             await client.setup_hook()
-                    return err.value, logs, _store(client)._views
+                        except Exception as err:  # any type: a wrong one fails by assertion naming it, below
+                            seen = err
+                    return seen, logs, _store(client)._views
     
                 exc, logs, views = asyncio.run(_setup())
+                if exc is None:
+                    pytest.fail("DID NOT RAISE TypeError at setup_hook")
+                if not isinstance(exc, TypeError):
+                    pytest.fail(f"expected TypeError at setup_hook, got {type(exc).__name__}: {exc}")
                 crit = [e for e in logs if e.get("log_level") == "critical"]
                 assert len(crit) == 1 and crit[0]["error"] == str(exc)
                 assert views == {}
@@ -170,44 +150,18 @@ site = 'summon', bad = 'plain-view'
                     on_strays_cleaned=_cb,
                 )
     
-            with pytest.raises(TypeError):
->               asyncio.run(_summon_main())
+            seen: BaseException | None = None
+            try:
+                asyncio.run(_summon_main())
+            except Exception as err:  # any type: a wrong one fails by assertion naming it, below
+                seen = err
+            if seen is None:
+                pytest.fail("DID NOT RAISE TypeError at summon")
+            if not isinstance(seen, TypeError):
+>               pytest.fail(f"expected TypeError at summon, got {type(seen).__name__}: {seen}")
+E               Failed: expected TypeError at summon, got AttributeError: 'View' object has no attribute '_owner'
 
-tests/test_panel_final_bind.py:510: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/usr/local/lib/python3.13/asyncio/runners.py:196: in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-/usr/local/lib/python3.13/asyncio/runners.py:119: in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/usr/local/lib/python3.13/asyncio/base_events.py:726: in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-tests/test_panel_final_bind.py:501: in _summon_main
-    await summon_panel(
-yahir_reusable_bot/discord/gateway.py:286: in summon_panel
-    clone = _bindable(panel.build_render_view(), panel)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-view = <View timeout=None children=1>
-owner = <PanelKit timeout=None children=2>
-
-    def _bindable(view: object, owner: object) -> PanelCloneView:
-        """THE one bind check (D-2794 item 2): every hub bind passes its view through this,
-        immediately before the Discord call (``edit_message`` / ``edit_original_response`` /
-        ``send`` / ``client.add_view``). The view must be exactly a ``PanelCloneView`` owned by
-        ``owner``, which must be exactly a ``PanelKit``; neither may carry an instance shadow of a
-        class descriptor, and no child may be a ``DynamicItem``. Raises ``TypeError``
-        (identity-free) before any Discord call; returns ``view`` unchanged."""
-        if type(owner) is PanelKit:
-            _refuse_shadows(owner)
->       if not (view._owner is owner and type(owner) is PanelKit):
-                ^^^^^^^^^^^
-E       AttributeError: 'View' object has no attribute '_owner'
-
-yahir_reusable_bot/discord/panelkit.py:825: AttributeError
+tests/test_panel_final_bind.py:524: Failed
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-setup_hook] _
 
 cls = 'PanelCloneView', kind = 'mixin', site = 'setup_hook'
@@ -262,6 +216,8 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'setup_hook'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -270,7 +226,14 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'setup_hook'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
             assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -284,12 +247,12 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'setup_hook'
 >       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
 E       AssertionError: mixin PanelCloneView at setup_hook refused for another reason: '_PastFinalClone: only an exact PanelKit or PanelCloneView registers (both classes are final). Nothing was registered.'
 E       assert None
-E        +  where None = <function search at 0x7f9ffa538040>('a panel bind takes only a PanelCloneView', '_PastFinalClone: only an exact PanelKit or PanelCloneView registers (both classes are final). Nothing was registered.')
-E        +    where <function search at 0x7f9ffa538040> = re.search
+E        +  where None = <function search at 0x7f8ee1cc09a0>('a panel bind takes only a PanelCloneView', '_PastFinalClone: only an exact PanelKit or PanelCloneView registers (both classes are final). Nothing was registered.')
+E        +    where <function search at 0x7f8ee1cc09a0> = re.search
 
-tests/test_panel_final_bind.py:1275: AssertionError
+tests/test_panel_final_bind.py:1298: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:20:31 [critical ] persistent view refused at setup_hook error='_PastFinalClone: only an exact PanelKit or PanelCloneView registers (both classes are final). Nothing was registered.' error_type=TypeError
+2026-12-03 21:35:58 [critical ] persistent view refused at setup_hook error='_PastFinalClone: only an exact PanelKit or PanelCloneView registers (both classes are final). Nothing was registered.' error_type=TypeError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-summon] _
 
 cls = 'PanelCloneView', kind = 'mixin', site = 'summon'
@@ -344,6 +307,8 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'summon'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -352,7 +317,14 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'summon'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
 >           assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -362,7 +334,7 @@ E
 E             Left contains 2 more items, first extra item: 'pins'
 E             Use -v to get more diff
 
-tests/test_panel_final_bind.py:1267: AssertionError
+tests/test_panel_final_bind.py:1290: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-cue] _
 
 cls = 'PanelCloneView', kind = 'mixin', site = 'cue'
@@ -417,6 +389,8 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'cue'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -425,7 +399,14 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'cue'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
 >       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
 E       AssertionError: mixin PanelCloneView at cue: edited
 E       assert 'edited' == 'refused at cue'
@@ -433,7 +414,7 @@ E
 E         - refused at cue
 E         + edited
 
-tests/test_panel_final_bind.py:1265: AssertionError
+tests/test_panel_final_bind.py:1288: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-setup_hook] _
 
 cls = 'PanelCloneView', kind = 'bases', site = 'setup_hook'
@@ -488,6 +469,8 @@ cls = 'PanelCloneView', kind = 'bases', site = 'setup_hook'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -496,7 +479,14 @@ cls = 'PanelCloneView', kind = 'bases', site = 'setup_hook'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
             assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -510,12 +500,12 @@ cls = 'PanelCloneView', kind = 'bases', site = 'setup_hook'
 >       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
 E       AssertionError: bases PanelCloneView at setup_hook refused for another reason: '_RebasedClone: only an exact PanelKit or PanelCloneView registers (both classes are final). Nothing was registered.'
 E       assert None
-E        +  where None = <function search at 0x7f9ffa538040>('a panel bind takes only a PanelCloneView', '_RebasedClone: only an exact PanelKit or PanelCloneView registers (both classes are final). Nothing was registered.')
-E        +    where <function search at 0x7f9ffa538040> = re.search
+E        +  where None = <function search at 0x7f8ee1cc09a0>('a panel bind takes only a PanelCloneView', '_RebasedClone: only an exact PanelKit or PanelCloneView registers (both classes are final). Nothing was registered.')
+E        +    where <function search at 0x7f8ee1cc09a0> = re.search
 
-tests/test_panel_final_bind.py:1275: AssertionError
+tests/test_panel_final_bind.py:1298: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:20:31 [critical ] persistent view refused at setup_hook error='_RebasedClone: only an exact PanelKit or PanelCloneView registers (both classes are final). Nothing was registered.' error_type=TypeError
+2026-12-03 21:35:58 [critical ] persistent view refused at setup_hook error='_RebasedClone: only an exact PanelKit or PanelCloneView registers (both classes are final). Nothing was registered.' error_type=TypeError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-summon] _
 
 cls = 'PanelCloneView', kind = 'bases', site = 'summon'
@@ -570,6 +560,8 @@ cls = 'PanelCloneView', kind = 'bases', site = 'summon'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -578,7 +570,14 @@ cls = 'PanelCloneView', kind = 'bases', site = 'summon'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
 >           assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -588,7 +587,7 @@ E
 E             Left contains 2 more items, first extra item: 'pins'
 E             Use -v to get more diff
 
-tests/test_panel_final_bind.py:1267: AssertionError
+tests/test_panel_final_bind.py:1290: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-cue] _
 
 cls = 'PanelCloneView', kind = 'bases', site = 'cue'
@@ -643,6 +642,8 @@ cls = 'PanelCloneView', kind = 'bases', site = 'cue'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -651,7 +652,14 @@ cls = 'PanelCloneView', kind = 'bases', site = 'cue'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
 >       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
 E       AssertionError: bases PanelCloneView at cue: edited
 E       assert 'edited' == 'refused at cue'
@@ -659,7 +667,7 @@ E
 E         - refused at cue
 E         + edited
 
-tests/test_panel_final_bind.py:1265: AssertionError
+tests/test_panel_final_bind.py:1288: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-setup_hook] _
 
 cls = 'PanelCloneView', kind = 'class-property', site = 'setup_hook'
@@ -714,6 +722,8 @@ cls = 'PanelCloneView', kind = 'class-property', site = 'setup_hook'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -722,16 +732,18 @@ cls = 'PanelCloneView', kind = 'class-property', site = 'setup_hook'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
->       assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
-E       AssertionError: non-operator reached a callback through a class-property PanelCloneView: hits=[222, 222]
+>       assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+E       AssertionError: non-operator reached a callback through a class-property PanelCloneView: hits=[222, 222] (registered at setup_hook)
 E       assert [222, 222] == []
 E         
 E         Left contains 2 more items, first extra item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1264: AssertionError
+tests/test_panel_final_bind.py:1280: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:20:31 [info     ] persistent view registered     custom_ids=['mk:probe']
+2026-12-03 21:35:58 [info     ] persistent view registered     custom_ids=['mk:probe']
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-summon] _
 
 cls = 'PanelCloneView', kind = 'class-property', site = 'summon'
@@ -786,6 +798,8 @@ cls = 'PanelCloneView', kind = 'class-property', site = 'summon'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -794,14 +808,16 @@ cls = 'PanelCloneView', kind = 'class-property', site = 'summon'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
->       assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
-E       AssertionError: non-operator reached a callback through a class-property PanelCloneView: hits=[222]
+>       assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+E       AssertionError: non-operator reached a callback through a class-property PanelCloneView: hits=[222] (posted at summon)
 E       assert [222] == []
 E         
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1264: AssertionError
+tests/test_panel_final_bind.py:1280: AssertionError
 ____ test_setup_hook_logs_the_refusal_at_critical_then_reraises[bad-clone] _____
 
 bad = 'bad-clone'
@@ -870,14 +886,14 @@ owner = <PanelKit timeout=None children=2>
                 ^^^^^^^^^^^
 E       AttributeError: 'View' object has no attribute '_owner'
 
-yahir_reusable_bot/discord/panelkit.py:825: AttributeError
+yahir_reusable_bot/discord/panelkit.py:829: AttributeError
 _ test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check _
 
     def test_the_bind_helper_is_the_ruling_predicate_and_the_doors_call_the_door_check() -> None:
 >       assert helper_violations(PKG_ROOT) == []
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:617: AssertionError
@@ -887,25 +903,25 @@ _________________ test_the_whole_guard_is_clean_on_the_package _________________
 >       assert guard_violations(PKG_ROOT) == []
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:634: AssertionError
 ________________ test_the_scratch_copy_of_the_package_is_clean _________________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_the_scratch_copy_of_the_p0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_the_scratch_copy_of_the_p0')
 
     def test_the_scratch_copy_of_the_package_is_clean(tmp_path: Path) -> None:
 >       assert guard_violations(_scratch_pkg(tmp_path)) == []
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:887: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S1-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_an_in_place_bypass_makes_0')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_an_in_place_bypass_makes_0')
 mutant = 'S1-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -916,13 +932,13 @@ mutant = 'S1-unwrapped'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S2-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_an_in_place_bypass_makes_1')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_an_in_place_bypass_makes_1')
 mutant = 'S2-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -933,13 +949,13 @@ mutant = 'S2-unwrapped'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S3-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_an_in_place_bypass_makes_2')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_an_in_place_bypass_makes_2')
 mutant = 'S3-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -950,13 +966,13 @@ mutant = 'S3-unwrapped'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S4-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_an_in_place_bypass_makes_3')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_an_in_place_bypass_makes_3')
 mutant = 'S4-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -967,13 +983,13 @@ mutant = 'S4-unwrapped'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S5-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_an_in_place_bypass_makes_4')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_an_in_place_bypass_makes_4')
 mutant = 'S5-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -984,13 +1000,13 @@ mutant = 'S5-unwrapped'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 __________ test_an_in_place_bypass_makes_the_guard_red[S6-unwrapped] ___________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_an_in_place_bypass_makes_5')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_an_in_place_bypass_makes_5')
 mutant = 'S6-unwrapped'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1001,13 +1017,13 @@ mutant = 'S6-unwrapped'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 ________ test_an_in_place_bypass_makes_the_guard_red[extra-site-added] _________
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_an_in_place_bypass_makes_6')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_an_in_place_bypass_makes_6')
 mutant = 'extra-site-added'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1018,13 +1034,13 @@ mutant = 'extra-site-added'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 _ test_an_in_place_bypass_makes_the_guard_red[helper-clone-type-clause-removed] _
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_an_in_place_bypass_makes_7')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_an_in_place_bypass_makes_7')
 mutant = 'helper-clone-type-clause-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1035,13 +1051,13 @@ mutant = 'helper-clone-type-clause-removed'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 ___ test_an_in_place_bypass_makes_the_guard_red[helper-exact-type-reverted] ____
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_an_in_place_bypass_makes_8')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_an_in_place_bypass_makes_8')
 mutant = 'helper-exact-type-reverted'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1052,13 +1068,13 @@ mutant = 'helper-exact-type-reverted'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 ___ test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed] ___
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_an_in_place_bypass_makes_9')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_an_in_place_bypass_makes_9')
 mutant = 'helper-owner-clause-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1069,13 +1085,13 @@ mutant = 'helper-owner-clause-removed'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 _____ test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed] _____
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_an_in_place_bypass_makes_10')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_an_in_place_bypass_makes_10')
 mutant = 'setup_hook-door-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1086,13 +1102,13 @@ mutant = 'setup_hook-door-removed'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
 _______ test_an_in_place_bypass_makes_the_guard_red[summon-door-removed] _______
 
-tmp_path = PosixPath('/tmp/pytest-of-root/pytest-25/test_an_in_place_bypass_makes_11')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_an_in_place_bypass_makes_11')
 mutant = 'summon-door-removed'
 
     @pytest.mark.parametrize("mutant", sorted(IN_PLACE_EDITS))
@@ -1103,7 +1119,7 @@ mutant = 'summon-door-removed'
         ^^^^^^^^^^^^^^^^^^^^
 E       assert ['discord/pan...raises=True)'] == []
 E         
-E         Left contains one more item: "discord/panelkit.py:825: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
+E         Left contains one more item: "discord/panelkit.py:829: _bindable's check is not the ruling predicate (missing ['type(view) is PanelCloneView'], isinstance=False, raises=True)"
 E         Use -v to get more diff
 
 tests/test_panel_view_sites.py:908: AssertionError
@@ -1134,6 +1150,6 @@ FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_r
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[helper-owner-clause-removed]
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[setup_hook-door-removed]
 FAILED tests/test_panel_view_sites.py::test_an_in_place_bypass_makes_the_guard_red[summon-door-removed]
-26 failed, 671 passed in 26.37s
+26 failed, 671 passed in 20.59s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

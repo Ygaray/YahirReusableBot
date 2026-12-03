@@ -55,6 +55,8 @@ cls = 'PanelKit', kind = 'mixin', site = 'setup_hook'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -63,7 +65,14 @@ cls = 'PanelKit', kind = 'mixin', site = 'setup_hook'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
             assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -77,12 +86,12 @@ cls = 'PanelKit', kind = 'mixin', site = 'setup_hook'
 >       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
 E       AssertionError: mixin PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.'
 E       assert None
-E        +  where None = <function search at 0x7f94edaf0040>('a PanelKit \\(the operator-gated panel view\\); got _', 'build_client: view must be a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.')
-E        +    where <function search at 0x7f94edaf0040> = re.search
+E        +  where None = <function search at 0x7f6fa0ca8040>('a PanelKit \\(the operator-gated panel view\\); got _', 'build_client: view must be a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.')
+E        +    where <function search at 0x7f6fa0ca8040> = re.search
 
-tests/test_panel_final_bind.py:1275: AssertionError
+tests/test_panel_final_bind.py:1298: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:50 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.' error_type=TypeError
+2026-12-03 21:30:50 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.' error_type=TypeError
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -140,6 +149,8 @@ cls = 'PanelKit', kind = 'mixin', site = 'summon'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -148,7 +159,14 @@ cls = 'PanelKit', kind = 'mixin', site = 'summon'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
             assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -162,10 +180,10 @@ cls = 'PanelKit', kind = 'mixin', site = 'summon'
 >       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
 E       AssertionError: mixin PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.'
 E       assert None
-E        +  where None = <function search at 0x7f94edaf0040>('a PanelKit \\(the operator-gated panel view\\); got _', 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.')
-E        +    where <function search at 0x7f94edaf0040> = re.search
+E        +  where None = <function search at 0x7f6fa0ca8040>('a PanelKit \\(the operator-gated panel view\\); got _', 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _PastFinalPanel with interaction_check replaced. Nothing was registered or posted.')
+E        +    where <function search at 0x7f6fa0ca8040> = re.search
 
-tests/test_panel_final_bind.py:1275: AssertionError
+tests/test_panel_final_bind.py:1298: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-cue] __
 
 cls = 'PanelKit', kind = 'mixin', site = 'cue'
@@ -220,6 +238,8 @@ cls = 'PanelKit', kind = 'mixin', site = 'cue'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -228,7 +248,14 @@ cls = 'PanelKit', kind = 'mixin', site = 'cue'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
 >       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
 E       AssertionError: mixin PanelKit at cue: edited
 E       assert 'edited' == 'refused at cue'
@@ -236,7 +263,7 @@ E
 E         - refused at cue
 E         + edited
 
-tests/test_panel_final_bind.py:1265: AssertionError
+tests/test_panel_final_bind.py:1288: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-registration] _
 
 cls = 'PanelKit', kind = 'mixin', site = 'registration'
@@ -291,6 +318,8 @@ cls = 'PanelKit', kind = 'mixin', site = 'registration'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -299,7 +328,14 @@ cls = 'PanelKit', kind = 'mixin', site = 'registration'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
             assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -313,10 +349,10 @@ cls = 'PanelKit', kind = 'mixin', site = 'registration'
 >       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
 E       AssertionError: mixin PanelKit at registration refused for another reason: "_PastFinalPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered."
 E       assert None
-E        +  where None = <function search at 0x7f94edaf0040>('only an exact PanelKit or PanelCloneView registers', "_PastFinalPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
-E        +    where <function search at 0x7f94edaf0040> = re.search
+E        +  where None = <function search at 0x7f6fa0ca8040>('only an exact PanelKit or PanelCloneView registers', "_PastFinalPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
+E        +    where <function search at 0x7f6fa0ca8040> = re.search
 
-tests/test_panel_final_bind.py:1275: AssertionError
+tests/test_panel_final_bind.py:1298: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-setup_hook] _
 
 cls = 'PanelKit', kind = 'bases', site = 'setup_hook'
@@ -371,6 +407,8 @@ cls = 'PanelKit', kind = 'bases', site = 'setup_hook'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -379,7 +417,14 @@ cls = 'PanelKit', kind = 'bases', site = 'setup_hook'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
             assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -393,12 +438,12 @@ cls = 'PanelKit', kind = 'bases', site = 'setup_hook'
 >       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
 E       AssertionError: bases PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.'
 E       assert None
-E        +  where None = <function search at 0x7f94edaf0040>('a PanelKit \\(the operator-gated panel view\\); got _', 'build_client: view must be a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.')
-E        +    where <function search at 0x7f94edaf0040> = re.search
+E        +  where None = <function search at 0x7f6fa0ca8040>('a PanelKit \\(the operator-gated panel view\\); got _', 'build_client: view must be a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.')
+E        +    where <function search at 0x7f6fa0ca8040> = re.search
 
-tests/test_panel_final_bind.py:1275: AssertionError
+tests/test_panel_final_bind.py:1298: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:50 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.' error_type=TypeError
+2026-12-03 21:30:50 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.' error_type=TypeError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-summon] _
 
 cls = 'PanelKit', kind = 'bases', site = 'summon'
@@ -453,6 +498,8 @@ cls = 'PanelKit', kind = 'bases', site = 'summon'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -461,7 +508,14 @@ cls = 'PanelKit', kind = 'bases', site = 'summon'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
             assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -475,10 +529,10 @@ cls = 'PanelKit', kind = 'bases', site = 'summon'
 >       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
 E       AssertionError: bases PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.'
 E       assert None
-E        +  where None = <function search at 0x7f94edaf0040>('a PanelKit \\(the operator-gated panel view\\); got _', 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.')
-E        +    where <function search at 0x7f94edaf0040> = re.search
+E        +  where None = <function search at 0x7f6fa0ca8040>('a PanelKit \\(the operator-gated panel view\\); got _', 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _RebasedPanel with interaction_check replaced. Nothing was registered or posted.')
+E        +    where <function search at 0x7f6fa0ca8040> = re.search
 
-tests/test_panel_final_bind.py:1275: AssertionError
+tests/test_panel_final_bind.py:1298: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-cue] __
 
 cls = 'PanelKit', kind = 'bases', site = 'cue'
@@ -533,6 +587,8 @@ cls = 'PanelKit', kind = 'bases', site = 'cue'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -541,7 +597,14 @@ cls = 'PanelKit', kind = 'bases', site = 'cue'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
 >       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
 E       AssertionError: bases PanelKit at cue: edited
 E       assert 'edited' == 'refused at cue'
@@ -549,7 +612,7 @@ E
 E         - refused at cue
 E         + edited
 
-tests/test_panel_final_bind.py:1265: AssertionError
+tests/test_panel_final_bind.py:1288: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-bases-registration] _
 
 cls = 'PanelKit', kind = 'bases', site = 'registration'
@@ -604,6 +667,8 @@ cls = 'PanelKit', kind = 'bases', site = 'registration'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -612,7 +677,14 @@ cls = 'PanelKit', kind = 'bases', site = 'registration'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
             assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -626,10 +698,10 @@ cls = 'PanelKit', kind = 'bases', site = 'registration'
 >       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
 E       AssertionError: bases PanelKit at registration refused for another reason: "_RebasedPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered."
 E       assert None
-E        +  where None = <function search at 0x7f94edaf0040>('only an exact PanelKit or PanelCloneView registers', "_RebasedPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
-E        +    where <function search at 0x7f94edaf0040> = re.search
+E        +  where None = <function search at 0x7f6fa0ca8040>('only an exact PanelKit or PanelCloneView registers', "_RebasedPanel: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
+E        +    where <function search at 0x7f6fa0ca8040> = re.search
 
-tests/test_panel_final_bind.py:1275: AssertionError
+tests/test_panel_final_bind.py:1298: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-class-property-setup_hook] _
 
 cls = 'PanelKit', kind = 'class-property', site = 'setup_hook'
@@ -684,6 +756,8 @@ cls = 'PanelKit', kind = 'class-property', site = 'setup_hook'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -692,7 +766,14 @@ cls = 'PanelKit', kind = 'class-property', site = 'setup_hook'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
             assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -706,12 +787,12 @@ cls = 'PanelKit', kind = 'class-property', site = 'setup_hook'
 >       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
 E       AssertionError: class-property PanelKit at setup_hook refused for another reason: 'build_client: view must be a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.'
 E       assert None
-E        +  where None = <function search at 0x7f94edaf0040>('a PanelKit \\(the operator-gated panel view\\); got _', 'build_client: view must be a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.')
-E        +    where <function search at 0x7f94edaf0040> = re.search
+E        +  where None = <function search at 0x7f6fa0ca8040>('a PanelKit \\(the operator-gated panel view\\); got _', 'build_client: view must be a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.')
+E        +    where <function search at 0x7f6fa0ca8040> = re.search
 
-tests/test_panel_final_bind.py:1275: AssertionError
+tests/test_panel_final_bind.py:1298: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:50 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.' error_type=TypeError
+2026-12-03 21:30:51 [critical ] persistent view refused at setup_hook error='build_client: view must be a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.' error_type=TypeError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-class-property-summon] _
 
 cls = 'PanelKit', kind = 'class-property', site = 'summon'
@@ -766,6 +847,8 @@ cls = 'PanelKit', kind = 'class-property', site = 'summon'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -774,7 +857,14 @@ cls = 'PanelKit', kind = 'class-property', site = 'summon'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
             assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -788,10 +878,10 @@ cls = 'PanelKit', kind = 'class-property', site = 'summon'
 >       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
 E       AssertionError: class-property PanelKit at summon refused for another reason: 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.'
 E       assert None
-E        +  where None = <function search at 0x7f94edaf0040>('a PanelKit \\(the operator-gated panel view\\); got _', 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.')
-E        +    where <function search at 0x7f94edaf0040> = re.search
+E        +  where None = <function search at 0x7f6fa0ca8040>('a PanelKit \\(the operator-gated panel view\\); got _', 'summon_panel: panel_factory must return a PanelKit with its own operator gate; got _SpoofPanel with interaction_check, on_error, _start_listening_from_store, add_item replaced. Nothing was registered or posted.')
+E        +    where <function search at 0x7f6fa0ca8040> = re.search
 
-tests/test_panel_final_bind.py:1275: AssertionError
+tests/test_panel_final_bind.py:1298: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-setup_hook] _
 
 cls = 'PanelCloneView', kind = 'mixin', site = 'setup_hook'
@@ -846,6 +936,8 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'setup_hook'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -854,7 +946,14 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'setup_hook'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
 >       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
 E       AssertionError: mixin PanelCloneView at setup_hook: registered
 E       assert 'registered' == 'refused at setup_hook'
@@ -862,11 +961,11 @@ E
 E         - refused at setup_hook
 E         + registered
 
-tests/test_panel_final_bind.py:1265: AssertionError
+tests/test_panel_final_bind.py:1288: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:50 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
-2026-12-03 18:15:50 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
-2026-12-03 18:15:50 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:30:51 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:30:51 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:30:51 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-summon] _
 
 cls = 'PanelCloneView', kind = 'mixin', site = 'summon'
@@ -921,6 +1020,8 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'summon'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -929,7 +1030,14 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'summon'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
 >       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
 E       AssertionError: mixin PanelCloneView at summon: posted
 E       assert 'posted' == 'refused at summon'
@@ -937,9 +1045,9 @@ E
 E         - refused at summon
 E         + posted
 
-tests/test_panel_final_bind.py:1265: AssertionError
+tests/test_panel_final_bind.py:1288: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:50 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:30:51 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-cue] _
 
 cls = 'PanelCloneView', kind = 'mixin', site = 'cue'
@@ -994,6 +1102,8 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'cue'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -1002,7 +1112,14 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'cue'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
 >       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
 E       AssertionError: mixin PanelCloneView at cue: edited
 E       assert 'edited' == 'refused at cue'
@@ -1010,7 +1127,7 @@ E
 E         - refused at cue
 E         + edited
 
-tests/test_panel_final_bind.py:1265: AssertionError
+tests/test_panel_final_bind.py:1288: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-mixin-registration] _
 
 cls = 'PanelCloneView', kind = 'mixin', site = 'registration'
@@ -1065,6 +1182,8 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'registration'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -1073,7 +1192,14 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'registration'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
             assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -1087,10 +1213,10 @@ cls = 'PanelCloneView', kind = 'mixin', site = 'registration'
 >       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
 E       AssertionError: mixin PanelCloneView at registration refused for another reason: "_PastFinalClone: the panel's operator gate is replaced (interaction_check). Nothing was registered."
 E       assert None
-E        +  where None = <function search at 0x7f94edaf0040>('only an exact PanelKit or PanelCloneView registers', "_PastFinalClone: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
-E        +    where <function search at 0x7f94edaf0040> = re.search
+E        +  where None = <function search at 0x7f6fa0ca8040>('only an exact PanelKit or PanelCloneView registers', "_PastFinalClone: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
+E        +    where <function search at 0x7f6fa0ca8040> = re.search
 
-tests/test_panel_final_bind.py:1275: AssertionError
+tests/test_panel_final_bind.py:1298: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-setup_hook] _
 
 cls = 'PanelCloneView', kind = 'bases', site = 'setup_hook'
@@ -1145,6 +1271,8 @@ cls = 'PanelCloneView', kind = 'bases', site = 'setup_hook'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -1153,7 +1281,14 @@ cls = 'PanelCloneView', kind = 'bases', site = 'setup_hook'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
 >       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
 E       AssertionError: bases PanelCloneView at setup_hook: registered
 E       assert 'registered' == 'refused at setup_hook'
@@ -1161,11 +1296,11 @@ E
 E         - refused at setup_hook
 E         + registered
 
-tests/test_panel_final_bind.py:1265: AssertionError
+tests/test_panel_final_bind.py:1288: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:50 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
-2026-12-03 18:15:50 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
-2026-12-03 18:15:50 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:30:51 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:30:51 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:30:51 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-summon] _
 
 cls = 'PanelCloneView', kind = 'bases', site = 'summon'
@@ -1220,6 +1355,8 @@ cls = 'PanelCloneView', kind = 'bases', site = 'summon'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -1228,7 +1365,14 @@ cls = 'PanelCloneView', kind = 'bases', site = 'summon'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
 >       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
 E       AssertionError: bases PanelCloneView at summon: posted
 E       assert 'posted' == 'refused at summon'
@@ -1236,9 +1380,9 @@ E
 E         - refused at summon
 E         + posted
 
-tests/test_panel_final_bind.py:1265: AssertionError
+tests/test_panel_final_bind.py:1288: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:50 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:30:51 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-cue] _
 
 cls = 'PanelCloneView', kind = 'bases', site = 'cue'
@@ -1293,6 +1437,8 @@ cls = 'PanelCloneView', kind = 'bases', site = 'cue'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -1301,7 +1447,14 @@ cls = 'PanelCloneView', kind = 'bases', site = 'cue'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
 >       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
 E       AssertionError: bases PanelCloneView at cue: edited
 E       assert 'edited' == 'refused at cue'
@@ -1309,7 +1462,7 @@ E
 E         - refused at cue
 E         + edited
 
-tests/test_panel_final_bind.py:1265: AssertionError
+tests/test_panel_final_bind.py:1288: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-registration] _
 
 cls = 'PanelCloneView', kind = 'bases', site = 'registration'
@@ -1364,6 +1517,8 @@ cls = 'PanelCloneView', kind = 'bases', site = 'registration'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -1372,7 +1527,14 @@ cls = 'PanelCloneView', kind = 'bases', site = 'registration'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
         assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
         if site == "summon":
             assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
@@ -1386,10 +1548,10 @@ cls = 'PanelCloneView', kind = 'bases', site = 'registration'
 >       assert re.search(want, text), f"{kind} {cls} at {site} refused for another reason: {text!r}"
 E       AssertionError: bases PanelCloneView at registration refused for another reason: "_RebasedClone: the panel's operator gate is replaced (interaction_check). Nothing was registered."
 E       assert None
-E        +  where None = <function search at 0x7f94edaf0040>('only an exact PanelKit or PanelCloneView registers', "_RebasedClone: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
-E        +    where <function search at 0x7f94edaf0040> = re.search
+E        +  where None = <function search at 0x7f6fa0ca8040>('only an exact PanelKit or PanelCloneView registers', "_RebasedClone: the panel's operator gate is replaced (interaction_check). Nothing was registered.")
+E        +    where <function search at 0x7f6fa0ca8040> = re.search
 
-tests/test_panel_final_bind.py:1275: AssertionError
+tests/test_panel_final_bind.py:1298: AssertionError
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-setup_hook] _
 
 cls = 'PanelCloneView', kind = 'class-property', site = 'setup_hook'
@@ -1444,6 +1606,8 @@ cls = 'PanelCloneView', kind = 'class-property', site = 'setup_hook'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -1452,7 +1616,14 @@ cls = 'PanelCloneView', kind = 'class-property', site = 'setup_hook'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
 >       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
 E       AssertionError: class-property PanelCloneView at setup_hook: registered
 E       assert 'registered' == 'refused at setup_hook'
@@ -1460,11 +1631,11 @@ E
 E         - refused at setup_hook
 E         + registered
 
-tests/test_panel_final_bind.py:1265: AssertionError
+tests/test_panel_final_bind.py:1288: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:50 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
-2026-12-03 18:15:50 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
-2026-12-03 18:15:50 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:30:51 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:30:51 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:30:51 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 _ test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-summon] _
 
 cls = 'PanelCloneView', kind = 'class-property', site = 'summon'
@@ -1519,6 +1690,8 @@ cls = 'PanelCloneView', kind = 'class-property', site = 'summon'
                     outcome = "registered"
             except (TypeError, ValueError) as err:
                 outcome, text = f"refused at {site}", str(err)
+            except Exception as err:  # another type: the row fails by assertion naming it, below
+                outcome, text = f"raised {type(err).__name__}", str(err)
             mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
             store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
             store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -1527,7 +1700,14 @@ cls = 'PanelCloneView', kind = 'class-property', site = 'summon'
     
         with pytest.MonkeyPatch.context() as mp:
             outcome, text, edits = asyncio.run(_main(mp))
-        assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+        assert hits == [], (
+            f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+        )
+        if outcome.startswith("raised "):
+            pytest.fail(
+                f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+                f"got {outcome.removeprefix('raised ')}: {text}"
+            )
 >       assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
 E       AssertionError: class-property PanelCloneView at summon: posted
 E       assert 'posted' == 'refused at summon'
@@ -1535,9 +1715,9 @@ E
 E         - refused at summon
 E         + posted
 
-tests/test_panel_final_bind.py:1265: AssertionError
+tests/test_panel_final_bind.py:1288: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:50 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
+2026-12-03 21:30:51 [info     ] panel reject (non-operator)    custom_id=mk:probe user_id=222
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-setup_hook]
 FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelKit-mixin-summon]
@@ -1559,6 +1739,6 @@ FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused
 FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-bases-registration]
 FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-setup_hook]
 FAILED tests/test_panel_final_bind.py::test_a_type_made_past_finality_is_refused_at_every_door[PanelCloneView-class-property-summon]
-20 failed, 573 deselected in 0.66s
+20 failed, 573 deselected in 0.59s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

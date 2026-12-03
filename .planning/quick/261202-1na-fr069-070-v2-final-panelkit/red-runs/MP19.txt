@@ -24,7 +24,7 @@ E
 E         - refused at construction
 E         + constructed
 
-tests/test_panel_final_bind.py:1346: AssertionError
+tests/test_panel_final_bind.py:1369: AssertionError
 _____ test_panelclone_init_refuses_a_type_made_past_finality[owner-mixin] ______
 
 kind = 'owner-mixin'
@@ -39,10 +39,10 @@ E
 E         - refused at construction
 E         + constructed
 
-tests/test_panel_final_bind.py:1346: AssertionError
+tests/test_panel_final_bind.py:1369: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_panelclone_init_refuses_a_type_made_past_finality[clone-mixin]
 FAILED tests/test_panel_final_bind.py::test_panelclone_init_refuses_a_type_made_past_finality[owner-mixin]
-2 failed, 695 passed in 40.62s
+2 failed, 695 passed in 26.77s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

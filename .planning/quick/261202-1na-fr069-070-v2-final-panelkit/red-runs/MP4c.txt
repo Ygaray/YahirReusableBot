@@ -64,7 +64,7 @@ E             Use -v to get more diff
 
 tests/test_panel_final_bind.py:362: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:34 [critical ] persistent view refused at setup_hook error="PanelKit: a panel bind takes only a PanelCloneView built by this panel's build_render_view(); got View. Nothing was bound." error_type=TypeError
+2026-12-03 21:34:26 [critical ] persistent view refused at setup_hook error="PanelKit: a panel bind takes only a PanelCloneView built by this panel's build_render_view(); got View. Nothing was bound." error_type=TypeError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_BaseView__timeout_task_impl] _
 
 target = 'panel@summon', name = '_BaseView__timeout_task_impl'
@@ -123,7 +123,7 @@ target = 'panel@summon', name = '_BaseView__timeout_task_impl'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _BaseView__timeout_task_impl
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__class__] _
 
 target = 'panel@summon', name = '__class__'
@@ -182,7 +182,7 @@ target = 'panel@summon', name = '__class__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __class__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__delattr__] _
 
 target = 'panel@summon', name = '__delattr__'
@@ -241,7 +241,7 @@ target = 'panel@summon', name = '__delattr__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __delattr__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__dict__] _
 
 target = 'panel@summon', name = '__dict__'
@@ -300,7 +300,7 @@ target = 'panel@summon', name = '__dict__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __dict__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__dir__] _
 
 target = 'panel@summon', name = '__dir__'
@@ -359,7 +359,7 @@ target = 'panel@summon', name = '__dir__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __dir__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__eq__] _
 
 target = 'panel@summon', name = '__eq__'
@@ -418,7 +418,7 @@ target = 'panel@summon', name = '__eq__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __eq__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__format__] _
 
 target = 'panel@summon', name = '__format__'
@@ -477,7 +477,7 @@ target = 'panel@summon', name = '__format__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __format__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__ge__] _
 
 target = 'panel@summon', name = '__ge__'
@@ -536,7 +536,7 @@ target = 'panel@summon', name = '__ge__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __ge__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__getattribute__] _
 
 target = 'panel@summon', name = '__getattribute__'
@@ -595,7 +595,7 @@ target = 'panel@summon', name = '__getattribute__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __getattribute__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__getstate__] _
 
 target = 'panel@summon', name = '__getstate__'
@@ -654,7 +654,7 @@ target = 'panel@summon', name = '__getstate__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __getstate__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__gt__] _
 
 target = 'panel@summon', name = '__gt__'
@@ -713,7 +713,7 @@ target = 'panel@summon', name = '__gt__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __gt__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__hash__] _
 
 target = 'panel@summon', name = '__hash__'
@@ -772,7 +772,7 @@ target = 'panel@summon', name = '__hash__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __hash__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__init__] _
 
 target = 'panel@summon', name = '__init__'
@@ -831,7 +831,7 @@ target = 'panel@summon', name = '__init__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __init__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__init_subclass__] _
 
 target = 'panel@summon', name = '__init_subclass__'
@@ -890,7 +890,7 @@ target = 'panel@summon', name = '__init_subclass__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __init_subclass__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__le__] _
 
 target = 'panel@summon', name = '__le__'
@@ -949,7 +949,7 @@ target = 'panel@summon', name = '__le__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __le__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__lt__] _
 
 target = 'panel@summon', name = '__lt__'
@@ -1008,7 +1008,7 @@ target = 'panel@summon', name = '__lt__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __lt__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__ne__] _
 
 target = 'panel@summon', name = '__ne__'
@@ -1067,7 +1067,7 @@ target = 'panel@summon', name = '__ne__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __ne__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__reduce__] _
 
 target = 'panel@summon', name = '__reduce__'
@@ -1126,7 +1126,7 @@ target = 'panel@summon', name = '__reduce__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __reduce__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__reduce_ex__] _
 
 target = 'panel@summon', name = '__reduce_ex__'
@@ -1185,7 +1185,7 @@ target = 'panel@summon', name = '__reduce_ex__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __reduce_ex__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__repr__] _
 
 target = 'panel@summon', name = '__repr__'
@@ -1244,7 +1244,7 @@ target = 'panel@summon', name = '__repr__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __repr__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__setattr__] _
 
 target = 'panel@summon', name = '__setattr__'
@@ -1303,7 +1303,7 @@ target = 'panel@summon', name = '__setattr__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __setattr__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__sizeof__] _
 
 target = 'panel@summon', name = '__sizeof__'
@@ -1362,7 +1362,7 @@ target = 'panel@summon', name = '__sizeof__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __sizeof__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__str__] _
 
 target = 'panel@summon', name = '__str__'
@@ -1421,7 +1421,7 @@ target = 'panel@summon', name = '__str__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __str__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__subclasshook__] _
 
 target = 'panel@summon', name = '__subclasshook__'
@@ -1480,7 +1480,7 @@ target = 'panel@summon', name = '__subclasshook__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __subclasshook__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-__weakref__] _
 
 target = 'panel@summon', name = '__weakref__'
@@ -1539,7 +1539,7 @@ target = 'panel@summon', name = '__weakref__'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of __weakref__
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_add_count] _
 
 target = 'panel@summon', name = '_add_count'
@@ -1598,7 +1598,7 @@ target = 'panel@summon', name = '_add_count'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _add_count
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_assert_layout] _
 
 target = 'panel@summon', name = '_assert_layout'
@@ -1657,7 +1657,7 @@ target = 'panel@summon', name = '_assert_layout'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _assert_layout
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_assert_layout_children] _
 
 target = 'panel@summon', name = '_assert_layout_children'
@@ -1716,7 +1716,7 @@ target = 'panel@summon', name = '_assert_layout_children'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _assert_layout_children
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_build_children] _
 
 target = 'panel@summon', name = '_build_children'
@@ -1775,7 +1775,7 @@ target = 'panel@summon', name = '_build_children'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _build_children
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_build_clone_view] _
 
 target = 'panel@summon', name = '_build_clone_view'
@@ -1834,7 +1834,7 @@ target = 'panel@summon', name = '_build_clone_view'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _build_clone_view
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_build_command_buttons] _
 
 target = 'panel@summon', name = '_build_command_buttons'
@@ -1893,7 +1893,7 @@ target = 'panel@summon', name = '_build_command_buttons'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _build_command_buttons
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_dispatch_item] _
 
 target = 'panel@summon', name = '_dispatch_item'
@@ -1952,7 +1952,7 @@ target = 'panel@summon', name = '_dispatch_item'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _dispatch_item
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_dispatch_timeout] _
 
 target = 'panel@summon', name = '_dispatch_timeout'
@@ -2011,7 +2011,7 @@ target = 'panel@summon', name = '_dispatch_timeout'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _dispatch_timeout
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_get_snapshot] _
 
 target = 'panel@summon', name = '_get_snapshot'
@@ -2070,7 +2070,7 @@ target = 'panel@summon', name = '_get_snapshot'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _get_snapshot
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_get_snapshot_diff] _
 
 target = 'panel@summon', name = '_get_snapshot_diff'
@@ -2129,7 +2129,7 @@ target = 'panel@summon', name = '_get_snapshot_diff'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _get_snapshot_diff
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_init_children] _
 
 target = 'panel@summon', name = '_init_children'
@@ -2188,7 +2188,7 @@ target = 'panel@summon', name = '_init_children'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _init_children
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_is_layout] _
 
 target = 'panel@summon', name = '_is_layout'
@@ -2247,7 +2247,7 @@ target = 'panel@summon', name = '_is_layout'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _is_layout
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_refresh] _
 
 target = 'panel@summon', name = '_refresh'
@@ -2306,7 +2306,7 @@ target = 'panel@summon', name = '_refresh'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _refresh
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_refresh_timeout] _
 
 target = 'panel@summon', name = '_refresh_timeout'
@@ -2365,7 +2365,7 @@ target = 'panel@summon', name = '_refresh_timeout'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _refresh_timeout
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_safe_error_edit] _
 
 target = 'panel@summon', name = '_safe_error_edit'
@@ -2424,7 +2424,7 @@ target = 'panel@summon', name = '_safe_error_edit'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _safe_error_edit
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_scheduled_task] _
 
 target = 'panel@summon', name = '_scheduled_task'
@@ -2483,7 +2483,7 @@ target = 'panel@summon', name = '_scheduled_task'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _scheduled_task
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_snapshot] _
 
 target = 'panel@summon', name = '_snapshot'
@@ -2542,7 +2542,7 @@ target = 'panel@summon', name = '_snapshot'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _snapshot
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_start_listening_from_store] _
 
 target = 'panel@summon', name = '_start_listening_from_store'
@@ -2601,7 +2601,7 @@ target = 'panel@summon', name = '_start_listening_from_store'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _start_listening_from_store
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-_swap_item] _
 
 target = 'panel@summon', name = '_swap_item'
@@ -2660,7 +2660,7 @@ target = 'panel@summon', name = '_swap_item'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of _swap_item
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-add_item] _
 
 target = 'panel@summon', name = 'add_item'
@@ -2719,7 +2719,7 @@ target = 'panel@summon', name = 'add_item'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of add_item
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-build_render_view] _
 
 target = 'panel@summon', name = 'build_render_view'
@@ -2778,7 +2778,7 @@ target = 'panel@summon', name = 'build_render_view'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of build_render_view
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-children] _
 
 target = 'panel@summon', name = 'children'
@@ -2837,7 +2837,7 @@ target = 'panel@summon', name = 'children'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of children
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-clear_items] _
 
 target = 'panel@summon', name = 'clear_items'
@@ -2896,7 +2896,7 @@ target = 'panel@summon', name = 'clear_items'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of clear_items
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-find_item] _
 
 target = 'panel@summon', name = 'find_item'
@@ -2955,7 +2955,7 @@ target = 'panel@summon', name = 'find_item'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of find_item
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-from_message] _
 
 target = 'panel@summon', name = 'from_message'
@@ -3014,7 +3014,7 @@ target = 'panel@summon', name = 'from_message'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of from_message
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-has_components_v2] _
 
 target = 'panel@summon', name = 'has_components_v2'
@@ -3073,7 +3073,7 @@ target = 'panel@summon', name = 'has_components_v2'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of has_components_v2
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-interaction_check] _
 
 target = 'panel@summon', name = 'interaction_check'
@@ -3132,7 +3132,7 @@ target = 'panel@summon', name = 'interaction_check'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of interaction_check
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-is_dispatchable] _
 
 target = 'panel@summon', name = 'is_dispatchable'
@@ -3191,7 +3191,7 @@ target = 'panel@summon', name = 'is_dispatchable'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of is_dispatchable
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-is_dispatching] _
 
 target = 'panel@summon', name = 'is_dispatching'
@@ -3250,7 +3250,7 @@ target = 'panel@summon', name = 'is_dispatching'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of is_dispatching
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-is_finished] _
 
 target = 'panel@summon', name = 'is_finished'
@@ -3309,7 +3309,7 @@ target = 'panel@summon', name = 'is_finished'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of is_finished
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-is_owned_panel] _
 
 target = 'panel@summon', name = 'is_owned_panel'
@@ -3368,7 +3368,7 @@ target = 'panel@summon', name = 'is_owned_panel'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of is_owned_panel
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-is_persistent] _
 
 target = 'panel@summon', name = 'is_persistent'
@@ -3427,7 +3427,7 @@ target = 'panel@summon', name = 'is_persistent'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of is_persistent
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-on_command] _
 
 target = 'panel@summon', name = 'on_command'
@@ -3486,7 +3486,7 @@ target = 'panel@summon', name = 'on_command'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of on_command
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-on_error] _
 
 target = 'panel@summon', name = 'on_error'
@@ -3545,7 +3545,7 @@ target = 'panel@summon', name = 'on_error'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of on_error
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-on_timeout] _
 
 target = 'panel@summon', name = 'on_timeout'
@@ -3604,7 +3604,7 @@ target = 'panel@summon', name = 'on_timeout'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of on_timeout
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-owner] _
 
 target = 'panel@summon', name = 'owner'
@@ -3663,7 +3663,7 @@ target = 'panel@summon', name = 'owner'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of owner
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-remove_item] _
 
 target = 'panel@summon', name = 'remove_item'
@@ -3722,7 +3722,7 @@ target = 'panel@summon', name = 'remove_item'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of remove_item
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-stop] __
 
 target = 'panel@summon', name = 'stop'
@@ -3781,7 +3781,7 @@ target = 'panel@summon', name = 'stop'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of stop
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-timeout] _
 
 target = 'panel@summon', name = 'timeout'
@@ -3840,7 +3840,7 @@ target = 'panel@summon', name = 'timeout'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of timeout
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-to_components] _
 
 target = 'panel@summon', name = 'to_components'
@@ -3899,7 +3899,7 @@ target = 'panel@summon', name = 'to_components'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of to_components
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-total_children_count] _
 
 target = 'panel@summon', name = 'total_children_count'
@@ -3958,7 +3958,7 @@ target = 'panel@summon', name = 'total_children_count'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of total_children_count
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-wait] __
 
 target = 'panel@summon', name = 'wait'
@@ -4017,7 +4017,7 @@ target = 'panel@summon', name = 'wait'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of wait
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@summon-walk_children] _
 
 target = 'panel@summon', name = 'walk_children'
@@ -4076,7 +4076,7 @@ target = 'panel@summon', name = 'walk_children'
 E       AssertionError: panel@summon: sent not empty after a dict-written shadow of walk_children
 E       assert not [<PanelCloneView timeout=None children=2>]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_BaseView__timeout_task_impl] _
 
 target = 'panel@on_command', name = '_BaseView__timeout_task_impl'
@@ -4135,9 +4135,9 @@ target = 'panel@on_command', name = '_BaseView__timeout_task_impl'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _BaseView__timeout_task_impl
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__class__] _
 
 target = 'panel@on_command', name = '__class__'
@@ -4196,9 +4196,9 @@ target = 'panel@on_command', name = '__class__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __class__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__delattr__] _
 
 target = 'panel@on_command', name = '__delattr__'
@@ -4257,9 +4257,9 @@ target = 'panel@on_command', name = '__delattr__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __delattr__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__dict__] _
 
 target = 'panel@on_command', name = '__dict__'
@@ -4318,9 +4318,9 @@ target = 'panel@on_command', name = '__dict__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __dict__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__dir__] _
 
 target = 'panel@on_command', name = '__dir__'
@@ -4379,9 +4379,9 @@ target = 'panel@on_command', name = '__dir__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __dir__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__eq__] _
 
 target = 'panel@on_command', name = '__eq__'
@@ -4440,9 +4440,9 @@ target = 'panel@on_command', name = '__eq__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __eq__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__format__] _
 
 target = 'panel@on_command', name = '__format__'
@@ -4501,9 +4501,9 @@ target = 'panel@on_command', name = '__format__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __format__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__ge__] _
 
 target = 'panel@on_command', name = '__ge__'
@@ -4562,9 +4562,9 @@ target = 'panel@on_command', name = '__ge__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __ge__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__getattribute__] _
 
 target = 'panel@on_command', name = '__getattribute__'
@@ -4623,9 +4623,9 @@ target = 'panel@on_command', name = '__getattribute__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __getattribute__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__getstate__] _
 
 target = 'panel@on_command', name = '__getstate__'
@@ -4684,9 +4684,9 @@ target = 'panel@on_command', name = '__getstate__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __getstate__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__gt__] _
 
 target = 'panel@on_command', name = '__gt__'
@@ -4745,9 +4745,9 @@ target = 'panel@on_command', name = '__gt__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __gt__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__hash__] _
 
 target = 'panel@on_command', name = '__hash__'
@@ -4806,9 +4806,9 @@ target = 'panel@on_command', name = '__hash__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __hash__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__init__] _
 
 target = 'panel@on_command', name = '__init__'
@@ -4867,9 +4867,9 @@ target = 'panel@on_command', name = '__init__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __init__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__init_subclass__] _
 
 target = 'panel@on_command', name = '__init_subclass__'
@@ -4928,9 +4928,9 @@ target = 'panel@on_command', name = '__init_subclass__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __init_subclass__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__le__] _
 
 target = 'panel@on_command', name = '__le__'
@@ -4989,9 +4989,9 @@ target = 'panel@on_command', name = '__le__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __le__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__lt__] _
 
 target = 'panel@on_command', name = '__lt__'
@@ -5050,9 +5050,9 @@ target = 'panel@on_command', name = '__lt__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __lt__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__ne__] _
 
 target = 'panel@on_command', name = '__ne__'
@@ -5111,9 +5111,9 @@ target = 'panel@on_command', name = '__ne__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __ne__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__reduce__] _
 
 target = 'panel@on_command', name = '__reduce__'
@@ -5172,9 +5172,9 @@ target = 'panel@on_command', name = '__reduce__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __reduce__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:36 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__reduce_ex__] _
 
 target = 'panel@on_command', name = '__reduce_ex__'
@@ -5233,9 +5233,9 @@ target = 'panel@on_command', name = '__reduce_ex__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __reduce_ex__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__repr__] _
 
 target = 'panel@on_command', name = '__repr__'
@@ -5294,9 +5294,9 @@ target = 'panel@on_command', name = '__repr__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __repr__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__setattr__] _
 
 target = 'panel@on_command', name = '__setattr__'
@@ -5355,9 +5355,9 @@ target = 'panel@on_command', name = '__setattr__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __setattr__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__sizeof__] _
 
 target = 'panel@on_command', name = '__sizeof__'
@@ -5416,9 +5416,9 @@ target = 'panel@on_command', name = '__sizeof__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __sizeof__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__str__] _
 
 target = 'panel@on_command', name = '__str__'
@@ -5477,9 +5477,9 @@ target = 'panel@on_command', name = '__str__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __str__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__subclasshook__] _
 
 target = 'panel@on_command', name = '__subclasshook__'
@@ -5538,9 +5538,9 @@ target = 'panel@on_command', name = '__subclasshook__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __subclasshook__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-__weakref__] _
 
 target = 'panel@on_command', name = '__weakref__'
@@ -5599,9 +5599,9 @@ target = 'panel@on_command', name = '__weakref__'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of __weakref__
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_add_count] _
 
 target = 'panel@on_command', name = '_add_count'
@@ -5660,9 +5660,9 @@ target = 'panel@on_command', name = '_add_count'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _add_count
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_assert_layout] _
 
 target = 'panel@on_command', name = '_assert_layout'
@@ -5721,9 +5721,9 @@ target = 'panel@on_command', name = '_assert_layout'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _assert_layout
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_assert_layout_children] _
 
 target = 'panel@on_command', name = '_assert_layout_children'
@@ -5782,9 +5782,9 @@ target = 'panel@on_command', name = '_assert_layout_children'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _assert_layout_children
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_build_children] _
 
 target = 'panel@on_command', name = '_build_children'
@@ -5843,9 +5843,9 @@ target = 'panel@on_command', name = '_build_children'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _build_children
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_build_clone_view] _
 
 target = 'panel@on_command', name = '_build_clone_view'
@@ -5904,9 +5904,9 @@ target = 'panel@on_command', name = '_build_clone_view'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _build_clone_view
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_build_command_buttons] _
 
 target = 'panel@on_command', name = '_build_command_buttons'
@@ -5965,9 +5965,9 @@ target = 'panel@on_command', name = '_build_command_buttons'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _build_command_buttons
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_dispatch_item] _
 
 target = 'panel@on_command', name = '_dispatch_item'
@@ -6026,9 +6026,9 @@ target = 'panel@on_command', name = '_dispatch_item'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _dispatch_item
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_dispatch_timeout] _
 
 target = 'panel@on_command', name = '_dispatch_timeout'
@@ -6087,9 +6087,9 @@ target = 'panel@on_command', name = '_dispatch_timeout'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _dispatch_timeout
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_get_snapshot] _
 
 target = 'panel@on_command', name = '_get_snapshot'
@@ -6148,9 +6148,9 @@ target = 'panel@on_command', name = '_get_snapshot'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _get_snapshot
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_get_snapshot_diff] _
 
 target = 'panel@on_command', name = '_get_snapshot_diff'
@@ -6209,9 +6209,9 @@ target = 'panel@on_command', name = '_get_snapshot_diff'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _get_snapshot_diff
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_init_children] _
 
 target = 'panel@on_command', name = '_init_children'
@@ -6270,9 +6270,9 @@ target = 'panel@on_command', name = '_init_children'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _init_children
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_is_layout] _
 
 target = 'panel@on_command', name = '_is_layout'
@@ -6331,9 +6331,9 @@ target = 'panel@on_command', name = '_is_layout'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _is_layout
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_refresh] _
 
 target = 'panel@on_command', name = '_refresh'
@@ -6392,9 +6392,9 @@ target = 'panel@on_command', name = '_refresh'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _refresh
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:28 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_refresh_timeout] _
 
 target = 'panel@on_command', name = '_refresh_timeout'
@@ -6453,9 +6453,9 @@ target = 'panel@on_command', name = '_refresh_timeout'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _refresh_timeout
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_safe_error_edit] _
 
 target = 'panel@on_command', name = '_safe_error_edit'
@@ -6514,9 +6514,9 @@ target = 'panel@on_command', name = '_safe_error_edit'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _safe_error_edit
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:37 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_scheduled_task] _
 
 target = 'panel@on_command', name = '_scheduled_task'
@@ -6575,9 +6575,9 @@ target = 'panel@on_command', name = '_scheduled_task'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _scheduled_task
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_snapshot] _
 
 target = 'panel@on_command', name = '_snapshot'
@@ -6636,9 +6636,9 @@ target = 'panel@on_command', name = '_snapshot'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _snapshot
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_start_listening_from_store] _
 
 target = 'panel@on_command', name = '_start_listening_from_store'
@@ -6697,9 +6697,9 @@ target = 'panel@on_command', name = '_start_listening_from_store'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _start_listening_from_store
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-_swap_item] _
 
 target = 'panel@on_command', name = '_swap_item'
@@ -6758,9 +6758,9 @@ target = 'panel@on_command', name = '_swap_item'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of _swap_item
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-add_item] _
 
 target = 'panel@on_command', name = 'add_item'
@@ -6819,9 +6819,9 @@ target = 'panel@on_command', name = 'add_item'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of add_item
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-build_render_view] _
 
 target = 'panel@on_command', name = 'build_render_view'
@@ -6880,9 +6880,9 @@ target = 'panel@on_command', name = 'build_render_view'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of build_render_view
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-children] _
 
 target = 'panel@on_command', name = 'children'
@@ -6941,9 +6941,9 @@ target = 'panel@on_command', name = 'children'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of children
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-clear_items] _
 
 target = 'panel@on_command', name = 'clear_items'
@@ -7002,9 +7002,9 @@ target = 'panel@on_command', name = 'clear_items'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of clear_items
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-find_item] _
 
 target = 'panel@on_command', name = 'find_item'
@@ -7063,9 +7063,9 @@ target = 'panel@on_command', name = 'find_item'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of find_item
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-from_message] _
 
 target = 'panel@on_command', name = 'from_message'
@@ -7124,9 +7124,9 @@ target = 'panel@on_command', name = 'from_message'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of from_message
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-has_components_v2] _
 
 target = 'panel@on_command', name = 'has_components_v2'
@@ -7185,9 +7185,9 @@ target = 'panel@on_command', name = 'has_components_v2'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of has_components_v2
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-interaction_check] _
 
 target = 'panel@on_command', name = 'interaction_check'
@@ -7246,9 +7246,9 @@ target = 'panel@on_command', name = 'interaction_check'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of interaction_check
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-is_dispatchable] _
 
 target = 'panel@on_command', name = 'is_dispatchable'
@@ -7307,9 +7307,9 @@ target = 'panel@on_command', name = 'is_dispatchable'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of is_dispatchable
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-is_dispatching] _
 
 target = 'panel@on_command', name = 'is_dispatching'
@@ -7368,9 +7368,9 @@ target = 'panel@on_command', name = 'is_dispatching'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of is_dispatching
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-is_finished] _
 
 target = 'panel@on_command', name = 'is_finished'
@@ -7429,9 +7429,9 @@ target = 'panel@on_command', name = 'is_finished'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of is_finished
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-is_owned_panel] _
 
 target = 'panel@on_command', name = 'is_owned_panel'
@@ -7490,9 +7490,9 @@ target = 'panel@on_command', name = 'is_owned_panel'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of is_owned_panel
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-is_persistent] _
 
 target = 'panel@on_command', name = 'is_persistent'
@@ -7551,9 +7551,9 @@ target = 'panel@on_command', name = 'is_persistent'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of is_persistent
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-on_command] _
 
 target = 'panel@on_command', name = 'on_command'
@@ -7612,9 +7612,9 @@ target = 'panel@on_command', name = 'on_command'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of on_command
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-on_error] _
 
 target = 'panel@on_command', name = 'on_error'
@@ -7673,9 +7673,9 @@ target = 'panel@on_command', name = 'on_error'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of on_error
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-on_timeout] _
 
 target = 'panel@on_command', name = 'on_timeout'
@@ -7734,9 +7734,9 @@ target = 'panel@on_command', name = 'on_timeout'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of on_timeout
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-owner] _
 
 target = 'panel@on_command', name = 'owner'
@@ -7795,9 +7795,9 @@ target = 'panel@on_command', name = 'owner'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of owner
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-remove_item] _
 
 target = 'panel@on_command', name = 'remove_item'
@@ -7856,9 +7856,9 @@ target = 'panel@on_command', name = 'remove_item'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of remove_item
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-stop] _
 
 target = 'panel@on_command', name = 'stop'
@@ -7917,9 +7917,9 @@ target = 'panel@on_command', name = 'stop'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of stop
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-timeout] _
 
 target = 'panel@on_command', name = 'timeout'
@@ -7978,9 +7978,9 @@ target = 'panel@on_command', name = 'timeout'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of timeout
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-to_components] _
 
 target = 'panel@on_command', name = 'to_components'
@@ -8039,9 +8039,9 @@ target = 'panel@on_command', name = 'to_components'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of to_components
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-total_children_count] _
 
 target = 'panel@on_command', name = 'total_children_count'
@@ -8100,9 +8100,9 @@ target = 'panel@on_command', name = 'total_children_count'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of total_children_count
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-wait] _
 
 target = 'panel@on_command', name = 'wait'
@@ -8161,9 +8161,9 @@ target = 'panel@on_command', name = 'wait'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of wait
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-walk_children] _
 
 target = 'panel@on_command', name = 'walk_children'
@@ -8222,9 +8222,9 @@ target = 'panel@on_command', name = 'walk_children'
 E       AssertionError: panel@on_command: edits not empty after a dict-written shadow of walk_children
 E       assert not [{'content': '⏳ Fetching…', 'view': <PanelCloneView timeout=None children=2>}]
 
-tests/test_panel_final_bind.py:728: AssertionError
+tests/test_panel_final_bind.py:742: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:18:38 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:34:29 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 _ test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-dict-write] _
 
 how = 'instance-dict-write'
@@ -8405,6 +8405,6 @@ FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_a
 FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-wait]
 FAILED tests/test_panel_final_bind.py::test_a_dict_written_shadow_fails_closed_at_the_next_bind[panel@on_command-walk_children]
 FAILED tests/test_panel_gate_one_door.py::test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced[instance-dict-write]
-138 failed, 559 passed in 46.53s
+138 failed, 559 passed in 30.11s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

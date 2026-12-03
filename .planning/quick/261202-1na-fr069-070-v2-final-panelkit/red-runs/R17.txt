@@ -18,19 +18,19 @@ ____________ test_no_view_task_outlives_setup_hook_or_three_summons ____________
         pending = asyncio.run(_main())
 >       assert pending == [], f"{len(pending)} pending view-arm-* task(s)"
 E       AssertionError: 4 pending view-arm-* task(s)
-E       assert ['view-arm-a0...ee9788bb6c44'] == []
+E       assert ['view-arm-b8...5cc896f89af4'] == []
 E         
-E         Left contains 4 more items, first extra item: 'view-arm-a052ebd64fe3548b32d15860c9a281fb'
+E         Left contains 4 more items, first extra item: 'view-arm-b8b6fef93c00c5c5e738d5fcb8392ec7'
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:972: AssertionError
+tests/test_panel_final_bind.py:986: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 18:15:43 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
+2026-12-03 21:30:47 [info     ] persistent view registered     custom_ids=['mk:probe', 'mk:cmd:status']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_no_view_task_outlives_setup_hook_or_three_summons
-1 failed, 592 deselected in 0.23s
+1 failed, 592 deselected in 0.27s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

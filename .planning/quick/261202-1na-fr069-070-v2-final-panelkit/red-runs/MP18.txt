@@ -50,7 +50,7 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1311: AssertionError
+tests/test_panel_final_bind.py:1334: AssertionError
 ___ test_the_registration_hook_is_never_shadowed[PanelCloneView-vars-write] ____
 
 cls = 'PanelCloneView', route = 'vars-write'
@@ -91,10 +91,10 @@ E
 E         Left contains one more item: 222
 E         Use -v to get more diff
 
-tests/test_panel_final_bind.py:1311: AssertionError
+tests/test_panel_final_bind.py:1334: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_panel_final_bind.py::test_the_registration_hook_is_never_shadowed[PanelKit-vars-write]
 FAILED tests/test_panel_final_bind.py::test_the_registration_hook_is_never_shadowed[PanelCloneView-vars-write]
-2 failed, 697 passed in 40.05s
+2 failed, 697 passed in 26.96s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

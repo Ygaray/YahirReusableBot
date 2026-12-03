@@ -662,6 +662,6 @@ FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is
 FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-_dispatch_item]
 FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-_start_listening_from_store]
 FAILED tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused[PanelCloneView-mixin-add_item]
-42 failed, 551 deselected in 1.05s
+42 failed, 551 deselected in 0.92s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1
