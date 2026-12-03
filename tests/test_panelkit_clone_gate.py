@@ -302,9 +302,10 @@ class _Rerender(discord.ui.Button):
 
 @pytest.mark.parametrize("bound_to", ["canonical", "clone"])
 def test_documented_rerender_recipe_works_on_the_canonical_panel_and_a_clone(bound_to: str):
-    """Review r1 D: after a summon or a restart the tapped item's ``self.view`` is the
-    canonical ``PanelKit`` (the ``add_view``'d / posted view), not a clone. The documented
-    recipe must not raise there (before the fix: AttributeError -> on_error backstop)."""
+    """Review r1 D, R2-02: on every message the HUB binds, the tapped item's ``self.view`` is a
+    clone (``PanelCloneView``, after a summon, a restart or a re-render); on a consumer's own
+    self-bind of the panel it is the ``PanelKit`` itself. The documented recipe must not raise
+    on either (before the fix: AttributeError -> on_error backstop)."""
     rendered: list[Any] = []
 
     async def _main() -> list[str]:

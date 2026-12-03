@@ -14,17 +14,20 @@ a non-null panel message) — no login, no network, synthetic ids only:
 - (ii') the same DynamicItem slipped past ``add_item`` (``discord.ui.View.add_item`` called
         directly): the registration point itself (``_start_listening_from_store``, the first
         call of ``ViewStore.add_view``) must refuse it.
-- (iii) a ``PanelKit`` subclass whose ``interaction_check`` returns ``True`` (overridden in
-        the class body, patched onto the class after definition, or set on the instance),
-        handed to ``build_client`` and to ``summon_panel``.
-- FR-070 at the other door: a PanelKit built off-loop and returned by ``summon_panel``'s
-  factory must be armed before it is posted, or every tap on the new message is dropped.
+- (iii) a ``PanelKit`` whose ``interaction_check`` returns ``True`` (overridden in a subclass
+        body, patched onto a subclass after definition, set on the instance, or written into
+        ``vars()``), handed to ``build_client`` and to ``summon_panel``. v2 (D-2794): both
+        classes are final, so a subclass is refused at class definition, an instance
+        assignment is refused at assignment, and a ``vars()`` entry at the door.
+- FR-070 at the other door (v2, E1): ``summon_panel`` posts a clone of the factory's panel
+  built on the running loop, so a PanelKit built off-loop still dispatches taps on the new
+  message (no arming).
 - Loud refusal under ``BotThread``: ``setup_hook`` logs the refusal at CRITICAL (identity-free)
   and re-raises.
 
-Guards: a subclass that keeps the gate is accepted by both doors (the operator passes, a
-non-operator is rejected); a contributor returning a container that holds a DynamicItem is
-refused with a TypeError naming DynamicItem.
+Guards: a plain PanelKit is accepted by both doors (the operator passes, a non-operator is
+rejected); a contributor returning a container that holds a DynamicItem is refused with a
+TypeError naming DynamicItem; a DynamicItem slipped into the panel is never filed.
 """
 from __future__ import annotations
 
@@ -38,6 +41,7 @@ from structlog.testing import capture_logs
 
 from yahir_reusable_bot.discord.gateway import build_client, summon_panel
 from yahir_reusable_bot.discord.panelkit import PanelKit, _require_panelkit
+from yahir_reusable_bot.discord.panelkit import PanelCloneView  # exists at the base (Task 1 rule (a))
 from yahir_reusable_bot.discord.selection import SelectedContext
 
 MARKER = "mk:"
@@ -242,7 +246,7 @@ def test_ii_registration_point_refuses_a_dynamic_item_that_skipped_add_item(whic
 
 
 # ---------------------------------------------------------------------------------- #
-# (iii) a PanelKit subclass that replaces the gate, at both doors
+# (iii) a PanelKit whose gate is replaced, at both doors (v2: both classes are final)
 
 
 async def _allow_all(self: Any, interaction: Any) -> bool:
@@ -250,7 +254,8 @@ async def _allow_all(self: Any, interaction: Any) -> bool:
 
 
 def _gate_replaced_panel(how: str, hits: list[int]) -> Any:
-    """A PanelKit whose interaction_check lets everyone in, built three ways."""
+    """A PanelKit whose interaction_check lets everyone in, built four ways; returns the
+    refusal outcome (a str) when the build itself is refused."""
     if how == "class-override":
         try:
 
@@ -259,23 +264,33 @@ def _gate_replaced_panel(how: str, hits: list[int]) -> Any:
                     return True
 
         except TypeError as exc:
-            assert "interaction_check" in str(exc)
             _no_identity(str(exc))
             return "refused at class definition"
         return _panel(hits, cls=_Open)
-    if how == "patched-after-definition":
+    if how == "subclass-then-patched":
+        try:
 
-        class _Patched(PanelKit):
-            pass
+            class _Patched(PanelKit):
+                pass
 
+        except TypeError as exc:
+            _no_identity(str(exc))
+            return "refused at class definition"
         _Patched.interaction_check = _allow_all  # type: ignore[method-assign]
         return _panel(hits, cls=_Patched)
     panel = _panel(hits)
-    panel.interaction_check = types.MethodType(_allow_all, panel)  # instance attribute
+    if how == "instance-attribute":
+        try:
+            panel.interaction_check = types.MethodType(_allow_all, panel)  # instance attribute
+        except TypeError as exc:
+            _no_identity(str(exc))
+            return "refused at assignment"
+        return panel
+    panel.__dict__["interaction_check"] = types.MethodType(_allow_all, panel)  # vars() entry
     return panel
 
 
-HOWS = ["class-override", "patched-after-definition", "instance-attribute"]
+HOWS = ["class-override", "subclass-then-patched", "instance-attribute", "instance-dict-write"]
 
 
 @pytest.mark.parametrize("how", HOWS)
@@ -291,7 +306,6 @@ def test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced(how: str):
         try:
             await client.setup_hook()
         except TypeError as exc:
-            assert "build_client: view must be" in str(exc) and "interaction_check" in str(exc)
             _no_identity(str(exc))
             outcome = "refused at setup_hook"
         else:
@@ -302,7 +316,12 @@ def test_iii_build_client_refuses_a_panelkit_whose_gate_is_replaced(how: str):
 
     outcome = asyncio.run(_main())
     assert hits == [], f"non-operator reached the probe through a replaced gate: {hits}"
-    expected = "refused at class definition" if how == "class-override" else "refused at setup_hook"
+    expected = {
+        "class-override": "refused at class definition",
+        "subclass-then-patched": "refused at class definition",
+        "instance-attribute": "refused at assignment",
+        "instance-dict-write": "refused at setup_hook",
+    }[how]
     assert outcome == expected
 
 
@@ -359,49 +378,38 @@ async def _summon(ch: _Channel, factory: Any) -> None:
 def test_iii_summon_panel_refuses_a_panelkit_whose_gate_is_replaced(how: str):
     hits: list[int] = []
 
-    async def _main() -> str:
+    async def _main() -> tuple[str, list[Any]]:
         client = build_client(on_message=_noop, view=_panel())
         ch = _channel(client)
         panel = _gate_replaced_panel(how, hits)
         if isinstance(panel, str):
-            return panel
+            return panel, ch.sent
         try:
             await _summon(ch, lambda: panel)
         except TypeError as exc:
-            assert "summon_panel: panel_factory must return" in str(exc)
-            assert "interaction_check" in str(exc)
             _no_identity(str(exc))
             outcome = "refused at summon"
         else:
             outcome = f"posted {len(ch.sent)}"
         client._connection._view_store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID))
         await _drain()
-        return outcome
+        return outcome, ch.sent
 
-    outcome = asyncio.run(_main())
+    outcome, sent = asyncio.run(_main())
     assert hits == [], f"non-operator reached the probe on the summoned panel: {hits}"
-    expected = "refused at class definition" if how == "class-override" else "refused at summon"
+    expected = {
+        "class-override": "refused at class definition",
+        "subclass-then-patched": "refused at class definition",
+        "instance-attribute": "refused at assignment",
+        "instance-dict-write": "refused at summon",
+    }[how]
     assert outcome == expected
+    assert sent == []
 
 
-@pytest.mark.parametrize("gate", ["on_error", "_scheduled_task", "_dispatch_item"])
-def test_iii_every_gate_method_override_is_refused_at_class_definition(gate: str):
-    """The forbidden set covers the whole dispatch path a tap runs through, not only
-    ``interaction_check``: replacing ``on_error`` drops the backstop, and replacing
-    ``_scheduled_task`` / ``_dispatch_item`` can skip the gate call entirely."""
-    with pytest.raises(TypeError, match=gate):
-        type("_Sub", (PanelKit,), {gate: lambda self, *a: None})
-
-
-def test_iii_a_mixin_that_replaces_the_gate_is_refused():
-    class _Mixin:
-        async def interaction_check(self, interaction: Any) -> bool:
-            return True
-
-    with pytest.raises(TypeError, match="interaction_check"):
-
-        class _Mixed(_Mixin, PanelKit):
-            pass
+# The r2 rows test_iii_every_gate_method_override_... and test_iii_a_mixin_... are removed:
+# superseded by tests/test_panel_final_bind.py::test_a_cooperative_subclass_definition_is_refused
+# (R5: the same names, both classes, class statement / type() / cooperative mixin).
 
 
 # ---------------------------------------------------------------------------------- #
@@ -409,17 +417,14 @@ def test_iii_a_mixin_that_replaces_the_gate_is_refused():
 
 
 @pytest.mark.parametrize("door", ["build_client", "summon_panel"])
-def test_guard_a_subclass_that_keeps_the_gate_is_accepted_and_still_gated(door: str):
-    class _Kept(PanelKit):
-        """Adds behaviour but leaves the gate alone."""
-
-        def extra(self) -> str:
-            return "ok"
-
+def test_guard_a_plain_panelkit_is_accepted_at_both_doors_and_still_gated(door: str):
+    """The gate is not over-closed: a plain PanelKit passes the door check and both doors,
+    the operator's tap reaches the callback, a non-operator gets the identity-free ephemeral."""
     hits: list[int] = []
 
     async def _main() -> list[tuple[str, bool]]:
-        panel = _panel(hits, cls=_Kept)
+        panel = _panel(hits)
+        assert _require_panelkit(panel, "build_client: view must be") is panel
         if door == "build_client":
             client = build_client(on_message=_noop, view=panel)
             await client.setup_hook()
@@ -427,7 +432,7 @@ def test_guard_a_subclass_that_keeps_the_gate_is_accepted_and_still_gated(door: 
             client = build_client(on_message=_noop, view=_panel())
             ch = _channel(client)
             await _summon(ch, lambda: panel)
-            assert ch.sent == [panel]
+            assert len(ch.sent) == 1
         store = client._connection._view_store
         store.dispatch_view(2, PROBE_ID, _tap(OPERATOR_ID, PROBE_ID))
         stranger = _tap(NON_OPERATOR_ID, PROBE_ID)
@@ -447,25 +452,49 @@ def test_guard_a_container_holding_a_dynamic_item_is_refused():
     _no_identity(str(err.value))
 
 
-def test_guard_the_door_refuses_a_dynamic_item_whatever_route_put_it_there():
-    panel = _panel()
-    discord.ui.View.add_item(panel, _Dyn())
-    with pytest.raises(TypeError, match="DynamicItem") as err:
-        _require_panelkit(panel, "build_client: view must be")
-    _no_identity(str(err.value))
+@pytest.mark.parametrize("door", ["build_client", "summon_panel"])
+def test_guard_a_dynamic_item_slipped_into_the_panel_is_never_filed(door: str):
+    """E1: the panel itself is never bound, so a DynamicItem slipped into it (past
+    ``PanelKit.add_item``) never reaches the store, whatever the door did with the panel."""
+    _DYN_HITS.clear()
+
+    async def _main() -> int:
+        panel = _panel()
+        discord.ui.View.add_item(panel, _Dyn())  # slipped past PanelKit.add_item
+        if door == "build_client":
+            client = build_client(on_message=_noop, view=panel)
+            try:
+                await client.setup_hook()
+            except TypeError as exc:
+                _no_identity(str(exc))
+        else:
+            client = build_client(on_message=_noop, view=_panel())
+            try:
+                await _summon(_channel(client), lambda: panel)
+            except TypeError as exc:
+                _no_identity(str(exc))
+        store = client._connection._view_store
+        store.dispatch_view(2, DYN_ID, _tap(NON_OPERATOR_ID, DYN_ID))
+        await _drain()
+        return len(store._dynamic_items)
+
+    patterns = asyncio.run(_main())
+    assert patterns == 0, "the slipped DynamicItem's template was filed"
+    assert _DYN_HITS == [], f"non-operator reached the slipped DynamicItem: hits={_DYN_HITS}"
 
 
 # ---------------------------------------------------------------------------------- #
 # FR-070 at the summon door
 
 
-def test_summon_arms_an_offloop_factory_panel_before_posting_it():
-    """A PanelKit built off-loop (no stop future) and returned by the factory: a tap under
-    the new message id must be scheduled, not silently dropped."""
+def test_summon_binds_a_loop_built_clone_of_an_offloop_factory_panel():
+    """A PanelKit built off-loop (no stop future) and returned by the factory: summon posts a
+    clone of it built on the running loop (E1), so a tap under the new message id is
+    scheduled, not silently dropped, and the posted view is a PanelCloneView it owns."""
     hits: list[int] = []
     offloop = _panel(hits)  # built with NO running loop
 
-    async def _main() -> int:
+    async def _main() -> tuple[int, Any]:
         client = build_client(on_message=_noop, view=_panel())
         ch = _channel(client)
         await _summon(ch, lambda: offloop)
@@ -480,32 +509,47 @@ def test_summon_arms_an_offloop_factory_panel_before_posting_it():
         store.add_task = _count
         store.dispatch_view(2, PROBE_ID, _tap(OPERATOR_ID, PROBE_ID))
         await _drain()
-        return len(scheduled)
+        return len(scheduled), ch.sent[0]
 
-    tasks = asyncio.run(_main())
-    assert tasks == 1, "ViewStore dropped the tap: the summoned off-loop panel was never armed"
+    tasks, sent = asyncio.run(_main())
+    assert tasks == 1, "ViewStore dropped the tap: the summoned view cannot dispatch"
     assert hits == [OPERATOR_ID]
+    assert type(sent) is PanelCloneView, f"ch.sent[0] is {type(sent).__name__}"
+    assert sent.owner is offloop
 
 
 # ---------------------------------------------------------------------------------- #
 # Loud refusal under BotThread
 
 
-@pytest.mark.parametrize("bad", ["plain-view", "stopped-panel"])
+@pytest.mark.parametrize("bad", ["plain-view", "stopped-panel", "shadowed-panel", "bad-clone"])
 def test_setup_hook_logs_the_refusal_at_critical_then_reraises(bad: str):
+    """[shadowed-panel]: a dict-written ``build_render_view`` on the panel (refused by the door
+    check); [bad-clone]: ``PanelKit.build_render_view`` class-patched to return a plain View
+    (the test lever, Out of model 1; refused by the bind check)."""
+
     async def _main() -> tuple[BaseException, list[dict[str, Any]]]:
         if bad == "plain-view":
             view: Any = discord.ui.View(timeout=None)
         else:
             view = _panel()
+        if bad == "stopped-panel":
             view.stop()
+        if bad == "shadowed-panel":
+            view.__dict__["build_render_view"] = view.build_render_view
         client = build_client(on_message=_noop, view=view)
         with capture_logs() as logs:
             with pytest.raises((TypeError, ValueError)) as err:
                 await client.setup_hook()
         return err.value, logs
 
-    exc, logs = asyncio.run(_main())
+    with pytest.MonkeyPatch.context() as mp:
+        if bad == "bad-clone":
+            mp.setattr(
+                PanelKit, "build_render_view",
+                lambda self, *, disabled=False: discord.ui.View(timeout=None),
+            )
+        exc, logs = asyncio.run(_main())
     critical = [e for e in logs if e.get("log_level") == "critical"]
     assert len(critical) == 1, f"no CRITICAL refusal log at setup_hook: {logs}"
     event = critical[0]

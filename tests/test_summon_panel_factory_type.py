@@ -18,7 +18,7 @@ import discord
 import pytest
 
 from yahir_reusable_bot.discord.gateway import summon_panel
-from yahir_reusable_bot.discord.panelkit import DispatchOutcome, PanelKit
+from yahir_reusable_bot.discord.panelkit import DispatchOutcome, PanelCloneView, PanelKit
 from yahir_reusable_bot.discord.selection import SelectedContext
 
 
@@ -132,6 +132,8 @@ def test_non_panelkit_factory_is_refused_before_any_write(
 
 
 def test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before() -> None:
+    """v2 (E1): the posted view is a PanelCloneView owned by the factory's panel, built on the
+    running loop; pin, delete and operator feedback are unchanged."""
     old = _Msg()
     fresh = _Msg()
     channel = _Channel([old], fresh)
@@ -146,7 +148,9 @@ def test_panelkit_factory_still_posts_pins_and_replaces_exactly_as_before() -> N
 
     assert len(built) == 1
     assert len(channel.sends) == 1
-    assert channel.sends[0]["view"] is built[0]
+    sent = channel.sends[0]["view"]
+    assert type(sent) is PanelCloneView, f"sends[0]['view'] is {type(sent).__name__}"
+    assert channel.sends[0]["view"].owner is built[0]
     assert channel.sends[0]["embed"].description == "idle"
     assert fresh.pinned is True
     assert old.deleted is True
