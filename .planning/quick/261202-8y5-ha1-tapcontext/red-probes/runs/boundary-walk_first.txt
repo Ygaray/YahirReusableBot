@@ -1,0 +1,38 @@
+$ uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/boundary_probe.py walk_first
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+2026-12-03 17:09:54 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   attempt-int-arg: _attempt except -> _detach, then _describe under its guard | held by _attempt's try/except -> _fallback
+     caught=['TapError: TapContext.ack failed: LookupError']
+ok   describe-direct: _describe | held by none of its own (r9: it may raise; _attempt guards it)
+     int arg -> ValueError; huge class name -> 300 chars
+ok   describe-long-detail: _describe on a 10,000,000-character str arg and on two args | held by the detail cut before the join (r10); the final [:300] unchanged
+     text equal=True, two args equal=True; peak under 1 MB=True
+ok   fallback-name: _fallback / _name_of | held by _fallback's try (bare op text); _name_of reads type's C getter
+     'TapContext.finish failed: AppErr'; metaclass ran=[]; huge name -> 123 chars
+ok   detach-del-raises: _detach clears a frame whose local's __del__ raises | held by _detach's try (CPython reports a finalizer's exception as unraisable; it never propagates)
+     raised from _detach=[]; unraisable=['RuntimeError']
+BAD  detach-frame-check-raises: _detach on an app frame whose globals' frame check raises | held by _detach cuts the links first, then walks under its own try (r10); a failing frame check ends the walk
+     raised from _detach=[]; frame check raised=True; links left=['__traceback__', '__cause__', '__context__']; hub frame locals=[]
+2026-12-03 17:09:54 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   order-refusal-token: _order_refusal (_state_of) then _surface's raise | held by _state_of's exact-type guards (r8)
+     [('TapError', 'str'), ('TapError', 'str'), ('TapError', 'str')]
+2026-12-03 17:09:54 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   labels-log-raises: _labels_result's except -> _quiet_log | held by _quiet_log's try
+     caught=['TapError: TapContext.ack failed: TypeError: slot_contributor: labels raised; no slot was rendered']; log raised 1, its walk=[]
+2026-12-03 17:09:54 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   run-tap-log-raises: _run_tap except -> _quiet_log; finally pops by the int token | held by _quiet_log's try; the pop reads no app value (r7)
+     app __str__ ran=[]; left=[]; calls=[]; log walk=[]
+2026-12-03 17:09:54 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   callback-refused-not-panel: _SlotButton.callback's refusal log | held by _quiet_log's try
+     on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
+2026-12-03 17:09:54 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   callback-refused-no-message: _SlotButton.callback's refusal log | held by _quiet_log's try
+     on_tap ran=[]; left the callback=[]; log raised 1, walk=[]
+2026-12-03 17:09:54 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   keep-proof-raising-class: _keep_proof -> registration_proof | held by registration_proof's try (one entry)
+     kept=['proof unavailable: raised LookupError']
+2026-12-03 17:09:54 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+ok   item-defines-_view: registration_proof reads Item.view (base property) | held by named: Out of model 9 (r9, F4)
+     the subclass's _view ran 1 time(s); proof=['view store: a NoneType for persistent is not the kit build_client was given or one of its clones']
+# walk_first: 1 cell(s) not as the plan states: ['detach-frame-check-raises']
+exit: 1

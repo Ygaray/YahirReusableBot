@@ -49,14 +49,14 @@ E
 E             Left contains 3 more items, first extra item: 'e.__traceback__[0:_scheduled_task].f_locals[interaction] -> FakeInteraction'
 E             Use -v to get more diff
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:351: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:352: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 15:02:58 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
-2026-12-03 15:02:58 [error    ] panel view on_error backstop   custom_id=gx:s:1
+2026-12-03 17:08:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 17:08:52 [error    ] panel view on_error backstop   custom_id=gx:s:1
 Traceback (most recent call last):
-  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 496, in _run_tap
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 521, in _run_tap
     await on_tap(tap, index)
-  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py", line 327, in on_tap
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py", line 328, in on_tap
     raise ValueError("synthetic app failure")
 ValueError: synthetic app failure
 
@@ -65,19 +65,19 @@ During handling of the above exception, another exception occurred:
 Traceback (most recent call last):
   File "/home/user/YahirReusableBot-cloud/.venv/lib/python3.13/site-packages/discord/ui/view.py", line 598, in _scheduled_task
     await item.callback(interaction)
-  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 540, in callback
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 565, in callback
     await _run_tap(self._on_tap, tap, self._index)
-  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 498, in _run_tap
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 523, in _run_tap
     _quiet_log("slot on_tap raised", index, exc)
     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 115, in _quiet_log
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/tap_sketch.py", line 118, in _quiet_log
     _log.warning(event, detail=detail, error=None if exc is None else _name_of(type(exc)))
     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py", line 310, in warning
+  File "/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py", line 311, in warning
     raise RuntimeError(f"synthetic: the app's log processor failed on {event!r}")
 RuntimeError: synthetic: the app's log processor failed on 'slot on_tap raised'
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r7_exception_leaving_on_tap[log_unguarded-log-raises]
-1 failed, 1 passed, 389 deselected in 0.23s
+1 failed, 1 passed, 402 deselected in 0.21s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

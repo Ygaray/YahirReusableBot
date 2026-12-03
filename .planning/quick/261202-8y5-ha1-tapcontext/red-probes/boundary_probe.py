@@ -2,7 +2,8 @@
 an exception is caught, on the way to the raise, or after on_tap returned), each fed an app-controlled value that makes
 it fail if it can. The rule (a runtime guarantee, not a list of cases): past the boundary nothing raises into app code
 but the ONE text-only TapError, and nothing app code recorded reaches a discord object (the reach walker). Each cell
-prints what happened and the guard that holds it, and exits 1 when a cell is not as the plan states.
+prints what happened and the guard that holds it, and exits 1 when a cell is not as the plan states. r10 (check c1):
+cells 2b (``describe_unsliced`` turns it BAD) and 4b (``walk_first`` turns it BAD).
 
     cd <hub checkout> && uv run --frozen python .planning/quick/261202-8y5-ha1-tapcontext/red-probes/boundary_probe.py [VARIANT]
 """
@@ -11,6 +12,8 @@ from __future__ import annotations
 
 import asyncio
 import sys
+import tracemalloc
+import types
 from pathlib import Path
 from typing import Any
 
@@ -97,6 +100,21 @@ cell("describe-direct", "_describe", "none of its own (r9: it may raise; _attemp
      type(got) is ValueError and len(sk._describe("ack", Big("x"))) == 300,
      f"int arg -> {type(got).__name__}; huge class name -> {len(sk._describe('ack', Big('x')))} chars")
 
+# 2b (r10, C1-04) _describe cuts the detail before joining it: the same 300-character text, no whole copy of a huge arg
+long_arg = "x" * 10_000_000
+want_long = ("TapContext.ack failed: LookupError: " + long_arg)[:300]
+two = LookupError("y" * 1000, 7)
+want_two = ("TapContext.ack failed: LookupError: " + BaseException.__str__(two))[:300]
+tracemalloc.start()
+got_long = sk._describe("ack", LookupError(long_arg))
+peak = tracemalloc.get_traced_memory()[1]
+tracemalloc.stop()
+cell("describe-long-detail", "_describe on a 10,000,000-character str arg and on two args",
+     "the detail cut before the join (r10); the final [:300] unchanged",
+     got_long == want_long and sk._describe("ack", two) == want_two and peak < 1_000_000,
+     f"text equal={got_long == want_long}, two args equal={sk._describe('ack', two) == want_two}; "
+     f"peak under 1 MB={peak < 1_000_000}")
+
 # 3 _fallback and _name_of: a metaclass whose __name__ property raises never runs (type's C getter)
 ran: list[str] = []
 
@@ -149,6 +167,48 @@ sys.unraisablehook = old_hook
 cell("detach-del-raises", "_detach clears a frame whose local's __del__ raises", "_detach's try (CPython reports a "
      "finalizer's exception as unraisable; it never propagates)", escaped == [] and unraisable == ["RuntimeError"],
      f"raised from _detach={escaped}; unraisable={unraisable}")
+
+# 4b (r10, C1-01) _detach: the frame check raises on an app frame's globals (a key whose hash is hash("__name__") and
+#    whose __eq__ raises); the three links are cut first, and the hub frame above the app frame is already cleared
+eq_ran: list[str] = []
+app_globals: dict[Any, Any] = {}
+
+
+def app_src() -> None:
+    raise LookupError("synthetic kit input failure")
+
+
+app_fn = types.FunctionType(app_src.__code__, app_globals, "app_fn")
+app_globals[p._NameKey(eq_ran)] = None
+ns["held_stand_in"] = object()
+exec(compile("def hub_frame2(fn):\n    held = held_stand_in\n    fn()\n", "<hub>", "exec"), ns)
+escaped.clear()
+links: list[str] = []
+hub_locals: list[str] = []
+
+
+def catcher2() -> None:
+    try:
+        ns["hub_frame2"](app_fn)
+    except LookupError as e:
+        BaseException.__cause__.__set__(e, ValueError("synthetic cause"))
+        BaseException.__context__.__set__(e, ValueError("synthetic context"))
+        hub = e.__traceback__.tb_next.tb_frame
+        try:
+            sk._detach(e)
+        except BaseException as x:  # noqa: BLE001
+            escaped.append(type(x).__name__)
+        links.extend(n for n in ("__traceback__", "__cause__", "__context__") if getattr(e, n) is not None)
+        hub_locals.extend(sorted(hub.f_locals))
+
+
+catcher2()
+del ns["held_stand_in"], ns["hub_frame2"]
+cell("detach-frame-check-raises", "_detach on an app frame whose globals' frame check raises", "_detach cuts the "
+     "links first, then walks under its own try (r10); a failing frame check ends the walk",
+     escaped == [] and eq_ran != [] and links == [] and hub_locals == [],
+     f"raised from _detach={escaped}; frame check raised={eq_ran != []}; links left={links}; hub frame locals="
+     f"{hub_locals}")
 
 # 5 _order_refusal and _surface's raise: _token deleted / rewritten before finish; the raise carries an exact str
 out, _ = caught_of(lambda tap: tap.finish(embed=None, content="x", view="clone"))

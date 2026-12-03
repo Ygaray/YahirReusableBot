@@ -102,11 +102,11 @@ E           AssertionError: R9: _describe ran an app exception's __str__ or rais
 E           assert (<class 'ValueError'> is str)
 E            +  where <class 'ValueError'> = type(ValueError("synthetic: the app exception's __str__ raises"))
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:486: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:487: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 15:03:12 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 17:09:07 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[describe_str-exception-str-raises]
-1 failed, 5 passed, 385 deselected in 0.34s
+1 failed, 5 passed, 398 deselected in 0.25s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

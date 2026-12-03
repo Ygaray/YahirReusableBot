@@ -50,6 +50,9 @@ every other name changes ONE thing, so that a row turns red for its own reason:
   log_unguarded       (r9, sweep) ``_quiet_log`` has no guard: a log call that raises leaves the hub frame
   clone_any_finish    the r8 shape (r9, F3): ``_op_finish`` keeps every clone it binds, the "none" clone included
   no_early_return     (r9, F5) the callback does not return when the interaction has no message or no user
+  walk_first          the r9 ``_detach`` (r10, C1-01): one ``try``, the frame walk first and the three link cuts after,
+                      so a frame check that raises (an app frame's globals) ends ``_detach`` before the cut
+  describe_unsliced   the r9 ``_describe`` (r10, C1-04): the whole detail is joined, then cut to 300 characters
 """
 
 from __future__ import annotations
@@ -342,14 +345,38 @@ def _is_hub_frame(frame: Any) -> bool:
 
 
 def _detach(exc: BaseException) -> None:
-    """Called in ``_attempt``'s except block on the exception it caught (r2, R2-01). (1) Clears the LEADING RUN of
-    hub and discord.py frames below ``_attempt`` on its traceback: the exception unwound them, so they have finished
-    (``_attempt``'s own entry, tb[0], is executing and is skipped; the run stops at the first app frame, so the app's
-    own frames keep their locals). (2) Sets its ``__traceback__``, ``__cause__`` and ``__context__`` to None through
-    BaseException's own descriptors (no method of an app exception runs). An app object that recorded this exception
-    then reaches no hub frame through it. Never raises."""
+    """Called in ``_attempt``'s except block on the exception it caught (r2, R2-01). (1) Reads its traceback, then
+    sets its ``__traceback__``, ``__cause__`` and ``__context__`` to None through BaseException's own descriptors (no
+    method of an app exception runs), in their own step, BEFORE any frame check (r10, C1-01). (2) Walks the saved
+    traceback under a separate ``try`` and clears the LEADING RUN of hub and discord.py frames below ``_attempt``: the
+    exception unwound them, so they have finished (``_attempt``'s own entry, tb[0], is executing and is skipped; the
+    run stops at the first app frame, so the app's own frames keep their locals). A frame check that raises (an app
+    frame's globals) only ends the walk: the links are already cut and the hub frames above it already cleared. An app
+    object that recorded this exception then reaches no hub frame through it. Never raises an Exception."""
+    if _v("walk_first"):  # the r9 order: one try, walk first, cut after; a raising frame check skips the cut
+        try:
+            tb = BaseException.__traceback__.__get__(exc)
+            nxt = None if tb is None else tb.tb_next
+            while nxt is not None and _is_hub_frame(nxt.tb_frame):
+                try:
+                    nxt.tb_frame.clear()
+                except RuntimeError:
+                    pass
+                nxt = nxt.tb_next
+            BaseException.__traceback__.__set__(exc, None)
+            BaseException.__cause__.__set__(exc, None)
+            BaseException.__context__.__set__(exc, None)
+        except Exception:  # noqa: BLE001
+            pass
+        return
     try:
         tb = BaseException.__traceback__.__get__(exc)
+        BaseException.__traceback__.__set__(exc, None)
+        BaseException.__cause__.__set__(exc, None)
+        BaseException.__context__.__set__(exc, None)
+    except Exception:  # noqa: BLE001 - defensive: C-level descriptors on a BaseException cannot fail
+        return
+    try:
         nxt = None if tb is None else tb.tb_next
         while nxt is not None and not _v("no_clear") and _is_hub_frame(nxt.tb_frame):
             try:
@@ -357,10 +384,7 @@ def _detach(exc: BaseException) -> None:
             except RuntimeError:  # an executing or suspended frame: none below _attempt, kept as a guard
                 pass
             nxt = nxt.tb_next
-        BaseException.__traceback__.__set__(exc, None)
-        BaseException.__cause__.__set__(exc, None)
-        BaseException.__context__.__set__(exc, None)
-    except Exception:  # noqa: BLE001 - defensive: C-level descriptors on a BaseException cannot fail
+    except Exception:  # a raising frame check ends the walk (r10)
         pass
 
 
@@ -373,14 +397,15 @@ def _describe(op: str, exc: BaseException) -> str:
     """Failure text from the exception's class name and its RAW args (only when every arg is an exact str or int),
     formatted by BaseException.__str__ (never the class's own __str__). Calls no app method. It MAY raise on a value
     it cannot format (an exact int arg over the int-to-str digit limit: ValueError; MemoryError): ``_attempt`` runs it
-    under its own guard and falls back to ``_fallback`` (r9, F1)."""
+    under its own guard and falls back to ``_fallback`` (r9, F1). ``detail`` is cut to 300 characters before it is
+    joined (r10, C1-04): the 300-character result is the same, and a huge str arg is not copied whole."""
     if _v("describe_str"):
         return f"TapContext.{op} failed: {type(exc).__name__}: {exc}"[:300]
     name = _name_of(type(exc))
     raw = BaseException.args.__get__(exc)
     detail = ""
     if all(type(a) is str or type(a) is int for a in raw):
-        detail = BaseException.__str__(exc)
+        detail = BaseException.__str__(exc) if _v("describe_unsliced") else BaseException.__str__(exc)[:300]
     return (f"TapContext.{op} failed: {name}: {detail}" if detail else f"TapContext.{op} failed: {name}")[:300]
 
 

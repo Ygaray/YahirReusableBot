@@ -20,6 +20,7 @@ r9 (review r1): R9 ``describe-int-over-limit`` and R10 ``int-arg-over-limit`` (`
 ``log-raises`` (``log_unguarded``, sweep); H2 ``after-finish-none`` (``clone_any_finish``, F3); CASES gains the forced
 ``_bindable`` refusals at S7-S9, NotFound on both reply calls and four ``_plain`` refusals (H4 adds ``no_plain``), and
 H8 the two early returns (``no_early_return``) (F5). R10 checks the ack's failure text before its walks.
+r10 (check c1): R10 ``globals-check-raises`` (``walk_first``, C1-01: the frame check raises; ``_detach`` cuts first).
 """
 
 from __future__ import annotations
@@ -501,23 +502,40 @@ def test_r9_app_object_methods_on_the_tap_path(variant: str, param: str) -> None
 
 
 R10_PARAMS = ["registry", "command-names", "labels-map", "emoji-map", "rows-map", "contributor", "self-caught",
-              "int-arg-over-limit"]
+              "int-arg-over-limit", "globals-check-raises"]
+
+
+class _NameKey:
+    """(r10, C1-01) A globals key whose hash equals ``hash("__name__")`` and whose ``__eq__`` raises, so a lookup of
+    ``"__name__"`` in that dict (the hub's frame check) raises."""
+
+    def __init__(self, ran: list[str]) -> None:
+        self.ran = ran
+
+    def __hash__(self) -> int:
+        return hash("__name__")
+
+    def __eq__(self, other: object) -> bool:
+        self.ran.append("__eq__")
+        raise RuntimeError("synthetic: the frame check's globals lookup raises")
 
 
 @pytest.mark.parametrize("param", R10_PARAMS)
-@pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded"])
+@pytest.mark.parametrize("variant", ["contract", "no_detach", "no_clear", "describe_unguarded", "walk_first"])
 def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
     """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
     inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
     the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
-    traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally). Walk every
-    recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+    traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
+    ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
+    hub's frame check on its frame raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
     by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
     sk = use(variant)
     armed = {"on": False}
     recorded: list[Any] = []
     above: list[Any] = []
     caught: list[str] = []
+    eq_ran: list[str] = []
 
     def boom() -> Any:
         try:  # int-arg-over-limit (r9, F1): the registry raises LookupError(10**5000), which _describe cannot format
@@ -542,6 +560,18 @@ def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
             if hit("registry"):
                 boom()
             return {"go": "go"}
+
+    def by_name_src(self: Any) -> Any:
+        if hit("globals-check-raises"):
+            boom()
+        return {"go": "go"}
+
+    app_globals: dict[Any, Any] = {}  # no "__name__": the key below is the only one with its hash
+    by_name_fn = types.FunctionType(by_name_src.__code__, app_globals, "by_name", None, by_name_src.__closure__)
+    app_globals[_NameKey(eq_ran)] = None  # set after the function is made (making it reads "__name__")
+
+    class AppRegistryGlobals:
+        by_name = property(by_name_fn)
 
     class AppNames:
         def __iter__(self) -> Any:
@@ -581,7 +611,8 @@ def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
 
     async def main() -> None:
         kit = PanelKit(
-            registry=AppRegistry(), command_names=AppNames(), marker=h.MARKER, operator_id=h.OPERATOR,  # type: ignore[arg-type]
+            registry=AppRegistryGlobals() if param == "globals-check-raises" else AppRegistry(),
+            command_names=AppNames(), marker=h.MARKER, operator_id=h.OPERATOR,  # type: ignore[arg-type]
             selection=SelectedContext(None),
             contributors=[sk.slot_contributor(marker=h.MARKER, prefix=h.PREFIX, count=COUNT, labels=_labels_default,
                                               on_tap=on_tap), other_contributor],
@@ -602,6 +633,8 @@ def test_r10_kit_inputs_on_the_tap_render(variant: str, param: str) -> None:
     back = [(f"{f.f_code.co_name}.f_back[{f.f_back.f_code.co_name}]", f.f_back) for f in above if f.f_back is not None]
     held = h.walk(back)
     assert held == [], f"R10: a finished hub frame above the app frame still holds a discord object: {held}"
+    if param == "globals-check-raises":  # r10 (C1-01): the case reached the frame check that raises
+        assert eq_ran, "R10: the hub's frame check never read the app frame's globals"
 
 
 # ============================================================ H1-H9: the happy path
