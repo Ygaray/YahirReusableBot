@@ -1,6 +1,8 @@
 # Plan check summary: quick 261202-8y5 (HA-1 slot_contributor + TapContext, with HA-2 registration proof folded in)
 
-STATUS: SEALED. B2-01 fold (r8, 4b7256e) check round b3: PASSED (0 BLOCKER, 0 WARNING, 3 INFO); B2-01, B2-02 closed. Seal `.gsd-stage-plan.done.json` committed.
+STATUS: SEALED. C1 fold (r10, 3fc8e0b; D-2859) check round c2: PASSED (0 BLOCKER, 0 WARNING, 3 INFO); C1-01..C1-04 closed. Seal `.gsd-stage-plan.done.json` committed.
+(Earlier: r1 review fold (r9, ecb2169) check round c1: ISSUES FOUND (1 BLOCKER C1-01, 0 WARNING, 3 INFO); attempt aborted, r8 seal deleted.)
+(Earlier: B2-01 fold (r8, 4b7256e) check round b3: PASSED (0 BLOCKER, 0 WARNING, 3 INFO); sealed.)
 (Earlier: B1F-01 fold (r7) check round b2: ISSUES FOUND (0 BLOCKER, 1 WARNING, 1 INFO); b1's B1F-01..04 closed. No seal.)
 (Earlier: pre-check B1 fold (r6) check round b1: ISSUES FOUND (1 BLOCKER, 0 WARNING, 3 INFO).)
 (The r5 seal file `.gsd-stage-plan.done.json` is deleted in this commit: plan-open removed it and its digest no longer matches r6.)
@@ -75,3 +77,23 @@ STATUS: SEALED. B2-01 fold (r8, 4b7256e) check round b3: PASSED (0 BLOCKER, 0 WA
    citing 8e3481b / 4ac5f84; Design :171; script notes :1166-1173). No clause, row, MP, cell or run lost.
 3. B3-03: the H9 `token-deleted` build case does not walk its nine TapErrors (sweep shows `hits=[]` at plan time only).
    Optional: walk them in `_h9_calls`.
+
+
+## r1 review fold (whole unit; GSD plan-open attempt 4aa421f5..., cycle 1 `issues` (1/0), attempt aborted)
+| round | checker (fresh, opus) | verdict | revision (fresh planner, opus) |
+|---|---|---|---|
+| fold | n/a | n/a | r9 (ecb2169): RV-003427 F1-F3, RV-003429 F1-F7 (D-2834: `_attempt` detaches first, guarded text with fixed fallback; boundary sweep; MP34-MP43) |
+| c1 | PLAN-CHECK-c1.md | ISSUES FOUND (1 BLOCKER C1-01, 0 WARNING, 3 INFO C1-02..C1-04) | none (one round only; not forced) |
+
+## C1 fold (whole unit; D-2859; GSD plan-open attempt 687c040c..., cycle 1 `passed` (0/0), plan-seal exit 0)
+| round | checker (fresh, opus) | verdict | revision (fresh planner, opus) |
+|---|---|---|---|
+| fold | n/a | n/a | r10 (3fc8e0b): C1-01 (`_detach` cuts the three links first, separate walk `try`; N-131; R10 `globals-check-raises`, sketch `walk_first`, PR10d, MP44, boundary cell 4b), known limit Out of model 14 (non-gating), C1-02 (Design boundary-steps line), C1-03 (35ed215; r9/r10 log pointers), C1-04 (text row; `_describe` slices `detail`; N-132, cell 2b, `describe_unsliced`) |
+| c2 | PLAN-CHECK-c2.md | PASSED (0 BLOCKER, 0 WARNING, 3 INFO); C1-01..C1-04 verified closed | none (sealed) |
+
+## Open items after c2 (INFO only, not blocking; for the build step)
+1. C2-01: the Runtime guarantee says "whatever the app's value" without pointing at Out of model 14 (the list header
+   already limits it). Optional: add "(in model; Out of model 14)".
+2. C2-02: N-70's anchor-row description keeps the r9 order wording ("clears the finished hub frames, cuts the three
+   links"); N-131, the Design and the sketch carry the new order. Optional reword; the anchor is unaffected.
+3. C2-03: plan 192,688 bytes, 688 over the ~192,000 aim; growth is fold text only, nothing condensed.

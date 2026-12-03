@@ -1,4 +1,6 @@
-RESULT: PARTIAL (r1 review fold: r9 (ecb2169) folds RV-003427 F1-F3 and RV-003429 F1-F7 with D-2834 as ruled, but the one fresh check round c1 found 1 BLOCKER of the F1 class (C1-01: _detach can stop before cutting the exception's links when an app frame's globals hold a key whose __eq__ raises); not fixed, not sealed; back to the lead)
+RESULT: DONE (C1 fold: r10 (3fc8e0b) applies the cut-first _detach fix and C1-02..C1-04 per D-2859, names app code deliberately written against the boundary as a non-gating known limit (Out of model 14); fresh check round c2 PASSED (0 BLOCKER, 0 WARNING, 3 INFO); plan sealed, seal file committed)
+
+(Previous first line, r1 review fold: RESULT: PARTIAL (r1 review fold: r9 (ecb2169) folds RV-003427 F1-F3 and RV-003429 F1-F7 with D-2834 as ruled, but the one fresh check round c1 found 1 BLOCKER of the F1 class (C1-01: _detach can stop before cutting the exception's links when an app frame's globals hold a key whose __eq__ raises); not fixed, not sealed; back to the lead). Superseded by the C1 fold below.)
 
 (Previous first line, B2-01 fold: RESULT: DONE (B2-01 fold: r8 closes B2-01 and B2-02, entry-point sweep with no open gap; fresh check round b3 PASSED (0 BLOCKER, 0 WARNING, 3 INFO); plan re-sealed, seal file committed). Superseded by the r1 review fold below.)
 
@@ -706,3 +708,96 @@ report).
 | planner r9 (incl. size-pass resume) | opus | 416,016 | 102 | 26.8 min |
 | checker c1 | opus | 192,339 | 54 | 8.6 min |
 | total | | 608,355 | 156 | |
+
+## C1 fold (D-2859)
+
+Scheduled step: ONE planner revision (r10) folding check round c1 as the owner ruled (Q-754 = 1, D-2859): c1's probed
+cut-first `_detach` fix; app code deliberately written against the boundary recorded once as a non-gating known limit
+outside the threat model (no new per-step rule or trigger); plus C1-02..C1-04. Then the plan scripts, ONE fresh
+plan-checker round (c2), and a re-seal if clean. Plan only: no library code, no tests under `tests/`. Briefs:
+`BRIEF-C1.md` (planner) and `CHECKER-BRIEF-C1.md` (checker).
+
+### Result
+DONE. r10 (3fc8e0b) folds all five items; every script exits as required; c2 PASSED (0 BLOCKER, 0 WARNING, 3 INFO);
+plan sealed through the GSD gate; seal file committed.
+
+### HEADs
+- YahirReusableBot-cloud `cloud/hub-ha1-tapcontext`, fast-forward from f75225a: 36c516d `BRIEF-C1.md`; 696f65a
+  `CHECKER-BRIEF-C1.md`; 3fc8e0b r10; the next commit (the pushed HEAD) carries `PLAN-CHECK-c2.md`, `PLAN-CHECK.md`,
+  the seal file and this report.
+- yahir-gsd: origin/personal 53c263832 (`npm ci` + `npm run build:lib` local only). yahir-rig: read-only,
+  `precheck-redruns.py` only.
+
+### Items -> what changed (plan lines at 3fc8e0b) and red run
+| item | changed | red run |
+|---|---|---|
+| 1. C1-01 (BLOCKER) cut-first | `_detach` reads `tb`, cuts `__traceback__` / `__cause__` / `__context__` through `BaseException`'s descriptors in their own step, then walks the saved `tb` under a separate `try` (a failing `_is_hub_frame` only ends the walk). Design :195-203 reworded ("links cut first; a failing frame check ends the walk"; "never raises an Exception" kept: it still holds); Runtime guarantee :221; Task 2 checklist :506 (N-131, MP1-MP44); R10 build row :658; clause map :337; T-HA1-07 :1178; new N-131 :980 + Mandated :1016. Sketch `tap_sketch.py` `_detach` :347 (walk `try` :387); new variant `walk_first` :356 (r9 order). New R10 param `globals-check-raises` (kit getter whose globals hold a key with `hash("__name__")` and a raising `__eq__`; records its LookupError, re-raises during `tap.ack`; asserts one TapError, no walker hit, frame check ran). New MP44 :732 (restore the single `try`; reason `kit -> PanelKit\x27\]`). New boundary cell 4b `detach-frame-check-raises`. | PR10d :601 -> `red-probes/runs/R10-walk_first.txt` (exit 1, only `walk_first-globals-check-raises` FAILED): `R10: a discord object reached app code through an exception a kit input recorded: ['recorded[0].__traceback__.tb_frame.f_locals[state].interaction -> FakeInteraction', 'recorded[0].__traceback__.tb_frame.f_locals[state].kit -> PanelKit']`. Cell 4b BAD on `walk_first` (links left: `__traceback__`, `__cause__`, `__context__`) -> `runs/boundary-walk_first.txt` (exit 1); ok on contract (`runs/boundary-contract.txt` re-saved, exit 0). c2 re-ran c1's input: contract clean, `walk_first` two hits. |
+| 2. known limit | Out of model 14 :798: "App code deliberately written against the boundary: a known limit, outside the threat model, not gating." Named once; no rule, trigger or case list added. | n/a (non-gating, by ruling) |
+| 3. C1-02 | One Design line :221 lists every step after the boundary, its guard and its boundary_probe cell (1, 2/2b, 3, 4/4b, 5, 6-8, 9, 10). No guard row for `boundary-contract.txt` (`redruns.sh` guard rows need pytest `N passed` output; this probe is not pytest). | covered by cells 4b / 2b above and below |
+| 4. C1-03 | r4 pointer cites 35ed215 :1211; r9 "detail: REVIEW-r1.md + this log" :1214; r10 "detail: PLAN-CHECK-c1.md + this log" :1218. | n/a (log text) |
+| 5. C1-04 | Text-format row :105 states the `<Name>` cut at 100 and the bare `TapContext.<op> failed`; Design :188 `detail = BaseException.__str__(exc)[:300]` before the join (final `[:300]` unchanged); sketch :408; new N-132 :981 + Mandated :1017; new boundary cell 2b `describe-long-detail` (exact 300-char text for a 10,000,000-char str arg and for two args; tracemalloc peak < 1 MB); variant `describe_unsliced` (r9 join). | cell 2b BAD on `describe_unsliced` (peak over 1 MB) -> `runs/boundary-describe_unsliced.txt` (exit 1); ok on contract |
+| side effect | All HA-1 P-row runs re-saved (probe line numbers moved); 61/61 quoted first failures equal their saved first `E` line. | |
+
+### Script outputs (orchestrator re-run at 3fc8e0b; c2 re-ran them equal; full outputs in check-inputs.txt)
+- `anchor-sweep.sh` plan mode: exit 0, `# 139 sed rows, 0 failing; mode: plan (base 15d2c8451 + v2 mandated lines + HA-1 mandated lines)`; `--build`: exit 1, `# 139 sed rows, 129 failing; mode: --build (real files)` (by design).
+- `change-list.sh`: exit 0, `# 14 files covered, 0 omission(s)`.
+- `selftest.sh`: exit 0, `# selftest: every planted failure caught, every control clean`.
+- `redruns.sh check '^P'`: exit 0, `# 61 red row(s), 6 guard row(s) selected, 0 failing` (all rows: exit 1, 88 failing, by design).
+- `python3 $YAHIR_RIG/docs/triage/precheck-redruns.py check <PLAN> --json`: exit 0, `{"q2": [], "rows": 145, "build": 84}`.
+- `boundary_probe.py` (contract): exit 0, `# contract: 0 cell(s) not as the plan states: []`. `frames_probe` / `sweep_probe` exit 0, unchanged (random task name only).
+- Full HA-1 probe file: before (r9 saved) 391 cases, 152 failed, 239 passed; after 404 cases, **155 failed, 249 passed** (re-run by me and by c2). `-k contract`: 153 -> 154 passed. HA-2 probe: 61 cases, 23 failed, 38 passed (unchanged).
+- Totals: 88 build rows, 44 MPs, 158 HA-1 cases, 139 anchors (118 new), 119 Mandated lines.
+- S-489 grep (`bypass|rogue|hostile|attack|exploit|malicious|leak`) over every added plan line, the sketches, probes and new runs: 0 hits. `PLAN-CHECK-c2.md` hits once, only where it quotes the grep command.
+
+### Check round c2 (fresh, general-purpose, model opus, read agents/gsd-plan-checker.md first; not any earlier checker)
+VERDICT: PASSED (0 BLOCKER, 0 WARNING, 3 INFO) (`PLAN-CHECK-c2.md`). C1-01..C1-04 verified closed; c1's input re-probed
+from app code (contract: one TapError, links cut incl. app-set cause/context, no hit; `walk_first`: links left, 2 hits);
+all 67 probe rows re-run equal to saved (J11 differs only in thread ids); counts and sizes match; nothing outside the
+fold changed.
+- C2-01 INFO: the Runtime guarantee's "whatever the app's value" does not point at Out of model 14 (the list header
+  already limits it). Optional "(in model; Out of model 14)".
+- C2-02 INFO: N-70's anchor-row description keeps the r9 order wording; N-131 / Design / sketch carry the new order.
+- C2-03 INFO: plan 192,688 bytes, 688 over the ~192,000 aim; growth is fold text only.
+
+### Seal
+SEALED. GSD gate: plan-open attempt 687c040cdf068059582ae4913dea2f42 (no prior seal to remove; c1 had deleted the r8
+one), plan-check-record cycle 1 begin (over 3fc8e0b) / finish `passed` (0 blockers, 0 warnings), plan-seal
+`--exit-kind plan-phase` exit 0 (`check: {outcome: checked, cycle: 1, verdict: passed}`). Committed seal file:
+`.planning/quick/261202-8y5-ha1-tapcontext/.gsd-stage-plan.done.json`, sha256
+a346cc80fe9e0d37c1705304dbe2f0116b8e12f7bcde51eb42fea212a70bec46 (head_sha 3fc8e0b, plan digest c204393f...). Read
+before commit: stage/phase/exit kind, an mtime, head sha, timestamp, plan digest, review/check outcomes; no credential,
+no host path. `.git/info/exclude` holds only `*.lock` and `.gsd-plan-check*`. The attempt's open record was consumed by
+the seal (never committed).
+
+### Plan size and hours
+`261202-8y5-PLAN.md`: 1,219 lines, 192,688 bytes (r9: 1,203 / 189,983), sha256
+c204393f93cbfc88a112e12ab1c66165a6b812f5aeec1a6b0f69e069a56edece. About 2,850 changed product/test/doc lines
+(`tap_sketch.py` 658, probe 1,274); evidence 88 red-runs files plus 72 probe files (8,586 lines). Build 12.5-13
+agent-hours (Task 2 ~7.25 h), plus one code-review round after Task 2.
+
+### Questions
+None new at owner level (nothing appended to QUESTIONS-hub-ha1.md). Engineering calls made here: no guard row for
+`boundary-contract.txt` (not a pytest run); "never raises an Exception" kept for `_detach` (still true); cell 2b's
+1 MB tracemalloc threshold (CPython-dependent; plan time only, N-132 holds the slice in the build).
+
+### Deviations
+1. Plan 688 bytes over the brief's ~192,000 aim (C2-03, INFO); not trimmed further to avoid condensing r9 text.
+2. Cells 4b and 2b run at plan time only; in the build MP44 + N-131 hold the `_detach` order and N-132 (line presence)
+   holds the slice.
+3. Briefs and r10 were pushed to the branch before c2, each after a clean gitleaks run.
+
+### gitleaks
+gitleaks 8.30.1 from the official GitHub release tarball (linux x64), sha256 checked OK against
+`gitleaks_8.30.1_checksums.txt`; `gitleaks version` -> 8.30.1 before the fold work. `gitleaks detect --source .
+--log-opts=f75225a..HEAD`: `no leaks found` before the 696f65a and 3fc8e0b pushes; the final push ran it again on the
+commit carrying this report (a finding would have stopped the push).
+
+### Wall time
+Start 17:00Z; r10 committed 17:15Z; c2 done and sealed 17:20Z; report ~17:25Z (~25 min).
+
+### Tokens (subagents, as reported by the harness; the orchestrator's own count is not visible)
+| agent | model | tokens | tool uses | wall |
+|---|---|---|---|---|
+| planner r10 | opus | 224,086 | 69 | 11.9 min |
+| checker c2 | opus | 160,412 | 32 | 5.2 min |
+| total | | 384,498 | 101 | |
