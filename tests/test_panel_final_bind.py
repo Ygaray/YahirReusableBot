@@ -463,12 +463,19 @@ def test_every_bind_site_refuses_a_wrong_view_before_any_io(site: str, bad: str)
 
             async def _setup() -> tuple[Any, list[dict], dict]:
                 client = build_client(on_message=_noop, view=_panel())
+                seen: BaseException | None = None
                 with capture_logs() as logs:
-                    with pytest.raises(TypeError) as err:
+                    try:
                         await client.setup_hook()
-                return err.value, logs, _store(client)._views
+                    except Exception as err:  # any type: a wrong one fails by assertion naming it, below
+                        seen = err
+                return seen, logs, _store(client)._views
 
             exc, logs, views = asyncio.run(_setup())
+            if exc is None:
+                pytest.fail("DID NOT RAISE TypeError at setup_hook")
+            if not isinstance(exc, TypeError):
+                pytest.fail(f"expected TypeError at setup_hook, got {type(exc).__name__}: {exc}")
             crit = [e for e in logs if e.get("log_level") == "critical"]
             assert len(crit) == 1 and crit[0]["error"] == str(exc)
             assert views == {}
@@ -506,8 +513,15 @@ def test_every_bind_site_refuses_a_wrong_view_before_any_io(site: str, bad: str)
                 on_strays_cleaned=_cb,
             )
 
-        with pytest.raises(TypeError):
+        seen: BaseException | None = None
+        try:
             asyncio.run(_summon_main())
+        except Exception as err:  # any type: a wrong one fails by assertion naming it, below
+            seen = err
+        if seen is None:
+            pytest.fail("DID NOT RAISE TypeError at summon")
+        if not isinstance(seen, TypeError):
+            pytest.fail(f"expected TypeError at summon, got {type(seen).__name__}: {seen}")
         assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"
 
 
@@ -1253,6 +1267,8 @@ def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str,
                 outcome = "registered"
         except (TypeError, ValueError) as err:
             outcome, text = f"refused at {site}", str(err)
+        except Exception as err:  # another type: the row fails by assertion naming it, below
+            outcome, text = f"raised {type(err).__name__}", str(err)
         mid = SELF_BIND_ID if site == "registration" else MESSAGE_ID
         store.dispatch_view(2, PROBE_ID, _tap(NON_OPERATOR_ID, PROBE_ID, mid))
         store.dispatch_view(2, PROBE_ID, _persistent_tap(NON_OPERATOR_ID))
@@ -1261,7 +1277,14 @@ def test_a_type_made_past_finality_is_refused_at_every_door(cls: str, kind: str,
 
     with pytest.MonkeyPatch.context() as mp:
         outcome, text, edits = asyncio.run(_main(mp))
-    assert hits == [], f"non-operator reached a callback through a {kind} {cls}: hits={hits}"
+    assert hits == [], (
+        f"non-operator reached a callback through a {kind} {cls}: hits={hits} ({outcome} at {site})"
+    )
+    if outcome.startswith("raised "):
+        pytest.fail(
+            f"{kind} {cls} at {site}: expected a TypeError or ValueError refusal, "
+            f"got {outcome.removeprefix('raised ')}: {text}"
+        )
     assert outcome == f"refused at {site}", f"{kind} {cls} at {site}: {outcome}"
     if site == "summon":
         assert calls == [], f"summon_panel did Discord I/O before refusing: {calls}"

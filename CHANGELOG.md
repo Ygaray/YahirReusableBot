@@ -40,6 +40,7 @@ panel that a non-operator could drive:
   (`PanelKit.owner` is the panel). Contributors run again at each door: `setup_hook` and
   `summon_panel` call `build_render_view()`, so every contributor runs once per door call as
   well as on every re-render, not only at construction; return fresh items each time.
+- **Items added to the `PanelKit` itself (`panel.add_item(x)`) are no longer bound by any hub bind.** Every hub bind is a `PanelCloneView` rebuilt from the command buttons and the contributors only, so `x` never reaches a hub-bound message; use a contributor instead. A tap on such an item on a message posted by v0.3.1 and not re-rendered is dropped by discord.py with no log.
 - **A self-bind of a `PanelKit` built off the event loop is refused** (new in 0.4.0): `client.add_view(panel)` or `edit_message(view=panel)` of a panel built with no running loop, or `client.add_view(clone)` of a `PanelCloneView` you constructed with no running loop, raises `ValueError` at the registration point and files nothing (discord.py would have dropped every tap on it); on `edit_message` or `send` that point comes after discord.py's HTTP edit, so the message already shows the view's components and the previous bind for it stays filed; the error names the fix: re-render with `self.view.owner.build_render_view()`, or build the panel on the running loop.
 - **`PanelCloneView(owner)` refuses an owner that is not exactly a `PanelKit`** at construction
   (`TypeError`), and the owner is fixed afterwards: `owner` / `_owner` is read-only; a set, a

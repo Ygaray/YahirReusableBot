@@ -206,6 +206,8 @@ Binding such a panel yourself (`client.add_view(panel)`, `edit_message(view=pane
 
 **Contributors run again at each door:** `setup_hook` and `summon_panel` call `build_render_view()`, so every contributor runs once per door call as well as on every re-render, not only at construction; return fresh items each time (Out of model 7).
 
+**Items added to the panel itself are not bound:** an item you add with `panel.add_item(x)` is no longer bound by any hub bind (new in 0.4.0): every hub bind is a `PanelCloneView` rebuilt from the command buttons and the contributors only, so return the item from a contributor instead. A tap on such an item on a message posted by v0.3.1 and not re-rendered is dropped by discord.py with no log.
+
 **Out of model (the hub does not claim these):**
 
 1. Patching the hub's or discord.py's CLASSES or the hub's module-private state at runtime (`PanelKit.x = ...`, `PanelCloneView.x = ...` incl. `PanelCloneView._owner`/`owner` (owner route e), `discord.ui.View.x = ...`, `ViewStore` internals, `panelkit._CLONE_OWNERS[clone] = ...`). The test suite uses this only as a lever (R6, R22, R10, R54).
