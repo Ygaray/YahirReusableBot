@@ -1,0 +1,18 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_s1_the_package_exports_the_tap_surface
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_s1_the_package_exports_the_tap_surface __________________
+
+    def test_s1_the_package_exports_the_tap_surface() -> None:
+        package = importlib.import_module("yahir_reusable_bot.discord")
+        missing = sorted(TAP_SURFACE - set(package.__all__))
+>       assert not missing, f"S1: yahir_reusable_bot.discord does not export {missing}"
+E       AssertionError: S1: yahir_reusable_bot.discord does not export ['TapContext', 'TapError', 'slot_contributor']
+E       assert not ['TapContext', 'TapError', 'slot_contributor']
+
+tests/test_tap_context.py:1638: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_s1_the_package_exports_the_tap_surface
+1 failed, 159 deselected in 0.18s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

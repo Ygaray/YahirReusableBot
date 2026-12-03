@@ -1,0 +1,57 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_r7_exception_leaving_on_tap
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_r7_exception_leaving_on_tap[on-tap-raises] ________________
+
+param = 'on-tap-raises'
+
+    @pytest.mark.parametrize("param", ["on-tap-raises", "log-raises"])
+    def test_r7_exception_leaving_on_tap(param: str) -> None:
+        """An Exception that leaves on_tap stops in _run_tap; log-raises (r9, sweep): _run_tap's log call then raises
+        (an app-configured processor that records its exception), and that exception stops in _run_tap too."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:622: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_________________ test_r7_exception_leaving_on_tap[log-raises] _________________
+
+param = 'log-raises'
+
+    @pytest.mark.parametrize("param", ["on-tap-raises", "log-raises"])
+    def test_r7_exception_leaving_on_tap(param: str) -> None:
+        """An Exception that leaves on_tap stops in _run_tap; log-raises (r9, sweep): _run_tap's log call then raises
+        (an app-configured processor that records its exception), and that exception stops in _run_tap too."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:622: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_r7_exception_leaving_on_tap[on-tap-raises]
+FAILED tests/test_tap_context.py::test_r7_exception_leaving_on_tap[log-raises]
+2 failed, 158 deselected in 0.22s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

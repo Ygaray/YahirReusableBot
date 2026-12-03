@@ -1,0 +1,168 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h5_labels_shape
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_h5_labels_shape[ok] ___________________________
+
+shape = 'ok'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    def test_h5_labels_shape(shape: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1098: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+______________________ test_h5_labels_shape[wrong-length] ______________________
+
+shape = 'wrong-length'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    def test_h5_labels_shape(shape: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1098: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_______________________ test_h5_labels_shape[not-a-list] _______________________
+
+shape = 'not-a-list'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    def test_h5_labels_shape(shape: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1098: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+____________________ test_h5_labels_shape[entry-not-tuple] _____________________
+
+shape = 'entry-not-tuple'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    def test_h5_labels_shape(shape: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1098: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+____________________ test_h5_labels_shape[primary-not-bool] ____________________
+
+shape = 'primary-not-bool'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    def test_h5_labels_shape(shape: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1098: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+______________________ test_h5_labels_shape[empty-label] _______________________
+
+shape = 'empty-label'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    def test_h5_labels_shape(shape: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1098: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_____________________ test_h5_labels_shape[label-over-80] ______________________
+
+shape = 'label-over-80'
+
+    @pytest.mark.parametrize("shape", list(H5_SHAPES))
+    def test_h5_labels_shape(shape: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1098: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h5_labels_shape[ok] - Failed: ModuleNo...
+FAILED tests/test_tap_context.py::test_h5_labels_shape[wrong-length] - Failed...
+FAILED tests/test_tap_context.py::test_h5_labels_shape[not-a-list] - Failed: ...
+FAILED tests/test_tap_context.py::test_h5_labels_shape[entry-not-tuple] - Fai...
+FAILED tests/test_tap_context.py::test_h5_labels_shape[primary-not-bool] - Fa...
+FAILED tests/test_tap_context.py::test_h5_labels_shape[empty-label] - Failed:...
+FAILED tests/test_tap_context.py::test_h5_labels_shape[label-over-80] - Faile...
+7 failed, 153 deselected in 0.36s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

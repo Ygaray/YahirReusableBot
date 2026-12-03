@@ -1,0 +1,119 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h9_tap_context_after_the_callback_is_closed
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+____________ test_h9_tap_context_after_the_callback_is_closed[kept] ____________
+
+    @pytest.mark.usefixtures("_h9_case")
+    def test_h9_tap_context_after_the_callback_is_closed() -> None:
+        """kept: a TapContext on_tap stored is closed once on_tap returns. on_tap writes the tap's ``_token`` slot (r7,
+        B1F-01; r8, B2-02: one case per value): token-rewritten-unhashable, a value whose __hash__ / __eq__ record their
+        exception and re-raise it; token-rewritten-restored, 0, then the app restores the hub's token after on_tap
+        returned. The close must pop by the hub's own int: nothing the app recorded reaches a discord object (walk), the
+        late ack is refused with no Discord call, no entry is left. token-deleted (r8, B2-01): on_tap deletes the slot
+        and calls the three methods, calls them again after on_tap returned, and calls them unbound on
+        ``object.__new__(TapContext)`` (no slot set): each raises the closed TapError, nothing is sent, no entry is left."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_ test_h9_tap_context_after_the_callback_is_closed[token-rewritten-unhashable] _
+
+    @pytest.mark.usefixtures("_h9_case")
+    def test_h9_tap_context_after_the_callback_is_closed() -> None:
+        """kept: a TapContext on_tap stored is closed once on_tap returns. on_tap writes the tap's ``_token`` slot (r7,
+        B1F-01; r8, B2-02: one case per value): token-rewritten-unhashable, a value whose __hash__ / __eq__ record their
+        exception and re-raise it; token-rewritten-restored, 0, then the app restores the hub's token after on_tap
+        returned. The close must pop by the hub's own int: nothing the app recorded reaches a discord object (walk), the
+        late ack is refused with no Discord call, no entry is left. token-deleted (r8, B2-01): on_tap deletes the slot
+        and calls the three methods, calls them again after on_tap returned, and calls them unbound on
+        ``object.__new__(TapContext)`` (no slot set): each raises the closed TapError, nothing is sent, no entry is left."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+__ test_h9_tap_context_after_the_callback_is_closed[token-rewritten-restored] __
+
+    @pytest.mark.usefixtures("_h9_case")
+    def test_h9_tap_context_after_the_callback_is_closed() -> None:
+        """kept: a TapContext on_tap stored is closed once on_tap returns. on_tap writes the tap's ``_token`` slot (r7,
+        B1F-01; r8, B2-02: one case per value): token-rewritten-unhashable, a value whose __hash__ / __eq__ record their
+        exception and re-raise it; token-rewritten-restored, 0, then the app restores the hub's token after on_tap
+        returned. The close must pop by the hub's own int: nothing the app recorded reaches a discord object (walk), the
+        late ack is refused with no Discord call, no entry is left. token-deleted (r8, B2-01): on_tap deletes the slot
+        and calls the three methods, calls them again after on_tap returned, and calls them unbound on
+        ``object.__new__(TapContext)`` (no slot set): each raises the closed TapError, nothing is sent, no entry is left."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_______ test_h9_tap_context_after_the_callback_is_closed[token-deleted] ________
+
+    @pytest.mark.usefixtures("_h9_case")
+    def test_h9_tap_context_after_the_callback_is_closed() -> None:
+        """kept: a TapContext on_tap stored is closed once on_tap returns. on_tap writes the tap's ``_token`` slot (r7,
+        B1F-01; r8, B2-02: one case per value): token-rewritten-unhashable, a value whose __hash__ / __eq__ record their
+        exception and re-raise it; token-rewritten-restored, 0, then the app restores the hub's token after on_tap
+        returned. The close must pop by the hub's own int: nothing the app recorded reaches a discord object (walk), the
+        late ack is refused with no Discord call, no entry is left. token-deleted (r8, B2-01): on_tap deletes the slot
+        and calls the three methods, calls them again after on_tap returned, and calls them unbound on
+        ``object.__new__(TapContext)`` (no slot set): each raises the closed TapError, nothing is sent, no entry is left."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h9_tap_context_after_the_callback_is_closed[kept]
+FAILED tests/test_tap_context.py::test_h9_tap_context_after_the_callback_is_closed[token-rewritten-unhashable]
+FAILED tests/test_tap_context.py::test_h9_tap_context_after_the_callback_is_closed[token-rewritten-restored]
+FAILED tests/test_tap_context.py::test_h9_tap_context_after_the_callback_is_closed[token-deleted]
+4 failed, 156 deselected in 0.28s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

@@ -1,0 +1,29 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h11_finish_after_an_ephemeral_reply_is_refused
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_h11_finish_after_an_ephemeral_reply_is_refused ______________
+
+    def test_h11_finish_after_an_ephemeral_reply_is_refused() -> None:
+        """After a reply-only response, @original is the ephemeral reply: finish must not edit it (nor file the clone
+        under its id); it raises the refusal TapError and sends nothing (r2, R2-02)."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h11_finish_after_an_ephemeral_reply_is_refused
+1 failed, 159 deselected in 0.19s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

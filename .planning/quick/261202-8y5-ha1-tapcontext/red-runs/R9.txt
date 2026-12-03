@@ -1,0 +1,189 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_r9_app_object_methods_on_the_tap_path
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+__________ test_r9_app_object_methods_on_the_tap_path[embed-mapping] ___________
+
+param = 'embed-mapping'
+
+    @pytest.mark.parametrize("param", R9_PARAMS)
+    def test_r9_app_object_methods_on_the_tap_path(param: str) -> None:
+        """App-supplied objects whose methods record their exception and re-raise it. Whatever hub frame calls such a
+        method must hold no discord object (walk the recorded exception's traceback frames), no non-exact value may reach
+        the discord.py call, the failure app code sees is exactly TapError, and _describe never runs an app __str__."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_______ test_r9_app_object_methods_on_the_tap_path[content-str-subclass] _______
+
+param = 'content-str-subclass'
+
+    @pytest.mark.parametrize("param", R9_PARAMS)
+    def test_r9_app_object_methods_on_the_tap_path(param: str) -> None:
+        """App-supplied objects whose methods record their exception and re-raise it. Whatever hub frame calls such a
+        method must hold no discord object (walk the recorded exception's traceback frames), no non-exact value may reach
+        the discord.py call, the failure app code sees is exactly TapError, and _describe never runs an app __str__."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+________ test_r9_app_object_methods_on_the_tap_path[reply-str-subclass] ________
+
+param = 'reply-str-subclass'
+
+    @pytest.mark.parametrize("param", R9_PARAMS)
+    def test_r9_app_object_methods_on_the_tap_path(param: str) -> None:
+        """App-supplied objects whose methods record their exception and re-raise it. Whatever hub frame calls such a
+        method must hold no discord object (walk the recorded exception's traceback frames), no non-exact value may reach
+        the discord.py call, the failure app code sees is exactly TapError, and _describe never runs an app __str__."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_______ test_r9_app_object_methods_on_the_tap_path[labels-list-subclass] _______
+
+param = 'labels-list-subclass'
+
+    @pytest.mark.parametrize("param", R9_PARAMS)
+    def test_r9_app_object_methods_on_the_tap_path(param: str) -> None:
+        """App-supplied objects whose methods record their exception and re-raise it. Whatever hub frame calls such a
+        method must hold no discord object (walk the recorded exception's traceback frames), no non-exact value may reach
+        the discord.py call, the failure app code sees is exactly TapError, and _describe never runs an app __str__."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_______ test_r9_app_object_methods_on_the_tap_path[exception-str-raises] _______
+
+param = 'exception-str-raises'
+
+    @pytest.mark.parametrize("param", R9_PARAMS)
+    def test_r9_app_object_methods_on_the_tap_path(param: str) -> None:
+        """App-supplied objects whose methods record their exception and re-raise it. Whatever hub frame calls such a
+        method must hold no discord object (walk the recorded exception's traceback frames), no non-exact value may reach
+        the discord.py call, the failure app code sees is exactly TapError, and _describe never runs an app __str__."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_____ test_r9_app_object_methods_on_the_tap_path[describe-int-over-limit] ______
+
+param = 'describe-int-over-limit'
+
+    @pytest.mark.parametrize("param", R9_PARAMS)
+    def test_r9_app_object_methods_on_the_tap_path(param: str) -> None:
+        """App-supplied objects whose methods record their exception and re-raise it. Whatever hub frame calls such a
+        method must hold no discord object (walk the recorded exception's traceback frames), no non-exact value may reach
+        the discord.py call, the failure app code sees is exactly TapError, and _describe never runs an app __str__."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+________ test_r9_app_object_methods_on_the_tap_path[name-str-subclass] _________
+
+param = 'name-str-subclass'
+
+    @pytest.mark.parametrize("param", R9_PARAMS)
+    def test_r9_app_object_methods_on_the_tap_path(param: str) -> None:
+        """App-supplied objects whose methods record their exception and re-raise it. Whatever hub frame calls such a
+        method must hold no discord object (walk the recorded exception's traceback frames), no non-exact value may reach
+        the discord.py call, the failure app code sees is exactly TapError, and _describe never runs an app __str__."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:701: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_r9_app_object_methods_on_the_tap_path[embed-mapping]
+FAILED tests/test_tap_context.py::test_r9_app_object_methods_on_the_tap_path[content-str-subclass]
+FAILED tests/test_tap_context.py::test_r9_app_object_methods_on_the_tap_path[reply-str-subclass]
+FAILED tests/test_tap_context.py::test_r9_app_object_methods_on_the_tap_path[labels-list-subclass]
+FAILED tests/test_tap_context.py::test_r9_app_object_methods_on_the_tap_path[exception-str-raises]
+FAILED tests/test_tap_context.py::test_r9_app_object_methods_on_the_tap_path[describe-int-over-limit]
+FAILED tests/test_tap_context.py::test_r9_app_object_methods_on_the_tap_path[name-str-subclass]
+7 failed, 153 deselected in 0.38s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

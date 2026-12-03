@@ -1,0 +1,88 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h12_finish_none_removes_the_slot_buttons
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_____________ test_h12_finish_none_removes_the_slot_buttons[first] _____________
+
+param = 'first'
+
+    @pytest.mark.parametrize("param", H12_PARAMS)
+    def test_h12_finish_none_removes_the_slot_buttons(param: str) -> None:
+        """finish(view=None) removes the card's slot buttons (consumer D-50 (2), I7; r3, R3-01): its one Discord call
+        binds, through _bindable, a clone of the kit rendered in the "none" mode (the slot contributor returns no item,
+        labels is not called). first = the stale-card path (no ack: response.edit_message); after-ack =
+        edit_original_response; other-items = a kit with one more contributor: its item stays, disabled."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+___________ test_h12_finish_none_removes_the_slot_buttons[after-ack] ___________
+
+param = 'after-ack'
+
+    @pytest.mark.parametrize("param", H12_PARAMS)
+    def test_h12_finish_none_removes_the_slot_buttons(param: str) -> None:
+        """finish(view=None) removes the card's slot buttons (consumer D-50 (2), I7; r3, R3-01): its one Discord call
+        binds, through _bindable, a clone of the kit rendered in the "none" mode (the slot contributor returns no item,
+        labels is not called). first = the stale-card path (no ack: response.edit_message); after-ack =
+        edit_original_response; other-items = a kit with one more contributor: its item stays, disabled."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+__________ test_h12_finish_none_removes_the_slot_buttons[other-items] __________
+
+param = 'other-items'
+
+    @pytest.mark.parametrize("param", H12_PARAMS)
+    def test_h12_finish_none_removes_the_slot_buttons(param: str) -> None:
+        """finish(view=None) removes the card's slot buttons (consumer D-50 (2), I7; r3, R3-01): its one Discord call
+        binds, through _bindable, a clone of the kit rendered in the "none" mode (the slot contributor returns no item,
+        labels is not called). first = the stale-card path (no ack: response.edit_message); after-ack =
+        edit_original_response; other-items = a kit with one more contributor: its item stays, disabled."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h12_finish_none_removes_the_slot_buttons[first]
+FAILED tests/test_tap_context.py::test_h12_finish_none_removes_the_slot_buttons[after-ack]
+FAILED tests/test_tap_context.py::test_h12_finish_none_removes_the_slot_buttons[other-items]
+3 failed, 157 deselected in 0.26s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

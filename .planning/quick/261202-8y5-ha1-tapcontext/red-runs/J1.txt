@@ -1,0 +1,60 @@
+$ uv run --frozen pytest -q tests/test_registration_proof.py -k test_j1_clean_after_setup_hook_and_none_before
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________ test_j1_clean_after_setup_hook_and_none_before[setup-ok] ___________
+
+param = 'setup-ok'
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fdb21ae9550>, <test_registration_proof.LoopThread object at 0x7fdb22aa7380>, <PanelKit timeout=None children=1>)
+
+    @pytest.mark.parametrize("param", ["setup-ok", "refused-setup"])
+    def test_j1_clean_after_setup_hook_and_none_before(param: str, bot: Bot) -> None:
+        """refused-setup (r9, F2): a stopped kit and a plain View, each refused by setup_hook's base checks: setup_hook
+        raises and keeps nothing, so both calls return None (``_keep_proof`` is setup_hook's LAST step)."""
+>       _reg()
+
+tests/test_registration_proof.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _reg() -> Any:
+        """The new module, imported first in each row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(REGISTRATION_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.registration'
+
+tests/test_registration_proof.py:44: Failed
+------------------------------ Captured log setup ------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+________ test_j1_clean_after_setup_hook_and_none_before[refused-setup] _________
+
+param = 'refused-setup'
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fdb21a9b610>, <test_registration_proof.LoopThread object at 0x7fdb22b0ce10>, <PanelKit timeout=None children=1>)
+
+    @pytest.mark.parametrize("param", ["setup-ok", "refused-setup"])
+    def test_j1_clean_after_setup_hook_and_none_before(param: str, bot: Bot) -> None:
+        """refused-setup (r9, F2): a stopped kit and a plain View, each refused by setup_hook's base checks: setup_hook
+        raises and keeps nothing, so both calls return None (``_keep_proof`` is setup_hook's LAST step)."""
+>       _reg()
+
+tests/test_registration_proof.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _reg() -> Any:
+        """The new module, imported first in each row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(REGISTRATION_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.registration'
+
+tests/test_registration_proof.py:44: Failed
+=========================== short test summary info ============================
+FAILED tests/test_registration_proof.py::test_j1_clean_after_setup_hook_and_none_before[setup-ok]
+FAILED tests/test_registration_proof.py::test_j1_clean_after_setup_hook_and_none_before[refused-setup]
+2 failed, 22 deselected in 0.18s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

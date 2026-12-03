@@ -1,0 +1,214 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h10_slot_contributor_refuses_bad_arguments
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+________ test_h10_slot_contributor_refuses_bad_arguments[marker-empty] _________
+
+case = 'marker-empty'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+________ test_h10_slot_contributor_refuses_bad_arguments[marker-blank] _________
+
+case = 'marker-blank'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+________ test_h10_slot_contributor_refuses_bad_arguments[prefix-empty] _________
+
+case = 'prefix-empty'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+___________ test_h10_slot_contributor_refuses_bad_arguments[count-0] ___________
+
+case = 'count-0'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+__________ test_h10_slot_contributor_refuses_bad_arguments[count-26] ___________
+
+case = 'count-26'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_________ test_h10_slot_contributor_refuses_bad_arguments[count-bool] __________
+
+case = 'count-bool'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_____ test_h10_slot_contributor_refuses_bad_arguments[custom-id-over-100] ______
+
+case = 'custom-id-over-100'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_____ test_h10_slot_contributor_refuses_bad_arguments[labels-not-callable] _____
+
+case = 'labels-not-callable'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_________ test_h10_slot_contributor_refuses_bad_arguments[on-tap-sync] _________
+
+case = 'on-tap-sync'
+
+    @pytest.mark.parametrize("case", list(H10_CASES))
+    def test_h10_slot_contributor_refuses_bad_arguments(case: str) -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[marker-empty]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[marker-blank]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[prefix-empty]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[count-0]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[count-26]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[count-bool]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[custom-id-over-100]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[labels-not-callable]
+FAILED tests/test_tap_context.py::test_h10_slot_contributor_refuses_bad_arguments[on-tap-sync]
+9 failed, 151 deselected in 0.42s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

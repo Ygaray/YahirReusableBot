@@ -1,0 +1,85 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_____ test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[plain-view] ______
+
+param = 'plain-view'
+
+    @pytest.mark.parametrize("param", ["plain-view", "message-none", "user-none"])
+    def test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap(param: str) -> None:
+        """plain-view: a slot hosted in a plain View. r9 (F5): message-none (dispatched by the kit, interaction.message is
+        None) and user-none (the kit's slot button's callback called with no user; the kit's gate stops such a tap first
+        when dispatched): the callback returns before on_tap, makes no Discord call and raises nothing."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1287: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+____ test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[message-none] _____
+
+param = 'message-none'
+
+    @pytest.mark.parametrize("param", ["plain-view", "message-none", "user-none"])
+    def test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap(param: str) -> None:
+        """plain-view: a slot hosted in a plain View. r9 (F5): message-none (dispatched by the kit, interaction.message is
+        None) and user-none (the kit's slot button's callback called with no user; the kit's gate stops such a tap first
+        when dispatched): the callback returns before on_tap, makes no Discord call and raises nothing."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1287: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+______ test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[user-none] ______
+
+param = 'user-none'
+
+    @pytest.mark.parametrize("param", ["plain-view", "message-none", "user-none"])
+    def test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap(param: str) -> None:
+        """plain-view: a slot hosted in a plain View. r9 (F5): message-none (dispatched by the kit, interaction.message is
+        None) and user-none (the kit's slot button's callback called with no user; the kit's gate stops such a tap first
+        when dispatched): the callback returns before on_tap, makes no Discord call and raises nothing."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:1287: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[plain-view]
+FAILED tests/test_tap_context.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[message-none]
+FAILED tests/test_tap_context.py::test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap[user-none]
+3 failed, 157 deselected in 0.29s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

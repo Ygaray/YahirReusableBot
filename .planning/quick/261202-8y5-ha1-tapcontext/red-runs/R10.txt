@@ -1,0 +1,307 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_r10_kit_inputs_on_the_tap_render
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+_______________ test_r10_kit_inputs_on_the_tap_render[registry] ________________
+
+param = 'registry'
+
+    @pytest.mark.parametrize("param", R10_PARAMS)
+    def test_r10_kit_inputs_on_the_tap_render(param: str) -> None:
+        """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
+        inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
+        the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
+        traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
+        ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
+        hub's frame check on its frame raises; ``globals-check-records``, r11: and its ``__eq__`` records what it raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+        by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_____________ test_r10_kit_inputs_on_the_tap_render[command-names] _____________
+
+param = 'command-names'
+
+    @pytest.mark.parametrize("param", R10_PARAMS)
+    def test_r10_kit_inputs_on_the_tap_render(param: str) -> None:
+        """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
+        inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
+        the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
+        traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
+        ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
+        hub's frame check on its frame raises; ``globals-check-records``, r11: and its ``__eq__`` records what it raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+        by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+______________ test_r10_kit_inputs_on_the_tap_render[labels-map] _______________
+
+param = 'labels-map'
+
+    @pytest.mark.parametrize("param", R10_PARAMS)
+    def test_r10_kit_inputs_on_the_tap_render(param: str) -> None:
+        """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
+        inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
+        the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
+        traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
+        ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
+        hub's frame check on its frame raises; ``globals-check-records``, r11: and its ``__eq__`` records what it raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+        by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_______________ test_r10_kit_inputs_on_the_tap_render[emoji-map] _______________
+
+param = 'emoji-map'
+
+    @pytest.mark.parametrize("param", R10_PARAMS)
+    def test_r10_kit_inputs_on_the_tap_render(param: str) -> None:
+        """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
+        inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
+        the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
+        traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
+        ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
+        hub's frame check on its frame raises; ``globals-check-records``, r11: and its ``__eq__`` records what it raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+        by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_______________ test_r10_kit_inputs_on_the_tap_render[rows-map] ________________
+
+param = 'rows-map'
+
+    @pytest.mark.parametrize("param", R10_PARAMS)
+    def test_r10_kit_inputs_on_the_tap_render(param: str) -> None:
+        """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
+        inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
+        the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
+        traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
+        ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
+        hub's frame check on its frame raises; ``globals-check-records``, r11: and its ``__eq__`` records what it raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+        by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+______________ test_r10_kit_inputs_on_the_tap_render[contributor] ______________
+
+param = 'contributor'
+
+    @pytest.mark.parametrize("param", R10_PARAMS)
+    def test_r10_kit_inputs_on_the_tap_render(param: str) -> None:
+        """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
+        inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
+        the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
+        traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
+        ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
+        hub's frame check on its frame raises; ``globals-check-records``, r11: and its ``__eq__`` records what it raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+        by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+______________ test_r10_kit_inputs_on_the_tap_render[self-caught] ______________
+
+param = 'self-caught'
+
+    @pytest.mark.parametrize("param", R10_PARAMS)
+    def test_r10_kit_inputs_on_the_tap_render(param: str) -> None:
+        """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
+        inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
+        the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
+        traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
+        ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
+        hub's frame check on its frame raises; ``globals-check-records``, r11: and its ``__eq__`` records what it raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+        by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+__________ test_r10_kit_inputs_on_the_tap_render[int-arg-over-limit] ___________
+
+param = 'int-arg-over-limit'
+
+    @pytest.mark.parametrize("param", R10_PARAMS)
+    def test_r10_kit_inputs_on_the_tap_render(param: str) -> None:
+        """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
+        inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
+        the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
+        traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
+        ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
+        hub's frame check on its frame raises; ``globals-check-records``, r11: and its ``__eq__`` records what it raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+        by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_________ test_r10_kit_inputs_on_the_tap_render[globals-check-raises] __________
+
+param = 'globals-check-raises'
+
+    @pytest.mark.parametrize("param", R10_PARAMS)
+    def test_r10_kit_inputs_on_the_tap_render(param: str) -> None:
+        """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
+        inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
+        the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
+        traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
+        ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
+        hub's frame check on its frame raises; ``globals-check-records``, r11: and its ``__eq__`` records what it raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+        by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_________ test_r10_kit_inputs_on_the_tap_render[globals-check-records] _________
+
+param = 'globals-check-records'
+
+    @pytest.mark.parametrize("param", R10_PARAMS)
+    def test_r10_kit_inputs_on_the_tap_render(param: str) -> None:
+        """The kit's OTHER inputs (registry, command_names, labels / emoji / command_rows maps, another contributor) run
+        inside v2's build_render_view while a TapContext renders, under hub frames that hold the interaction, the kit and
+        the clone. Each is an app object whose method, once on_tap starts, records its exception (and that exception's own
+        traceback) and re-raises it (``self-caught``: it catches its own exception and returns normally;
+        ``globals-check-raises``, r10: the registry's ``by_name`` is a function whose globals hold a ``_NameKey``, so the
+        hub's frame check on its frame raises; ``globals-check-records``, r11: and its ``__eq__`` records what it raises). Walk every recorded object: no discord object. For a raising input, the hub frame directly above the app frame has finished
+        by the time ack returns and must hold no discord object either (r2, R2-01: ``_attempt`` -> ``_detach``)."""
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:877: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[registry]
+FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[command-names]
+FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[labels-map]
+FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[emoji-map]
+FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[rows-map]
+FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[contributor]
+FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[self-caught]
+FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[int-arg-over-limit]
+FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[globals-check-raises]
+FAILED tests/test_tap_context.py::test_r10_kit_inputs_on_the_tap_render[globals-check-records]
+10 failed, 150 deselected in 0.45s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

@@ -1,0 +1,547 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_r4_exception_cause
+FFFFFFFFFFFFFFFFFFFF                                                     [100%]
+=================================== FAILURES ===================================
+____________________ test_r4_exception_cause[ack-responded] ____________________
+
+case = 'ack-responded'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_____________________ test_r4_exception_cause[ack-deleted] _____________________
+
+case = 'ack-deleted'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+______________________ test_r4_exception_cause[ack-http] _______________________
+
+case = 'ack-http'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+______________ test_r4_exception_cause[finish_after_ack-deleted] _______________
+
+case = 'finish_after_ack-deleted'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+________________ test_r4_exception_cause[finish_after_ack-http] ________________
+
+case = 'finish_after_ack-http'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+________________ test_r4_exception_cause[finish_first-deleted] _________________
+
+case = 'finish_first-deleted'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+__________________ test_r4_exception_cause[finish_first-http] __________________
+
+case = 'finish_first-http'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_________________ test_r4_exception_cause[finish_view-refused] _________________
+
+case = 'finish_view-refused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+__________________ test_r4_exception_cause[reply_before-http] __________________
+
+case = 'reply_before-http'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+__________________ test_r4_exception_cause[reply_after-http] ___________________
+
+case = 'reply_after-http'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_____________ test_r4_exception_cause[finish_after_reply-refused] ______________
+
+case = 'finish_after_reply-refused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+___________________ test_r4_exception_cause[ack-bindrefused] ___________________
+
+case = 'ack-bindrefused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+____________ test_r4_exception_cause[finish_after_ack-bindrefused] _____________
+
+case = 'finish_after_ack-bindrefused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+______________ test_r4_exception_cause[finish_first-bindrefused] _______________
+
+case = 'finish_first-bindrefused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+________________ test_r4_exception_cause[reply_before-deleted] _________________
+
+case = 'reply_before-deleted'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_________________ test_r4_exception_cause[reply_after-deleted] _________________
+
+case = 'reply_after-deleted'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+________________ test_r4_exception_cause[ack_disabled-refused] _________________
+
+case = 'ack_disabled-refused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+________________ test_r4_exception_cause[ack_embedkey-refused] _________________
+
+case = 'ack_embedkey-refused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_______________ test_r4_exception_cause[ack_embedvalue-refused] ________________
+
+case = 'ack_embedvalue-refused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+_______________ test_r4_exception_cause[ack_embeddepth-refused] ________________
+
+case = 'ack_embeddepth-refused'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_r4_exception_cause(case: str) -> None:
+>       e = _caught_tap_error(case)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tap_context.py:555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_tap_context.py:464: in _caught_tap_error
+    sk = _slots()
+         ^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_r4_exception_cause[ack-responded] - Fa...
+FAILED tests/test_tap_context.py::test_r4_exception_cause[ack-deleted] - Fail...
+FAILED tests/test_tap_context.py::test_r4_exception_cause[ack-http] - Failed:...
+FAILED tests/test_tap_context.py::test_r4_exception_cause[finish_after_ack-deleted]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[finish_after_ack-http]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[finish_first-deleted]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[finish_first-http]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[finish_view-refused]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[reply_before-http]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[reply_after-http]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[finish_after_reply-refused]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[ack-bindrefused] - ...
+FAILED tests/test_tap_context.py::test_r4_exception_cause[finish_after_ack-bindrefused]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[finish_first-bindrefused]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[reply_before-deleted]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[reply_after-deleted]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[ack_disabled-refused]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[ack_embedkey-refused]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[ack_embedvalue-refused]
+FAILED tests/test_tap_context.py::test_r4_exception_cause[ack_embeddepth-refused]
+20 failed, 140 deselected in 0.92s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

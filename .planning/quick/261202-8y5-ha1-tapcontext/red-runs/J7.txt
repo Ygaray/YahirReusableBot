@@ -1,0 +1,53 @@
+$ uv run --frozen pytest -q tests/test_registration_proof.py -k test_j7_extra_listener
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________ test_j7_extra_listener[wait-for] _______________________
+
+param = 'wait-for'
+
+    @pytest.mark.parametrize("param", ["wait-for", "extra-events"])
+    def test_j7_extra_listener(param: str) -> None:
+>       reg = _reg()
+              ^^^^^^
+
+tests/test_registration_proof.py:255: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _reg() -> Any:
+        """The new module, imported first in each row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(REGISTRATION_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.registration'
+
+tests/test_registration_proof.py:44: Failed
+_____________________ test_j7_extra_listener[extra-events] _____________________
+
+param = 'extra-events'
+
+    @pytest.mark.parametrize("param", ["wait-for", "extra-events"])
+    def test_j7_extra_listener(param: str) -> None:
+>       reg = _reg()
+              ^^^^^^
+
+tests/test_registration_proof.py:255: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _reg() -> Any:
+        """The new module, imported first in each row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(REGISTRATION_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.registration'
+
+tests/test_registration_proof.py:44: Failed
+=========================== short test summary info ============================
+FAILED tests/test_registration_proof.py::test_j7_extra_listener[wait-for] - F...
+FAILED tests/test_registration_proof.py::test_j7_extra_listener[extra-events]
+2 failed, 22 deselected in 0.17s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

@@ -1,0 +1,184 @@
+$ uv run --frozen pytest -q tests/test_registration_proof.py -k test_j12_fresh_fails_closed
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_____________________ test_j12_fresh_fails_closed[timeout] _____________________
+
+param = 'timeout'
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fbfce2e9550>, <test_registration_proof.LoopThread object at 0x7fbfcf2a7380>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbfce0ecfc0>
+
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
+    def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
+        """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
+        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs.
+        (r13) ``str-sorted``: two dynamic item classes named by ``_RecName`` and no named view, so ``sorted`` compares
+        str-subclass names; the one entry lists both and no method of a name runs."""
+>       reg = _reg()
+              ^^^^^^
+
+tests/test_registration_proof.py:439: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _reg() -> Any:
+        """The new module, imported first in each row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(REGISTRATION_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.registration'
+
+tests/test_registration_proof.py:44: Failed
+------------------------------ Captured log setup ------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+_____________________ test_j12_fresh_fails_closed[stopped] _____________________
+
+param = 'stopped'
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fbfce29b610>, <test_registration_proof.LoopThread object at 0x7fbfcf30ce10>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbfce0ec3e0>
+
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
+    def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
+        """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
+        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs.
+        (r13) ``str-sorted``: two dynamic item classes named by ``_RecName`` and no named view, so ``sorted`` compares
+        str-subclass names; the one entry lists both and no method of a name runs."""
+>       reg = _reg()
+              ^^^^^^
+
+tests/test_registration_proof.py:439: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _reg() -> Any:
+        """The new module, imported first in each row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(REGISTRATION_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.registration'
+
+tests/test_registration_proof.py:44: Failed
+_____________________ test_j12_fresh_fails_closed[raises] ______________________
+
+param = 'raises'
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fbfce15c910>, <test_registration_proof.LoopThread object at 0x7fbfcf30d090>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbfce100170>
+
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
+    def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
+        """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
+        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs.
+        (r13) ``str-sorted``: two dynamic item classes named by ``_RecName`` and no named view, so ``sorted`` compares
+        str-subclass names; the one entry lists both and no method of a name runs."""
+>       reg = _reg()
+              ^^^^^^
+
+tests/test_registration_proof.py:439: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _reg() -> Any:
+        """The new module, imported first in each row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(REGISTRATION_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.registration'
+
+tests/test_registration_proof.py:44: Failed
+___________________ test_j12_fresh_fails_closed[body-raises] ___________________
+
+param = 'body-raises'
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fbfce0ee8b0>, <test_registration_proof.LoopThread object at 0x7fbfce0edcd0>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbfce2aa360>
+
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
+    def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
+        """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
+        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs.
+        (r13) ``str-sorted``: two dynamic item classes named by ``_RecName`` and no named view, so ``sorted`` compares
+        str-subclass names; the one entry lists both and no method of a name runs."""
+>       reg = _reg()
+              ^^^^^^
+
+tests/test_registration_proof.py:439: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _reg() -> Any:
+        """The new module, imported first in each row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(REGISTRATION_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.registration'
+
+tests/test_registration_proof.py:44: Failed
+____________________ test_j12_fresh_fails_closed[str-names] ____________________
+
+param = 'str-names'
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fbfce0ef820>, <test_registration_proof.LoopThread object at 0x7fbfce0edf30>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbfce2aa9c0>
+
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
+    def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
+        """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
+        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs.
+        (r13) ``str-sorted``: two dynamic item classes named by ``_RecName`` and no named view, so ``sorted`` compares
+        str-subclass names; the one entry lists both and no method of a name runs."""
+>       reg = _reg()
+              ^^^^^^
+
+tests/test_registration_proof.py:439: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _reg() -> Any:
+        """The new module, imported first in each row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(REGISTRATION_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.registration'
+
+tests/test_registration_proof.py:44: Failed
+___________________ test_j12_fresh_fails_closed[str-sorted] ____________________
+
+param = 'str-sorted'
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7fbfce103530>, <test_registration_proof.LoopThread object at 0x7fbfce102b10>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbfce189d50>
+
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
+    def test_j12_fresh_fails_closed(param: str, bot: Any, monkeypatch: Any) -> None:
+        """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
+        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs.
+        (r13) ``str-sorted``: two dynamic item classes named by ``_RecName`` and no named view, so ``sorted`` compares
+        str-subclass names; the one entry lists both and no method of a name runs."""
+>       reg = _reg()
+              ^^^^^^
+
+tests/test_registration_proof.py:439: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _reg() -> Any:
+        """The new module, imported first in each row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(REGISTRATION_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.registration'
+
+tests/test_registration_proof.py:44: Failed
+=========================== short test summary info ============================
+FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[timeout]
+FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[stopped]
+FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[raises]
+FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[body-raises]
+FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[str-names]
+FAILED tests/test_registration_proof.py::test_j12_fresh_fails_closed[str-sorted]
+6 failed, 18 deselected in 0.21s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

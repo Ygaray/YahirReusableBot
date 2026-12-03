@@ -1,0 +1,31 @@
+$ uv run --frozen pytest -q tests/test_registration_proof.py -k test_j10_fresh_sees_a_later_mutation
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_j10_fresh_sees_a_later_mutation _____________________
+
+bot = (<yahir_reusable_bot.discord.gateway.BotThread object at 0x7f9ba342d550>, <test_registration_proof.LoopThread object at 0x7f9ba4617380>, <PanelKit timeout=None children=1>)
+
+    def test_j10_fresh_sees_a_later_mutation(bot: Any) -> None:
+>       _reg()
+
+tests/test_registration_proof.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _reg() -> Any:
+        """The new module, imported first in each row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(REGISTRATION_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.registration'
+
+tests/test_registration_proof.py:44: Failed
+------------------------------ Captured log setup ------------------------------
+WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
+WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
+=========================== short test summary info ============================
+FAILED tests/test_registration_proof.py::test_j10_fresh_sees_a_later_mutation
+1 failed, 23 deselected in 0.16s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

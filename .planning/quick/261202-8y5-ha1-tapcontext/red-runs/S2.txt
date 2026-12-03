@@ -1,0 +1,18 @@
+$ uv run --frozen pytest -q tests/test_registration_proof.py -k test_s2_the_package_exports_registration_proof
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_s2_the_package_exports_registration_proof ________________
+
+    def test_s2_the_package_exports_registration_proof() -> None:
+        package = importlib.import_module("yahir_reusable_bot.discord")
+        missing = sorted({"registration_proof"} - set(package.__all__))
+>       assert not missing, f"S2: yahir_reusable_bot.discord does not export {missing}"
+E       AssertionError: S2: yahir_reusable_bot.discord does not export ['registration_proof']
+E       assert not ['registration_proof']
+
+tests/test_registration_proof.py:505: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_registration_proof.py::test_s2_the_package_exports_registration_proof
+1 failed, 23 deselected in 0.15s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

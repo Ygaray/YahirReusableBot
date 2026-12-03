@@ -1,0 +1,18 @@
+$ uv run --frozen pytest -q tests/test_panel_view_sites.py -k test_the_bind_site_list_is_pinned
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_the_bind_site_list_is_pinned _______________________
+
+    def test_the_bind_site_list_is_pinned() -> None:
+>       assert bind_site_keys(PKG_ROOT) == EXPECTED_BIND_SITES
+E       AssertionError: assert ['discord/gat...nal_response'] == ['discord/gat...esponse', ...]
+E         
+E         Right contains 3 more items, first extra item: 'discord/slots.py:_op_ack:edit_message'
+E         Use -v to get more diff
+
+tests/test_panel_view_sites.py:610: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_panel_view_sites.py::test_the_bind_site_list_is_pinned - As...
+1 failed, 70 deselected in 0.06s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1

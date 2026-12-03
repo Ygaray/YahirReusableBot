@@ -1,0 +1,5 @@
+$ uv run --frozen pytest -q tests/test_panel_view_sites.py -k "test_no_view_key_outside_a_literal_double_star_in_the_package or test_no_unresolved_base_and_no_opaque_double_star_in_the_package"
+..                                                                       [100%]
+2 passed, 69 deselected in 0.12s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 0

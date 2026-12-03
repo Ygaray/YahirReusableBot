@@ -1,0 +1,27 @@
+$ uv run --frozen pytest -q tests/test_tap_context.py -k test_r6_tap_attributes_and_on_tap_args
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_r6_tap_attributes_and_on_tap_args ____________________
+
+    def test_r6_tap_attributes_and_on_tap_args() -> None:
+>       sk = _slots()
+             ^^^^^^^^
+
+tests/test_tap_context.py:573: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _slots() -> Any:
+        """The new module, imported inside the row's body; a missing module fails the row by assertion (T-6620)."""
+        try:
+            return importlib.import_module(SLOTS_MODULE)
+        except ModuleNotFoundError as exc:
+            missing = f"ModuleNotFoundError: {exc}"
+>       pytest.fail(missing)
+E       Failed: ModuleNotFoundError: No module named 'yahir_reusable_bot.discord.slots'
+
+tests/test_tap_context.py:359: Failed
+=========================== short test summary info ============================
+FAILED tests/test_tap_context.py::test_r6_tap_attributes_and_on_tap_args - Fa...
+1 failed, 159 deselected in 0.19s
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+exit: 1
