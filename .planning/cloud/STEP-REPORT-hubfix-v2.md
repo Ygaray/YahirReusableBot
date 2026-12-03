@@ -1933,3 +1933,8 @@ appended to `.planning/quick/261202-1na-fr069-070-v2-final-panelkit/QUESTIONS-bu
 - Start 21:28Z (gitleaks first), runs and gates done ~21:47Z, report and push ~21:50Z: about 25 min end to end
   (the 26 MP worktrees took ~10 min).
 - No subagents were spawned; the orchestrator's own token count is not visible.
+
+### gitleaks
+`gitleaks detect --source . --log-opts=ca753e87..HEAD` at 27cbb4a: exit 0, `3 commits scanned`, `no leaks found`;
+re-run before the push over 4 commits (this line's commit included). The pushed head (the commit that adds this
+section, after 27cbb4a) is the v0.4.0 candidate.
