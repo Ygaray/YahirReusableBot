@@ -1,0 +1,12 @@
+# review r3 seal pass probe (RV-003436 F1: R59[clone]), e1513f5 code: detached worktree of e1513f5 (git diff --quiet e1513f5 -- yahir_reusable_bot -> identical),
+# red-probes/test_review_r3_probe.py copied as tests/test_panel_final_bind.py, red-probes/test_review_r2_probe.py as tests/test_review_r2_probe.py and
+# red-probes/test_fold_r1_probe.py as tests/test_fold_r1_probe.py, discord.py 2.7.1
+# uv run --frozen --no-sync pytest tests/test_panel_final_bind.py -q -rA -p no:cacheprovider     (R2_PROTO unset: e1513f5 as is)
+# reasons = first E-line of each failure section; 3 failed, 1 passed
+PASSED  test_e1513f5_fact_an_offloop_clone_bound_through_client_add_view_drops_every_tap_silently
+FAILED  test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[add_view]
+          AssertionError: off-loop self-bind via add_view: registered
+FAILED  test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[store_view]
+          AssertionError: off-loop self-bind via store_view: registered
+FAILED  test_a_self_bind_of_a_panel_built_off_the_loop_is_refused[clone]
+          AssertionError: off-loop self-bind via clone: registered
