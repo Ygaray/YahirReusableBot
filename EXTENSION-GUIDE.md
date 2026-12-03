@@ -258,7 +258,10 @@ modes:
   `components: []` (the card loses its buttons); a kit with other items keeps those, disabled.
 
 The mode is a module-private `ContextVar`, set only around the one synchronous `build_render_view` call a `TapContext`
-makes, so no other task (a concurrent canonical build included) ever sees a rendering mode.
+makes, and it holds the task that set it: a build counts as rendering only in that same task. asyncio copies the
+context into every task and loop callback started during the render (say, by `labels` or another contributor), but
+those are not the render, so their later builds are canonical (H7). So no other task (a concurrent canonical build
+included) ever sees a rendering mode.
 
 **The tap.** discord.py runs the owning view's `interaction_check` before any item callback, so a slot tap reaches the
 hub only after the kit's operator gate passed (on the `PanelKit` or through a `PanelCloneView`; the stopped check
@@ -307,7 +310,13 @@ unless you were already handling an exception when you called (Out of model 5). 
 - `TapContext.finish: the tap's response was an ephemeral reply; finish edits only after ack; nothing was sent.`
 - `TapContext.<op>: this tap is closed (on_tap returned); nothing was sent.`
 
-**Calls and failures.** Each method makes at most one Discord call; HTTP is never retried. Every bind passes v2's bind
+**Calls and failures.** Each method makes at most one Discord call, and the hub adds no retry of its own. discord.py's
+webhook adapter (`AsyncWebhookAdapter.request`, which carries every tap call: `create_interaction_response`,
+`edit_original_interaction_response` and `execute_webhook`) does retry, up to 5 attempts: a 5xx after a 1, 3, 5, 7
+and 9 second back-off (about 25 s in the worst case), a 429 that came through Discord's proxy after its `retry_after`,
+and a connection reset. So a `TapError` for a 5xx can arrive about 25 s after the call, and an edit or reply that
+Discord applied before answering 5xx can still surface as a `TapError` (or, on a retried followup, post twice). Every
+bind passes v2's bind
 check `_bindable(clone, kit)` (sites S7 ack, S8 finish after a response, S9 finish as the first response), so the kit's
 gate owns every later tap on the card. A failed call files nothing (discord.py files a view only after a successful
 edit), so the previous bind for that message stays filed and gated.
@@ -409,7 +418,7 @@ FAILS when it reaches its node limit (50,000), so an over-large graph never pass
 5. The `__context__` of a TapError raised while the CALLER is handling an exception: Python sets it to the caller's own
    exception; the hub adds none (R3 pins `None` when no exception is being handled).
 6. HA-2's `registration_proof` (subsection "Registration proof (HA-2, 0.5.0)") has its own items 9-13.
-7. Everything v2 lists as out of model (its items 1-8) stays out of model; HA-1 adds no route around them (v2's own Out of model list in this guide).
+7. Everything v2 lists as out of model (its items 1-9) stays out of model; HA-1 adds no route around them (v2's own Out of model list in this guide).
 8. Discord-side rendering: what a client shows after a refused bind or a failed HTTP edit (nothing is sent on a refused
    bind; discord.py files nothing after a failed edit; the previous bind for that message stays filed and gated).
 
@@ -427,7 +436,10 @@ Which registrations on the live client did `build_client` not install, and which
 `build_client` records what it installed as it returns (once per client; the record is module-private, never on the
 client, and a second call re-baselines nothing). `registration_proof(client) -> list[str]` compares the client with that
 record for EQUALITY, both directions, by name and by object identity, never against a list of allowed forms. `[]` means
-clean; otherwise one `str` entry per mismatch, sorted by name within each kind. Text only: no entry carries an object.
+clean; otherwise one `str` entry per mismatch. Order: the kinds in the order listed below (view store, dynamic items,
+event attributes, listeners, `extra_events` listeners), and within each kind sorted by name: the view-store entries by
+their text, whatever order the store holds them in; for kinds 3 and 4, the extra, missing and changed entries of one
+label interleaved in the order of their names (J14). Text only: no entry carries an object.
 It never raises: an inner failure is the one entry `proof unavailable: raised <TypeName>`, and a client `build_client`
 did not build is `no build_client record for this client`.
 
