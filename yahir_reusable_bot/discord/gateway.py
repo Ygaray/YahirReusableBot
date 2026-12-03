@@ -15,17 +15,19 @@ generic/app seam so the module names no app concept and imports zero app code:
   ``on_message`` handler and the persistent view are INJECTED by the caller (the app
   constructs its :class:`~yahir_reusable_bot.discord.panelkit.PanelKit` with its own
   ``render`` + cosmetics + marker and hands it in), so ``setup_hook`` calls
-  ``client.add_view(view)`` with NO app import; a view that is not a ``PanelKit`` is
-  refused with ``TypeError`` before ``add_view``. ``setup_hook`` then ARMS the view on the
-  running loop (public ``View.wait()``), so a view built before any loop runs still
-  dispatches (FR-070).
+  ``client.add_view`` with NO app import; a view that is not exactly a ``PanelKit`` is
+  refused with ``TypeError`` before ``add_view``. ``setup_hook`` then registers a fresh
+  ``PanelCloneView`` built from the panel on the running loop (never the panel itself), so
+  a panel built before any loop runs still dispatches (FR-070); a stopped panel is refused
+  with ``ValueError``.
 - :func:`summon_panel` — the generic create-before-delete summon orchestration: the pin
   scan, the no-zero-panel-window ordering (send + pin the fresh panel FIRST, then delete
   prior owned), the owned-panel predicate (marker-bound), and the per-write
   ``discord.Forbidden`` backstop. Everything app-specific (the channel resolution, the
   operator-feedback copy, the idle embed, the panel factory) is INJECTED by the caller.
-  The factory's result must be a ``PanelKit`` (the operator gate); anything else raises
-  ``TypeError`` before any Discord write.
+  The factory's result must be exactly a ``PanelKit`` (the operator gate); anything else
+  raises ``TypeError`` (a stopped panel ``ValueError``) before any Discord I/O, and the
+  posted view is a fresh ``PanelCloneView`` built from it on the running loop.
 
 The persistent-view ``custom_id`` routing contract is valid only against the exact
 discord.py version the live panel was registered against — the adapter owns the exact
@@ -41,7 +43,7 @@ from typing import Awaitable, Callable
 import discord
 import structlog
 
-from yahir_reusable_bot.discord.panelkit import PanelKit, _require_panelkit
+from yahir_reusable_bot.discord.panelkit import PanelKit, _bindable, _require_panelkit
 
 __all__ = [
     "BotThread",
@@ -77,7 +79,8 @@ REASON_CRASHED = "crashed"
 # doors as ``PanelKit`` so a consumer's type checker catches a wrong view; the runtime check is
 # still the one door helper ``_require_panelkit`` (annotations are not enforced at runtime):
 # ``summon_panel`` refuses a ``panel_factory()`` result and ``build_client``'s ``setup_hook``
-# refuses a ``view`` that is not a PanelKit with its own gate and no DynamicItem child.
+# refuses a ``view`` that is not exactly a PanelKit, carries an instance shadow or is stopped;
+# each door then binds a clone checked by ``_bindable`` (D-2794).
 OnMessage = Callable[[discord.Message], Awaitable[None]]
 OwnedPredicate = Callable[[discord.Message], bool]
 PanelFactory = Callable[[], PanelKit]
@@ -99,31 +102,28 @@ def build_client(
 
     Persistent-view registration: ``setup_hook`` — which discord.py invokes ONCE per process,
     before the first gateway connect (unlike ``on_ready``, which re-fires on every reconnect)
-    — registers the INJECTED ``view`` via ``client.add_view``. That re-binds the
+    — registers a fresh clone of the INJECTED ``view`` via ``client.add_view``. That re-binds the
     already-pinned panel's button/select callbacks purely by their static ``custom_id`` after
     a restart, with no boot-time scan. ``view`` is constructed by the caller (the app builds
     its panel with its own cosmetics injected) — so this function imports no app code.
 
     Gated views only (review r1 A2, r2): ``view`` must be a ``PanelKit`` (typed so since
-    v0.4.0) whose gate methods are PanelKit's own and which holds no ``DynamicItem``.
-    ``setup_hook`` refuses anything else with ``TypeError`` before arming, before
-    ``add_view`` and before the gateway connect — a plain ``discord.ui.View`` (default
-    ``interaction_check`` is ``True``) re-bound to the pinned panel's custom ids would answer
-    every user's taps. The refusal (and ``add_view``'s ``ValueError`` for a finished view) is
-    logged at CRITICAL with its identity-free text and re-raised, so under ``BotThread`` the
-    thread dies loudly (``death_reason() == "crashed"``).
+    v0.4.0), exactly that class (both panel classes are final, D-2794), with no instance
+    attribute shadowing a class method. ``setup_hook`` refuses anything else with
+    ``TypeError`` before ``add_view`` and before the gateway connect — a plain
+    ``discord.ui.View`` (default ``interaction_check`` is ``True``) re-bound to the pinned
+    panel's custom ids would answer every user's taps. A stopped panel (``stop()`` ran) is
+    refused with ``ValueError``. The refusal is logged at CRITICAL with its identity-free
+    text and re-raised, so under ``BotThread`` the thread dies loudly
+    (``death_reason() == "crashed"``).
 
     FR-070: the caller may build ``view`` with NO running event loop (a sync composition
-    root). discord.py 2.7.1 then leaves the view's internal stop future unset and silently
-    drops every tap routed to it. ``setup_hook`` therefore arms the view on the dispatching
-    loop (a background ``View.wait()`` task, the public API that creates that future) before
-    ``add_view``. A view that is already finished (``is_finished()``) is not armed and
-    ``add_view`` raises ``ValueError`` — a loud failure at startup, never a silently dead
-    panel. A ``PanelKit`` reports ``is_finished()`` once ``stop()`` ran, even when it was
-    built and stopped with no running loop (discord.py's own flag would stay False there and
-    arming would revive it), so a stopped panel is refused the same way.
-    Build a fresh view per client run: the arming task is cancelled when that run's loop
-    shuts down, which finishes the view, so reusing it later fails loudly the same way.
+    root). discord.py 2.7.1 gives a view its internal stop future only when it is built
+    under a running loop, and silently drops every tap routed to a view without one. The
+    panel is therefore never registered itself: ``setup_hook`` builds a fresh
+    ``PanelCloneView`` from it on the dispatching loop (``build_render_view()``), checks it
+    with the one bind check (``_bindable``) and registers that clone, whose gate and
+    backstop delegate to the panel. No background task is created.
 
     ``on_connection`` (optional) hears True on ready/resume and False on disconnect — wire a StatusReporter's ``mark_discord`` here.
     """
@@ -142,9 +142,6 @@ def build_client(
         except Exception:
             _log.debug("connection observer failed")
 
-    # Strong reference to the arming task (asyncio keeps only weak refs to tasks).
-    _armers: set[asyncio.Task[bool]] = set()
-
     @client.event
     async def setup_hook() -> None:
         # Runs ONCE per process pre-connect (NOT on_ready: on_ready re-fires on every gateway
@@ -152,25 +149,23 @@ def build_client(
         # call (no network/await) → safe before connect. The view is injected, so NO app
         # import is needed here (the deferred back-edge that used to live here is gone).
         #
-        # FR-070: arm the view on THIS (the dispatching) loop BEFORE add_view. A View built
-        # with no running loop (a sync composition root) has no internal stop future, and
-        # discord.py 2.7.1's View._dispatch_item then schedules nothing — every tap routed
-        # to it would be dropped silently. The public View.wait() creates the missing future
-        # on the running loop in its first step; sleep(0) lets that step run before we
-        # return, so no tap can arrive unarmed.
+        # FR-070 (D-2794): register a fresh clone built on THIS (the dispatching) loop, never
+        # the panel itself. A View built with no running loop (a sync composition root) has
+        # no internal stop future, and discord.py 2.7.1's View._dispatch_item then schedules
+        # nothing; the clone is built here, so it has one.
         #
-        # Review r1 A2: refuse a non-PanelKit view FIRST (the one door check, raised before
-        # arming and add_view). A plain View armed here would answer every user's taps on
-        # the pinned panel's custom ids after a restart — discord.py's default
-        # interaction_check is True. The TypeError propagates like summon_panel's refusal.
+        # Review r1 A2: refuse a wrong view FIRST (the one door check, raised before
+        # add_view). A plain View here would answer every user's taps on the pinned panel's
+        # custom ids after a restart — discord.py's default interaction_check is True. The
+        # clone is then checked by the one bind check, again as add_view's own argument.
         #
         # Review r2 item 4: under BotThread this raise only ends the thread, so the refusal
-        # (or add_view's ValueError for a finished view) is logged at CRITICAL first, with
+        # (TypeError, or the stopped panel's ValueError) is logged at CRITICAL first, with
         # its identity-free text, then re-raised.
         try:
             panel = _require_panelkit(view, "build_client: view must be")
-            await _arm_view_on_running_loop(panel, _armers)
-            client.add_view(panel)  # a finished view still raises ValueError here — loud
+            clone = _bindable(panel.build_render_view(), panel)
+            client.add_view(_bindable(clone, panel))
         except (TypeError, ValueError) as exc:
             _log.critical(
                 "persistent view refused at setup_hook",
@@ -183,7 +178,7 @@ def build_client(
         # (the class of bug that only surfaces against the real gateway, never a mocked add_view).
         _log.info(
             "persistent view registered",
-            custom_ids=[getattr(c, "custom_id", None) for c in panel.children],
+            custom_ids=[getattr(c, "custom_id", None) for c in clone.children],
         )
 
     @client.event
@@ -217,37 +212,6 @@ def build_client(
         await _dispatch_message(message)
 
     return client
-
-
-# Strong references to summon_panel's arming tasks (review r2 item 3); each task drops out of
-# the set when its view stops (or its loop shuts down).
-_SUMMON_ARMERS: set[asyncio.Task[bool]] = set()
-
-
-async def _arm_view_on_running_loop(
-    view: discord.ui.View, keep: set[asyncio.Task[bool]]
-) -> None:
-    """Ensure ``view`` can dispatch on the running loop (FR-070), using public API only.
-
-    ``View.wait()`` creates the view's stop future on the running loop when it is absent
-    (a view built off-loop) and otherwise just awaits the existing one. The task lives until
-    the view stops; ``keep`` holds the strong reference. If the view already owns a future
-    from ANOTHER loop, awaiting it fails at once ("attached to a different loop") — that
-    view is already dispatchable (``_dispatch_item`` only checks ``done()``), so the failure
-    is consumed and logged at debug rather than surfacing as an unretrieved-task error.
-    """
-    if view.is_finished():
-        return  # finished (is_finished()): add_view raises ValueError — loud, not here
-    task = asyncio.create_task(view.wait(), name=f"view-arm-{view.id}")
-    keep.add(task)
-    task.add_done_callback(keep.discard)
-
-    def _consume(t: asyncio.Task[bool]) -> None:
-        if not t.cancelled() and t.exception() is not None:
-            _log.debug("view arming wait ended", error=repr(t.exception()))
-
-    task.add_done_callback(_consume)
-    await asyncio.sleep(0)  # run wait()'s first step: the stop future now exists
 
 
 async def summon_panel(
@@ -301,23 +265,25 @@ async def summon_panel(
     ``PanelKit`` (the operator gate + error backstop; ``PanelFactory`` is typed so since
     v0.4.0). Any other result — a plain ``discord.ui.View`` (discord.py's default
     ``interaction_check`` lets every user in), a ``PanelCloneView``, a non-view, a PanelKit
-    whose gate methods are replaced, or one holding a ``DynamicItem`` — raises ``TypeError``
-    BEFORE any Discord I/O: no pin scan, no send, no pin, no delete, no operator callback.
+    of a class other than exactly ``PanelKit``, or one carrying an instance shadow of a class
+    method — raises ``TypeError``, and a stopped panel (``stop()`` ran) raises
+    ``ValueError``, BEFORE any Discord I/O: no pin scan, no send, no pin, no delete, no
+    operator callback.
     The ``TypeError`` propagates to the caller (it is not one of the swallowed
     ``discord.Forbidden`` cases): a wrong factory is a composition-root programming error and
     must fail loudly, never degrade into a silent no-op summon. The factory is called first,
     before the pin scan.
 
-    **Armed before posting (FR-070, review r2):** the factory's panel is armed on the running
-    loop (the helper ``setup_hook`` uses) before it is sent, so a PanelKit the factory built
-    off-loop still dispatches taps on the new message.
+    **A clone is posted (FR-070, D-2794):** the factory's panel is checked, then a fresh
+    ``PanelCloneView`` is built from it on the running loop and checked by the one bind
+    check (``_bindable``), all before the pin scan; that clone is what is posted, never the
+    panel itself, so a PanelKit the factory built off-loop still dispatches taps on the new
+    message, and no background task is created per summon.
     """
     panel = _require_panelkit(panel_factory(), "summon_panel: panel_factory must return")
-    # Review r2 item 3 (FR-070 at the summon door): arm the factory's panel on THIS (the
-    # bot's) loop with the same helper setup_hook uses, BEFORE it is posted. A PanelKit the
-    # factory built off-loop (or cached from a sync composition root) has no stop future, and
-    # discord.py 2.7.1 would bind it to the new message yet drop every tap silently.
-    await _arm_view_on_running_loop(panel, _SUMMON_ARMERS)
+    # FR-070 (D-2794): build and check the clone on THIS (the bot's) loop BEFORE the pin
+    # scan, so a refused bind does no Discord I/O; it is checked again as send's argument.
+    clone = _bindable(panel.build_render_view(), panel)
     try:
         # Scan owned panels FIRST. Async iterator — NOT ``await channel.pins()`` (deprecated
         # awaitable). Discord caps pins at 50, no pagination needed.
@@ -326,7 +292,7 @@ async def summon_panel(
         # Create-before-delete (no-orphan ordering): post the fresh panel as the NEWEST
         # channel message (bottom) and pin it FIRST, so there is never a zero-panel window
         # even if a later delete fails.
-        msg = await channel.send(embed=idle_embed, view=panel)
+        msg = await channel.send(embed=idle_embed, view=_bindable(clone, panel))
         try:
             await msg.pin()
         except discord.Forbidden:

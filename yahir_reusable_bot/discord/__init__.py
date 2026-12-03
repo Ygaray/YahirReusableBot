@@ -10,6 +10,8 @@ plumbing an app wires its own cosmetics + ``render`` into:
   ownership test + clone path; ``marker`` / ``render`` / ``contributors`` are injected.
 - :class:`PanelCloneView` — the message-bound render clone ``PanelKit.build_render_view``
   returns; its gate and error backstop delegate to the owning panel.
+  Both classes are final: defining a subclass raises ``TypeError`` (class statement, ``type()``,
+  a cooperative mixin), every check also requires the exact class, and the hub binds only clones.
 - :class:`BotThread` + :func:`build_client` — the gateway thread+own-loop + persistent-view
   registration + the create-before-delete summon orchestration.
 

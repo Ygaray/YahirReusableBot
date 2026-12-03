@@ -45,9 +45,11 @@ ungated after the first tap.
 from __future__ import annotations
 
 import asyncio
+import typing
+import weakref
 from collections import Counter
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Awaitable, Callable, Self
+from typing import TYPE_CHECKING, Any, Awaitable, Callable, NoReturn, Self, cast
 
 import discord
 import structlog
@@ -123,9 +125,9 @@ def _refuse_dynamic_items(items: list[discord.ui.Item]) -> None:
     GLOBAL pattern map, and a matching tap is run by ``schedule_dynamic_item_call`` on a fresh
     ``View.from_message`` view: only the item's own ``interaction_check`` runs, never the
     owning ``PanelKit.interaction_check`` / ``on_error``. A DynamicItem child would therefore
-    be usable by anyone who can see the panel. Every child path calls this (review r2): the
-    contributor build, ``PanelKit.add_item`` / ``PanelCloneView.add_item``, the registration
-    doors (``_require_panelkit``) and the registration point itself
+    be usable by anyone who can see the panel. Every child path calls this (review r2,
+    D-2794): the contributor build, ``PanelKit.add_item`` / ``PanelCloneView.add_item``, the
+    bind check of every hub bind (``_bindable``) and the registration point itself
     (``_start_listening_from_store``, the first call of ``ViewStore.add_view``). Raises
     ``TypeError``; the message names no id, user or marker.
     """
@@ -145,69 +147,114 @@ def _refuse_dynamic_items(items: list[discord.ui.Item]) -> None:
                 )
 
 
-# Review r2: the methods on discord.py 2.7.1's tap path that decide whether a tap reaches a
-# callback (``ViewStore.add_view`` -> ``_start_listening_from_store``; ``dispatch_view`` ->
-# ``_dispatch_item`` -> ``_scheduled_task`` -> ``interaction_check`` -> callback, errors ->
-# ``on_error``) plus the child door ``add_item``. A PanelKit / PanelCloneView subclass may
-# not replace any of them, on the class, on a base mixed in ahead of it, after definition
-# or on the instance: the gate is fixed, so every tap passes ``PanelKit.interaction_check``.
-_GATE_METHODS: tuple[str, ...] = (
-    "interaction_check",
-    "on_error",
-    "_scheduled_task",
-    "_dispatch_item",
-    "_start_listening_from_store",
-    "add_item",
-)
+_NOT_FOUND = object()
 
 
-def _replaced_gate_methods(target: object, originals: dict[str, object]) -> list[str]:
-    """The gate methods ``target`` (a class or an instance) does not take from ``originals``
-    (captured from PanelKit / PanelCloneView at import, so patching those classes counts)."""
-    cls = target if isinstance(target, type) else type(target)
-    own = {} if isinstance(target, type) else getattr(target, "__dict__", {})
-    return [
-        name
-        for name in _GATE_METHODS
-        if getattr(cls, name, None) is not originals.get(name) or name in own
-    ]
+def _class_value(obj: object, name: str) -> object:
+    """The value ``name`` resolves to in ``type(obj).__mro__`` (the first class whose ``vars``
+    holds it), or ``_NOT_FOUND``. Reads class dicts only, never the instance."""
+    for klass in type(obj).__mro__:
+        found = vars(klass).get(name, _NOT_FOUND)
+        if found is not _NOT_FOUND:
+            return found
+    return _NOT_FOUND
 
 
-def _refuse_gate_override(cls: type, originals: dict[str, object]) -> None:
-    replaced = _replaced_gate_methods(cls, originals)
-    if replaced:
+def _descriptor_names(obj: object) -> list[str]:
+    """The names in ``vars(obj)`` that resolve in ``type(obj).__mro__`` to a descriptor (a
+    value whose type has ``__get__``: a method, a property, a slot). Derived at call time from
+    the MRO, never a typed list (D-2794, E4): such an instance entry would shadow the class
+    attribute (a method) or sit unread under it (a data descriptor wins over ``vars``)."""
+    own: dict[str, object] = getattr(obj, "__dict__", {})
+    return [name for name in own if hasattr(type(_class_value(obj, name)), "__get__")]
+
+
+def _refuse_shadows(obj: object) -> None:
+    """Refuse an instance attribute that shadows a descriptor of the class (``TypeError``,
+    identity-free: only the class and attribute names). Reads ``vars`` and the MRO only, so
+    no method of ``obj`` runs before the refusal."""
+    names = _descriptor_names(obj)
+    if names:
         raise TypeError(
-            f"{cls.__name__} may not override {', '.join(replaced)}: the panel's operator "
-            "gate, error backstop and the dispatch path that runs them are fixed, so every "
-            "tap passes PanelKit.interaction_check. Subclass without replacing them."
+            f"{type(obj).__name__}: instance attribute {names[0]} shadows an attribute of the "
+            "class (a method or property); the panel's methods and owner are fixed. "
+            "Nothing was bound."
         )
 
 
+def _refuse_method_assignment(obj: object, name: str) -> None:
+    """The ``__setattr__`` rule of both classes: a name that resolves in the MRO to a
+    NON-data descriptor (a method) may not be assigned on the instance. A data descriptor
+    (``timeout``, ``owner`` / ``_owner``, the registration hook) is left to its own setter."""
+    kind = type(_class_value(obj, name))
+    if hasattr(kind, "__get__") and not hasattr(kind, "__set__"):
+        raise TypeError(
+            f"{type(obj).__name__}: instance attribute {name} replaces a method of the class; "
+            "the panel's methods are fixed. Nothing was bound."
+        )
+
+
+def _owner_is_fixed(*_args: object) -> NoReturn:
+    """The setter and deleter of ``PanelCloneView.owner`` / ``_owner``, and the refusal of a
+    second ``PanelCloneView.__init__`` (R2-01): a clone's owner is fixed at construction."""
+    raise TypeError(
+        "PanelCloneView: the owner is fixed at construction. Nothing was changed."
+    )
+
+
 def _assert_registrable(view: object) -> None:
-    """The registration-point check (review r2): run by ``_start_listening_from_store``, the
-    first call of discord.py 2.7.1 ``ViewStore.add_view`` — the one place every bind
+    """The registration-point check (review r2, D-2794): run by ``_start_listening_from_store``,
+    the first call of discord.py 2.7.1 ``ViewStore.add_view`` — the one place every bind
     converges (``Client.add_view``, ``send(view=)``, ``edit_message(view=)``,
-    ``edit_original_response(view=)``). Refuses a replaced gate (on the view, or on a
-    clone's owner) and any DynamicItem among the children, before anything is filed."""
-    if isinstance(view, PanelCloneView):
+    ``edit_original_response(view=)``). Refuses, before anything is filed: an object that is
+    not exactly a ``PanelKit`` or a ``PanelCloneView`` (both classes are final); a clone whose
+    owner is not exactly a ``PanelKit`` or carries an instance shadow; an instance shadow on
+    the view; any DynamicItem among the children; and, last, a view built off the event loop
+    (D-2827: discord.py gave it no stop future, so it would drop every tap)."""
+    if type(view) is PanelCloneView:
         owner = view._owner
-        if not isinstance(owner, PanelKit):
+        if type(owner) is not PanelKit:
             raise TypeError(
                 "PanelCloneView: its owner must be a PanelKit (the operator-gated panel "
                 f"view); got {type(owner).__name__}. Nothing was registered."
             )
-        replaced = _replaced_gate_methods(view, _CLONE_GATE) + _replaced_gate_methods(
-            owner, _PANELKIT_GATE
-        )
-    else:
-        replaced = _replaced_gate_methods(view, _PANELKIT_GATE)
-    if replaced:
+        _refuse_shadows(owner)  # owner@registration (R12b, MP20)
+    elif type(view) is not PanelKit:
         raise TypeError(
-            f"{type(view).__name__}: the panel's operator gate is replaced "
-            f"({', '.join(replaced)}). Nothing was registered."
+            f"{type(view).__name__}: only an exact PanelKit or PanelCloneView registers "
+            "(both classes are final). Nothing was registered."
         )
-    walk: Any = getattr(view, "walk_children")
-    _refuse_dynamic_items(list(walk()))
+    _refuse_shadows(view)
+    _refuse_dynamic_items(list(view.walk_children()))
+    if getattr(view, "_BaseView__stopped", None) is None:  # built off the event loop (D-2827)
+        raise ValueError(
+            "PanelKit: a panel built off the event loop cannot be bound (discord.py would drop every tap). "
+            "Re-render with self.view.owner.build_render_view(), or build the panel on the running loop. "
+            "Nothing was registered."
+        )
+
+
+def _hook_is_fixed(*_args: object) -> NoReturn:
+    """The setter and deleter of the registration hook (B2): it cannot be replaced or
+    removed on an instance."""
+    raise TypeError(
+        "PanelKit: the registration hook _start_listening_from_store is fixed. Nothing was changed."
+    )
+
+
+def _registration_hook(self: discord.ui.View) -> Callable[[Any], None]:
+    """The getter of ``_start_listening_from_store`` on both classes (B2). discord.py 2.7.1
+    reads the hook through the instance (``view._start_listening_from_store(store)``), and a
+    data descriptor wins over ``vars``, so an instance entry under this name changes no read
+    (and is itself refused by ``_assert_registrable``)."""
+
+    def start_listening(store: Any) -> None:
+        """discord.py 2.7.1 ``ViewStore.add_view`` calls this FIRST, for every registration
+        of this view; refusing here files nothing (no pattern, no dispatch entry)."""
+        _assert_registrable(self)  # the registration point (first call of add_view)
+        discord.ui.View._start_listening_from_store(self, store)
+
+    return start_listening
 
 
 class CmdButton(discord.ui.Button):
@@ -243,6 +290,7 @@ class CmdButton(discord.ui.Button):
         await self._panel.on_command(interaction, self._name)
 
 
+@typing.final
 class PanelCloneView(discord.ui.View):
     """The render-clone view — gated by, and backstopped by, its owning :class:`PanelKit`.
 
@@ -257,16 +305,37 @@ class PanelCloneView(discord.ui.View):
 
     ``timeout=None`` (persistence discipline). Build it through
     :meth:`PanelKit.build_render_view`, never by hand.
+
+    Final (D-2794): defining a subclass raises ``TypeError``, and every check requires the
+    exact class. The owner is fixed at construction (R2-01): it lives in the module-private
+    ``_CLONE_OWNERS`` (written only by ``__init__``), read through ONE read-only property
+    (``owner``, aliased ``_owner``) whose setter and deleter raise ``TypeError``.
     """
 
     def __init__(self, owner: "PanelKit") -> None:
+        if self in _CLONE_OWNERS:
+            _owner_is_fixed()
+        if type(self) is not PanelCloneView or type(owner) is not PanelKit:
+            raise TypeError(
+                "PanelCloneView: its owner must be a PanelKit (the operator-gated panel "
+                f"view), and the clone exactly a PanelCloneView; got {type(owner).__name__}. "
+                "Nothing was built."
+            )
         super().__init__(timeout=None)
-        self._owner = owner
+        _CLONE_OWNERS[self] = owner
 
-    def __init_subclass__(cls) -> None:
-        # Review r2: a subclass may not replace the delegating gate / backstop / dispatch path.
-        _refuse_gate_override(cls, _CLONE_GATE)
-        super().__init_subclass__()
+    def __init_subclass__(cls, **_kwargs: Any) -> None:
+        """PanelCloneView is final (D-2794): defining a subclass raises TypeError."""
+        raise TypeError(
+            "PanelCloneView is final: build it with PanelKit.build_render_view(), never by subclassing."
+        )
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        """An instance attribute may not replace a method of the class (D-2794, E4); a data
+        descriptor (``timeout``, ``owner`` / ``_owner``, the registration hook) is passed to
+        its own setter."""
+        _refuse_method_assignment(self, name)
+        super().__setattr__(name, value)
 
     def add_item(self, item: discord.ui.Item[Any]) -> Self:
         """Refuse a ``DynamicItem`` before it joins the clone (review r2 1b): a callback that
@@ -274,16 +343,18 @@ class PanelCloneView(discord.ui.View):
         _refuse_dynamic_items([item])
         return super().add_item(item)
 
-    def _start_listening_from_store(self, store: Any) -> None:
-        _assert_registrable(self)  # the registration point (first call of add_view)
-        super()._start_listening_from_store(store)
+    _start_listening_from_store = property(_registration_hook, _hook_is_fixed, _hook_is_fixed)  # pyright: ignore[reportAssignmentType]  # clone (B2)
 
     @property
     def owner(self) -> "PanelKit":
         """The owning panel — a callback re-renders via
         ``self.view.owner.build_render_view()`` (never a hand-built View). The same recipe
-        works when ``self.view`` is the canonical panel: ``PanelKit.owner`` is the panel."""
-        return self._owner
+        works when ``self.view`` is the canonical panel: ``PanelKit.owner`` is the panel.
+        Read-only: setting or deleting it raises ``TypeError`` (R2-01)."""
+        return cast("PanelKit", _CLONE_OWNERS.get(self))
+
+    owner = owner.setter(_owner_is_fixed).deleter(_owner_is_fixed)
+    _owner = owner
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         return await self._owner.interaction_check(interaction)
@@ -297,6 +368,7 @@ class PanelCloneView(discord.ui.View):
         await self._owner.on_error(interaction, error, item)
 
 
+@typing.final
 class PanelKit(discord.ui.View):
     """The persistent operator-panel root (``timeout=None``, static-id children).
 
@@ -307,6 +379,9 @@ class PanelKit(discord.ui.View):
     a load-bearing contract (the byte-frozen ``custom_id`` golden pins it): contributors
     and command buttons each declare their row, and the children are added contributors-then-
     command-buttons but sorted by row so the rendered order is row-stable.
+
+    Final (D-2794): compose it through the injected contributors, ``dispatch`` and ``render``;
+    defining a subclass raises ``TypeError`` and every check requires the exact class.
     """
 
     def __init__(
@@ -377,30 +452,34 @@ class PanelKit(discord.ui.View):
 
         discord.py 2.7.1 ``View.stop()`` can only resolve the internal stop future when one
         exists; a panel built AND stopped with no running loop has none, so the base
-        ``is_finished()`` would stay ``False`` and ``build_client``'s arming would revive a
-        stopped panel. Recording the stop makes it final: ``setup_hook`` skips arming and
-        discord.py's ``add_view`` raises ``ValueError('View is already finished.')``.
+        ``is_finished()`` would stay ``False``. Recording the stop makes it final: the gate
+        (``interaction_check``) rejects every tap on every bound clone, and both doors
+        (``setup_hook``, ``summon_panel``) refuse the panel with ``ValueError`` (F3).
         """
         return getattr(self, "_stop_requested", False) or super().is_finished()
 
-    # -- the gate is fixed; every child and every registration is checked (review r2) -- #
+    # -- final; every child and every registration is checked (review r2, D-2794) -- #
 
-    def __init_subclass__(cls) -> None:
-        """A subclass may not replace a gate method (``_GATE_METHODS``): it is refused with
-        ``TypeError`` at class definition. A subclass that keeps them is allowed."""
-        _refuse_gate_override(cls, _PANELKIT_GATE)
-        super().__init_subclass__()
+    def __init_subclass__(cls, **_kwargs: Any) -> None:
+        """PanelKit is final (D-2794): defining a subclass raises TypeError (class statement, type(), a cooperative mixin); every check also requires the exact class."""
+        raise TypeError(
+            "PanelKit is final: compose the panel through its contributors, dispatch and render, "
+            "not by subclassing."
+        )
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        """An instance attribute may not replace a method of the class (D-2794, E4); a data
+        descriptor (``timeout``, ``owner``, the registration hook) is passed to its own
+        setter."""
+        _refuse_method_assignment(self, name)
+        super().__setattr__(name, value)
 
     def add_item(self, item: discord.ui.Item[Any]) -> Self:
         """Refuse a ``DynamicItem`` (or a container holding one) before it joins the panel."""
         _refuse_dynamic_items([item])
         return super().add_item(item)
 
-    def _start_listening_from_store(self, store: Any) -> None:
-        """discord.py 2.7.1 ``ViewStore.add_view`` calls this FIRST, for every registration
-        of this view; refusing here files nothing (no pattern, no dispatch entry)."""
-        _assert_registrable(self)
-        super()._start_listening_from_store(store)
+    _start_listening_from_store = property(_registration_hook, _hook_is_fixed, _hook_is_fixed)  # pyright: ignore[reportAssignmentType]  # panel (B2)
 
     @property
     def owner(self) -> "PanelKit":
@@ -534,7 +613,16 @@ class PanelKit(discord.ui.View):
         None``) check, so it catches both ``None`` and ``MISSING`` alike. No ephemeral ack
         is sent (there is no user to ack); the reject log matches every other reject
         path's audit-log contract.
+
+        F3 (D-2794): a stopped panel (``is_finished()``) rejects first, on every clone it
+        owns, with the ``panel reject (stopped)`` log and no ephemeral.
         """
+        if self.is_finished():
+            _log.info(
+                "panel reject (stopped)",
+                custom_id=(interaction.data or {}).get("custom_id"),
+            )
+            return False
         if not interaction.user:
             _log.info(
                 "panel reject (no user)",
@@ -585,7 +673,7 @@ class PanelKit(discord.ui.View):
             # component (double-tap guard) on the always-visible full panel.
             await interaction.response.edit_message(
                 content=_FETCHING_CUE,
-                view=self.build_render_view(disabled=True),
+                view=_bindable(self.build_render_view(disabled=True), self),  # S1 (cue)
             )
             outcome = await self._dispatch(name, self._selection)
             if outcome.error_message is not None:
@@ -593,7 +681,7 @@ class PanelKit(discord.ui.View):
                 await interaction.edit_original_response(
                     content=outcome.error_message,
                     embed=None,
-                    view=self.build_render_view(),
+                    view=_bindable(self.build_render_view(), self),  # S2 (error_message)
                 )
                 return
             # ② result lands via the FOLLOWUP path — the injected render builds the embed
@@ -603,7 +691,7 @@ class PanelKit(discord.ui.View):
             await interaction.edit_original_response(
                 content=None,
                 embed=self._render(outcome.reply, outcome.render_arg),
-                view=self.build_render_view(),
+                view=_bindable(self.build_render_view(), self),  # S3 (success)
             )
         except Exception:  # noqa: BLE001 — non-propagating (failure isolation)
             _log.exception(
@@ -706,7 +794,7 @@ class PanelKit(discord.ui.View):
                 await interaction.edit_original_response(
                     content=_ERROR_REPLY,
                     embed=None,
-                    view=self.build_render_view(),
+                    view=_bindable(self.build_render_view(), self),  # S4 (_safe_error_edit)
                 )
             except Exception:  # noqa: BLE001
                 if not interaction.response.is_done():
@@ -717,6 +805,31 @@ class PanelKit(discord.ui.View):
                     _log.exception("panel error reply failed")
         except Exception:  # noqa: BLE001 — best-effort error reply; never re-raise
             _log.exception("panel error reply failed")
+
+
+# The clone owners (R2-01): written only by ``PanelCloneView.__init__``, read only through the
+# clone's read-only ``owner`` / ``_owner`` property. Weak keys: a filed clone is held by its
+# items' ``_view``, so its entry outlives every dispatch.
+_CLONE_OWNERS: weakref.WeakKeyDictionary[PanelCloneView, PanelKit] = weakref.WeakKeyDictionary()
+
+
+def _bindable(view: object, owner: object) -> PanelCloneView:
+    """THE one bind check (D-2794 item 2): every hub bind passes its view through this,
+    immediately before the Discord call (``edit_message`` / ``edit_original_response`` /
+    ``send`` / ``client.add_view``). The view must be exactly a ``PanelCloneView`` owned by
+    ``owner``, which must be exactly a ``PanelKit``; neither may carry an instance shadow of a
+    class descriptor, and no child may be a ``DynamicItem``. Raises ``TypeError``
+    (identity-free) before any Discord call; returns ``view`` unchanged."""
+    if type(owner) is PanelKit:
+        _refuse_shadows(owner)
+    if not (type(view) is PanelCloneView and view._owner is owner and type(owner) is PanelKit):
+        raise TypeError(
+            "PanelKit: a panel bind takes only a PanelCloneView built by this panel's "
+            f"build_render_view(); got {type(view).__name__}. Nothing was bound."
+        )
+    _refuse_shadows(view)
+    _refuse_dynamic_items(list(view.walk_children()))
+    return view
 
 
 def is_owned_panel(
@@ -743,41 +856,31 @@ def is_owned_panel(
 
 
 def _require_panelkit(view: object, door: str) -> PanelKit:
-    """The ONE registration-door enforcement point for the operator gate (review r1 A, r2).
+    """The ONE registration-door check for the panel (review r1 A, r2, D-2794).
 
-    Every hub door that binds a caller-supplied view to Discord calls this first:
-    ``summon_panel`` (the ``panel_factory()`` result it posts) and ``build_client``'s
-    ``setup_hook`` (the view it ``add_view``s). It validates the WHOLE view:
+    Both hub doors call this first on the caller-supplied panel: ``summon_panel`` (the
+    ``panel_factory()`` result) and ``build_client``'s ``setup_hook`` (the injected ``view``).
+    It validates the panel itself; the view each door binds is a fresh clone built from it
+    on the running loop and checked by ``_bindable``:
 
-    - it is a ``PanelKit`` (a plain View carries discord.py's allow-all ``interaction_check``);
-    - its gate is PanelKit's own: no ``_GATE_METHODS`` entry is replaced on its class, on a
-      base mixed in ahead of PanelKit, after definition, or on the instance (a subclass that
-      keeps them is allowed);
-    - no child, at any depth (``walk_children``), is a ``discord.ui.DynamicItem``.
+    - it is exactly a ``PanelKit`` (``type(view) is PanelKit``: a plain View carries
+      discord.py's allow-all ``interaction_check``, and both classes are final);
+    - no instance attribute shadows a class descriptor (checked before any method runs);
+    - it is not finished (``stop()`` ran): a stopped panel raises ``ValueError`` (F3).
 
-    Raises ``TypeError`` (identity-free: only the door, the type and the method names). At
-    ``summon_panel`` that is before any Discord I/O; at ``setup_hook`` it is before arming,
-    ``add_view`` and the gateway connect (the login HTTP call has already run there).
-    ``_start_listening_from_store`` repeats the gate and DynamicItem checks at the
-    registration point itself, for binds no door sees (a clone in a callback).
-    Returns the checked view, typed ``PanelKit``.
+    Identity-free (only the door and the type). At ``summon_panel`` that is before any
+    Discord I/O; at ``setup_hook`` it is before ``add_view`` and the gateway connect (the
+    login HTTP call has already run there). Returns the checked panel, typed ``PanelKit``.
     """
-    if not isinstance(view, PanelKit):
+    if type(view) is not PanelKit:
         raise TypeError(
             f"{door} a PanelKit (the operator-gated panel view); got "
             f"{type(view).__name__}. Nothing was registered or posted."
         )
-    replaced = _replaced_gate_methods(view, _PANELKIT_GATE)
-    if replaced:
-        raise TypeError(
-            f"{door} a PanelKit with its own operator gate; got {type(view).__name__} with "
-            f"{', '.join(replaced)} replaced. Nothing was registered or posted."
+    _refuse_shadows(view)
+    if view.is_finished():
+        raise ValueError(
+            f"{door} a PanelKit that is not finished (stop() ran); got a finished PanelKit. "
+            "Nothing was registered or posted."
         )
-    _refuse_dynamic_items(list(view.walk_children()))
     return view
-
-
-# The gate methods as defined at import (review r2): every check compares against these, so
-# patching PanelKit / PanelCloneView themselves after import is detected too.
-_PANELKIT_GATE: dict[str, object] = {n: getattr(PanelKit, n) for n in _GATE_METHODS}
-_CLONE_GATE: dict[str, object] = {n: getattr(PanelCloneView, n) for n in _GATE_METHODS}
