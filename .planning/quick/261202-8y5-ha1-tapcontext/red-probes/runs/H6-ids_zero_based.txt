@@ -25,6 +25,6 @@ E         Use -v to get more diff
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:975: AssertionError
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h6_custom_ids_and_five_per_row[ids_zero_based]
-1 failed, 440 deselected in 0.33s
+1 failed, 441 deselected in 0.19s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

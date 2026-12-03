@@ -1296,8 +1296,9 @@ def test_g3_non_operator_tap_is_stopped_by_the_kits_gate_before_on_tap() -> None
     assert bot.response.calls == []
 
 
-def test_g4_two_taps_get_their_own_clone_and_message() -> None:
-    sk = use("contract")
+@pytest.mark.parametrize("variant", ["contract", "one_token"])  # r13 (check R2C1-01): red-first per-tap isolation
+def test_g4_two_taps_get_their_own_clone_and_message(variant: str) -> None:
+    sk = use(variant)
     gate = asyncio.Event
     seen: list[tuple[int, int]] = []
 
@@ -1323,6 +1324,8 @@ def test_g4_two_taps_get_their_own_clone_and_message() -> None:
         return a, b, store
 
     a, b, store = asyncio.run(main())
+    got = (len(a.response.calls), len(b.response.calls))  # before any indexing: a missing ack is an assertion red
+    assert got == (1, 1), f"G4: two open taps did not each get one ack: response calls per tap={got}"
     va, vb = a.response.calls[0][1]["view"], b.response.calls[0][1]["view"]
     assert sorted(seen) == [(998, 2), (999, 1)]
     assert va is not vb and store._synced_message_views[999] is va and store._synced_message_views[998] is vb

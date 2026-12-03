@@ -4,8 +4,8 @@ $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-t
 _______ test_j11_fresh_reads_on_the_bot_loop[block_on_loop-loop-thread] ________
 
 variant = 'block_on_loop', param = 'loop-thread'
-bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7fc96f08a490>, <test_ha2_probe.LoopThread object at 0x7fc9701b0e10>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc96f207a80>
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f8519c8e490>, <test_ha2_probe.LoopThread object at 0x7f851add4e10>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f8519db7bb0>
 
     @pytest.mark.parametrize("param", ["worker-thread", "loop-thread"])
     @pytest.mark.parametrize("variant", ["contract", "caller_thread", "block_on_loop"])
@@ -54,9 +54,9 @@ E             Use -v to get more diff)
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:375: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:35 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 19:45:53 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j11_fresh_reads_on_the_bot_loop[block_on_loop-loop-thread]
-1 failed, 1 passed, 69 deselected in 0.74s
+1 failed, 1 passed, 75 deselected in 0.69s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

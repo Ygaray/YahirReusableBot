@@ -73,12 +73,12 @@ variant = 'keep_state', case = 'kept'
 E       AssertionError: H9: a TapContext used after on_tap returned still edited the message (case kept)
 E       assert [('edit_messa...children=2>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'late', 'embed': <discord.embeds.Embed object at 0x7fdea03341f0>, 'view': <PanelCloneView timeout=None children=2>})
+E         Left contains one more item: ('edit_message', {'content': 'late', 'embed': <discord.embeds.Embed object at 0x7f2eca0c8310>, 'view': <PanelCloneView timeout=None children=2>})
 E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1133: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:30 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:30 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -168,7 +168,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1142: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:30 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:30 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _ test_h9_tap_context_after_the_callback_is_closed[keep_state-token-rewritten-restored] _
 
 variant = 'keep_state', case = 'token-rewritten-restored'
@@ -241,12 +241,12 @@ variant = 'keep_state', case = 'token-rewritten-restored'
 E       AssertionError: H9: a TapContext used after on_tap returned still edited the message (case token-rewritten-restored)
 E       assert [('edit_messa...children=2>})] == []
 E         
-E         Left contains one more item: ('edit_message', {'content': 'late', 'embed': <discord.embeds.Embed object at 0x7fdea03577f0>, 'view': <PanelCloneView timeout=None children=2>})
+E         Left contains one more item: ('edit_message', {'content': 'late', 'embed': <discord.embeds.Embed object at 0x7f2ec9e439a0>, 'view': <PanelCloneView timeout=None children=2>})
 E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1133: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:30 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:30 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __ test_h9_tap_context_after_the_callback_is_closed[keep_state-token-deleted] __
 
 variant = 'keep_state', case = 'token-deleted'
@@ -333,12 +333,12 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:1142: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:30 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:30 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[keep_state-kept]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[keep_state-token-rewritten-unhashable]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[keep_state-token-rewritten-restored]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h9_tap_context_after_the_callback_is_closed[keep_state-token-deleted]
-4 failed, 437 deselected in 0.34s
+4 failed, 438 deselected in 0.27s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

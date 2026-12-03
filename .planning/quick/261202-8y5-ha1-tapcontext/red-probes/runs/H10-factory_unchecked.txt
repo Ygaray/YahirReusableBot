@@ -191,6 +191,6 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-custom-id-over-100]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-labels-not-callable]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h10_slot_contributor_refuses_bad_arguments[factory_unchecked-on-tap-sync]
-9 failed, 432 deselected in 0.57s
+9 failed, 433 deselected in 0.33s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

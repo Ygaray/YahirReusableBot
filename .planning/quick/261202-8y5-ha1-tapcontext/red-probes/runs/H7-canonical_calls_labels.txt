@@ -46,12 +46,12 @@ E        +  where 0 = len([])
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:991: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:28 [info     ] persistent view registered     custom_ids=[]
+2026-12-03 19:45:28 [info     ] persistent view registered     custom_ids=[]
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_h7_canonical_mode_builds_all_slots_without_labels[canonical_calls_labels]
-1 failed, 440 deselected in 0.25s
+1 failed, 441 deselected in 0.27s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

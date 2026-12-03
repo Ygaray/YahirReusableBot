@@ -21,7 +21,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -45,7 +45,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ________________ test_r5_traceback_frames[reach_frame-ack-http] ________________
 
 variant = 'reach_frame', case = 'ack-http'
@@ -66,7 +66,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ________ test_r5_traceback_frames[reach_frame-finish_after_ack-deleted] ________
 
 variant = 'reach_frame', case = 'finish_after_ack-deleted'
@@ -87,7 +87,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _________ test_r5_traceback_frames[reach_frame-finish_after_ack-http] __________
 
 variant = 'reach_frame', case = 'finish_after_ack-http'
@@ -108,7 +108,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r5_traceback_frames[reach_frame-finish_first-deleted] __________
 
 variant = 'reach_frame', case = 'finish_first-deleted'
@@ -129,7 +129,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ___________ test_r5_traceback_frames[reach_frame-finish_first-http] ____________
 
 variant = 'reach_frame', case = 'finish_first-http'
@@ -150,7 +150,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r5_traceback_frames[reach_frame-finish_view-refused] ___________
 
 variant = 'reach_frame', case = 'finish_view-refused'
@@ -171,7 +171,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ___________ test_r5_traceback_frames[reach_frame-reply_before-http] ____________
 
 variant = 'reach_frame', case = 'reply_before-http'
@@ -192,7 +192,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ____________ test_r5_traceback_frames[reach_frame-reply_after-http] ____________
 
 variant = 'reach_frame', case = 'reply_after-http'
@@ -213,7 +213,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _______ test_r5_traceback_frames[reach_frame-finish_after_reply-refused] _______
 
 variant = 'reach_frame', case = 'finish_after_reply-refused'
@@ -234,7 +234,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ____________ test_r5_traceback_frames[reach_frame-ack-bindrefused] _____________
 
 variant = 'reach_frame', case = 'ack-bindrefused'
@@ -255,7 +255,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ______ test_r5_traceback_frames[reach_frame-finish_after_ack-bindrefused] ______
 
 variant = 'reach_frame', case = 'finish_after_ack-bindrefused'
@@ -276,7 +276,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 ________ test_r5_traceback_frames[reach_frame-finish_first-bindrefused] ________
 
 variant = 'reach_frame', case = 'finish_first-bindrefused'
@@ -297,7 +297,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r5_traceback_frames[reach_frame-reply_before-deleted] __________
 
 variant = 'reach_frame', case = 'reply_before-deleted'
@@ -318,7 +318,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r5_traceback_frames[reach_frame-reply_after-deleted] ___________
 
 variant = 'reach_frame', case = 'reply_after-deleted'
@@ -339,7 +339,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r5_traceback_frames[reach_frame-ack_disabled-refused] __________
 
 variant = 'reach_frame', case = 'ack_disabled-refused'
@@ -360,7 +360,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __________ test_r5_traceback_frames[reach_frame-ack_embedkey-refused] __________
 
 variant = 'reach_frame', case = 'ack_embedkey-refused'
@@ -381,7 +381,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _________ test_r5_traceback_frames[reach_frame-ack_embedvalue-refused] _________
 
 variant = 'reach_frame', case = 'ack_embedvalue-refused'
@@ -402,7 +402,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 _________ test_r5_traceback_frames[reach_frame-ack_embeddepth-refused] _________
 
 variant = 'reach_frame', case = 'ack_embeddepth-refused'
@@ -423,7 +423,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:271: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:59 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:17 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack-responded]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack-deleted]
@@ -445,6 +445,6 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack_embedkey-refused]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack_embedvalue-refused]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r5_traceback_frames[reach_frame-ack_embeddepth-refused]
-20 failed, 421 deselected in 0.60s
+20 failed, 422 deselected in 0.51s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

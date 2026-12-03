@@ -125,7 +125,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:686: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 19:45:37 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
@@ -253,7 +253,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:686: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 19:45:37 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 _________ test_r10_kit_inputs_on_the_tap_render[no_detach-labels-map] __________
 
 variant = 'no_detach', param = 'labels-map'
@@ -378,7 +378,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:686: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 19:45:37 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 __________ test_r10_kit_inputs_on_the_tap_render[no_detach-emoji-map] __________
 
 variant = 'no_detach', param = 'emoji-map'
@@ -503,7 +503,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:686: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 19:45:37 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 __________ test_r10_kit_inputs_on_the_tap_render[no_detach-rows-map] ___________
 
 variant = 'no_detach', param = 'rows-map'
@@ -628,7 +628,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:686: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 19:45:37 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 _________ test_r10_kit_inputs_on_the_tap_render[no_detach-contributor] _________
 
 variant = 'no_detach', param = 'contributor'
@@ -753,7 +753,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:686: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 19:45:38 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 _____ test_r10_kit_inputs_on_the_tap_render[no_detach-int-arg-over-limit] ______
 
 variant = 'no_detach', param = 'int-arg-over-limit'
@@ -878,7 +878,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:686: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 19:45:38 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 ____ test_r10_kit_inputs_on_the_tap_render[no_detach-globals-check-raises] _____
 
 variant = 'no_detach', param = 'globals-check-raises'
@@ -1003,7 +1003,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:686: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 19:45:38 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 ____ test_r10_kit_inputs_on_the_tap_render[no_detach-globals-check-records] ____
 
 variant = 'no_detach', param = 'globals-check-records'
@@ -1128,7 +1128,7 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:686: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:52 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 19:45:38 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-registry]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-command-names]
@@ -1139,6 +1139,6 @@ FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::t
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-int-arg-over-limit]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-globals-check-raises]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[no_detach-globals-check-records]
-9 failed, 1 passed, 431 deselected in 0.47s
+9 failed, 1 passed, 432 deselected in 0.38s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

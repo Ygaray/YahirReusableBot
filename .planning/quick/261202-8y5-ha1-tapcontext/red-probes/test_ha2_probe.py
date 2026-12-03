@@ -412,8 +412,19 @@ class _NamedView(discord.ui.View):
     """(r12) A plain view whose class name is a str subclass (filed for message 4242 by the ``str-names`` case)."""
 
 
+class _RecDynA(discord.ui.DynamicItem[discord.ui.Button], template=r"rda:(?P<n>\d+)"):  # type: ignore[call-arg]
+    """(r13, check R2C1-06) A dynamic item class whose name is a str subclass (``str-sorted``: two such, so ``sorted``
+    compares them)."""
+
+
+class _RecDynB(discord.ui.DynamicItem[discord.ui.Button], template=r"rdb:(?P<n>\d+)"):  # type: ignore[call-arg]
+    """(r13) The second one."""
+
+
 _NamedErr.__name__ = _RecName("NamedErr")
 _NamedView.__name__ = _RecName("NamedView")
+_RecDynA.__name__ = _RecName("RecDynA")
+_RecDynB.__name__ = _RecName("RecDynB")
 
 
 async def _file_named_view(client: Any) -> None:
@@ -426,12 +437,14 @@ def _no_name_method_ran(param: str) -> None:
     assert not NAME_RAN, f"J12: building the proof's text ran a method of a class name ({param}): {NAME_RAN}"
 
 
-@pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names"])
+@pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
 @pytest.mark.parametrize("variant", ["contract", "empty_on_timeout", "empty_on_stopped", "raise_through", "no_proof_guard",
                                      "name_uncopied"])
 def test_j12_fresh_fails_closed(variant: str, param: str, bot: Any, monkeypatch: Any) -> None:
     """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
-    ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs."""
+    ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs.
+    (r13) ``str-sorted``: two dynamic item classes named by ``_RecName`` and no named view, so ``sorted`` compares
+    str-subclass names; the one entry lists both and no method of a name runs."""
     sk, bt, lt, _k = bot
     use(variant)
     NAME_RAN.clear()
@@ -439,7 +452,7 @@ def test_j12_fresh_fails_closed(variant: str, param: str, bot: Any, monkeypatch:
     want = {"timeout": "proof unavailable: timeout", "stopped": "proof unavailable: bot loop not running",
             "raises": "proof unavailable: raised RuntimeError", "body-raises": "proof unavailable: raised RuntimeError",
             "str-names": "view store: a NamedView for message 4242 is not the kit build_client was given or one of its "
-                         "clones"}[param]
+                         "clones", "str-sorted": "dynamic items: 2 registered (RecDynA, RecDynB)"}[param]
 
     def boom(_c: Any) -> list[str]:
         raise RuntimeError("synthetic")
@@ -452,6 +465,8 @@ def test_j12_fresh_fails_closed(variant: str, param: str, bot: Any, monkeypatch:
         monkeypatch.setattr(sk, "registration_proof", boom)
     elif param == "str-names":
         lt.run(_file_named_view(bt._client))
+    elif param == "str-sorted":
+        bt._client.add_dynamic_items(_RecDynB, _RecDynA)
     else:
         monkeypatch.setattr(sk, "_prove", boom)
     try:

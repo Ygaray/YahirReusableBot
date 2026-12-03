@@ -16,12 +16,12 @@ E       assert 'event attribute on_disconnect: installed by build_client, now mi
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:247: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:48 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 19:45:49 [info     ] persistent view registered     custom_ids=['gx:go']
 ------------------------------ Captured log call -------------------------------
 WARNING  discord.client:client.py:341 PyNaCl is not installed, voice will NOT be supported
 WARNING  discord.client:client.py:345 davey is not installed, voice will NOT be supported
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j6_missing_hub_on_attribute[subset]
-1 failed, 70 deselected in 0.25s
+1 failed, 76 deselected in 0.22s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

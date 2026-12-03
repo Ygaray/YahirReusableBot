@@ -123,9 +123,9 @@ E         Use -v to get more diff
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:684: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:53 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
+2026-12-03 19:45:39 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9', 'gx:cmd:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r10_kit_inputs_on_the_tap_render[describe_unguarded-int-arg-over-limit]
-1 failed, 9 passed, 431 deselected in 0.22s
+1 failed, 9 passed, 432 deselected in 0.20s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

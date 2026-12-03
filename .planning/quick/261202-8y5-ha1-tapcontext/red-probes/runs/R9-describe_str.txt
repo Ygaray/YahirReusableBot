@@ -144,7 +144,7 @@ E            +  where <class 'ValueError'> = type(ValueError("synthetic: the app
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:531: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:08:06 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 __ test_r9_app_object_methods_on_the_tap_path[describe_str-name-str-subclass] __
 
 variant = 'describe_str', param = 'name-str-subclass'
@@ -266,10 +266,10 @@ E             Use -v to get more diff)
 
 .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py:507: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:08:06 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
+2026-12-03 19:45:34 [info     ] persistent view registered     custom_ids=['gx:s:1', 'gx:s:2', 'gx:s:3', 'gx:s:4', 'gx:s:5', 'gx:s:6', 'gx:s:7', 'gx:s:8', 'gx:s:9']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[describe_str-exception-str-raises]
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha1_probe.py::test_r9_app_object_methods_on_the_tap_path[describe_str-name-str-subclass]
-2 failed, 5 passed, 434 deselected in 0.27s
+2 failed, 5 passed, 435 deselected in 0.32s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

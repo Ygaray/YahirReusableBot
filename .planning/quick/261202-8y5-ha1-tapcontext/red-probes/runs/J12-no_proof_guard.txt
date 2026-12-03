@@ -1,18 +1,20 @@
 $ uv run --frozen pytest -q -p no:cacheprovider .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py -k "test_j12_fresh_fails_closed and no_proof_guard"
-...F.                                                                    [100%]
+...F..                                                                   [100%]
 =================================== FAILURES ===================================
 ___________ test_j12_fresh_fails_closed[no_proof_guard-body-raises] ____________
 
 variant = 'no_proof_guard', param = 'body-raises'
-bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7f7d3d815220>, <test_ha2_probe.LoopThread object at 0x7f7d3d814640>, <PanelKit timeout=None children=1>)
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7d3d7a19d0>
+bot = (<module 'proof_sketch' from '/home/user/YahirReusableBot-cloud/.planning/quick/261202-8y5-ha1-tapcontext/red-probes/p...ad object at 0x7fa566001350>, <test_ha2_probe.LoopThread object at 0x7fa566000770>, <PanelKit timeout=None children=1>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa565fa5ae0>
 
-    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names"])
+    @pytest.mark.parametrize("param", ["timeout", "stopped", "raises", "body-raises", "str-names", "str-sorted"])
     @pytest.mark.parametrize("variant", ["contract", "empty_on_timeout", "empty_on_stopped", "raise_through", "no_proof_guard",
                                          "name_uncopied"])
     def test_j12_fresh_fails_closed(variant: str, param: str, bot: Any, monkeypatch: Any) -> None:
         """(r12, review r2 F5) ``str-names``: the filed view's class name and the name of the exception class its
-        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs."""
+        ``__format__`` raises are both str subclasses; the one entry names the view and no method of either name runs.
+        (r13) ``str-sorted``: two dynamic item classes named by ``_RecName`` and no named view, so ``sorted`` compares
+        str-subclass names; the one entry lists both and no method of a name runs."""
         sk, bt, lt, _k = bot
         use(variant)
         NAME_RAN.clear()
@@ -20,7 +22,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7d3d7a19d0>
         want = {"timeout": "proof unavailable: timeout", "stopped": "proof unavailable: bot loop not running",
                 "raises": "proof unavailable: raised RuntimeError", "body-raises": "proof unavailable: raised RuntimeError",
                 "str-names": "view store: a NamedView for message 4242 is not the kit build_client was given or one of its "
-                             "clones"}[param]
+                             "clones", "str-sorted": "dynamic items: 2 registered (RecDynA, RecDynB)"}[param]
     
         def boom(_c: Any) -> list[str]:
             raise RuntimeError("synthetic")
@@ -33,6 +35,8 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7d3d7a19d0>
             monkeypatch.setattr(sk, "registration_proof", boom)
         elif param == "str-names":
             lt.run(_file_named_view(bt._client))
+        elif param == "str-sorted":
+            bt._client.add_dynamic_items(_RecDynB, _RecDynA)
         else:
             monkeypatch.setattr(sk, "_prove", boom)
         try:
@@ -45,11 +49,11 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7d3d7a19d0>
 >               raise AssertionError(f"J12: the proof raised to the caller ({param}): {type(exc).__name__}") from None
 E               AssertionError: J12: the proof raised to the caller (body-raises): RuntimeError
 
-.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:464: AssertionError
+.planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py:479: AssertionError
 ----------------------------- Captured stdout call -----------------------------
-2026-12-03 19:07:41 [info     ] persistent view registered     custom_ids=['gx:go']
+2026-12-03 19:45:59 [info     ] persistent view registered     custom_ids=['gx:go']
 =========================== short test summary info ============================
 FAILED .planning/quick/261202-8y5-ha1-tapcontext/red-probes/test_ha2_probe.py::test_j12_fresh_fails_closed[no_proof_guard-body-raises]
-1 failed, 4 passed, 66 deselected in 0.91s
+1 failed, 5 passed, 71 deselected in 0.92s
 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
 exit: 1

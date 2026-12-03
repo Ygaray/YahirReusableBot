@@ -61,6 +61,8 @@ every other name changes ONE thing, so that a row turns red for its own reason:
                       ``try`` first, the three link cuts in a second ``try`` after it, so app code the walk runs (the
                       frame check's ``__eq__``) still sees ``sys.exc_info()`` holding the traceback (head: ``_attempt``'s
                       frame)
+  one_token           (r13, check R2C1-01) ``_open_tap`` gives every tap the same fixed token (``tap._token = 1``)
+                      instead of ``next(_TAP_TOKENS)``, so two open taps share one ``_TAP_STATE`` entry
 """
 
 from __future__ import annotations
@@ -539,7 +541,7 @@ def _open_tap(interaction: Any, kit: PanelKit) -> TapContext:
         _TAP_WEAK[tap] = _TapState(interaction, kit)
     else:
         tap = TapContext(int(interaction.user.id), int(interaction.message.id))
-        tap._token = next(_TAP_TOKENS)
+        tap._token = 1 if _v("one_token") else next(_TAP_TOKENS)  # r13: one_token, every tap shares one entry
         _TAP_STATE[tap._token] = _TapState(interaction, kit)
     if _v("reach_attr"):
         tap._spare = interaction
