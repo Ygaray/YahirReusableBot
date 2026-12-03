@@ -1279,6 +1279,112 @@ def test_h7_canonical_mode_builds_all_slots_without_labels() -> None:
     )
 
 
+H7_TWIN_CASES = ["task-from-labels-on-ack", "callback-from-labels-on-ack", "task-from-contributor-on-finish-none",
+                 "in-render-control"]
+
+
+@pytest.mark.parametrize("case", H7_TWIN_CASES)
+def test_h7_a_build_outside_the_tap_render_is_canonical(case: str) -> None:
+    """Code r1 fold (D-2883, F1): a task (or a plain loop callback) started DURING a TapContext render copies the
+    render's context, but it is not that render: its later ``kit.build_render_view()`` is a canonical build (all
+    ``count`` slots labelled ``1..count``, labels never called from it). The in-render control: the render's own
+    task still sees its mode (the ack's clone follows labels; the finish(view=None) clone has no slot button)."""
+    sk = _slots()
+    later: dict[str, Any] = {}
+    labels_in_later: list[str] = []
+    arm = {"labels": False, "other": False}
+    spawned: list[Any] = []
+
+    def build_later(kit: PanelKit) -> None:
+        later["slots"] = [c.label for c in kit.build_render_view().children
+                          if str(c.custom_id).startswith(MARKER + PREFIX)]
+
+    def spawn(kit_box: dict[str, PanelKit], how: str) -> None:
+        loop = asyncio.get_running_loop()
+        if how == "callback":
+            def callback() -> None:
+                later["in_callback"] = True
+                build_later(kit_box["kit"])
+            loop.call_soon(callback)
+            return
+
+        async def later_task() -> None:
+            await asyncio.sleep(0)
+            later["task"] = asyncio.current_task()
+            build_later(kit_box["kit"])
+        spawned.append(loop.create_task(later_task()))
+
+    box: dict[str, PanelKit] = {}
+
+    def labels(selection: Any) -> Any:
+        task = asyncio.current_task() if _loop_running() else None
+        if task is not None and task is later.get("task"):
+            labels_in_later.append("labels")
+        if arm["labels"]:
+            arm["labels"] = False
+            spawn(box, "callback" if case == "callback-from-labels-on-ack" else "task")
+        return _labels_default(selection)
+
+    def other(selection: Any) -> list[Any]:
+        if arm["other"]:
+            arm["other"] = False
+            spawn(box, "task")
+        return []
+
+    async def on_tap(tap: Any, i: int) -> None:
+        if case == "task-from-contributor-on-finish-none":
+            arm["other"] = True
+            await tap.finish(embed=None, content="cleared", view=None)
+        else:
+            arm["labels"] = case != "in-render-control"
+            await tap.ack(embed=EMBED, content="answering", disabled=False)
+            if case == "in-render-control":
+                await tap.finish(embed=None, content="cleared", view=None)
+
+    async def main() -> FakeInteraction:
+        kit = PanelKit(registry=types.SimpleNamespace(by_name={}), command_names=(), marker=MARKER,
+                       operator_id=OPERATOR, selection=SelectedContext(None),
+                       contributors=[sk.slot_contributor(marker=MARKER, prefix=PREFIX, count=COUNT,
+                                                         labels=labels, on_tap=on_tap), other],
+                       render=lambda reply, arg: discord.Embed(), dispatch=_never, labels={}, command_rows={})
+        box["kit"] = kit
+        client = build_client(on_message=_noop, view=kit)
+        await client.setup_hook()
+        inter = await _tap(client)
+        for t in spawned:
+            await t
+        await drain()
+        return inter
+
+    inter = asyncio.run(main())
+    canonical = [str(i) for i in range(1, COUNT + 1)]
+    if case == "in-render-control":
+        ack_view = inter.response.calls[0][1]["view"]
+        assert [c.label for c in ack_view.children] == ["one", "two"], (
+            f"H7 ({case}): the ack's own render did not follow labels: {[c.label for c in ack_view.children]}"
+        )
+        none_view = inter.calls[-1][1]["view"]
+        assert [c.custom_id for c in none_view.children] == [], (
+            f"H7 ({case}): the finish(view=None) render kept slot buttons: {[c.custom_id for c in none_view.children]}"
+        )
+        return
+    assert "slots" in later, f"H7 ({case}): the build started during the tap render never ran"
+    assert later["slots"] == canonical, (
+        f"H7 ({case}): a build started during the tap render, run later, is not canonical: {later['slots']}"
+    )
+    assert labels_in_later == [], (
+        f"H7 ({case}): a build started during the tap render, run later, called labels {len(labels_in_later)} time(s)"
+    )
+
+
+def _loop_running() -> bool:
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return False
+    return True
+
+
 @pytest.mark.parametrize("param", ["plain-view", "message-none", "user-none"])
 def test_h8_a_slot_hosted_outside_the_kit_never_runs_on_tap(param: str) -> None:
     """plain-view: a slot hosted in a plain View. r9 (F5): message-none (dispatched by the kit, interaction.message is
