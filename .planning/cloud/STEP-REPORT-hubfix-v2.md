@@ -1,4 +1,4 @@
-RESULT: PARTIAL (review r2 fold: all 11 items folded; round 11 checker 0 BLOCKER, 1 WARNING (R11-01), 5 INFO; plan NOT re-sealed, seal not forced)
+RESULT: DONE (seal pass: round 11 resolved by text corrections (R11-01, R11-03 fixed; R11-02/04/05 named); plan sealed at 75efca0, seal file committed)
 
 # Step report — hub fix FR-069/FR-070 v2 (final PanelKit, redesign-lite), quick 261202-1na
 
@@ -1457,3 +1457,85 @@ gate's `.gsd-stage-plan.open.json` (attempt state with a local process id) is le
 gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x64) before the fold work; its sha256
 matched `gitleaks_8.30.1_checksums.txt`, and `gitleaks version` printed 8.30.1. `gitleaks detect --source .
 --log-opts=7ef5eb1..HEAD` ran before each push: 3f2a321 had no leaks (pushed as a fast-forward).
+
+## Seal pass (r11 resolution)
+
+Lead ruling after round 11: no further fold. This step made the mechanical text corrections, recorded them as the
+resolution of round 11, sealed the plan and committed the seal file. Text only: no planner revision, no design change,
+no new row, MP, anchor or Mandated line; `git diff 9ecfb11..HEAD` on `yahir_reusable_bot/` and `tests/` is empty.
+Branch `cloud/hub-fix-fr069-070-v2`, fast-forward from 9ecfb11: 75efca0 (plan text), then the commit carrying
+PLAN-CHECK.md, the seal file and this report. yahir-rig b3de07a read-only (only docs/triage/precheck-redruns.py);
+yahir-gsd origin/personal 53c2638, `npm ci` + `npm run build:lib` local only; GSD_TEXT_MODE=1.
+
+### Result
+**DONE.** Plan sealed (gate outcome `not_required`, check `checked`/`passed`), seal file committed.
+
+### R11 item -> what changed (plan 75efca0) or where it is named
+| Item | Change |
+|---|---|
+| R11-01 (WARNING) | Task 1 (e) (l.278): the door rule reads `_bindable`'s owner name from the call ("whatever that name is; read from the call, never assumed; `panel` is only what both doors call it today"), and a door with no `_bindable` call is reported at its `def` line: at e1513f5 both, `discord/gateway.py:149` (setup_hook) and `:253` (summon_panel). R42 (l.376): 3 violations, the door half does NOT pass; the helper half is reported first, so the E line's first extra item still matches the marker `panelkit\._bindable missing`. R43 (l.377): the red reason is the 9 R41 + R42 violations (was 7; the pp probe's 10 explained as its unscoped rule 4 + older door rule). R49 (l.378): step (1) lists R43's 9 violations. Lesson 1 (l.952): R43 with the 9 scoped violations, R42 with 3. Revision log entry "seal pass" + Self-check line. |
+| R11-03 (INFO) | Change 16 (l.506) and Task 3 (l.295): a missed double fails LOUDLY with a `TypeError` where it is first checked: as the owner of `PanelCloneView(owner)`, at construction, before any door; any other missed double at a door. Not an Out of model line. Not changed: the frontmatter's D-2840 summary (l.6, the owner's ruling text), the r2 fold's revision-log entry (history) and selftest.sh's part 5 comment (it describes its own door fixtures). |
+| R11-02 (INFO) | Named as a carried item: plan Out of model, new "Known limits and carried items" list (l.484-487), and PLAN-CHECK.md "Round 11 resolution". Not the one-word pin: the row has no marker/assertion text naming the attribute, so pinning it would add an assertion. |
+| R11-04 (INFO) | Named as a carried item (same two places). |
+| R11-05 (INFO) | Named as a KNOWN LIMIT (same two places): the pre-tag consumer check does not cover D-2827's off-loop self-bind refusal (refused at runtime, not caught before the tag). |
+| R11-06 (INFO) | Not in the ruling; left advisory in PLAN-CHECK.md. |
+
+Anchor rows, Mandated lines and seds: none moved or changed (the edits are in table cells, Task actions, change 16,
+Lesson 1, a new paragraph after the Out of model list and the revision log; the anchor sweep reads Mandated blocks and
+map rows only), so the sweep passes unchanged.
+
+Derivation of the 2 door violations (R11-01): a scratch implementation of Task 1 (e)'s door rule run over e1513f5's
+`yahir_reusable_bot/discord/gateway.py` (scratchpad, not committed):
+```
+discord/gateway.py:253: registration door summon_panel binds <no _bindable owner> without _require_panelkit
+discord/gateway.py:149: registration door setup_hook binds <no _bindable owner> without _require_panelkit
+# 2 door-rule violation(s)
+```
+Plus red-probes/pending-probe-output-e1513f5.txt: R41 6 (gateway.py:173, :329; panelkit.py:588, 596, 606, 709) and
+R42 `panelkit._bindable missing`; its 3 non-discord `**` hits are out of scope under rule 4a. 6 + 1 + 2 = 9; R42 = 1 + 2 = 3.
+
+### Script outputs (head 75efca0; YAHIR_RIG=/home/user/yahir-rig)
+| Script | Exit | Key line |
+|---|---|---|
+| anchor-sweep.sh (plan mode) | 0 | `# 153 sed rows, 0 failing; mode: plan (base e1513f50c + mandated lines)` |
+| anchor-sweep.sh --build (unbuilt head, must FAIL) | 1 | `# 153 sed rows, 110 failing; mode: --build (real files)` |
+| change-list.sh | 0 | `# 17 files covered, 0 omission(s)` |
+| selftest.sh (REV = HEAD 75efca0) | 0 | 53 ok; `# selftest: every planted failure caught, every control clean` |
+| precheck-redruns.py check <plan> --json | 0 | `{"q2": [], "rows": 60, "build": 60}` |
+| redruns.sh check (unbuilt, must FAIL) | 1 | `# 60 red row(s), 21 guard row(s) selected, 81 failing` |
+
+### Stale-count grep
+```
+$ grep -nE "7 (scoped )?violations|R43.s 7|the 7 R41|door half passes|second argument \(`panel`\)|at a door \(`setup_hook` or `summon_panel`\) in the consumer" 261202-1na-PLAN.md
+1037:  round 6 N-1/N-2): R49 cites R43's 7 scoped violations; Sizing recounted with one estimate range. YAHIR_RIG: no default
+```
+The one hit is the round 6 revision-log entry (history of fold c, true when written); no live row, task or lesson
+quotes 7.
+
+### S-489 grep
+`grep -iE 'bypass|rogue|hostile|attack|exploit|malicious'` over the `+` lines of `git diff 9ecfb11..HEAD` on the plan:
+one hit, the inherited e1513f5 identifier `test_an_in_place_bypass_makes_the_guard_red` on R49's edited row (kept
+since fold c). No hit in the new text of PLAN-CHECK.md or this section.
+
+### Checker
+None ran: the gate sealed on the recorded resolution and did not ask for a fresh checker verdict.
+
+### Seal
+GSD gate (only `*.lock` and `.gsd-plan-check*` in .git/info/exclude): new `plan-open` attempt f345f612…;
+`plan-check-record` cycle 1 `--begin`, then `--finish` with verdict `passed` (0 blockers, 0 warnings), recording this
+cycle as the resolution of round 11; `plan-seal --exit-kind plan-phase` outcome `not_required` (quick task), check
+`checked`/`passed`. Seal file committed:
+`.planning/quick/261202-1na-fr069-070-v2-final-panelkit/.gsd-stage-plan.done.json`, sha256
+`038a0d4e3e631df89c1421ece46d7487a91b32e4b57193256c31d3fc3c7f39a3`; head_sha 75efca0; plan digest
+`d30cb59cdc010805a701dc5cbcc0722cd819fc60d3dd834d39a02892cc4054da` (equal to `sha256sum 261202-1na-PLAN.md`). Read
+before committing: stage, phase, exit kind, mtime, head, plan set, digests, review/check outcome; no credential and
+no host path.
+
+### Wall time and tokens
+- Wall time: started 15:34Z (gitleaks installed and checked first); seal 15:38Z; report about 15:41Z (about 8 min).
+- No subagent ran (0 agent tokens). The orchestrator's own count is not visible.
+
+### gitleaks
+gitleaks 8.30.1 was installed from the official GitHub release tarball (linux x64) first; its sha256 matched
+`gitleaks_8.30.1_checksums.txt`, and `gitleaks version` printed 8.30.1. `gitleaks detect --source .
+--log-opts=9ecfb11..HEAD` runs before the push; result below.

@@ -1,4 +1,4 @@
-# PLAN-CHECK — quick 261202-1na (round 11 after review r2 fold: ISSUES FOUND, 0 BLOCKER, 1 WARNING, 5 INFO — NOT sealed)
+# PLAN-CHECK — quick 261202-1na (round 11 after review r2 fold: 0 BLOCKER, 1 WARNING, 5 INFO; resolved by the seal pass — SEALED)
 
 | Round | Checker | Verdict | Open after round |
 |---|---|---|---|
@@ -12,7 +12,7 @@
 | 8 | fresh gsd-plan-checker (**opus**), scope = review r1 fold b (1e240be..e6e88da) | ISSUES FOUND: 0 BLOCKER, 1 WARNING (R8-01), 2 INFO (R8-02, R8-03) | fixed by review r1 fold c |
 | 9 | fresh gsd-plan-checker (**opus**), scope = review r1 fold c (7659472..b6fe1d5) | PASSED: 0 BLOCKER, 0 WARNING, 2 INFO (R9-01, R9-02) | clean; sealed (superseded) |
 | 10 | fresh gsd-plan-checker (**opus**), scope = item-check fold d (15d2c84..c2fe1c0) | PASSED: 0 BLOCKER, 0 WARNING, 2 INFO (R10-01, R10-02) | clean; sealed (superseded by the review r2 fold) |
-| 11 | fresh gsd-plan-checker (**opus**), scope = review r2 fold (7ef5eb1..3f2a321) | ISSUES FOUND: 0 BLOCKER, 1 WARNING (R11-01), 5 INFO (R11-02..R11-06) | **open; seal NOT forced** |
+| 11 | fresh gsd-plan-checker (**opus**), scope = review r2 fold (7ef5eb1..3f2a321) | ISSUES FOUND: 0 BLOCKER, 1 WARNING (R11-01), 5 INFO (R11-02..R11-06) | resolved by the seal pass (lead ruling: no further fold): R11-01, R11-03 fixed; R11-02, R11-04, R11-05 named; R11-06 advisory; **sealed** |
 
 Full verdicts: `PLAN-CHECK-r1.md`, `PLAN-CHECK-r2.md`, `PLAN-CHECK-r3.md`, `PLAN-CHECK-r4.md`, `PLAN-CHECK-r5.md`, `PLAN-CHECK-r6.md`, `PLAN-CHECK-r7.md`, `PLAN-CHECK-r8.md`, `PLAN-CHECK-r9.md`, `PLAN-CHECK-r10.md`, `PLAN-CHECK-r11.md`. Round 3 was a one-step close-out ordered
 by the owner (one planner revision + one fresh check). The check was not clean, so the seal was NOT forced.
@@ -152,3 +152,29 @@ persistent clone included, `stop()` never resets the future), and every self-bin
 GSD gate (cloud session; only `*.lock` and `.gsd-plan-check*` excluded from git): new `plan-open` attempt f3a08ec2…
 (it removed the round 10 seal file, so the committed seal is deleted with this round); `plan-check-record` cycle 1
 `--begin`, then `--finish` with verdict `issues` (0 blockers, 1 warning); `plan-seal` NOT run.
+
+## Round 11 resolution (seal pass, plan 75efca0) — sealed
+Lead ruling: no further fold; mechanical text corrections only (no row, MP, anchor or Mandated line added or changed).
+- **R11-01 (WARNING) — fixed.** Task 1 (e) says the door rule reads the owner name from the `_bindable` call ("whatever
+  that name is ... `panel` is only what both doors call it today") and reports both doors' `def` lines when a door has
+  no `_bindable` call, as at e1513f5: `discord/gateway.py:149` (setup_hook) and `:253` (summon_panel). Derived by running
+  that rule over e1513f5's gateway.py (2 violations), added to the pp output's 7 under scoped rule 4a. R42 now predicts 3
+  violations (the door half does NOT pass; the helper half is reported first, so the E line's first extra item still
+  matches `panelkit\._bindable missing`); R43 and R49 predict 9 (was 7); Lesson 1 says R43 with 9 and R42 with 3. The
+  only remaining "7 scoped violations" is the round 6 revision-log entry (history).
+- **R11-03 (INFO) — fixed.** Change 16 and Task 3: a missed double fails with a `TypeError` where it is first checked:
+  as the owner of `PanelCloneView(owner)`, at construction, before any door; any other missed double, at a door.
+- **R11-02 (INFO) — named, carried.** No R14 premise param pins `_BaseView__stopped` by name (plan, Out of model,
+  "Known limits and carried items"). Not a one-word textual pin: it would add an assertion to R14, so it is carried.
+- **R11-04 (INFO) — named, carried.** selftest part 5 shows the door refusal only on the unbuilt library; no task
+  re-runs it on the build (same list).
+- **R11-05 (INFO) — named, KNOWN LIMIT.** The pre-tag consumer check covers test doubles only, not D-2827's off-loop
+  self-bind refusal (refused at runtime, not caught before the tag) (same list).
+- **R11-06 (INFO) — left advisory** (not in the lead's ruling); R59 still converges at `client.py:3201`.
+Scripts on 75efca0: anchor-sweep plan 0 (153/0 failing); --build 1 (110 failing, unbuilt); change-list 0 (17 files, 0
+omissions); selftest 0 (53 ok); precheck-redruns check 0 `{"q2": [], "rows": 60, "build": 60}`; redruns.sh check 1
+(81 failing, unbuilt).
+GSD gate (cloud session; only `*.lock` and `.gsd-plan-check*` excluded from git): new `plan-open` attempt f345f612…;
+`plan-check-record` cycle 1 `--begin`, then `--finish` with verdict `passed` (0 blockers, 0 warnings) recording this
+resolution; `plan-seal --exit-kind plan-phase` outcome `not_required` (quick task), check `checked`/`passed`, wrote
+`.gsd-stage-plan.done.json` (committed, S12-Q1 = 1). The gate did not ask for a fresh checker verdict, so none ran.
