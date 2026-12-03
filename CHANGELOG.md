@@ -3,6 +3,32 @@
 All notable changes to `yahir-reusable-bot`. Versions are semver git tags (immutable); a change
 here reaches a consumer only after that consumer repins (see `ECOSYSTEM.md` §3).
 
+## 0.5.0 — unreleased (version not bumped, not tagged)
+
+Minor, additive: no existing name, signature or behaviour changes.
+
+### Added
+
+- **`slot_contributor(*, marker, prefix, count, labels, on_tap)`** (new, exported from `yahir_reusable_bot.discord`):
+  an `ItemContributor` of hub-owned buttons `f"{marker}{prefix}{i}"` (i = 1..count, five per row, count <= 25). On the
+  panel and on every clone the hub posts or registers, all `count` slots are present, labelled `1..count`; on a clone
+  built by a `TapContext`, `labels(selection)` decides each slot: a list of `count` entries, each `(label, primary)` or
+  `None` (no button). A tap that passes the panel's operator gate runs `await on_tap(tap, i)`.
+- **`TapContext`** (new): what `on_tap(tap, i)` receives. Its public members are only `user_id`, `message_id`,
+  `ack(*, embed, content, disabled)` (edits the tapped message with the panel's own clone), `finish(*, embed, content,
+  view)` (`view="clone"` rebinds the ack's clone, `None` removes the slot buttons) and `reply_ephemeral(text)`; embeds are
+  plain `dict`s and text is a plain `str` (subclasses are refused). All three return `None`. After `on_tap` returns, the context is closed.
+- **`TapError`** (new): every failure of a call to `ack`, `finish` or `reply_ephemeral` that matches the signature is
+  one `TapError` carrying text only, raised `from None`; no discord.py object is reachable from it, its traceback or anything else the tap path
+  hands app code (see EXTENSION-GUIDE §6 for the exact claim and what it excludes).
+- **`registration_proof(client)`** (new, exported from `yahir_reusable_bot.discord`): the client's registrations
+  compared for equality with what `build_client` recorded as it returned: views other than the panel's own clones,
+  dynamic items, and `on_*` attributes and listeners that were added, changed or removed. `[]` means clean; otherwise
+  one text entry per mismatch (no discord.py object). `setup_hook` runs it as its last step and keeps the result.
+- **`BotThread.registration_mismatches(*, fresh=False, timeout=2.0)`** (new): the result `setup_hook` kept, or a
+  fresh proof run on the bot's event loop (`fresh=True`, safe from a worker thread); `None` until `setup_hook` ran. A
+  timeout, a stopped loop or a failing proof gives a one-entry reason, never `[]`; it never raises.
+
 ## 0.4.0 — unreleased (version bumped, not tagged)
 
 Released as a minor (owner decision D-2788), not v0.3.2: the panel doors now refuse views and

@@ -23,6 +23,8 @@ module under the rule of three (build-in-consumer-then-promote).
 | Panel `SelectedContext[I]` | SEAM-07 (P27) | **implemented** | generic holder + injected `render` | — |
 | `RedactingWriter` / `redaction_processor` | SEAM-08 (P06) | **implemented** | the rendered-text sink, its redaction counter, the wiring self-check, and the optional event-mapping processor | a safe pattern-builder helper, per-pattern replacement beyond the template mechanism and partial masking, config-driven pattern loading, a chain-builder helper for processor ordering, and an unwrap convention for a consumer proxy nested around the writer |
 | Status reporting | SEAM-09 | **implemented** | `lifecycle.StatusReporter` + `channels.ReportingChannel` + `SchedulerEngine(on_job_result=)` + `build_client(on_connection=)` | — |
+| Slot buttons (`slot_contributor` / `TapContext`) | HA-1 (0.5.0) | **implemented** | operator-gated slot buttons; `on_tap(tap, i)` gets a `TapContext` that hands app code no discord.py object (§6) | — |
+| Registration proof (`registration_proof` / `BotThread.registration_mismatches`) | HA-2 (0.5.0) | **implemented** | equality with what `build_client` installed (views, dynamic items, `on_*` attributes, listeners); text only (§6) | — |
 
 ---
 
@@ -217,6 +219,281 @@ Binding such a panel yourself (`client.add_view(panel)`, `edit_message(view=pane
 7. Re-pointing a panel item: discord.py dispatches a tap through `item.view` (ui/view.py:1079-1085) and the public `View.add_item(item)` re-points it (ui/view.py:471, ui/item.py:206-207), so a panel item object that is also added to another view (a consumer's plain View, or another panel's clone through a contributor that returns a cached item) is gated by that other view. The contract: an item object belongs to ONE hub view, and a contributor returns NEW items on every call (the fresh-items rule of the panelkit module docstring is a security rule, not only a liveness rule); the hub builds its own `CmdButton`s fresh for every view.
 8. Writing the panel's plain-data fields `_operator_id` or `_stop_requested` (or any other hub-private `_` field): they stay writable by design (plain data, not descriptors, so the MRO rule does not cover them), and a write retargets the allowlist or un-stops the panel on every filed clone. They are hub-private; a consumer never writes them.
 9. An object of the exact class not built by its `__init__` (`object.__new__(PanelKit)`, directly or from a metaclass `__call__`; `copy.copy(panel)`; `__class__` assignment INTO the class, e.g. `view.__class__ = PanelKit`) passes the exact-type checks and is the consumer's own panel: the hub claims only that its gate is `PanelKit`'s (every method is the class's own, and an instance shadow is refused at every check), and its `_operator_id` is whatever the consumer put there (item 8). Two side effects are named, not claimed: an uninitialised one fails closed by `AttributeError` at the first read of unset state (`is_finished()` in `_require_panelkit`, before any Discord call), which is outside `setup_hook`'s CRITICAL log (that log records only `TypeError`/`ValueError`; the error still propagates and nothing is registered or posted); and a copy of a panel built off the loop is not stopped by the original's `stop()`. A `PanelCloneView` made the same way has owner `None` and is refused at `_bindable` and at the registration point (Lesson 12).
+
+### Slot buttons and `TapContext` (HA-1, 0.5.0)
+
+**Source:** `yahir_reusable_bot/discord/slots.py`. `slot_contributor`, `TapContext` and `TapError` are exported from
+`yahir_reusable_bot.discord`; the type aliases `SlotLabels` and `OnTap` live in the module.
+
+`slot_contributor(*, marker, prefix, count, labels, on_tap)` returns an `ItemContributor` (pass it to the `PanelKit`
+like any other contributor) of hub-owned buttons whose `custom_id` is `f"{marker}{prefix}{i}"`, `i = 1..count`, five
+per row (slot `i` sits on row `(i - 1) // 5`). At the call it raises `ValueError` when `marker` or `prefix` is not a
+non-blank `str`, when `count` is not an `int` in 1..25 (Discord's 5 rows x 5; `True` is refused) or when the custom id
+would be over 100 characters, and `TypeError` when `labels` is not callable or `on_tap` is not an `async def`. Every call
+of the returned contributor returns new buttons (the fresh-items rule above).
+
+**The `labels` shape (fixed).** `labels(selection)` receives the kit's own `SelectedContext` and nothing else. It
+returns a `list` (or `tuple`) of EXACTLY `count` entries; entry `k` (0-based) is slot `k + 1`; each entry is
+`(label, primary)` with `label` a non-blank `str` of at most 80 characters and `primary` a `bool` (`True` ->
+`ButtonStyle.primary`, `False` -> `ButtonStyle.secondary`), or `None` = no button for that slot (the slot's row stays
+`(i - 1) // 5`, so the remaining buttons do not move rows). The check uses exact types only (`type(x) is list` /
+`tuple` / `str` / `bool`): a subclass is refused like any other value, no method of your result runs, and the hub copies
+it into a new list. Any other value, or `labels` raising, fails the clone build with the hub's own `TypeError` naming the
+rule (`slot_contributor: labels must return a list of <count> entries`, `slot_contributor: each labels entry is (label:
+str, primary: bool) or None`, `slot_contributor: a slot label is 1..80 characters`, `slot_contributor: labels raised; no
+slot was rendered`), which the calling `ack` / `finish` turns into a `TapError` before any Discord call.
+
+**Canonical vs rendering mode.** Only a `TapContext` renders slots from `labels`. The contributor builds in one of three
+modes:
+
+- **canonical** (every build that is not a `TapContext` clone: the `PanelKit` constructor, `setup_hook`'s and
+  `summon_panel`'s clones, the kit's own re-renders): all `count` slots, labelled `1`..`count`, secondary; `labels` is
+  NOT called. So the persistent registration after a restart always carries every slot id, and a tap on an earlier card
+  still finds its item, whatever the selection is.
+- **rendering** (`ack`, and `finish(view="clone")` when it builds a clone): `labels(selection)` decides each slot, in
+  the shape above.
+- **none** (`finish(view=None)`): no slot button and `labels` is not called. A kit whose only items are slots sends
+  `components: []` (the card loses its buttons); a kit with other items keeps those, disabled.
+
+The mode is a module-private `ContextVar`, set only around the one synchronous `build_render_view` call a `TapContext`
+makes, so no other task (a concurrent canonical build included) ever sees a rendering mode.
+
+**The tap.** discord.py runs the owning view's `interaction_check` before any item callback, so a slot tap reaches the
+hub only after the kit's operator gate passed (on the `PanelKit` or through a `PanelCloneView`; the stopped check
+included). The callback then accepts only a view that is exactly the `PanelKit` or a `PanelCloneView` owned by an exact
+`PanelKit`, and an interaction that carries a message and a user; anything else is logged (`slot tap refused ...`) and
+dropped, and `on_tap` is not called. Then `await on_tap(tap, i)` runs with a new `TapContext` and the slot number `i`. An
+`Exception` that leaves `on_tap` stops in the hub and is logged by its class name only (`slot on_tap raised`); the hub
+makes no error edit for it (it cannot know what you already sent). When `on_tap` returns, the tap is closed.
+
+**The `TapContext` surface.** Its public members are exactly:
+
+- `user_id: int` and `message_id: int`, read-only. **`message_id` is never `None`**: a tap whose interaction carries no
+  message is dropped before `on_tap` runs, so the type is `int`, not `int | None`.
+- `async ack(*, embed, content, disabled) -> None`: edits the tapped message with the kit's own
+  `build_render_view(disabled=disabled)` clone, rendered from `labels`, and keeps that clone for `finish`.
+- `async finish(*, embed, content, view) -> None`: `view="clone"` rebinds the ack's clone (if no ack ran: a new rendered
+  clone with `disabled=True`); `view=None` binds a new disabled clone in the none mode (no slot button).
+- `async reply_ephemeral(text) -> None`: an ephemeral reply (the first response, or a followup after one).
+
+All three return `None`. Arguments are plain builtins, checked with exact types: `embed` is `None` (clears the embed) or
+a plain `dict` whose tree holds only `str` keys and `dict` / `list` / `tuple` / `str` / `int` / `float` / `bool` /
+`None` values (depth at most 32), which the hub copies and turns into a `discord.Embed` itself; `content` is `None`
+(clears it) or a `str`; `text` is a `str`; `disabled` is a `bool`; `view` is `"clone"` or `None`. A subclass of `dict` /
+`str` / `bool` is refused, not converted (converting it would run its methods). A refused argument is a `TapError`
+(`TapContext.<op>: <argument> must be ...; nothing was sent.`, or for an embed tree `... embed must hold str keys and ...
+values only; nothing was sent.`) and no Discord call is made. **App code needs no `discord` import:** it passes and
+receives plain builtins, a `TapContext` and a `TapError` only. `TapContext` is `@typing.final`, holds three ints in
+`__slots__` (no `__dict__`, no `__weakref__`) and is built only by the hub: one you construct yourself names no tap, and
+every method raises `TapError`. After `on_tap` returns, every method of a stored `TapContext` raises
+`TapError("TapContext.<op>: this tap is closed (on_tap returned); nothing was sent.")`. Await the three methods one after
+another: there is no hub lock for concurrent calls on one tap (both requests go out; Discord rejects the second, and that
+call ends in one `TapError`).
+
+**`TapError`.** The ONE failure type of the three methods, for every failure of a call that matches the signature (a
+discord.py exception from any of the four Discord calls, a refused argument, a bad `labels` result, an exception from a
+kit input during the clone build, a refused bind, a `finish` after a reply-only response, a closed tap). Text only:
+`args == (text,)`, `vars(e) == {}`, `__cause__ is None`, `__suppress_context__ is True`, and `__context__` is `None`
+unless you were already handling an exception when you called (Out of model 5). It is raised `from None`, outside any
+`except` block, from a frame that holds no discord object; the traceback you catch is your own frames,
+`TapContext.<op>` and the hub's `_surface`. Its texts:
+
+- `TapContext.<op> failed: <ExceptionType>: <detail>`: a Discord call failed; the detail is the exception's own args
+  formatted by `BaseException.__str__`, only when every arg is a plain `str` or `int`, cut at 300 characters; else
+  `TapContext.<op> failed: <Name>` (the name cut at 100) or the bare `TapContext.<op> failed`.
+- `TapContext.<op>: <argument> must be ...; nothing was sent.`: a refused argument.
+- `TapContext.finish: the tap's response was an ephemeral reply; finish edits only after ack; nothing was sent.`
+- `TapContext.<op>: this tap is closed (on_tap returned); nothing was sent.`
+
+**Calls and failures.** Each method makes at most one Discord call; HTTP is never retried. Every bind passes v2's bind
+check `_bindable(clone, kit)` (sites S7 ack, S8 finish after a response, S9 finish as the first response), so the kit's
+gate owns every later tap on the card. A failed call files nothing (discord.py files a view only after a successful
+edit), so the previous bind for that message stays filed and gated.
+
+`ack(embed, content, disabled)`:
+
+| Interaction state | Discord call made | On failure |
+|---|---|---|
+| not responded | `response.edit_message(content=, embed=, view=<clone>)`, clone = `build_render_view(disabled=disabled)` in rendering mode, kept for `finish` only after the call succeeded (S7) | `InteractionResponded` (a second ack, or after `reply_ephemeral`), `NotFound` 10008 (message deleted) or 10062 (token expired), `HTTPException`, a refused argument, a `labels` `TypeError`, a refused bind -> `TapError`; nothing filed |
+| tap closed (on_tap returned) | none | `TapError` "this tap is closed" |
+
+`finish(embed, content, view)`:
+
+| `view` | Interaction state | Discord call made | On failure |
+|---|---|---|---|
+| `"clone"` | responded (after ack) | `edit_original_response(content=, embed=, view=<the ack's clone>)` (S8) | `NotFound` (message deleted / token expired), `HTTPException` -> `TapError` |
+| `"clone"` | not responded | `response.edit_message(..., view=<clone>)`, a new rendered clone with `disabled=True` (S9) | as `ack` |
+| `None` | responded / not responded | `edit_original_response(...)` (S8) / `response.edit_message(...)` (S9), a new clone with `disabled=True` in the none mode: no slot button; a slots-only kit sends `components: []` | as above |
+| anything else | any | none | `TapError` `TapContext.finish: view must be "clone" or None; nothing was sent.` |
+| `"clone"` / `None` | responded by `reply_ephemeral` only | none: the interaction's original response is the ephemeral reply, not the tapped card | `TapError` `TapContext.finish: the tap's response was an ephemeral reply; finish edits only after ack; nothing was sent.` |
+| any | tap closed (on_tap returned) | none | `TapError` "this tap is closed" |
+
+`reply_ephemeral(text)`:
+
+| Interaction state | Discord call made | On failure |
+|---|---|---|
+| not responded | `response.send_message(text, ephemeral=True)` | `HTTPException` / `NotFound`, a `text` that is not a `str` -> `TapError` |
+| responded | `followup.send(text, ephemeral=True)` | as above |
+| tap closed (on_tap returned) | none | `TapError` "this tap is closed" |
+
+`finish(view="clone")` after an ack rebinds the SAME clone object, so the ack's render stays the message's view.
+`finish(view=None)` on a slots-only kit sends `components: []` and files nothing (an empty view is not dispatchable); a
+client that still sends an old slot id is routed by the persistent registration to the canonical kit (after an ack: to
+the ack's clone, still filed), its gate, and `on_tap` again, so a stale-card path can repeat `finish(view=None)`.
+
+**What reaches app code: the claim and the walk.** A *discord object* is an object for which some class in
+`type(obj).__mro__` has `__module__` equal to `discord` or starting with `discord.` (classes and modules are not counted:
+the app can import discord). The `PanelKit`, a `PanelCloneView` and the slot button are discord objects by this
+predicate, so they may not reach app code either. The claim: no discord object is reachable, along the walk's included
+edges, from what the hub hands app code on the tap path: `on_tap`'s arguments `(tap, i)`, `labels`' arguments, the
+`TapContext`, the three methods' return values, a `TapError` (its `args`, `vars()`, `__context__`, `__cause__` and the
+`f_locals` of every frame on its traceback), and the tracebacks of exceptions that leave `on_tap` or `labels` (each stops
+in a hub frame that holds none). An exception raised by one of the kit's other inputs during a clone build
+(`registry.by_name`, `command_names`, the label / emoji / row maps, another contributor) has its traceback, cause and
+context links cut, and the finished hub and discord.py frames it unwound cleared, before the hub reads it, so an app
+object that recorded it reaches no discord object through it. `tests/test_tap_context.py` (rows R1-R10) walks each
+channel.
+
+- **Included edges:** instance `vars()`; every `__slots__` slot along the MRO (name-mangled); list / tuple / set /
+  frozenset / `collections.deque` items (read through the base type's own iterator); dict and `types.MappingProxyType`
+  keys and values; `functools.partial` `func`, `args`, `keywords`; `BaseException` `args`, `__cause__`, `__context__`,
+  `__traceback__`; traceback `tb_frame` -> `f_locals`, and `tb_next`; a frame reached directly -> `f_locals`; function
+  `__closure__` cells, `__defaults__`, `__kwdefaults__`, `vars(fn)`; bound method `__self__`, `__func__`; `weakref.ref`
+  referent; an object's weak references (its `__weakref__` slot and every `weakref.getweakrefs(obj)` entry), and a weak
+  reference's `__callback__` and its own slots; for hub objects (module `yahir_reusable_bot.*`), every public name in
+  `dir()` read with `getattr` (properties, bound methods).
+- **Excluded edges:** exactly Out of model item 2's list: module globals, classes, frame `f_back` / `f_globals` /
+  `f_builtins` / `f_code`, coroutine and generator internals (incl. `gi_frame`), task introspection, `gc`,
+  `sys._getframe`, logging handlers and processors, other C containers, and weakref proxies as leaves.
+
+A discord object is reported and not descended into. The walk is breadth-first (each report is a shortest path) and
+FAILS when it reaches its node limit (50,000), so an over-large graph never passes as "nothing reached".
+
+**Out of model, slot buttons and `registration_proof` (items 1-14; the subsection "Registration proof (HA-2, 0.5.0)" continues it with 9-13)** (named, not claimed):
+
+1. App code that imports discord.py itself, or holds discord objects through its own state (the consumer's `Panel`
+   holds the `PanelKit` it built as `self.view`; a `labels` or `on_tap` closure over such state). That is the
+   consumer's static gate (fold-r3-bc A2: a hub value's call result is a hub value; no `__traceback__`, `tb_frame`,
+   `f_locals`, `__context__`, `__cause__`), not this unit. The rows' app callables close over test-local recorders only.
+2. The walk's excluded edges: module globals and function `__globals__` (`yahir_reusable_bot.discord.slots._TAP_STATE`,
+   a dict keyed by int tokens, holds an open tap's interaction, kit and clone; the token is not a secret: an app that
+   writes another open tap's token into a TapContext's `_token` slot acts on that tap through the same three methods,
+   which still return `None` or raise TapError text, as it could by reading `_TAP_STATE` itself; so does an object whose
+   `__class__` it sets to TapContext. r8 sweep (`sweep_probe.py`): `user_id` / `message_id` return what the app wrote to
+   their slot; a deleted or never-set one raises AttributeError (no hub state, no discord object; not a tap method)); classes (class dicts, MRO, `__subclasses__`); frame `f_back`,
+   `f_globals`, `f_builtins`, `f_code` (the live stack under on_tap is discord.py's dispatch: `_scheduled_task` ->
+   `_SlotButton.callback` -> `_run_tap` -> on_tap); coroutine and generator internals (`cr_frame`, `cr_await` of a
+   pending `tap.ack(...)` coroutine); asyncio task introspection (`asyncio.current_task()`, `all_tasks()`); `gc`
+   (`get_referrers`, `get_objects`); `sys._getframe`; logging handlers and processors (a raising one's `Exception` stops in
+`_quiet_log`, r9; a BaseException: item 3); the items of C containers that expose neither
+   `__dict__` nor `__slots__` and are not an included edge (`array.array`, `memoryview`, `itertools` objects,
+   `contextvars.Context`), and weakref proxies (`weakref.proxy`; r6): the hub puts no discord object in any of them on
+   the tap path (r1, R1-08). Weak references are INCLUDED (r6, B1; the walk, in this subsection): an object's `__weakref__` slot and
+   `weakref.getweakrefs(obj)`, a reference's referent, `__callback__` and own slots; the hub keys no object app code
+   gets in a weak mapping. `_detach` (r2)
+   empties the finished hub frames one `f_back` step above a raising kit input's frame (R10), but `f_back` stays
+   excluded: from an app frame it reaches finished hub frames that hold discord objects, e.g. after R10 `self-caught`
+   (nothing raised, nothing cleared: `_build_command_buttons` keeps `self` = the PanelKit) and, on CPython 3.12, past a
+   cleared frame (its `f_back` still links upward; 3.13 stops there). The probes ran on CPython 3.13 (R3-02).
+3. A `BaseException` that is not an `Exception` (`asyncio.CancelledError`, `KeyboardInterrupt`, `SystemExit`) leaving
+   on_tap, a kit input or a tap method's Discord call: `_run_tap` and `_attempt` let it propagate (cancellation must
+   work), so its traceback holds the hub's and discord.py's frames. One that app code the hub calls inside its own steps
+   raises (formatting, the frame check's `__eq__` in `_detach`'s walk, a log processor `_quiet_log` calls) is item 14:
+   those steps catch `Exception` only, none is widened, so cancellation propagates (r12); one not deliberate (a
+   `KeyboardInterrupt` landing in a log processor) still propagates, this item (r13). Since r11 the hub formats no
+   app value (`_name_of` copies the name).
+4. What the APP's own frames hold on a traceback (R7, R8 walk the hub's frames and the app's test-local ones; a real
+   app's frames hold the app's state, item 1).
+5. The `__context__` of a TapError raised while the CALLER is handling an exception: Python sets it to the caller's own
+   exception; the hub adds none (R3 pins `None` when no exception is being handled).
+6. HA-2's `registration_proof` (subsection "Registration proof (HA-2, 0.5.0)") has its own items 9-13.
+7. Everything v2 lists as out of model (its items 1-8) stays out of model; HA-1 adds no route around them (v2's own Out of model list in this guide).
+8. Discord-side rendering: what a client shows after a refused bind or a failed HTTP edit (nothing is sent on a refused
+   bind; discord.py files nothing after a failed edit; the previous bind for that message stays filed and gated).
+
+Items 9-13 are HA-2's, in the subsection "Registration proof (HA-2, 0.5.0)" below.
+
+14. (r10, D-2859) App code deliberately written against the boundary: a known limit, outside the threat model, not
+   gating.
+
+### Registration proof (HA-2, 0.5.0)
+
+**Source:** `yahir_reusable_bot/discord/registration.py` (`registration_proof`, exported from
+`yahir_reusable_bot.discord`) and `yahir_reusable_bot/discord/gateway.py` (`BotThread.registration_mismatches`).
+
+Which registrations on the live client did `build_client` not install, and which that it installed are gone or changed?
+`build_client` records what it installed as it returns (once per client; the record is module-private, never on the
+client, and a second call re-baselines nothing). `registration_proof(client) -> list[str]` compares the client with that
+record for EQUALITY, both directions, by name and by object identity, never against a list of allowed forms. `[]` means
+clean; otherwise one `str` entry per mismatch, sorted by name within each kind. Text only: no entry carries an object.
+It never raises: an inner failure is the one entry `proof unavailable: raised <TypeName>`, and a client `build_client`
+did not build is `no build_client record for this client`.
+
+**Call `registration_proof` on the bot loop.** Called directly off the loop it reads client state on the caller's
+thread (Out of model 11). From another thread use `BotThread.registration_mismatches`, the cross-thread door.
+
+**The four mismatch kinds and their texts:**
+
+1. **View store** (the client's `ViewStore`: `_views`, `_synced_message_views`, `_modals`, `_dynamic_items`). Each
+   filed view must be the kit given to `build_client` or an exact `PanelCloneView` that kit owns (`setup_hook`'s clone,
+   HA-1's ack / finish clones; `summon_panel`'s clone only when `panel_factory()` returns that same kit, Out of model
+   13). Texts: `view store: a <TypeName> for message <id> is not the kit build_client was given or one of its clones`
+   (or `for persistent`, `for a modal`); `view store: a <TypeName> that is not an item is filed for <where>`;
+   `view store: the client's connection state is not the one build_client built`; `view store: the client's view store
+   is not the one build_client built`; and, failing closed, `view store: <field> unreadable` / `view store: entry for
+   <where> unreadable`.
+2. **Dynamic items:** any registered one is `dynamic items: <n> registered (<class names>)`.
+3. **Event attributes** (each `on_*` attribute on the client, as `@client.event` stores it), label `event attribute`.
+4. **Listeners** (`client._listeners`, the `wait_for` waiters, label `listener`; and a `commands.Bot`'s `extra_events`,
+   label `extra_events listener`).
+
+Kinds 3 and 4 share one comparison: `<label> <name>: not installed by build_client` (extra),
+`<label> <name>: installed by build_client, now missing` (missing), `<label> <name>: not the one build_client
+installed` (changed: another object, or another number of them), `<label>: present, not installed by build_client` /
+`<label>: installed by build_client, now absent` (a whole map on one side only), and, failing closed,
+`<label>: unreadable (not a plain dict of plain lists)`.
+
+**Kept and fresh.** `setup_hook` runs the proof as its LAST step, after v2's registration checks, and keeps the result;
+a `setup_hook` that v2 refused keeps nothing, and if the app replaced `client.setup_hook` nothing is kept.
+`BotThread.registration_mismatches(*, fresh=False, timeout=2.0) -> list[str] | None`:
+
+- `None` before `setup_hook` kept a result (also for a client `build_client` did not build, a replaced `setup_hook` or a
+  refused one).
+- `fresh=False` (the default): a copy of the kept result.
+- `fresh=True`: the proof re-run ON the bot loop (scheduled there from a worker thread, waiting at most `timeout`
+  seconds; on the loop's own thread it runs directly), so no client state is read on the caller's thread. Only
+  `fresh is True` re-runs it; any other value returns the kept result (Out of model 10).
+- **Fail closed:** every failure is ONE entry, never `[]`: `proof unavailable: timeout must be a positive number`,
+  `proof unavailable: bot loop not running`, `proof unavailable: timeout`, `proof unavailable: raised <TypeName>`,
+  `proof unavailable: the proof returned something other than text`. It never raises.
+
+**It reports; it never replaces v2's registration checks.** v2 refuses at REGISTRATION: the `PanelKit`-only doors, the
+bind check `_bindable` at every hub bind, and the registration hook every filed `PanelKit` / `PanelCloneView` reaches.
+Those all still run and refuse first. The proof runs after registration and only reads and reports; it replaces, skips,
+reorders or weakens no v2 check. It sees what v2's hook cannot by design: a plain View filed through `client.add_view`,
+dynamic items on the client, and the `on_*` attributes and listeners.
+
+**Out of model (continued, items 9-13):**
+
+9. (HA-2) Client state outside the ask's four kinds (`client._handlers`, `_hooks`, `http`, other `ConnectionState`
+   internals, app-command trees) and class-level patches (`discord.Client.on_error = h`, a patched `ViewStore`, a
+   patched `registration` module or its `_RECORDS`: module globals, item 2). (r9) An item class defining `view`, `_view`
+   or `__getattribute__` outside discord.py: its code runs in the proof's read (named, not reported: a scan of the
+   `type(item).__mro__` dicts could find it without its code, but the ask fixes the proof's four kinds, none a class
+   scan, and such a class is written to mislead the read: item 14; r12).
+10. (HA-2) A point-in-time read: a change made and undone between two proofs is not seen (the consumer proves at
+   startup and before each tap, D-2818 (2)). App objects in the store are compared by `type()` and `is` only, so (r6)
+   a registered function changed in place (its `__code__`, closure cells or `__defaults__` swapped) keeps its identity
+   and the proof returns `[]` for it. `fresh` (r6) is read as `fresh is True`: `registration_mismatches` never raises
+   (the ask), so it does not refuse a non-bool; any other value (`1`, `"yes"`) returns the kept result.
+11. (HA-2) `registration_proof(client)` called directly off the bot loop reads on the caller's thread (documented: call
+   it on the loop); the cross-thread door, `registration_mismatches(fresh=True)`, never does.
+12. (HA-2) What the consumer does with the result (01-02-PLAN :40-41, :100) is the consumer's plan; the hub reports.
+13. (HA-2, r5) `summon_panel`'s clone (V-7) is owned by the kit `panel_factory()` returns. If that is not the kit given
+   to `build_client` (a factory that builds a new PanelKit), every proof after the summon reports it (`view store: a
+   PanelCloneView for message <id> is not the kit build_client was given or one of its clones`; J2 `other-kit-clone` is
+   that case), so a consumer that gates taps on `fresh=True` refuses every tap. This is the ask's definition, kept: a
+   factory meant to pass returns the kit given to `build_client` (GsdAlertBot does not summon, 01-CONTEXT :335-336).
 
 ## 7. Secret redaction — insertion seams into a consumer's own logging (SEAM-08, implemented)
 
