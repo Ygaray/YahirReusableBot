@@ -3,7 +3,7 @@
 All notable changes to `yahir-reusable-bot`. Versions are semver git tags (immutable); a change
 here reaches a consumer only after that consumer repins (see `ECOSYSTEM.md` §3).
 
-## 0.5.0 — unreleased (version not bumped, not tagged)
+## 0.5.0 — unreleased (version bumped, not tagged)
 
 Minor, additive: no existing name, signature or behaviour changes.
 
