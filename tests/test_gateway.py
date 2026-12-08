@@ -692,3 +692,73 @@ def test_stop_logs_the_await_failure_message_when_close_raises_on_a_live_loop():
         not in events
     )
     assert fake_thread.joined == [True]
+
+
+# --- T-7541: a crash leaves its cause in the log; privileged intents get their own reason; a client picks intents ---
+
+class _FakeRaisingClient:
+    def __init__(self, exc: BaseException, intents: discord.Intents | None = None) -> None:
+        self._exc = exc
+        self.intents = intents or discord.Intents.none()
+
+    async def __aenter__(self) -> "_FakeRaisingClient":
+        return self
+
+    async def __aexit__(self, exc_type, exc, tb) -> bool:
+        return False
+
+    async def start(self, token: str) -> None:
+        raise self._exc
+
+
+def test_crash_log_carries_the_exception_not_only_the_word_crashed():
+    bot = BotThread("fake-token", client=_FakeRaisingClient(RuntimeError("kaboom-7541")))
+    with capture_logs() as logs:
+        bot._run()
+    [entry] = [e for e in logs if e["log_level"] == "critical"]
+    assert entry.get("exc_info") is True
+    assert bot.death_reason() == "crashed"
+
+
+def test_privileged_intents_death_has_its_own_reason_naming_the_intent():
+    intents = discord.Intents.none()
+    intents.message_content = True
+    bot = BotThread("fake-token", client=_FakeRaisingClient(discord.PrivilegedIntentsRequired(None), intents))
+    with capture_logs() as logs:
+        bot._run()
+    assert bot.is_alive() is False
+    assert bot.death_reason() == "privileged_intents"
+    [entry] = [e for e in logs if e["log_level"] == "critical"]
+    assert entry.get("missing") == ["message_content"]
+    assert "developer portal" in entry["event"]
+    assert entry.get("exc_info") is True
+
+
+def test_build_client_keeps_the_three_default_intents():
+    client = build_client(on_message=_noop_handler, view=make_panel())
+    assert client.intents.value == _three_intents().value
+
+
+def test_build_client_uses_the_intents_a_client_passes_and_copies_them():
+    mine = discord.Intents.none()
+    mine.guilds = True
+    client = build_client(on_message=_noop_handler, view=make_panel(), intents=mine)
+    assert client.intents.value == mine.value and client.intents.message_content is False
+    mine.message_content = True                     # a later change to the caller's object does not reach the client
+    assert client.intents.message_content is False
+
+
+def test_build_client_refuses_intents_that_are_not_intents():
+    import pytest
+    with pytest.raises(TypeError):
+        build_client(on_message=_noop_handler, view=make_panel(), intents=7)
+
+
+async def _noop_handler(message: object) -> None:
+    return None
+
+
+def _three_intents() -> discord.Intents:
+    i = discord.Intents.none()
+    i.guilds = i.guild_messages = i.message_content = True
+    return i
