@@ -37,3 +37,7 @@ No respawn or retry in the hub (a 4014 never recovers by retrying; the consumer'
 ## Ships
 Hub tag (public repo: Yahir's to cut and push) -> GSD-alert-bot repin -> bot passes its intents. The bot's
 deploy-smoke fix (GSD-alert-bot fix/gateway-smoke) does not wait for this.
+
+## Evidence
+- Mutants H1-H8 (`2026-12-08-t7541-mutants.sh`, results `2026-12-08-t7541-mutants.tsv`): each red on tests/test_gateway.py.
+- Full suite at 7aa32ab: 1193 passed, 3 failed, all in tests/test_doc_drift.py (stale WeatherBot daemon path in HUMAN-UAT-PENDING.md:53, missing REQUIREMENTS.md, phantom phases/07 exemption). The same 3 fail at base 509283e (3 failed, 2 passed), so they predate this change and are not touched by it.

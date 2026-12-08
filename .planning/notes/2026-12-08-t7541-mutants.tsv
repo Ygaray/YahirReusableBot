@@ -1,0 +1,9 @@
+H1-no-excinfo-crash	s/_log.critical("inbound bot thread crashed; scheduler unaffected", exc_info=True)/_log.critical("inbound bot thread crashed; scheduler unaffected")/	1 failed, 19 passed in 2.36s
+H2-no-privileged-branch	s/        except discord.PrivilegedIntentsRequired:/        except discord.HTTPException:/	1 failed, 19 passed in 0.41s
+H3-wrong-reason	s/^REASON_PRIVILEGED_INTENTS = "privileged_intents"/REASON_PRIVILEGED_INTENTS = "crashed"/	1 failed, 19 passed in 0.45s
+H4-no-missing	s/            missing = \[n for n in _PRIVILEGED if wanted is not None and getattr(wanted, n, False)\]/            missing = []/	1 failed, 19 passed in 0.37s
+H5-ignore-intents	s/        intents = discord.Intents._from_value(intents.value)/        intents = _default_intents()/	1 failed, 19 passed in 0.40s
+H6-no-copy	s/        intents = discord.Intents._from_value(intents.value)/        pass/	1 failed, 19 passed in 0.39s
+H7-no-typecheck	s/    elif not isinstance(intents, discord.Intents):/    elif False:/	1 failed, 19 passed in 0.41s
+H8-default-changed	s/    intents.guild_messages = True/    intents.guild_messages = False/	1 failed, 19 passed in 0.44s
+
