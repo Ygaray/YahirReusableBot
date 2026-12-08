@@ -75,6 +75,18 @@ REQUIRED_PANEL_PERMS: tuple[str, ...] = (
 # liveness-only contract this taxonomy serves (D-21: NO hub-side reconnect wrapper).
 REASON_LOGIN_FAILURE = "login_failure"
 REASON_CRASHED = "crashed"
+# T-7541: the gateway refused the client's privileged intents (close 4014): a portal toggle or a smaller intent set fixes
+# it, never a retry. Its own reason, so a host can tell it from an unexplained crash.
+REASON_PRIVILEGED_INTENTS = "privileged_intents"
+_PRIVILEGED = ("members", "presences", "message_content")
+
+
+def _default_intents() -> discord.Intents:
+    intents = discord.Intents.none()
+    intents.guilds = True
+    intents.guild_messages = True
+    intents.message_content = True  # privileged
+    return intents
 
 # Type aliases for the injected collaborators (kept generic). v0.4.0 (HF-Q4) types the panel
 # doors as ``PanelKit`` so a consumer's type checker catches a wrong view; the runtime check is
@@ -92,6 +104,7 @@ def build_client(
     on_message: OnMessage,
     view: PanelKit,
     on_connection: Callable[[bool], None] | None = None,
+    intents: discord.Intents | None = None,
 ) -> discord.Client:
     """Construct the gateway :class:`discord.Client` with minimal intents + injected handlers.
 
@@ -127,11 +140,20 @@ def build_client(
     backstop delegate to the panel. No background task is created.
 
     ``on_connection`` (optional) hears True on ready/resume and False on disconnect — wire a StatusReporter's ``mark_discord`` here.
+
+    ``intents`` (optional, T-7541): the gateway intents this client asks for. Omitted, it is the three above (unchanged
+    for every existing caller). Given, it must be a ``discord.Intents`` (else ``TypeError``) and is copied, so a later
+    change to the caller's object never reaches the client. A client that reads no message text (taps arrive as
+    interactions, which need no intent) can drop ``message_content`` and with it the developer-portal toggle; the
+    ``on_ready`` message_content assertion runs only for the default set.
     """
-    intents = discord.Intents.none()
-    intents.guilds = True
-    intents.guild_messages = True
-    intents.message_content = True  # privileged
+    default = intents is None
+    if default:
+        intents = _default_intents()
+    elif not isinstance(intents, discord.Intents):
+        raise TypeError(f"intents must be discord.Intents, not {type(intents).__name__}")
+    else:
+        intents = discord.Intents._from_value(intents.value)
 
     client = discord.Client(intents=intents)
 
@@ -185,7 +207,7 @@ def build_client(
 
     @client.event
     async def on_ready() -> None:
-        if not client.intents.message_content:
+        if default and not client.intents.message_content:
             _log.critical(
                 "message_content intent missing — enable it in the Discord "
                 "developer portal; the bot cannot read commands"
@@ -453,7 +475,8 @@ class BotThread:
         """Why the bot thread died, or ``None`` if it hasn't (D-22).
 
         Purely additive alongside :meth:`is_alive` (D-23) — one of :data:`REASON_LOGIN_FAILURE`
-        (bad token) or :data:`REASON_CRASHED` (any other unexpected crash), set in ``_run``'s
+        (bad token), :data:`REASON_PRIVILEGED_INTENTS` (the gateway refused a privileged intent, close 4014; T-7541)
+        or :data:`REASON_CRASHED` (any other unexpected crash), set in ``_run``'s
         except branches. Lets a host park-loop branch programmatically on WHY the bot died
         instead of only scraping a CRITICAL log. The hub never respawns on either reason —
         that policy decision belongs to the consumer (D-21).
@@ -538,11 +561,25 @@ class BotThread:
             _log.critical(
                 "invalid Discord token; inbound bot disabled, scheduler unaffected"
             )
+        except discord.PrivilegedIntentsRequired:
+            # T-7541: Discord closed with 4014. Name what was asked for, so the fix (the portal toggle, or a client that
+            # asks for less) is in the log, not a bare "crashed".
+            self._death_reason = REASON_PRIVILEGED_INTENTS
+            self._failed = True
+            wanted = getattr(self._client, "intents", None)
+            missing = [n for n in _PRIVILEGED if wanted is not None and getattr(wanted, n, False)]
+            _log.critical(
+                "gateway refused privileged intents; enable them in the Discord developer portal "
+                "(Bot > Privileged Gateway Intents) or ask for fewer; inbound bot disabled, scheduler unaffected",
+                missing=missing,
+                exc_info=True,
+            )
         except Exception:  # noqa: BLE001 — die alone; never crash the process
             # Reason before liveness flag — see the WR-02 note above.
             self._death_reason = REASON_CRASHED
             self._failed = True
-            _log.critical("inbound bot thread crashed; scheduler unaffected")
+            # T-7541: the traceback goes to the log (it was swallowed: the 2026-12-08 deploy died with no cause anywhere).
+            _log.critical("inbound bot thread crashed; scheduler unaffected", exc_info=True)
 
     async def _amain(self) -> None:
         """Bot loop entrypoint: record the loop, signal loop-started, then start the client."""
