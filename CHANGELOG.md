@@ -3,7 +3,23 @@
 All notable changes to `yahir-reusable-bot`. Versions are semver git tags (immutable); a change
 here reaches a consumer only after that consumer repins (see `ECOSYSTEM.md` §3).
 
-## 0.5.0 — unreleased (version bumped, not tagged)
+## 0.5.1 — 2026-12-08
+
+Patch, additive: no existing name or default behaviour changes (D-3224).
+
+### Fixed
+
+- **`BotThread`**: an inbound gateway crash is logged with its traceback (`exc_info`), not a bare 'crashed' line.
+- **`PrivilegedIntentsRequired`** (Discord closes 4014 when a requested privileged intent is off in the developer portal)
+  now records `death_reason` `privileged_intents` and logs a CRITICAL naming the requested privileged intents and the
+  portal path. Seen live on GSD-alert-bot's first gateway connect (T-7541).
+
+### Added
+
+- **`build_client(..., intents=None)`**: a consumer may pass its own `discord.Intents` (copied; anything else raises
+  `TypeError`). Omitted keeps today's three (guilds, guild_messages, message_content), so every consumer is unchanged.
+
+## 0.5.0 — 2026-12-03
 
 Minor, additive: no existing name, signature or behaviour changes.
 
